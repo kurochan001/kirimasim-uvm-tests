@@ -1,0 +1,4 @@
+UT: high_first 0 partial mirror 11223344 publications 0
+UT: high_first 0 complete mirror dd2233aa publications 1 target 1
+UT: high_first 1 partial mirror 11223344 publications 0
+UT: high_first 1 complete mirror dd2233aa publications 1 target 1

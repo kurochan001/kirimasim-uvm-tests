@@ -6282,6 +6282,10 @@
       "primary_clause": "19.3.2.4",
       "inputs_sha256": "7ca4cf21a20b7ea1dc72e5917867551e885500149d57a4ec8e6066c023f1f53c"
     },
+    "u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables": {
+      "primary_clause": "19.3.2.1",
+      "inputs_sha256": "b820cbe59b2c45f5ea4d6ad6c20e1a34033e406069d5e463c02c6a37b4f953ed"
+    },
     "u19/test_reg_predictor_write_byte_enables_preserve_unobserved_fields": {
       "primary_clause": "19.3.2.1",
       "inputs_sha256": "49eb5bddd3e6b7e4e8ef0f2011b9cd6c0e9320cae29bfc2cd9f81d45a06c129b"
@@ -10969,6 +10973,14 @@
     "u12/test_payload_unpack_observed_data_112": {
       "primary_clause": "12.3.4.2.5",
       "inputs_sha256": "9e5c79b6fca1a85e067aee3d4e7dac30d414b40ef1e8e0f7233d97491c6a9381"
+    },
+    "u18/test_mam_cannot_release_active_virtual_register_region": {
+      "primary_clause": "18.9.1.1.5",
+      "inputs_sha256": "cc42db859f824620cd8c1db6fc1b20de923e3947501d6700bfe0613f8e1f671c"
+    },
+    "u18/test_mam_stale_descriptor_cannot_release_replacement": {
+      "primary_clause": "18.12.5.3",
+      "inputs_sha256": "5111795d92d9f289f3c701414484b86036e126093f267708b32f3562490e8022"
     },
     "u18/test_mam_stale_release_bulk_first_113": {
       "primary_clause": "18.12.5.3",
