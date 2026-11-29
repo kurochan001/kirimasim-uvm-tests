@@ -1235,6 +1235,7 @@
     "u15/test_sequencer_interface_wait_for_sequences_stays_blocked_until_a_producer_is_available": 4,
     "u15/test_sequencer_is_child_respects_parent_direction_and_unrelated_sequences": 4,
     "u15/test_sequencer_item_done_routes_response_with_copied_ids": 4,
+    "u15/test_sequencer_kill_after_grant_rearbitrates_pending_pull": 4,
     "u15/test_sequencer_kill_of_gated_child_restores_parent_lock": 4,
     "u15/test_sequencer_killing_one_sequence_preserves_other_response_route": 4,
     "u15/test_sequencer_last_item_buffer_sizes_default_and_update_independently": 4,

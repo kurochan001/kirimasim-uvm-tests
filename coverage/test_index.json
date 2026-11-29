@@ -3606,6 +3606,10 @@
       "primary_clause": "15.5.2.3",
       "inputs_sha256": "f9bb7109f94533fc72b8bdebb87a06fa09bc6fc96d199d07ac18f4e581ed1975"
     },
+    "u15/test_sequencer_kill_after_grant_rearbitrates_pending_pull": {
+      "primary_clause": "15.2.1.2.1",
+      "inputs_sha256": "599c5420b807223dec32f146f97667c50a2aca972d70156237f08cdef9c89123"
+    },
     "u15/test_sequencer_kill_of_gated_child_restores_parent_lock": {
       "primary_clause": "15.3.2.16",
       "inputs_sha256": "0bd2169871e973946d09bbea1d84219102294993c6c683dd8f5315deaaf1b140"
