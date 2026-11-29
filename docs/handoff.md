@@ -22,9 +22,9 @@ zero unlinked tests does not complete any milestone.
 | --- | --- |
 | M1 | 1206 tests (1125 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
 | M2 | 647 tests (639 runtime, 8 elaboration): sequences, sequencers, callbacks and TLM |
-| M3 | 952 tests (941 runtime, 11 elaboration): register/memory layer and annex E |
-| Entire suite | 2805 tests (2705 simulation, 100 elaboration) in 22 chapter/annex directories; all AI-reviewed, none human-reviewed |
-| M4 | 4198 AI requirement drafts; 4198 have direct links to 2749 tests; fifty-six control-only tests; zero tests without links |
+| M3 | 953 tests (942 runtime, 11 elaboration): register/memory layer and annex E |
+| Entire suite | 2806 tests (2706 simulation, 100 elaboration) in 22 chapter/annex directories; all AI-reviewed, none human-reviewed |
+| M4 | 4199 AI requirement drafts; 4199 have direct links to 2750 tests; fifty-six control-only tests; zero tests without links |
 | Normative inventory | 2062 of 2,507 identifiers partially decomposed; 445 explicitly assessed; 0 unassessed; zero drafts without direct tests |
 
 `scope_status` remains proposed, `normative_inventory_complete` is false,
@@ -73,7 +73,7 @@ Canonical files are the versioned inputs maintained in Git, while generated repo
   for these versioned inputs.
 - [Library lock](../third_party/uvm.lock): Accellera UVM 2020.3.1 at
   `78c06547a2a0`, 326 files. Fetch with the tracked tool; the library itself
-  is not committed. 2744 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
+  is not committed. 2745 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
 - The user supplied `IEEE_Std_1800.2-2020.pdf` and
   `IEEE_Std_1800-2023_SystemVerilog.pdf` in the repository root. They are
   ignored local files, unavailable in a fresh clone, and must not be
@@ -109,7 +109,7 @@ python3 tools/requirements.py inventory --json out/requirements-inventory.json
 python3 tools/requirements.py backlog --json out/requirements-backlog.json --lang ja
 ```
 
-The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2805 tests (2705 simulation, 100 elaboration),
+The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2806 tests (2706 simulation, 100 elaboration),
 ledger/index validation, the cause-record, report-declaration and stage checks, the slang elaboration, the API census, library integrity and current input fingerprints.
 A documentation-only change needs the paired-language and link checks described in [documentation maintenance](testing.md#documentation-maintenance), without rebuilding the entire suite.
 Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
@@ -138,13 +138,13 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 
 | Simulator / library | Recorded result |
 | --- | --- |
-| Verilator 5.054 / pinned UVM | 2240 runtime passes at seeds 1/73; 95 expected compile rejections; 462 known |
+| Verilator 5.054 / pinned UVM | 2241 runtime passes at seeds 1/73; 95 expected compile rejections; 462 known |
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
-| kirimasim 0.2.1 / pinned UVM | 99 expected compiler rejections, 2630 unsupported and 76 failures across 2805 inputs, assembled from local runs |
-| Ghost / bundled UVM | 1078 unchanged cases: 205 pass and 873 fail at each seed; 1727 inputs unmeasured |
-| Ghost / pinned UVM | 2320 pass and 485 fail at each seed, assembled from compatible local runs |
+| kirimasim 0.2.1 / pinned UVM | 99 expected compiler rejections, 2631 unsupported and 76 failures across 2806 inputs, assembled from local runs |
+| Ghost / bundled UVM | 1078 unchanged cases: 205 pass and 873 fail at each seed; 1728 inputs unmeasured |
+| Ghost / pinned UVM | 2321 pass and 485 fail at each seed, assembled from compatible local runs |
 
 The 462 ordinary known differences comprise 316 runtime mismatches (315 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 
@@ -234,8 +234,8 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2805 tests (2705 simulation/100 elaboration). Ordinary results
-are 2335 matches: 2240 runtime inputs at both seeds and 95 compiler rejections.
+The suite has 2806 tests (2706 simulation/100 elaboration). Ordinary results
+are 2336 matches: 2241 runtime inputs at both seeds and 95 compiler rejections.
 Known inputs total 462: 316 runtime differences, 141 simulation builds
 and five accepted illegal designs without runtime; spec-only cases total 470
 with the eight four-state inputs. The command-line condition keeps 23 fixtures
@@ -248,15 +248,15 @@ conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
 
-Totals are 2805 (2705 simulation/100 elaboration): M1 1206 (1125/81), M2 647
-(639/8), M3 952 (941/11). Ordinary pass is 2335 (2240 runtime/95 rejections),
+Totals are 2806 (2706 simulation/100 elaboration): M1 1206 (1125/81), M2 647
+(639/8), M3 953 (942/11). Ordinary pass is 2336 (2241 runtime/95 rejections),
 with 462 known (316 runtime/141 builds/5 illegal acceptances). Ghost retains 1078 compatible records across the two seeds.
 
 The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
 not superseded by a newer push reached the 150-minute limit on all eight
 shards. Check now runs the changed tagged inputs and a canary, and
-[Regression](../.github/workflows/regression.yml) runs all 2335 tagged checks in
+[Regression](../.github/workflows/regression.yml) runs all 2336 tagged checks in
 20 disjoint shards with the 20 command-line checks and 26 regex-DPI variants; [the CI section](results.md#continuous-integration)
 gives the limits. Seeds 1/73, compiler-rejection judgment, pinned dependencies
 and runner fingerprints are unchanged. After a change that Check reports as
@@ -528,8 +528,10 @@ next pull. Individual cancellation with an item already delivered remains
 open. [Ownership and relevance](history.md#2026-11-28-sequencer-ownership-and-relevance) · [Child cancellation](history.md#2026-11-28-killing-a-child-sequencer-owner) · [Driver recovery](history.md#2026-11-29-cancellation-after-grant-and-driver-recovery)
 
 Separate tests check enabled data in `bus2reg` for a successful read and in
-`reg2bus` for a 32-bit write. Absolute byte order and partial-byte transfers
-remain open. [Read adapter test](history.md#2026-11-28-adapter-read-data-and-byte-enables) · [Write adapter test](history.md#2026-11-28-adapter-write-data-and-byte-enables)
+`reg2bus` for a 32-bit write. The 9-bit and 13-bit write cases also check the
+valid bits of the partial byte using only the resulting payload. Absolute byte
+order, partial-byte transfers with a disabled lane and inverse bit-count
+reconstruction remain open. [Read adapter test](history.md#2026-11-28-adapter-read-data-and-byte-enables) · [Write adapter test](history.md#2026-11-28-adapter-write-data-and-byte-enables) · [Partial-byte writes](history.md#2026-11-29-partial-byte-write-conversion)
 
 The bound default RAND sequence library is checked with ten child item
 transfers. The ITEM mode test checks three direct transfers, keeps the member
@@ -544,8 +546,7 @@ The two-handler reset test covers severity-and-ID suppression, default
 verbosity, continued peer delivery and cumulative server counts. It records
 the pinned library's retained action as a known difference. [Report-handler reset](history.md#2026-11-28-report-handler-reset-and-pair-actions)
 
-The adapter parent-sequence conditions, missing catcher APIs and partial-byte
-valid-bit reconstruction remain open.
+The adapter parent-sequence conditions and missing catcher APIs remain open.
 The parent_sequence clause names do_clone; review that wording before assuming
 it means the object clone API. Keep unresolved obligations in the backlog.
 
