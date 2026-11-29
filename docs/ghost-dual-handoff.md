@@ -8,6 +8,12 @@ Routine Ghost regression runs use the pinned library profile. The bundled steps 
 
 ![Choose the pinned UVM profile for routine regression and the bundled profile to reproduce earlier bundled runs manually.](images/ghost-modes.svg)
 
+## Latest library-mode retest
+
+On November 30, 2026, a newer Ghost build ran 504 selected fixtures at seeds 1 and 73. The selection combined 24 recent fixtures with the earlier baseline's failed cases. Each seed had 14 passes and 490 mismatches, with no changes from the preceding targeted run in verdict, selected output, exit status, or diagnostics used for triage. The 24 recent fixtures had 14 passes and 10 mismatches per seed. Nine reflect pinned UVM behavior, and one depends on the test's interpretation of TLM2 binding after an invalid call. The 2,815-fixture comparison baseline below uses its original build and profiles. [November 30 comparison (local)](../out/ghost-fail-triage-0559-20261130/comparison.json)
+
+For the active virtual-register case, the pinned manager made the area available for another reservation while the array still held the original descriptor. An isolated UVM copy with a guard for active arrays passed both seeds on the new build in strict mode. Standalone and regression tests for five existing sukimasim issues passed all 20 trials across seeds 1 and 73 in default and strict mode. The retest produced zero new reports. [Active region protection](history.md#2026-11-29-active-virtual-register-region-protection) · [Investigating a Ghost failure](testing.md#investigating-a-ghost-failure)
+
 ## Verification after the fixes
 
 On November 28, all 92 reproducer trials verified the fixes for the 43 reported issues. Of the 45 original tests, 44 passed on both seeds 1 and 73. The remaining test emitted its intended UVM error. Its expected exit code was 0, and the simulator returned 2 to reflect the reported error. [Issue-by-issue verification (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/issue-repro-results.json) · [Original tests (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/issue-original-results.json)

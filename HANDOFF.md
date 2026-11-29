@@ -2,9 +2,9 @@
 
 [English](#english)
 
-**テストスイートの開発**。M3に、同じメモリ範囲を予約し直した後で古い領域ハンドルを再度解放する検査を追加しました。エラーが報告され、新しい予約と隣接予約が保護されることを確認しました。 [再予約した領域の保護](docs/history.ja.md#2026-11-29-再予約した領域の保護) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。最新のM3テストは、仮想レジスタ配列が使用中の領域をマネージャーが保持することを検査します。GhostとVerilatorで、固定版UVMが同じ範囲の再予約を許す差分を確認しました。 [仮想レジスタ領域の保護](docs/history.ja.md#2026-11-29-仮想レジスタ配列が使用中の領域の保護) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**Ghostのライブラリ方式**。sukimasim #4026 の修正後、入れ子の `fork` の単独再現例と、旧試作・現行のUVM取消テストが計24試行で通過しました。 [修正後の確認](docs/history.ja.md#2026-11-29-入れ子forkの待機の修正確認) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
+**Ghostのライブラリ方式**。11月30日に直近のテストと以前の失敗を合わせた504件を両シードで再検証しました。判定と観測は前回と一致しました。 [最新の再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -43,7 +43,7 @@ tail -n 10 "$run/full.err"
 
 **Test-suite development.** The latest M3 test checks that the memory allocation manager preserves a region while a virtual register array uses it. Ghost and Verilator reproduce the same pinned UVM difference. [Active virtual-register region protection](docs/history.md#2026-11-29-active-virtual-register-region-protection) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**Ghost library mode.** After the sukimasim #4026 fix, all 24 trials passed, covering the standalone nested-fork reproducer, its controls and both versions of the UVM cancellation test. [Fix verification](docs/history.md#2026-11-29-nested-fork-wait-fix-verification) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
+**Ghost library mode.** The November 30 retest covered 504 recent or previously failing fixtures at both seeds and reproduced the preceding results. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
 
 The notes below cover the November 26 library-mode retest.
 

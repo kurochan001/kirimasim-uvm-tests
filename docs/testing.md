@@ -869,6 +869,17 @@ diagnostics stay private. If its executable, profile or library changes
 during a run, results are not written. Pinned mode verifies the actual tree
 against the lock before executing.
 
+#### Investigating a Ghost failure
+
+![Match run conditions, reproduce the first difference, then record a pinned UVM difference, review the expected behavior, or file a confirmed Ghost defect after checking existing issues.](images/ghost-failure-triage.svg)
+
+1. Save the old and new results separately. Match the UVM source, input fingerprint, seed, and backend before comparing builds. Use the same profile for each corresponding seed. [Evidence assembly](results.md#evidence-assembly)
+2. Append the failing `.sv` path to the Ghost command above and run it with the seed 1 and 73 profiles. For a simulation, compare the first differing `UT: ` line, exit status and required reports. For a compile rejection, check whether the diagnostic matches `:expected_stderr_regex:`. [What is observed](#what-is-observed)
+3. Look up the test ID and input fingerprint in the cause record. When Ghost and an applicable reference simulator disagree with the same expectation, inspect the pinned implementation or use an isolated control to establish whether UVM causes the difference. For a qualified interpretation, read the cited clauses and check which part of the behavior they require. [Causes of the known differences](known-differences.md#causes-of-the-known-differences)
+4. To report a Ghost defect, reproduce it on the current build, reduce it to a minimal example, and check existing sukimasim issues. Include the command, expected and observed behavior, and the original test reference. Keep uncertain results with the investigation until the cause is established. [Issue reporting policy and form](provenance.md#issue-reporting-policy-and-form)
+
+The November 30 retest shows how to compare a recent selection with earlier results, including a control that changes only the pinned library. [Latest library-mode retest](ghost-dual-handoff.md#latest-library-mode-retest)
+
 ## Checks
 
 Python unit tests check the runner and validation code, while SystemVerilog fixtures check UVM behavior; [the CI scope](results.md#continuous-integration) explains how Check combines them.

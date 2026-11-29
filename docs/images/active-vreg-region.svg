@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="393"
+     viewBox="0 0 820 393" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Releasing a region used by a virtual register array</title>
+  <desc id="desc">A virtual register array occupies locations 8 and 9. The standard requires a direct manager release to preserve the reservation. The pinned library removes it while the array still references it, so an overlapping reservation succeeds. In a separate model, a release through the virtual register clears the reference and frees the range.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
+    .label { font-size: 20px; font-weight: 700; }
+    .body { font-size: 17px; fill: #2d4157; }
+    .api { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .edge { fill: none; stroke: #52647a; stroke-width: 2; }
+    .arrowhead { fill: #52647a; }
+  </style>
+  <rect width="820" height="393" fill="#ffffff"/>
+  <rect x="140" y="32" width="235" height="62" rx="10" fill="#eaf2ff" stroke="#4974ae"/>
+  <path class="edge" d="M 375 63 H 427"/>
+  <path class="arrowhead" d="M 422 58 V 68 L 431 63 Z"/>
+  <rect x="436" y="32" width="244" height="62" rx="10" fill="#f4f6f8" stroke="#8797aa"/>
+  <g text-anchor="middle">
+    <text x="257" y="58" class="label">Virtual register array</text>
+    <text x="257" y="81" class="body">Two 8-bit elements</text>
+    <text x="558" y="58" class="label">Reserved region</text>
+    <text x="558" y="81" class="body">Locations 8 and 9</text>
+  </g>
+  <path class="edge" d="M 558 94 V 131 M 149 155 V 131 H 671 V 155 M 410 131 V 155"/>
+  <path class="arrowhead" d="M 144 151 H 154 L 149 159 Z M 405 151 H 415 L 410 159 Z M 666 151 H 676 L 671 159 Z"/>
+  <rect x="27" y="163" width="244" height="206" rx="10" fill="#e8f5f3" stroke="#388276"/>
+  <rect x="288" y="163" width="244" height="206" rx="10" fill="#fff5df" stroke="#ac7929"/>
+  <rect x="549" y="163" width="244" height="206" rx="10" fill="#eaf2ff" stroke="#4974ae"/>
+  <g text-anchor="middle">
+    <text x="149" y="195" class="label">Manager call</text>
+    <text x="410" y="195" class="label">Manager call</text>
+    <text x="671" y="195" class="label">Virtual register call</text>
+    <text x="149" y="218" class="body">Standard expectation</text>
+    <text x="410" y="218" class="body">Pinned UVM observation</text>
+    <text x="671" y="218" class="body">Separate model</text>
+    <text x="149" y="250" class="api">mam.release_region(region)</text>
+    <text x="410" y="250" class="api">mam.release_region(region)</text>
+    <text x="671" y="250" class="api">vreg.release_region()</text>
+    <text x="149" y="290" class="body">Array keeps the reference</text>
+    <text x="410" y="290" class="body">Array keeps the reference</text>
+    <text x="671" y="290" class="body">Array clears the reference</text>
+    <text x="149" y="316" class="body">Region stays reserved</text>
+    <text x="410" y="316" class="body">Region becomes free</text>
+    <text x="671" y="316" class="body">Region becomes free</text>
+    <text x="149" y="347" class="body">Overlap rejected</text>
+    <text x="410" y="347" class="body">Overlap succeeds</text>
+    <text x="671" y="347" class="body">Range can be reserved again</text>
+  </g>
+</svg>
