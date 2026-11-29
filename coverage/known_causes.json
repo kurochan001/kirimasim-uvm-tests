@@ -10027,6 +10027,42 @@
       }
     },
     {
+      "test": "u19/test_reg_tlm_adapter_bus2reg_repeats_byte_enable_pattern",
+      "inputs_sha256": "0f225f3d4cf22ee0e7128e9e8cc85b04ab1b85d9637f7fee0077679418b1f505",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "19.2.2.2.2",
+          "19.1.2.5",
+          "12.3.4.2.12"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "rw.byte_en = 0;"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "foreach (gp.m_byte_enable[i])"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "rw.byte_en[i] = gp.m_byte_enable[i];"
+          }
+        ]
+      },
+      "note": {
+        "en": "The generic payload defines a short enable pattern as repeating over its data. The pinned bus2reg clears rw.byte_en and copies only the mask array entries. For a four-byte read with a two-byte mask, the converted operation leaves the last two lanes disabled.",
+        "ja": "汎用ペイロードでは短いマスクをデータ範囲に繰り返して使う。固定版bus2regはrw.byte_enを0で初期化し、マスク配列にある要素だけをコピーする。4バイト読み出しに2バイトのマスクを使うと、変換後の後半2レーンは無効になる。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u19/test_reg_user_backdoor_read_applies_read_clear_after_sampling",
       "inputs_sha256": "f10ada07161ce52eb5113410adf12d082ebd890d1fb8ee53d5ba6c8e6b096edc",
       "kind": "runtime",

@@ -1,0 +1,4 @@
+UT: period 4 parity 0 read_ok 1 enabled 2 entries 0101
+UT: period 4 parity 1 read_ok 1 enabled 2 entries 1010
+UT: period 2 parity 0 read_ok 1 enabled 2 entries 0101
+UT: period 2 parity 1 read_ok 1 enabled 2 entries 1010

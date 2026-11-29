@@ -801,7 +801,7 @@ The JSON configuration records either `seed` or `seeds` accordingly.
 
 By default, Verilator selects 2336 tagged two-state checks: 2241 runtime
 cases and 95 expected compiler rejections. To include
-the 462 two-state spec-only cases as well, add `--all`. A mismatch in an untagged case
+the 463 two-state spec-only cases as well, add `--all`. A mismatch in an untagged case
 is `known` and does not fail the command; a tagged mismatch does.
 Explicit test paths select only those tests. For a single smoke test:
 
