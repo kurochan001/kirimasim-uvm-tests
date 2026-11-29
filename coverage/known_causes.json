@@ -5851,6 +5851,48 @@
       }
     },
     {
+      "test": "u18/test_mam_cannot_release_active_virtual_register_region",
+      "inputs_sha256": "cc42db859f824620cd8c1db6fc1b20de923e3947501d6700bfe0613f8e1f671c",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "18.9.1.1.5",
+          "18.9.1.1.6",
+          "18.12.5.1",
+          "18.12.5.3",
+          "18.12.6.2"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "if (this.in_use[i] == region) begin"
+          },
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "this.in_use.delete(i);"
+          },
+          {
+            "file": "src/reg/uvm_vreg.svh",
+            "text": "this.region = region;"
+          },
+          {
+            "file": "src/reg/uvm_vreg.svh",
+            "text": "this.mem.Xdelete_vregX(this);"
+          }
+        ]
+      },
+      "note": {
+        "en": "The pinned manager removes the matching descriptor without checking whether its virtual register array is still implemented. The array retains the descriptor and memory handles while the manager allows a second reservation at those offsets. The virtual register's own release path succeeds in a separate model.",
+        "ja": "固定版のマネージャーは仮想レジスタ配列の実装状態を確認せず、渡された記述子を使用中の一覧から削除する。配列が記述子とメモリのハンドルを保持したまま、マネージャーは同じ範囲の再予約を受け付ける。独立したモデルでは、仮想レジスタ自身による解放は期待どおりに動作する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u18/test_mam_greedy_fresh_high_history_89",
       "inputs_sha256": "df0d1520ce8b37b9bbed44e5cc16bc376af0dc8549e15272601d21317deb1268",
       "kind": "runtime",
@@ -10059,6 +10101,43 @@
       "note": {
         "en": "19.3.3.2 lets pre_predict change the value or redirect the target register; the pinned predictor uses the new value but still predicts the register it looked up before the hook, ignoring the item's new element.",
         "ja": "19.3.3.2は、pre_predictで値を変えたり、対象のregisterを向け替えたりできるとする。固定版のpredictorは新しい値は使うが、hookの前に引いたregisterを予測し続け、itemの新しいelementを無視する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables",
+      "inputs_sha256": "b820cbe59b2c45f5ea4d6ad6c20e1a34033e406069d5e463c02c6a37b4f953ed",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "19.3.2.1",
+          "19.1.2.5",
+          "18.4.4.15",
+          "18.5.5.17"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_reg_predictor.svh",
+            "text": "reg_item_value |= rw.data << (i * map.get_n_bytes()*8);"
+          },
+          {
+            "file": "src/reg/uvm_reg_predictor.svh",
+            "text": "if (predict_info.addr.num() == map_info.addr.size()) begin"
+          },
+          {
+            "file": "src/reg/uvm_reg_predictor.svh",
+            "text": "rg.do_predict(reg_item, predict_kind, rw.byte_en);"
+          }
+        ]
+      },
+      "note": {
+        "en": "The pinned predictor places each beat's data in the assembled register value, then applies the last beat's unshifted mask to that value. It loses the enables from the other beat and applies a high beat's enables to low fields when that beat arrives last.",
+        "ja": "固定版predictorは各ビートのデータをレジスタ内の対応位置に配置するが、組み立てた値には最後に到着したビートのマスクを位置調整せず適用する。他のビートのイネーブルが失われ、上位ビートが最後に来るとそのマスクが下位フィールドに適用される。"
       },
       "review": {
         "status": "ai",

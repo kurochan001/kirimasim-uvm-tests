@@ -20072,6 +20072,43 @@
       ]
     },
     {
+      "id": "UVM-PREDICTOR-WIDE-WRITE-BYTE-ENABLES",
+      "clause": "19.3.2.1",
+      "statement": {
+        "en": "Passive prediction of a wide register applies each write beat's byte enables at that beat's position within the register.",
+        "ja": "広幅レジスタのパッシブ予測は、書き込みビートごとのバイトイネーブルをレジスタ内の対応位置に適用する。"
+      },
+      "conditions": {
+        "en": "Observe two 16-bit writes to a 32-bit register with four byte-aligned RW fields on a little-endian map. Enable only the low byte of the low beat and the high byte of the high beat. Reset the model and reverse the beat arrival order.",
+        "ja": "リトルエンディアンのマップで、4つのバイト境界のRWフィールドを持つ32ビットレジスタへ16ビットの書き込みを2件観測する。下位ビートの下位バイトと上位ビートの上位バイトだけを有効にする。モデルをリセットし、ビートの到着順を逆にする。"
+      },
+      "expected": {
+        "en": "The first beat leaves mirror 11223344 and publishes nothing. The completed observation changes the enabled fields to give mirror dd2233aa and publishes exactly one item for the register, in both orders.",
+        "ja": "最初のビートではミラー11223344を保持し、通知しない。両方の到着順で、観測完了後は有効フィールドが更新されてミラーがdd2233aaとなり、対象レジスタのアイテムを1件通知する。"
+      },
+      "limitations": {
+        "en": "One passive write predictor and one byte-addressed map. The analysis check covers publication count and target handle.",
+        "ja": "一つのパッシブ書き込み予測器と、一つのバイトアドレスのマップを対象とする。通知では件数と対象ハンドルを確認する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables",
+          "role": "direct",
+          "expected_observations": [
+            "UT: high_first 0 partial mirror 11223344 publications 0",
+            "UT: high_first 0 complete mirror dd2233aa publications 1 target 1",
+            "UT: high_first 1 partial mirror 11223344 publications 0",
+            "UT: high_first 1 complete mirror dd2233aa publications 1 target 1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-PREDICTOR-IGNORE-NONREGISTER",
       "clause": "19.3.2.1",
       "statement": {
@@ -92159,6 +92196,77 @@
           "expected_observations": [
             "UT: round 1 stale_error 1",
             "UT: round 2 stale_error 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-STALE-DESCRIPTOR-PROTECTS-REPLACEMENT",
+      "clause": "18.12.5.3",
+      "statement": {
+        "en": "Releasing a stale descriptor reports an error while a distinct reservation at the same offset stays allocated.",
+        "ja": "解放済みのディスクリプターを再度解放するとエラーになり、同じ位置にある別の予約は有効なままになる。"
+      },
+      "conditions": {
+        "en": "Use two bytes per location. Reserve four locations starting at eight, plus an adjacent reservation. Release the first region through its descriptor and reserve the same range again. Pass the old handle to the manager while the replacement remains allocated.",
+        "ja": "1ロケーションを2バイトとする。位置8から4ロケーションを予約し、隣接領域も予約する。最初の領域をディスクリプターから解放し、同じ範囲を予約し直す。新しい予約が有効な間に古いハンドルをマネージャーへ渡す。"
+      },
+      "expected": {
+        "en": "The old handle triggers an error. Enumeration still returns the replacement and its neighbor, and another overlapping reservation returns null. Releasing the replacement leaves just its neighbor and permits reuse of the original range.",
+        "ja": "古いハンドルではエラーが報告される。列挙では新しい予約と隣接予約が保持され、重なる予約はnullを返す。新しい予約を解放すると隣接予約だけが残り、元の範囲を再利用できる。"
+      },
+      "limitations": {
+        "en": "The test uses distinct handles with the same geometry and observes the two live reservations. Iterator order, error text and diagnostic count are unconstrained.",
+        "ja": "同じ範囲を指す別々のハンドルを使い、二つの有効な予約を観測する。列挙順、エラー文面、診断の件数は任意とする。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_stale_descriptor_cannot_release_replacement",
+          "role": "direct",
+          "expected_observations": [
+            "UT: replacement distinct 1 start 8 end 11 length 4",
+            "UT: stale error 1 live_pair 1 overlap_rejected 1",
+            "UT: valid_release neighbor_only 1 reused_start 8 live_pair 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-ACTIVE-VREG-REGION-PROTECTED",
+      "clause": "18.9.1.1.5",
+      "statement": {
+        "en": "The memory allocation manager cannot release a region that implements a virtual register array. The virtual register's release method returns its dynamic region to the manager.",
+        "ja": "仮想レジスタ配列を実装中の領域はメモリ割り当てマネージャーから解放できない。動的な実装の領域は、仮想レジスタの解放メソッドでマネージャーへ返す。"
+      },
+      "conditions": {
+        "en": "In each of two independent 32-location, eight-bit memories, implement two eight-bit virtual registers starting at offset eight. In the first model, pass the implementation descriptor to the manager's release method. In the second, release via the virtual register. Attempt to reserve the same range after each call.",
+        "ja": "8ビットで32ロケーションのメモリを独立に二つ作り、それぞれ位置8から8ビットの仮想レジスタを二つ実装する。一方では実装領域をマネージャーの解放メソッドへ渡す。もう一方では仮想レジスタから解放する。各呼び出し後に同じ範囲の予約を試みる。"
+      },
+      "expected": {
+        "en": "The manager still enumerates the original descriptor after direct release, the array retains its implementation, and an overlapping reservation returns null. The virtual register release clears the implementation, removes the reservation, and allows the same range to be reserved.",
+        "ja": "マネージャーへ直接渡した場合、元の記述子が引き続き列挙され、配列の実装が維持され、重複予約はnullを返す。仮想レジスタからの解放では配列の実装と予約が消え、同じ範囲を予約できる。"
+      },
+      "limitations": {
+        "en": "Only the dynamic implementation with an explicit offset and the two public release paths are checked. The test checks allocation state and places no expectation on diagnostics for the manager call or the overlap attempt.",
+        "ja": "明示した位置への動的な実装と、二つの公開解放メソッドを検査する。観測対象は割り当て状態で、マネージャーへの解放要求と重複予約の診断内容は判定に含めない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_cannot_release_active_virtual_register_region",
+          "role": "direct",
+          "expected_observations": [
+            "UT: manager retained 1 vreg_implemented 1 overlap_rejected 1",
+            "UT: vreg removed 1 vreg_unimplemented 1 range_available 1"
           ]
         }
       ]
