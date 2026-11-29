@@ -21,10 +21,10 @@ zero unlinked tests does not complete any milestone.
 | Area | Current snapshot |
 | --- | --- |
 | M1 | 1206 tests (1125 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
-| M2 | 646 tests (638 runtime, 8 elaboration): sequences, sequencers, callbacks and TLM |
+| M2 | 647 tests (639 runtime, 8 elaboration): sequences, sequencers, callbacks and TLM |
 | M3 | 952 tests (941 runtime, 11 elaboration): register/memory layer and annex E |
-| Entire suite | 2804 tests (2704 simulation, 100 elaboration) in 22 chapter/annex directories; all AI-reviewed, none human-reviewed |
-| M4 | 4197 AI requirement drafts; 4197 have direct links to 2748 tests; fifty-six control-only tests; zero tests without links |
+| Entire suite | 2805 tests (2705 simulation, 100 elaboration) in 22 chapter/annex directories; all AI-reviewed, none human-reviewed |
+| M4 | 4198 AI requirement drafts; 4198 have direct links to 2749 tests; fifty-six control-only tests; zero tests without links |
 | Normative inventory | 2062 of 2,507 identifiers partially decomposed; 445 explicitly assessed; 0 unassessed; zero drafts without direct tests |
 
 `scope_status` remains proposed, `normative_inventory_complete` is false,
@@ -66,14 +66,14 @@ Canonical files are the versioned inputs maintained in Git, while generated repo
 
 - [Testing guide](testing.md): metadata, compilation, runner options and
   contribution rules. [Results](results.md): evidence interpretation and
-  assembly. [Known differences](known-differences.md): all 469 spec-only cases.
+  assembly. [Known differences](known-differences.md): all 470 spec-only cases.
 - [Requirement guide](requirements.md), [scope](../coverage/scope.json),
   [ledger](../coverage/requirements.json), [assessments](../coverage/assessments.json) and [test index](../coverage/test_index.json):
   canonical M4 state. Generated inventories are review aids, not replacements
   for these versioned inputs.
 - [Library lock](../third_party/uvm.lock): Accellera UVM 2020.3.1 at
   `78c06547a2a0`, 326 files. Fetch with the tracked tool; the library itself
-  is not committed. 2743 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
+  is not committed. 2744 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
 - The user supplied `IEEE_Std_1800.2-2020.pdf` and
   `IEEE_Std_1800-2023_SystemVerilog.pdf` in the repository root. They are
   ignored local files, unavailable in a fresh clone, and must not be
@@ -109,7 +109,7 @@ python3 tools/requirements.py inventory --json out/requirements-inventory.json
 python3 tools/requirements.py backlog --json out/requirements-backlog.json --lang ja
 ```
 
-The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2804 tests (2704 simulation, 100 elaboration),
+The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2805 tests (2705 simulation, 100 elaboration),
 ledger/index validation, the cause-record, report-declaration and stage checks, the slang elaboration, the API census, library integrity and current input fingerprints.
 A documentation-only change needs the paired-language and link checks described in [documentation maintenance](testing.md#documentation-maintenance), without rebuilding the entire suite.
 Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
@@ -138,15 +138,15 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 
 | Simulator / library | Recorded result |
 | --- | --- |
-| Verilator 5.054 / pinned UVM | 2240 runtime passes at seeds 1/73; 95 expected compile rejections; 461 known |
+| Verilator 5.054 / pinned UVM | 2240 runtime passes at seeds 1/73; 95 expected compile rejections; 462 known |
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
-| kirimasim 0.2.1 / pinned UVM | 99 expected compiler rejections, 2629 unsupported and 76 failures across 2804 inputs, assembled from local runs |
-| Ghost / bundled UVM | 1078 unchanged cases: 205 pass and 873 fail at each seed; 1726 inputs unmeasured |
-| Ghost / pinned UVM | 2320 pass and 484 fail at each seed, assembled from compatible local runs |
+| kirimasim 0.2.1 / pinned UVM | 99 expected compiler rejections, 2630 unsupported and 76 failures across 2805 inputs, assembled from local runs |
+| Ghost / bundled UVM | 1078 unchanged cases: 205 pass and 873 fail at each seed; 1727 inputs unmeasured |
+| Ghost / pinned UVM | 2320 pass and 485 fail at each seed, assembled from compatible local runs |
 
-The 461 ordinary known differences comprise 315 runtime mismatches (314 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
+The 462 ordinary known differences comprise 316 runtime mismatches (315 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 
 The 129th to 137th expansions implement the third review, made at 0da235a and supplied on 2026-11-20. The kirimasim runner passes `--timescale=1ns/1ps`, requires the stated exit code and reports the 61 `:uvm_dpi: yes` tests as unsupported, and every simulation test states `:expected_exit:` (129th). Check elaborates every test with slang against [`coverage/slang_frontend.json`](../coverage/slang_frontend.json), 91 entries (130th), and compares [`coverage/api_census.json`](../coverage/api_census.json) with the tests (131st). Ten tests use the declarations that no test used (132nd), small references were corrected (133rd), and five testbench-shaped tests run on RTL (134th to 137th); one of them, the reset sequence, is a new library difference. Thirty-one duties link to the fifteen new tests. Not done: the stale README references in the docstrings of `run_verilator.py`, `suite_results.py` and `uvm_common.py`, which wait for the next fingerprint change; tests in kirimasim-tests for the constructs that it lacks, which wait for the user. [`tools/full_output.py`](../tools/full_output.py) saves and compares whole outputs apart from the verdicts (140th). [History](history.md#129th-expansion-the-kirimasim-runner-and-the-exit-code-third-external-review-item-1) has each expansion.
 
@@ -234,10 +234,10 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2804 tests (2704 simulation/100 elaboration). Ordinary results
+The suite has 2805 tests (2705 simulation/100 elaboration). Ordinary results
 are 2335 matches: 2240 runtime inputs at both seeds and 95 compiler rejections.
-Known inputs total 461: 315 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 469
+Known inputs total 462: 316 runtime differences, 141 simulation builds
+and five accepted illegal designs without runtime; spec-only cases total 470
 with the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
@@ -248,9 +248,9 @@ conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
 
-Totals are 2804 (2704 simulation/100 elaboration): M1 1206 (1125/81), M2 646
-(638/8), M3 952 (941/11). Ordinary pass is 2335 (2240 runtime/95 rejections),
-with 461 known (315 runtime/141 builds/5 illegal acceptances). Ghost retains 1078 compatible records across the two seeds.
+Totals are 2805 (2705 simulation/100 elaboration): M1 1206 (1125/81), M2 647
+(639/8), M3 952 (941/11). Ordinary pass is 2335 (2240 runtime/95 rejections),
+with 462 known (316 runtime/141 builds/5 illegal acceptances). Ghost retains 1078 compatible records across the two seeds.
 
 The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
@@ -536,8 +536,9 @@ transfers. The ITEM mode test checks three direct transfers, keeps the member
 idle and observes each completion callback after the driver's acknowledgement.
 The USER mode test follows a selector override. The RANDC test checks one
 delivery per member in each of two cycles, with three registered types. These
-tests run on typed sequencers. The pinned release lacks the mode and count
-accessors. Execution without a sequencer remains open. [RAND delivery](history.md#2026-11-28-sequence-library-member-item-delivery) · [ITEM delivery](history.md#2026-11-28-direct-delivery-in-item-mode) · [USER delivery](history.md#2026-11-28-user-mode-selector-and-member-delivery) · [RANDC delivery](history.md#2026-11-29-randc-mode-cycles-and-delivery)
+tests run on typed sequencers. A body-only default RAND test now checks start
+with a sequencer and with null. The pinned release rejects the null case and
+lacks the mode and count accessors. [RAND delivery](history.md#2026-11-28-sequence-library-member-item-delivery) · [ITEM delivery](history.md#2026-11-28-direct-delivery-in-item-mode) · [USER delivery](history.md#2026-11-28-user-mode-selector-and-member-delivery) · [RANDC delivery](history.md#2026-11-29-randc-mode-cycles-and-delivery) · [Start without a sequencer](history.md#2026-11-29-sequence-library-start-without-a-sequencer)
 
 The two-handler reset test covers severity-and-ID suppression, default
 verbosity, continued peer delivery and cumulative server counts. It records

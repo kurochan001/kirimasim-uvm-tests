@@ -2,9 +2,9 @@
 
 [English](#english)
 
-**テストスイートの開発**。M2に、アイテムの許可後に送信前のシーケンスを取り消し、待機中のドライバが別の要求を受け取る回帰テストを追加しました。 [許可後の取消](docs/history.ja.md#2026-11-29-アイテム許可後の取消と配送再開) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。M2に、アイテムを送らない子をシーケンサなしで起動する検査を追加しました。固定版 UVM はこの起動を拒否するため、規格に基づく期待値を保持しています。 [シーケンサなしの起動](docs/history.ja.md#2026-11-29-シーケンサなしでのライブラリ起動) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**Ghostのライブラリ方式**。11月28日に43件の修正を確認しました。定期回帰の比較基準は、入力指紋を照合した合算で各シード2,320件通過、484件不一致です。 [修正後の確認と基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
+**Ghostのライブラリ方式**。11月29日に、シーケンサの取消に関する修正を2件再検証しました。11月28日のビルドを使った回帰比較基準は、入力指紋を照合した合算で各シード2,320件通過、485件不一致です。 [取消の修正確認](docs/history.ja.md#2026-11-29-シーケンサの取消に関する修正確認) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -41,9 +41,9 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Test-suite development.** The latest M2 test checks that a pending driver pull receives a peer's request after the granted sequence is killed before sending. [Cancellation after grant](docs/history.md#2026-11-29-cancellation-after-grant-and-driver-recovery) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
+**Test-suite development.** The latest M2 test starts a library without a sequencer. Each member performs timed work in its body. The pinned library rejects the start, and the test retains the standard-derived expectation. [Start without a sequencer](docs/history.md#2026-11-29-sequence-library-start-without-a-sequencer) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**Ghost library mode.** On November 28, the Ghost retest verified all 43 fixes. The assembled library-mode baseline for routine runs is 2,320 passes and 484 failures per seed. [Verification results and baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
+**Ghost library mode.** The November 29 retest confirmed both cancellation-related fixes. The assembled baseline on the November 28 build is 2,320 passes and 485 failures per seed. [Cancellation fix verification](docs/history.md#2026-11-29-sequencer-cancellation-fix-verification) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
 
 The notes below cover the November 26 library-mode retest.
 
