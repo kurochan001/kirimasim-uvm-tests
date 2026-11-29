@@ -1,0 +1,4 @@
+UT: before selected 1 peer 1 info 2
+UT: reset first_action 1 first_threshold 1 peer_action 1 peer_threshold 1
+UT: retained selected 1 peer 1 info 2
+UT: after selected 2 peer 2 info 4

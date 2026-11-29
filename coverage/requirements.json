@@ -8439,6 +8439,43 @@
       ]
     },
     {
+      "id": "UVM-REPORT-RESET-PAIR-ACTION-ISOLATION",
+      "clause": "6.3.8.3",
+      "statement": {
+        "en": "Reset clears the selected handler's severity-and-ID action override and restores its general verbosity. The peer handler and the server's accumulated report counts are preserved.",
+        "ja": "resetは対象ハンドラの重要度とIDの組に対するアクション設定を消去し、全体の詳細度しきい値を既定値に戻す。別のハンドラの設定とサーバーの累積件数は保つ。"
+      },
+      "conditions": {
+        "en": "Use two independent report objects on one server. Set the same UVM_INFO and ID pair to UVM_NO_ACTION on both, configure different verbosity thresholds, and reset only the first handler after processing reports.",
+        "ja": "一つのサーバーを使う独立した二つのreport objectで、同じUVM_INFOとIDの組をUVM_NO_ACTIONに設定し、詳細度しきい値には異なる値を設定する。報告を処理してから一方だけをresetする。"
+      },
+      "expected": {
+        "en": "The first handler delivers the tracked ID at its restored threshold and filters above it. The peer retains its threshold and suppresses the tracked ID. Counts accumulated before reset remain available, and new deliveries increment the appropriate ID and severity counts.",
+        "ja": "対象ハンドラは復元したしきい値と同じ詳細度の報告を配信し、しきい値を超えるものを除外する。もう一方はしきい値を保ち、対象IDの報告を引き続き抑止する。reset前の件数を保ち、新たな配信は対応するID別と重要度別の件数を増やす。"
+      },
+      "limitations": {
+        "en": "Exercises UVM_INFO and a severity-and-ID action on independent handlers. The pinned UVM library retains that action after reset, so the fixture remains spec-only.",
+        "ja": "独立したハンドラのUVM_INFOとIDの組に対するアクションを検証する。固定版UVMライブラリではreset後もその設定が残るため、fixtureはspecのみで保持する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u06/test_report_handler_reset_clears_only_target_pair_action",
+          "role": "direct",
+          "expected_observations": [
+            "UT: before selected 1 peer 1 info 2",
+            "UT: reset first_action 1 first_threshold 1 peer_action 1 peer_threshold 1",
+            "UT: retained selected 1 peer 1 info 2",
+            "UT: after selected 2 peer 2 info 4"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-REPORT-SERVER-SEVERITY-COUNT",
       "clause": "6.5.1.2.6",
       "statement": {
@@ -38907,6 +38944,112 @@
           "expected_observations": [
             "UT: members started 10 completed 10 context 1",
             "UT: driver all_ordinals 1 waited_for_ack 1 library_returned 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-LIBRARY-ITEM-MODE-DIRECT-REQUESTS",
+      "clause": "14.4",
+      "statement": {
+        "en": "In ITEM mode, a sequence library generates and executes sequence_count items of type REQ, and its registered member sequences stay idle.",
+        "ja": "ITEMモードではシーケンスライブラリがREQ型のアイテムをsequence_count件生成して実行し、登録された子シーケンスは起動しない。"
+      },
+      "conditions": {
+        "en": "Run an ITEM-mode library with sequence_count equal to three on a typed sequencer with a pull driver. Register one member that would send a request if started. Delay each driver acknowledgement for one time step.",
+        "ja": "sequence_countを3に設定したITEMモードのライブラリを、pullドライバにつないだ型付きシーケンサで起動する。起動すればリクエストを送る子を1つ登録する。ドライバは各完了通知を1時間単位遅らせる。"
+      },
+      "expected": {
+        "en": "The driver receives three typed requests with the library as their direct parent and the selected sequencer. The member body never starts. Each acknowledgement precedes its post_do callback. The library returns after the third callback.",
+        "ja": "ドライバは、ライブラリ自身を親、選択したシーケンサを送信先とする型付きリクエストを3件受け取る。登録した子のbodyは実行されない。各post_doは対応する完了通知の後で呼ばれ、ライブラリは3回目のpost_doの後で終了する。"
+      },
+      "limitations": {
+        "en": "Setup uses the pinned library's configuration fields. The standard accessor methods and the case of an empty member list are tracked separately.",
+        "ja": "設定には固定版ライブラリのフィールドを使う。規格のアクセサーと登録リストが空の場合は別条件とする。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u14/test_sequence_library_item_mode_delivers_requests_without_starting_members",
+          "role": "direct",
+          "expected_observations": [
+            "UT: item_mode delivered 3 sent 3 member_starts 0",
+            "UT: direct_context 1 waited_for_ack 1 completed 3 library_returned 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-LIBRARY-USER-MODE-SELECTED-MEMBERS",
+      "clause": "14.4.4.9",
+      "statement": {
+        "en": "A sequence library in USER mode selects the next registered member using the index returned by select_sequence.",
+        "ja": "USERモードのシーケンスライブラリは、select_sequenceが返したインデックスで次に実行する登録済みの子を選択する。"
+      },
+      "conditions": {
+        "en": "Configure three executions and register two member types with distinct payloads. Read their indices with get_sequence. Override the selection hook to return the inclusive maximum twice, followed by zero.",
+        "ja": "実行回数を3に設定し、異なる値を送る二つの子の型を登録する。get_sequenceで各インデックスの型を確認する。選択コールバックは上限のインデックスを2回返し、最後に0を返す。"
+      },
+      "expected": {
+        "en": "The hook is called three times with maximum index one. The driver receives the payloads for indices one, one and zero in order. Each request has a child sequence as its parent and the library as that child's parent.",
+        "ja": "選択コールバックは上限1で3回呼ばれる。ドライバはインデックス1、1、0に対応する値をこの順で受け取る。各リクエストの親は子シーケンスで、その子の親はライブラリである。"
+      },
+      "limitations": {
+        "en": "Setup uses the pinned library's public configuration fields. The fixture exercises valid indices of a two-member library on a typed sequencer. Standard accessors, invalid-index behavior and registration order have separate conditions.",
+        "ja": "設定には固定版ライブラリの公開フィールドを使う。型付きシーケンサ上で、子が二つのライブラリに有効なインデックスを返す条件を検証する。規格のアクセサー、範囲外の値、登録順は別条件とする。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u14/test_sequence_library_user_mode_executes_selected_members",
+          "role": "direct",
+          "expected_observations": [
+            "UT: selector calls 3 max_matches 1",
+            "UT: delivery selected_order 1 child_context 1 sent 3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-LIBRARY-RANDC-MODE-CYCLIC-DELIVERY",
+      "clause": "14.4.4.8",
+      "statement": {
+        "en": "A library in RANDC mode executes each eligible member once per complete random-cyclic selection cycle.",
+        "ja": "RANDCモードのライブラリは、ランダム巡回の各一巡で選択可能な子を一度ずつ実行する。"
+      },
+      "conditions": {
+        "en": "Register three child types, each sending a request with a distinct member ID. Run the library once with a selection count of six on a typed sequencer with a pull driver.",
+        "ja": "異なる識別子を持つリクエストを送る子の型を三つ登録する。実行回数を6に設定し、pullドライバに接続した型付きシーケンサでライブラリを一度起動する。"
+      },
+      "expected": {
+        "en": "The driver receives six requests. Each group of three contains one request from each member. Each request has a child of the library as its parent.",
+        "ja": "ドライバは6件を受け取る。連続する3件ごとに各メンバーから1件ずつ届く。各リクエストの親はライブラリの子である。"
+      },
+      "limitations": {
+        "en": "Setup uses the pinned library's public configuration fields. The test checks each complete cycle by membership and count. It allows any permutation within a cycle.",
+        "ja": "設定には固定版ライブラリの公開フィールドを使う。各一巡は所属と件数で検査し、巡回内の並び順は任意とする。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u14/test_sequence_library_randc_mode_delivers_each_member_per_cycle",
+          "role": "direct",
+          "expected_observations": [
+            "UT: cycle 0 each_member_once 1 child_context 1",
+            "UT: cycle 1 each_member_once 1 child_context 1",
+            "UT: delivered 6 sent 6"
           ]
         }
       ]
