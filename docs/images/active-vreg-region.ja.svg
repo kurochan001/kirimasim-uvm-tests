@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="393"
+     viewBox="0 0 820 393" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">仮想レジスタ配列が使用中の領域の解放</title>
+  <desc id="desc">仮想レジスタ配列が位置8と9を使用します。規格上、マネージャーに直接解放を要求しても予約は保持されます。固定版は配列が領域を参照したまま予約を削除するため、重複予約が通ります。別モデルでは仮想レジスタ自身が参照を解除し、範囲を解放します。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
+    .label { font-size: 20px; font-weight: 700; }
+    .body { font-size: 17px; fill: #2d4157; }
+    .api { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .edge { fill: none; stroke: #52647a; stroke-width: 2; }
+    .arrowhead { fill: #52647a; }
+  </style>
+  <rect width="820" height="393" fill="#ffffff"/>
+  <rect x="140" y="32" width="235" height="62" rx="10" fill="#eaf2ff" stroke="#4974ae"/>
+  <path class="edge" d="M 375 63 H 427"/>
+  <path class="arrowhead" d="M 422 58 V 68 L 431 63 Z"/>
+  <rect x="436" y="32" width="244" height="62" rx="10" fill="#f4f6f8" stroke="#8797aa"/>
+  <g text-anchor="middle">
+    <text x="257" y="58" class="label">仮想レジスタ配列</text>
+    <text x="257" y="81" class="body">8ビットの要素が2つ</text>
+    <text x="558" y="58" class="label">予約済み領域</text>
+    <text x="558" y="81" class="body">位置8と9</text>
+  </g>
+  <path class="edge" d="M 558 94 V 131 M 149 155 V 131 H 671 V 155 M 410 131 V 155"/>
+  <path class="arrowhead" d="M 144 151 H 154 L 149 159 Z M 405 151 H 415 L 410 159 Z M 666 151 H 676 L 671 159 Z"/>
+  <rect x="27" y="163" width="244" height="206" rx="10" fill="#e8f5f3" stroke="#388276"/>
+  <rect x="288" y="163" width="244" height="206" rx="10" fill="#fff5df" stroke="#ac7929"/>
+  <rect x="549" y="163" width="244" height="206" rx="10" fill="#eaf2ff" stroke="#4974ae"/>
+  <g text-anchor="middle">
+    <text x="149" y="195" class="label">マネージャーから解放</text>
+    <text x="410" y="195" class="label">マネージャーから解放</text>
+    <text x="671" y="195" class="label">仮想レジスタから解放</text>
+    <text x="149" y="218" class="body">規格からの期待値</text>
+    <text x="410" y="218" class="body">固定版 UVM の実測</text>
+    <text x="671" y="218" class="body">独立したモデル</text>
+    <text x="149" y="250" class="api">mam.release_region(region)</text>
+    <text x="410" y="250" class="api">mam.release_region(region)</text>
+    <text x="671" y="250" class="api">vreg.release_region()</text>
+    <text x="149" y="290" class="body">配列の参照が残る</text>
+    <text x="410" y="290" class="body">配列の参照が残る</text>
+    <text x="671" y="290" class="body">配列の参照が消える</text>
+    <text x="149" y="316" class="body">予約が残る</text>
+    <text x="410" y="316" class="body">領域が空く</text>
+    <text x="671" y="316" class="body">領域が空く</text>
+    <text x="149" y="347" class="body">重複予約は拒否</text>
+    <text x="410" y="347" class="body">重複予約が成立</text>
+    <text x="671" y="347" class="body">同じ範囲を予約可能</text>
+  </g>
+</svg>

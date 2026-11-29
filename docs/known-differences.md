@@ -652,6 +652,14 @@ The pinned memory allocation manager releases a descriptor while its virtual
 register array is still implemented. The array keeps the region handle, and
 the manager allows an overlapping reservation. [Active virtual-register region protection](history.md#2026-11-29-active-virtual-register-region-protection)
 
+![At locations 8 and 9, a direct manager release should preserve the array's reservation. Pinned UVM drops the reservation while the array still holds it. A separate model shows that release through the virtual register clears the reference and makes the range reusable.](images/active-vreg-region.svg)
+
+After the manager call, the array should retain its region and memory
+handles, the manager's iterator should return the original descriptor, and
+an overlapping reservation should return `null`. The separate model calls
+`uvm_vreg::release_region()` and checks that both the region and memory
+handles clear and the range can be reserved again. [Virtual-register region test](../tests/u18/test_mam_cannot_release_active_virtual_register_region.sv)
+
 The pinned sequence library rejects `start(null)` before selecting a member.
 A fixture with one timed member type completes all ten child bodies with a
 sequencer and reaches `SEQLIB/VIRT_SEQ` on the unbound start. Its expected
@@ -663,6 +671,14 @@ is killed before send and a replacement is unavailable. The poll returns null,
 and the flags cause the next poll to reject a ready request. [Polling after cancellation](history.md#2026-11-29-polling-after-cancellation)
 
 The pinned predictor assembles data at each beat offset and applies only the last beat's unshifted byte enables when it predicts the wide register. This makes the mirror depend on arrival order. [Wide-register byte enables](history.md#2026-11-29-byte-enables-in-wide-register-prediction)
+
+![The two beats enable only bytes DD and AA. The expected mirror is DD2233AA in either order. Pinned UVM yields 1122BB44 for low then high, and 112233AA for high then low.](images/wide-register-byte-enables.svg)
+
+In the low-then-high case, the high beat enables its upper byte. The unshifted
+mask applies that enable to bits `[15:8]`, so the mirror takes `BB` from the
+low beat in that lane. Both arrival orders preserve the initial mirror and
+publish zero items after the first beat, then publish one item after the
+second. [Wide-register predictor test](../tests/u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables.sv)
 
 The pinned `bus2reg` clears `rw.byte_en` and copies the available mask entries.
 With a two-byte pattern on four bytes of data, the later lanes remain disabled.

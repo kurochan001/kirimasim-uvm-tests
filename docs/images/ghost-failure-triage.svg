@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="391"
+     viewBox="0 0 820 391" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Investigating a Ghost failure</title>
+  <desc id="desc">Match the run conditions and input fingerprints. Reproduce the first difference, then check the library implementation, the cited clauses, or a minimal reproducer. Record an established library difference, review the test interpretation, or check existing issues and file a confirmed Ghost bug.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
+    .label { font-size: 22px; font-weight: 700; }
+    .body { font-size: 17px; fill: #2d4157; }
+    .action { font-size: 16px; font-weight: 700; }
+    .edge { fill: none; stroke: #52647a; stroke-width: 2; }
+    .arrowhead { fill: #52647a; }
+  </style>
+  <rect width="820" height="391" fill="#ffffff"/>
+  <rect x="70" y="16" width="680" height="77" rx="10" fill="#f4f6f8" stroke="#8797aa"/>
+  <rect x="70" y="123" width="680" height="77" rx="10" fill="#f4f6f8" stroke="#8797aa"/>
+  <path class="edge" d="M 410 93 V 114 M 410 200 V 224 M 150 249 V 224 H 670 V 249 M 410 224 V 249"/>
+  <path class="arrowhead" d="M 405 110 H 415 L 410 118 Z M 145 244 H 155 L 150 252 Z M 405 244 H 415 L 410 252 Z M 665 244 H 675 L 670 252 Z"/>
+  <rect x="30" y="256" width="240" height="115" rx="10" fill="#e8f5f3" stroke="#388276"/>
+  <rect x="290" y="256" width="240" height="115" rx="10" fill="#fff5df" stroke="#ac7929"/>
+  <rect x="550" y="256" width="240" height="115" rx="10" fill="#eaf2ff" stroke="#4974ae"/>
+  <g text-anchor="middle">
+    <text x="410" y="48" class="label">Match run conditions and input fingerprints</text>
+    <text x="410" y="75" class="body">Pinned UVM, DPI, profiles and seeds 1 and 73</text>
+    <text x="410" y="155" class="label">Reproduce and investigate the first difference</text>
+    <text x="410" y="182" class="body">Compare selected output, exit status and diagnostics</text>
+    <text x="150" y="287" class="label">Pinned UVM</text>
+    <text x="150" y="315" class="body">Check source and a control</text>
+    <text x="150" y="348" class="action">Record the library difference</text>
+    <text x="410" y="287" class="label">Test interpretation</text>
+    <text x="410" y="315" class="body">Check the cited clauses</text>
+    <text x="410" y="348" class="action">Review the test expectation</text>
+    <text x="670" y="287" class="label">Ghost defect</text>
+    <text x="670" y="315" class="body">Verify a minimal reproducer</text>
+    <text x="670" y="348" class="action">Check issues before filing</text>
+  </g>
+</svg>
