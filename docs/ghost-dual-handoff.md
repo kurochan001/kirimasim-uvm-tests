@@ -18,6 +18,8 @@ The current library-mode baseline combines 2,791 matching input fingerprints fro
 
 On November 29, eight targeted library-mode trials confirmed the fix for the cancellation crash. Eight standalone trials confirmed the related await fix. [Cancellation fix verification](history.md#2026-11-29-sequencer-cancellation-fix-verification) · [Library start without a sequencer](history.md#2026-11-29-sequence-library-start-without-a-sequencer)
 
+A later November 29 build passed 11 of the 15 changed fixtures at both seeds. Four reproduced their recorded library or interpretation differences. The earlier cancellation prototype exposed a class-member wait that resumes after a sibling's `#0`. The standalone reproducer is filed as sukimasim #4011. [Triage and reproducer](history.md#2026-11-29-recent-ghost-failure-triage)
+
 ## November 27 full-suite results
 
 - **Library mode with pinned Accellera UVM 2020.3.1** had 2,311 passes and 483 failures per seed. Of the failures, 480 matched the previous findings. The call traces and exit codes for three backdoor tests matched Verilator 5.054 after the fix. The tests still fail because the pinned UVM library does not write back the transformed values. [Evidence for the pinned-library behavior (local, Japanese)](../out/library-retest-20261126/STATUS.ja.md#既存台帳を使った差分確認)
