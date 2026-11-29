@@ -20,10 +20,10 @@ M1〜M4の薄い領域を引き続き補強します。M4は進行中で、未�
 | 領域 | 現在の状態 |
 | --- | --- |
 | M1 | 1206件（runtime 1125・elaboration 81）：core object、policy、reporting、階層、factory、phase、同期、recording、utility |
-| M2 | 647件（runtime 639・elaboration 8）：sequence、sequencer、callback、TLM |
-| M3 | 954件（runtime 943・elaboration 11）：register／memory layer、付録E |
-| 全体 | 章・付録22 directoryに2807件（simulation 2707・elaboration 100）。照合はすべてAIで、人による照合は未記録 |
-| M4 | AI要求案4200件。4200要求を2751テストへ直接対応。control専用56テスト。未対応テスト0件 |
+| M2 | 649件（runtime 641・elaboration 8）：sequence、sequencer、callback、TLM |
+| M3 | 957件（runtime 946・elaboration 11）：register／memory layer、付録E |
+| 全体 | 章・付録22 directoryに2812件（simulation 2712・elaboration 100）。照合はすべてAIで、人による照合は未記録 |
+| M4 | AI要求案4205件。4205要求を2756テストへ直接対応。control専用56テスト。未対応テスト0件 |
 | 規範的棚卸し | 2,507識別子のうち2062件を一部分解、445件を明示的に分類。0件は未評価。直接テストのない要求案0件 |
 
 `scope_status`は提案、`normative_inventory_complete`はfalse、
@@ -55,12 +55,12 @@ Ghostの設定が必要なのは非公開guestの測定を行う場合で、そ�
 
 - [テストガイド](testing.ja.md)：metadata、コンパイル、runner option、変更時の方針。
   [実行結果](results.ja.md)：evidenceの解釈と集約方法。
-  [既知差分](known-differences.ja.md)：spec-only全471件。
+  [既知差分](known-differences.ja.md)：spec-only全474件。
 - [要求ガイド](requirements.ja.md)、[範囲](../coverage/scope.json)、[台帳](../coverage/requirements.json)、[分類](../coverage/assessments.json)、
   [テスト索引](../coverage/test_index.json)：M4の正規の状態です。生成inventoryはレビューの補助資料で、
   版管理する入力の代わりではありません。
 - [library lock](../third_party/uvm.lock)：Accellera UVM 2020.3.1、`78c06547a2a0`、326ファイル。
-  版管理するtoolで取得し、library本体はコミットしません。2746検査系は`UVM_NO_DPI`を使い、38件は独自VPI HDL backendを明示要求します。
+  版管理するtoolで取得し、library本体はコミットしません。2751検査系は`UVM_NO_DPI`を使い、38件は独自VPI HDL backendを明示要求します。
 - ユーザーがrepository rootへ`IEEE_Std_1800.2-2020.pdf`と
   `IEEE_Std_1800-2023_SystemVerilog.pdf`を配置済みです。Git対象外のlocalファイルで、
   新規cloneにはなく、再配布しません。`out/`内の抽出済みtextはlocalでGit対象外です。`/tmp`は消える場合があります。
@@ -94,7 +94,7 @@ python3 tools/requirements.py inventory --json out/requirements-inventory.json
 python3 tools/requirements.py backlog --json out/requirements-backlog.json --lang ja
 ```
 
-slangの2つのcommandには、[slangでのelaborationの検査](testing.ja.md#slangでのelaboration)の固定版`pyslang`が要ります。これらのコマンドで、ツールのPython単体テスト、全2807件（simulation 2707件・elaboration 100件）のmetadata、台帳／索引、原因の記録、reportの宣言、段階、slangでのelaboration、APIの集計、library整合性、現在の入力の指紋を確認します。資料だけの変更では、全シミュレーションを再buildせず、[ドキュメントの更新手順](testing.ja.md#ドキュメントの更新)に従って日英の対応とリンクを確認します。
+slangの2つのcommandには、[slangでのelaborationの検査](testing.ja.md#slangでのelaboration)の固定版`pyslang`が要ります。これらのコマンドで、ツールのPython単体テスト、全2812件（simulation 2712件・elaboration 100件）のmetadata、台帳／索引、原因の記録、reportの宣言、段階、slangでのelaboration、APIの集計、library整合性、現在の入力の指紋を確認します。資料だけの変更では、全シミュレーションを再buildせず、[ドキュメントの更新手順](testing.ja.md#ドキュメントの更新)に従って日英の対応とリンクを確認します。
 Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。実行のsmoke確認は次のとおりです。
 
 ```sh
@@ -118,15 +118,15 @@ Checkはtool、metadata、台帳、library、原因の記録、reportの宣言�
 
 | シミュレータ／library | 記録した結果 |
 | --- | --- |
-| Verilator 5.054／固定UVM | runtime pass 2241件（seed 1／73）・期待compile拒否95件・known 463件 |
+| Verilator 5.054／固定UVM | runtime pass 2243件（seed 1／73）・期待compile拒否95件・known 466件 |
 | Verilator 5.054／独自VPI HDL backend | 別条件の38件：37件が両seed pass、1件はseed 1でfail |
 | Verilator 5.054／command-line VPI・固定regex DPI | 別条件の23件で20件は両seed一致、3件はseed 1の既知差分 |
 | Verilator 5.054／regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の26件：すべて両seed pass |
-| kirimasim 0.2.1／固定UVM | 全2807件の合算記録で、期待したコンパイル拒否99件、unsupported 2632件、fail 76件 |
-| Ghost／同梱UVM | 未変更1078件で各seed pass 205件・fail 873件。1729入力は未測定 |
-| Ghost／固定版UVM | 入力指紋を照合した合算記録で、各シード2321件通過、486件不一致 |
+| kirimasim 0.2.1／固定UVM | 全2812件の合算記録で、期待したコンパイル拒否99件、unsupported 2637件、fail 76件 |
+| Ghost／同梱UVM | 未変更1078件で各seed pass 205件・fail 873件。1734入力は未測定 |
+| Ghost／固定版UVM | 入力指紋を照合した合算記録で、各シード2323件通過、489件不一致 |
 
-通常条件の既知差分463件の内訳は、実行時不一致317件（seed 1で316件、追加シードで1件）、simulationテストのビルド失敗141件、不正設計の受理5件です。ビルド失敗には、未登録のpacket型を使うpredictorの4件と `UVM_PACKER_MIN_BITS` の未定義1件が含まれます。field flagのenum拡張は5.054で一致しました。 [実行条件別の内訳](results.ja.md#結果の解釈) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
+通常条件の既知差分466件の内訳は、実行時不一致320件（seed 1で319件、追加シードで1件）、simulationテストのビルド失敗141件、不正設計の受理5件です。ビルド失敗には、未登録のpacket型を使うpredictorの4件と `UVM_PACKER_MIN_BITS` の未定義1件が含まれます。field flagのenum拡張は5.054で一致しました。 [実行条件別の内訳](results.ja.md#結果の解釈) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
 
 129〜137回目は、0da235aを対象とし、2026-11-20に示された3回目のレビューを実装しました。kirimasimのrunnerは`--timescale=1ns/1ps`を渡し、書かれた終了codeを求め、`:uvm_dpi: yes`の61件をunsupportedと報告します。simulationテストはすべて`:expected_exit:`を書きます（129回目）。Checkは、全テストをslangでelaborateして[`coverage/slang_frontend.json`](../coverage/slang_frontend.json)（記録91件）と照合し（130回目）、[`coverage/api_census.json`](../coverage/api_census.json)をテストと照合します（131回目）。どのテストも使っていなかった宣言を10件のテストが使い（132回目）、小さな参照先を直し（133回目）、testbench形のテスト5件がRTLの上で動きます（134〜137回目）。そのうちreset sequenceの1件は、libraryの新しい差分です。新しい15件に、義務31件が対応します。未実施のものは次のとおりです。`run_verilator.py`、`suite_results.py`、`uvm_common.py`のdocstringに残る古いREADMEへの参照は、次に指紋を動かす変更まで待ちます。kirimasim-testsにない構文へのテストの追加は、ユーザーの判断を待っています。[`tools/full_output.py`](../tools/full_output.py)は、判定とは別に、出力の全体を保存して比べます（140回目）。各回の内容は[履歴](history.ja.md#129回目の拡充kirimasimのrunnerと終了code3回目の外部レビュー項目1)にあります。
 
@@ -158,7 +158,7 @@ Checkはtool、metadata、台帳、library、原因の記録、reportの宣言�
 
 122回目は、6番目の項目の2番目のbatchです。seed 1で診断用に実行して全出力を`out/`に保存し、runtime差分54件（u01、u06〜u11、u13、uD、uGのすべてと、uCとuEの3件ずつ）を分類しました。6件はsimulatorが原因で、UVMを使わない再現例を3つ加えました。kill()がforkした子processを動かし続ける例（phaseの終了の4入力）と、classのmemberのeventで起動が失われる2つの形（各1入力）です。39件はlibrary、9件はinterpretationです。合計はlibrary 105、interpretation 19、simulator 14、condition 57、未分類268で、kirimasimの目標は測れる2370、固定版libraryのために期待値に届かない124です。テスト、期待値、記録、義務はどれも変わりません。
 
-121回目は、外部レビューの6番目の項目の最初のbatchです。ユーザーが案を承認し、libraryの出力値は記録しない（A1）と決めました。[原因の記録](../coverage/known_causes.json)は既知の464入力それぞれに1件ずつ、種別、DPIの実行条件、原因、根拠、説明を持ちます。`tools/known_causes.py`は、記録をテストと入力の指紋に照らして検査し、kirimasimの目標件数をまとめ、人による照合の候補を一覧にします。Checkはこの検査を実行し、simulatorが原因のものの再現例3つをbuildし直します。build 140件と不正designの受理5件を分類し、原因はlibrary 66件、interpretation 10件、simulator 8件、DPIの実行条件57件です。runtime差分319件と、DPIの実行条件の下でも違いが残る4件は未分類で、directoryごとに診断します。[既知差分の原因](known-differences.ja.md#既知差分の原因)を参照してください。テスト、期待値、記録、義務はどれも変わりません。
+121回目は、外部レビューの6番目の項目の最初のbatchです。ユーザーが案を承認し、libraryの出力値は記録しない（A1）と決めました。[原因の記録](../coverage/known_causes.json)は既知の464入力それぞれに1件ずつ、種別、DPIの実行条件、原因、根拠、説明を持ちます。`tools/known_causes.py`は、記録をテストと入力の指紋に照らして検査し、kirimasimの目標件数をまとめ、人による照合の候補を一覧にします。Checkはこの検査を実行し、simulatorが原因のものの再現例3つをbuildし直します。build 140件と不正designの受理5件を分類し、原因はlibrary 66件、interpretation 10件、simulator 8件、DPIの実行条件57件です。runtime差分320件と、DPIの実行条件の下でも違いが残る4件は未分類で、directoryごとに診断します。[既知差分の原因](known-differences.ja.md#既知差分の原因)を参照してください。テスト、期待値、記録、義務はどれも変わりません。
 
 124回目は、外部レビューの7番目の項目であるkirimasimの立ち上げ段階を扱います。[`coverage/kirimasim_stages.json`](../coverage/kirimasim_stages.json)は、テスト自身のsourceにあるUVMの各部分のmarkerから、各テストに0（uvm_pkgだけ）から6（register層）までの段階を割り当て、段階ごとに代表の短いセットを持ちます。
 `tools/kirimasim_stages.py`がCheckでこれを検査し、kirimasimのrunnerに渡す短いセットを出力します。124回目の拡充時点での段階別件数は1、1030、95、111、326、250、950件でした。
@@ -167,19 +167,19 @@ Checkはtool、metadata、台帳、library、原因の記録、reportの宣言�
 u01の新しい段階0の入力1件は、uvm_pkgをimportし、UVM_LOWをimportとpackage名の両方から名指しするだけで、UVM objectを作らず、run_testも呼びません。最初の凍結のまま、tag付けの前後でseed 1／73が一致し、新しい義務1件で扱います。
 AI義務は4151件で、旧要求4150件と分類445件はすべて同一です。直接対応は2707テスト、control対応は158テスト、controlのみは56テストです。元の通常2755記録と旧既知463入力は全て維持します。新しい入力はM1に数えます。
 
-全体は2807テスト（simulation 2707／elaboration 100）です。通常一致は2336件で、runtime両seed 2241入力とcompiler拒否95件です。
-既知は463入力で、runtime差分317件、simulation build 141件、runtimeのない不正design受理5件です。specのみは4値の8入力を含めて471件です。
+全体は2812テスト（simulation 2712／elaboration 100）です。通常一致は2338件で、runtime両seed 2243入力とcompiler拒否95件です。
+既知は466入力で、runtime差分320件、simulation build 141件、runtimeのない不正design受理5件です。specのみは4値の8入力を含めて474件です。
 command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。
 
-主引用がある番号は1329で、candidateは0件1158／目標未満766／2件以上558です。
+主引用がある番号は1329で、candidateは0件1158／目標未満765／2件以上559です。
 部分2062番号、実際に残る条件、元の段階目標、人の照合、範囲／分母承認は未完で、条件の一致で完了にならない理由は[進捗のガイド](reading-guide.ja.md#対応状況と進捗を読む)で説明しています。
 
-全2807件（simulation 2707／elaboration 100）、M1 1206（1125／81）、M2 647（639／8）、M3 954（943／11）です。
-通常passは2336（runtime 2241／拒否95）、knownは463（runtime 317／build 141／不正受理5）です。
+全2812件（simulation 2712／elaboration 100）、M1 1206（1125／81）、M2 649（641／8）、M3 957（946／11）です。
+通常passは2338（runtime 2243／拒否95）、knownは466（runtime 320／build 141／不正受理5）です。
 Ghostは両seedで互換な1078入力の記録を保持しています。
 
 以前の単一Checkは、2026-10-31より後に全選択を完了していません。新しいpushで置き換えられなかった唯一の[実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)では、8 shardすべてが150分の上限に達しました。
-現在のCheckは入力が変わったタグ付き検査とcanaryを実行し、[Regression](../.github/workflows/regression.yml)は全タグ付き2336検査を重複しない20 shardで、command-line 20検査、regex-DPI変種26件と合わせて実行します。上限は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
+現在のCheckは入力が変わったタグ付き検査とcanaryを実行し、[Regression](../.github/workflows/regression.yml)は全タグ付き2338検査を重複しない20 shardで、command-line 20検査、regex-DPI変種26件と合わせて実行します。上限は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
 seed 1／73とcompiler拒否の判定規則は未変更です。146回目の移行でrunner指紋は変わりました。runnerは`RELEASE`定数に固定版のリリースを持ち、`verilator --version`を確かめます。別リリースでの調査測定は`--any-release`で明示します。Checkがcanaryだけと報告した変更の後はRegressionを手動実行し、現在のcommitの結果を確認します。local検証でhosted workflowの成功は立証しません。
 最初の起動でhostedのimageに制約solverがないことが分かり、取り消したrunと修正は[CIの節](results.ja.md#継続的インテグレーション)に記録しています。修正後のdb06513でのRegression run 42372122368は、タグ付き検査とcommand-line検査がすべて一致しました。
 
@@ -330,11 +330,15 @@ printer 16.2節は16.2.10 table-format概要を限定した短rowの解釈で部
 
 policy差し替えの監査は選択A／B／A scalar入力の先へ続け、入れ子object、alias、field操作によるhook無効化、追加設定の組合せ、同じrecorderの反復履歴を規格から確認します。章導入はこれらの部分義務へ対応する文脈であり、全組合せの認定ではありません。
 
-`lock` または `grab` 中に、関連性のない所有者と関連性のある別シーケンスの要求が同時に保留される条件を検査しました。親の `lock` の下で `grab` を持つ子が関連性待ちで取り消された場合と、許可後かつ送信前に取り消した場合も検査しました。後者は待機中のpullと続くpullの両方を観測します。配送済みのアイテムがある状態で個別に `kill()` する条件は残ります。 [所有権と関連性](history.ja.md#2026-11-28-シーケンサの所有権と関連性) · [子の取消](history.ja.md#2026-11-28-シーケンサの所有権を持つ子の取消) · [許可後の取消](history.ja.md#2026-11-29-アイテム許可後の取消と配送再開)
+`lock` または `grab` 中に、関連性のない所有者と関連性のある別シーケンスの要求が同時に保留される条件を検査しました。親の `lock` の下で `grab` を持つ子が関連性待ちで取り消された場合と、許可後かつ送信前に取り消した場合も検査しました。後者は待機中のpullと続くpullの両方を観測します。配送後に個別に `kill()` する検査では、ドライバが保持するアイテムの完了通知と、待機していた別シーケンスの2件の完了を確認しました。 [所有権と関連性](history.ja.md#2026-11-28-シーケンサの所有権と関連性) · [子の取消](history.ja.md#2026-11-28-シーケンサの所有権を持つ子の取消) · [許可後の取消](history.ja.md#2026-11-29-アイテム許可後の取消と配送再開) · [配送後の取消](history.ja.md#2026-11-29-配送済みアイテムの取消と完了通知)
 
-成功した読み出しの `bus2reg` と32ビット書き込みの `reg2bus` で、有効バイトとデータの対応を片方向ずつ検査しました。9ビットと13ビットの書き込みでは、`reg2bus` の出力から部分バイトの有効ビットも検査しました。絶対バイト順、無効レーンを含む部分バイト転送、ビット数の逆変換は残ります。 [読み出しのテスト](history.ja.md#2026-11-28-アダプターの読み出しデータとバイトイネーブル) · [32ビット書き込みのテスト](history.ja.md#2026-11-28-アダプターの書き込みデータとバイトイネーブル) · [部分バイトのテスト](history.ja.md#2026-11-29-部分バイトの書き込み変換)
+`try_next_item()` の途中で選択先を送信前に取り消し、まだ他の候補がいない条件も検査しました。固定版は `null` を返した後も処理中の状態を保持するため、新しい要求が待機しても次のポーリングが失敗します。 [取消後のポーリング](history.ja.md#2026-11-29-取消後のポーリング再開)
 
-繰り返しマスクの読み出しでは、交互に有効な同じパターンを2通りの長さで指定しました。固定版の `bus2reg` は短いパターンの繰り返し先を無効にします。 [繰り返しバイトイネーブルの変換](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換)
+成功した読み出しの `bus2reg` と32ビット書き込みの `reg2bus` で、有効バイトとデータの対応を片方向ずつ検査しました。9ビットと13ビットの書き込みでは、両方のレーンを有効にした場合と、一方だけを有効にした場合の有効ビットを検査しました。絶対バイト順とビット数の逆変換は残ります。 [読み出しのテスト](history.ja.md#2026-11-28-アダプターの読み出しデータとバイトイネーブル) · [32ビット書き込みのテスト](history.ja.md#2026-11-28-アダプターの書き込みデータとバイトイネーブル) · [部分バイトのテスト](history.ja.md#2026-11-29-部分バイトの書き込み変換) · [部分バイトのレーン選択](history.ja.md#2026-11-29-部分バイト書き込みのレーン選択)
+
+繰り返しマスクの読み出しでは、交互に有効な同じパターンを2通りの長さで指定しました。固定版の `bus2reg` は短いパターンの繰り返し先を無効にします。空のマスクも、全有効・全無効を指定した対照と比較しました。固定版では本来有効になる4バイトすべてが無効になります。 [繰り返しバイトイネーブルの変換](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換)
+
+4バイトの配列と全有効マスクを保ったまま転送長を2バイトにする場合も検査しました。固定版は転送範囲外の2バイトも有効にします。 [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量)
 
 型付きシーケンサを指定した既定RANDモードでは、子からの10件の配送を検査しました。ITEMモードでは、3件の直接配送と、完了通知後のコールバックを検査しました。USERモードでは選択コールバックが返した順の配送を、RANDCモードでは各一巡に三つの子から1件ずつ届くことを検査しました。固定版には規格のモード・件数アクセサーが欠けています。新しい検査では、アイテムを送らない子をシーケンサなしで起動した時点で固定版の制約を確認しました。 [RANDの配送](history.ja.md#2026-11-28-シーケンスライブラリの子からのアイテム配送) · [ITEMの配送](history.ja.md#2026-11-28-itemモードでの直接配送) · [USERの配送](history.ja.md#2026-11-28-userモードの選択と子からの配送) · [RANDCの配送](history.ja.md#2026-11-29-randcモードの巡回と配送)
 

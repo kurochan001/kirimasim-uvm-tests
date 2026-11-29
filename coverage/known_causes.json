@@ -4220,6 +4220,46 @@
       }
     },
     {
+      "test": "u15/test_sequencer_try_next_item_recovers_after_selected_sequence_is_killed",
+      "inputs_sha256": "46abeef28f665315394a1fa3423ec0130f46bbbc51d0ff4a855d02f04cfa2bc2",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "15.5.2.4",
+          "15.5.2.5",
+          "14.2.5.11"
+        ],
+        "library": [
+          {
+            "file": "src/seq/uvm_sequencer.svh",
+            "text": "sequence_item_requested = 1;"
+          },
+          {
+            "file": "src/seq/uvm_sequencer.svh",
+            "text": "get_next_item_called = 1;"
+          },
+          {
+            "file": "src/seq/uvm_sequencer.svh",
+            "text": "selected_sequence = m_choose_next_request();"
+          },
+          {
+            "file": "src/seq/uvm_sequencer.svh",
+            "text": "get_next_item/try_next_item called twice without item_done or get in between"
+          }
+        ]
+      },
+      "note": {
+        "en": "The pinned try_next_item sets outstanding-pull flags when it selects a sequence. If that sequence is killed before send and re-arbitration finds no replacement, the poll returns null with the flags still set. The next poll rejects a ready request as an unacknowledged pull.",
+        "ja": "固定版try_next_itemは選択時に要求が処理中であることを示すフラグを設定する。選択したシーケンスが送信前にkillされ、再調停で次の候補がない場合、フラグを残したままnullを返す。そのため後続のポーリングは新しい要求を未完了のpullとして拒否する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u15/test_sequencer_user_arbitration_calls_override_with_one_candidate",
       "inputs_sha256": "0d32d40566994ae55286b1b71d829c78689fd9ec72f97eddbf7091235d8c7c23",
       "kind": "runtime",
@@ -10019,6 +10059,83 @@
       "note": {
         "en": "19.3.3.2 lets pre_predict change the value or redirect the target register; the pinned predictor uses the new value but still predicts the register it looked up before the hook, ignoring the item's new element.",
         "ja": "19.3.3.2は、pre_predictで値を変えたり、対象のregisterを向け替えたりできるとする。固定版のpredictorは新しい値は使うが、hookの前に引いたregisterを予測し続け、itemの新しいelementを無視する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "u19/test_reg_tlm_adapter_bus2reg_enables_all_bytes_when_mask_is_empty",
+      "inputs_sha256": "5a66fb98858df90f321523c46d01a31af8aaa6ba86632181b2ea1e370a8c9d12",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "19.2.2.2.2",
+          "19.1.2.5",
+          "12.3.4.2.12"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "rw.byte_en = 0;"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "foreach (gp.m_byte_enable[i])"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "rw.byte_en[i] = gp.m_byte_enable[i];"
+          }
+        ]
+      },
+      "note": {
+        "en": "An empty generic payload mask leaves all valid data bytes enabled. The pinned bus2reg clears rw.byte_en and copies no entries from the empty array, leaving every byte of the converted four-byte read disabled.",
+        "ja": "汎用ペイロードのマスクが空なら、すべての有効なデータバイトが選択される。固定版bus2regはrw.byte_enを0にしてから配列の要素をコピーするが、空の配列には要素がないため、変換後の4バイト読み出しの全レーンが無効になる。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "u19/test_reg_tlm_adapter_bus2reg_limits_active_bytes_to_data_length",
+      "inputs_sha256": "d46921f741a57aa66b68f89266786bc120957e96e1e321264048c8551638c9ef",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "19.2.2.2.2",
+          "19.1.2.3",
+          "19.1.2.5",
+          "12.3.4.2.10"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "foreach (gp.m_byte_enable[i])"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "rw.byte_en[i] = gp.m_byte_enable[i];"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "foreach (gp.m_data[i])"
+          },
+          {
+            "file": "src/reg/uvm_reg_adapter.svh",
+            "text": "rw.data[i*8+:8] = gp.m_data[i];"
+          }
+        ]
+      },
+      "note": {
+        "en": "The declared data length limits which stored bytes participate in a transfer. The pinned bus2reg copies the whole data and byte-enable arrays without applying that length, so a two-byte read backed by four enabled entries returns all four as active.",
+        "ja": "転送に参加する格納バイトはデータ長で決まる。固定版bus2regはデータ配列とマスク配列を転送長で制限せずコピーするため、4個の有効要素を持つ2バイト読み出しでも4バイトすべてが有効になる。"
       },
       "review": {
         "status": "ai",

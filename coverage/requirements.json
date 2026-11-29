@@ -19693,6 +19693,43 @@
       ]
     },
     {
+      "id": "UVM-TLM-REG2BUS-PARTIAL-BYTE-LANE-SELECTION",
+      "clause": "19.2.2.2.1",
+      "statement": {
+        "en": "For a partial-byte write, reg2bus preserves which source byte is enabled and the valid bits of that byte.",
+        "ja": "部分バイトを含む書き込みで、reg2busは有効な入力バイトの選択と、そのバイトの有効ビットを保持する。"
+      },
+      "conditions": {
+        "en": "Convert a 9-bit and a 13-bit WRITE at distinct addresses. For each width, select the full-byte lane alone and then the partial-byte lane alone. The source bytes differ in their common valid bits.",
+        "ja": "アドレスの異なる9ビットと13ビットのWRITEを変換する。各幅で完全なバイトのレーンだけを有効にし、次に部分バイトのレーンだけを有効にする。両バイトは共通の有効ビット範囲でも値が異なる。"
+      },
+      "expected": {
+        "en": "Each payload preserves WRITE and the source address, covers the source bit extent, and enables exactly one byte whose valid bits match the selected source lane.",
+        "ja": "各ペイロードはWRITEと入力アドレスを保持し、元のビット範囲を満たす。有効になる1バイトの有効ビットが選択された入力レーンと一致する。"
+      },
+      "limitations": {
+        "en": "The check permits either byte order and any disabled-byte data or unused padding bits. It tests the outbound conversion at the two stated widths.",
+        "ja": "バイト順、無効バイトの内容、未使用のパディングビットの値は任意とする。指定した二つの幅でペイロードへの変換を検査する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_tlm_adapter_reg2bus_preserves_partial_byte_lane_selection",
+          "role": "direct",
+          "expected_observations": [
+            "UT: bits 9 lane 0 write 1 address 135 enabled 1 selected_data 1",
+            "UT: bits 9 lane 1 write 1 address 135 enabled 1 selected_data 1",
+            "UT: bits 13 lane 0 write 1 address 267 enabled 1 selected_data 1",
+            "UT: bits 13 lane 1 write 1 address 267 enabled 1 selected_data 1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-TLM-ADAPTER-BYTE-MASKS",
       "clause": "19.2.2.2.1",
       "statement": {
@@ -19792,6 +19829,77 @@
           "role": "direct",
           "expected_observations": [
             "UT: kind 1 address 320 status 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-TLM-BUS2REG-DATA-LENGTH-LIMIT",
+      "clause": "19.2.2.2.2",
+      "statement": {
+        "en": "bus2reg enables only read data that participates in the declared payload transfer.",
+        "ja": "bus2regは、ペイロードに宣言された転送範囲の読み出しデータだけを有効にする。"
+      },
+      "conditions": {
+        "en": "Convert two successful non-streaming reads using the same four-byte array and four explicit enabled mask entries. Set the data length to four and then to two.",
+        "ja": "同じ4バイトの配列と4個の有効マスク要素で、ストリーミングを使わない正常な読み出しを2回変換する。データ長は4、次に2を指定する。"
+      },
+      "expected": {
+        "en": "Both conversions preserve READ, address and success status. All four stored bytes are active at length four. Only the first two stored bytes are active at length two.",
+        "ja": "両変換はREAD、アドレス、成功状態を保持する。長さ4では格納された4バイトがすべて有効になり、長さ2では先頭2バイトだけが有効になる。"
+      },
+      "limitations": {
+        "en": "The check permits either output byte order and any value in inactive lanes. The calling code supplies the bit count. The transfer length is the value supplied to set_data_length.",
+        "ja": "出力バイト順と無効レーンの値は任意とする。ビット数は呼び出し側が与える。転送長にはset_data_lengthで指定した値を用いる。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_tlm_adapter_bus2reg_limits_active_bytes_to_data_length",
+          "role": "direct",
+          "expected_observations": [
+            "UT: length 4 storage 4 read_ok 1 enabled 4 entries 1111",
+            "UT: length 2 storage 4 read_ok 1 enabled 2 entries 0011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-TLM-BUS2REG-EMPTY-BYTE-ENABLE",
+      "clause": "19.2.2.2.2",
+      "statement": {
+        "en": "bus2reg preserves every byte of a read payload when the payload uses no byte-enable pattern.",
+        "ja": "ペイロードがバイトイネーブルを使わない場合、bus2regは読み出しの全バイトを有効として保持する。"
+      },
+      "conditions": {
+        "en": "Convert a successful four-byte read with distinct data, first with all lanes enabled and then with all lanes disabled explicitly. Clear the mask array and length on the same payload and convert again.",
+        "ja": "異なる値を持つ4バイトの成功した読み出しを、全有効と全無効の明示マスクで変換する。同じペイロードのマスク配列と長さを消去し、再度変換する。"
+      },
+      "expected": {
+        "en": "The explicit masks select four bytes and zero bytes, respectively. The empty mask selects all four source entries. READ, address and success status are preserved in every conversion.",
+        "ja": "明示マスクではそれぞれ4バイトと0バイトが有効になる。空のマスクは元データ4件すべてを選ぶ。各変換はREAD、アドレス、成功状態を保持する。"
+      },
+      "limitations": {
+        "en": "The fixture checks byte-aligned reads and enabled source membership. It permits any absolute byte order and supplies n_bits in the destination.",
+        "ja": "バイト境界にそろった読み出しの有効データを検査する。絶対バイト順は任意とし、変換先のn_bitsはあらかじめ設定する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_tlm_adapter_bus2reg_enables_all_bytes_when_mask_is_empty",
+          "role": "direct",
+          "expected_observations": [
+            "UT: all_on mask_length 4 read_ok 1 enabled 4 entries 1111",
+            "UT: all_off mask_length 4 read_ok 1 enabled 0 entries 0000",
+            "UT: empty mask_length 0 read_ok 1 enabled 4 entries 1111"
           ]
         }
       ]
@@ -33487,6 +33595,81 @@
             "UT: killed stopped 1 grabbed 0 do_kill 1 same_time 1",
             "UT: driver payloads 22 23 peer_context 1 sent 2",
             "UT: finished victim_returned 1 victim_sent 0 peer_completed 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-SEQUENCER-KILL-DELIVERED-ITEM-COMPLETION",
+      "clause": "15.4.1",
+      "statement": {
+        "en": "After a sequence is killed, its delivered item stays current until the driver acknowledges it.",
+        "ja": "アイテムを配送したシーケンスをkillしても、ドライバが完了を通知するまでそのアイテムは処理中のままになる。"
+      },
+      "conditions": {
+        "en": "On a shared pull sequencer, acknowledge a request after killing the sequence that sent it. The driver already holds the request and an unrelated sequence is waiting behind the sender's grab. Use the same driver port to pull and complete two requests from the peer.",
+        "ja": "共有pullシーケンサで、要求を送ったシーケンスをkillしてから完了を通知する。ドライバはすでに要求を取得し、別シーケンスは送信元が持つgrabの解放を待つ。同じドライバポートで別シーケンスの2件を取得し、完了を通知する。"
+      },
+      "expected": {
+        "en": "The killed sender reaches UVM_STOPPED, releases its grab and calls do_kill once. The exact delivered handle remains current until item_done, which clears it. The peer's two items complete and the killed sequence never resumes from finish_item.",
+        "ja": "送信元はUVM_STOPPEDとなり、grabが解放され、do_killが1回呼ばれる。配送済みの同じハンドルがitem_doneまで処理中として残り、その後クリアされる。別シーケンスの2件が完了し、停止したシーケンスのfinish_itemからは処理が再開しない。"
+      },
+      "limitations": {
+        "en": "The driver acknowledges without a response and automatic item recording is disabled. This covers individual sequence cancellation on its default sequencer.",
+        "ja": "ドライバは応答を返さず完了を通知し、自動アイテム記録は無効とする。既定シーケンサで個別シーケンスを停止する条件を扱う。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u15/test_sequencer_kill_after_delivery_preserves_driver_acknowledgement",
+          "role": "direct",
+          "expected_observations": [
+            "UT: delivered 11 current 1 grabbed 1 peer_blocked 1 sent 1",
+            "UT: killed stopped 1 grabbed 0 kills 1 still_current 1",
+            "UT: acknowledged current_null 1 sent 1",
+            "UT: peer payloads 22 23 context 1 sent 3",
+            "UT: completed victim 0 peer 2 current_null 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-SEQUENCER-TRY-NEXT-CANCELLED-GRANT-RECOVERY",
+      "clause": "15.5.2.4",
+      "statement": {
+        "en": "When cancellation leaves try_next_item with no item to return, the port accepts a later poll without an intervening acknowledgement.",
+        "ja": "選ばれたシーケンスの取消でtry_next_itemがアイテムを返せなかった場合、完了通知を挟まずに同じポートから次の要求を取得できる。"
+      },
+      "conditions": {
+        "en": "Poll an idle sequencer, then poll while only one sequence is requesting. Kill that sequence after it receives the grant and open its send gate in the same time slot. Once the poll returns, start an unrelated peer and poll for its available request.",
+        "ja": "待機中のシーケンサを一度ポーリングし、次に一つのシーケンスだけが要求している状態でポーリングする。許可後にそのシーケンスをkillし、同じ時刻で送信ゲートを開く。最初のポーリングが戻ってから別のシーケンスを起動し、その要求を取得する。"
+      },
+      "expected": {
+        "en": "Both initial polls return null. The killed sequence stops without sending an item. The first later poll receives the peer's request 22, which the driver acknowledges and the peer completes.",
+        "ja": "最初の二つのポーリングはnullを返す。取り消したシーケンスはアイテムを送らず停止する。続くポーリングで別シーケンスの要求22を受け取り、ドライバの完了通知でその要求が完了する。"
+      },
+      "limitations": {
+        "en": "This checks a cancellation before send with no peer available during the affected poll. The driver uses one pull port, with automatic recording disabled.",
+        "ja": "影響を受けるポーリング中に他の要求がない、送信前の取消を検査する。自動記録を無効にし、一つのpullポートを使用する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u15/test_sequencer_try_next_item_recovers_after_selected_sequence_is_killed",
+          "role": "direct",
+          "expected_observations": [
+            "UT: idle null 1 current_null 1",
+            "UT: cancelled null 1 current_null 1 stopped 1 kills 1 sent 0",
+            "UT: fresh available 1 received 1 payload 22",
+            "UT: finished peer 1 current_null 1 sent 1"
           ]
         }
       ]

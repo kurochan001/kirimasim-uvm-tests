@@ -1,0 +1,4 @@
+UT: bits 9 lane 0 write 1 address 135 enabled 1 selected_data 1
+UT: bits 9 lane 1 write 1 address 135 enabled 1 selected_data 1
+UT: bits 13 lane 0 write 1 address 267 enabled 1 selected_data 1
+UT: bits 13 lane 1 write 1 address 267 enabled 1 selected_data 1

@@ -2,9 +2,9 @@
 
 [English](#english)
 
-**テストスイートの開発**。M3に、4バイト読み出しに2バイト周期のバイトイネーブルを適用する `bus2reg` の検査を追加しました。固定版 UVM で後半のレーンが無効になる差分を記録しています。 [繰り返しバイトイネーブルの検査](docs/history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。M2に、`try_next_item()` の途中で選択先を取り消し、続いて新しい要求を取得する検査を追加しました。固定版UVMは最初に `null` を返した後も処理中の状態を保持し、次の取得を拒否します。 [取消後のポーリング](docs/history.ja.md#2026-11-29-取消後のポーリング再開) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**Ghostのライブラリ方式**。#4011 の修正後に単独例と現行の取消テストが通過しました。旧試作に残る入れ子の `fork` の実行順序を単独例に絞り、sukimasim #4026 に起票しました。 [修正後の確認](docs/history.ja.md#2026-11-29-ghost修正後の入れ子forkの待機) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
+**Ghostのライブラリ方式**。sukimasim #4026 の修正後、入れ子の `fork` の単独再現例と、旧試作・現行のUVM取消テストが計24試行で通過しました。 [修正後の確認](docs/history.ja.md#2026-11-29-入れ子forkの待機の修正確認) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -41,9 +41,9 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Test-suite development.** The latest M3 test checks a four-byte read with a two-byte enable pattern in `bus2reg`. The recorded pinned-library difference disables the last two lanes. [Repeating byte enables](docs/history.md#2026-11-29-repeating-byte-enables-in-bus2reg) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
+**Test-suite development.** The latest M2 test polls again after cancellation causes `try_next_item()` to return null. The pinned UVM library keeps the pull marked outstanding and rejects the new poll. [Polling after cancellation](docs/history.md#2026-11-29-polling-after-cancellation) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**Ghost library mode.** The #4011 standalone case and the current cancellation regression pass on the fixed build. A nested-fork ordering difference remains in the earlier prototype and was filed as sukimasim #4026. [Follow-up retest](docs/history.md#2026-11-29-nested-fork-wait-after-the-ghost-fix) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
+**Ghost library mode.** After the sukimasim #4026 fix, all 24 trials passed, covering the standalone nested-fork reproducer, its controls and both versions of the UVM cancellation test. [Fix verification](docs/history.md#2026-11-29-nested-fork-wait-fix-verification) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
 
 The notes below cover the November 26 library-mode retest.
 
