@@ -1,0 +1,3 @@
+UT: all_on mask_length 4 read_ok 1 enabled 4 entries 1111
+UT: all_off mask_length 4 read_ok 1 enabled 0 entries 0000
+UT: empty mask_length 0 read_ok 1 enabled 4 entries 1111

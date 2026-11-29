@@ -3610,6 +3610,10 @@
       "primary_clause": "15.5.2.3",
       "inputs_sha256": "f9bb7109f94533fc72b8bdebb87a06fa09bc6fc96d199d07ac18f4e581ed1975"
     },
+    "u15/test_sequencer_kill_after_delivery_preserves_driver_acknowledgement": {
+      "primary_clause": "15.4.1",
+      "inputs_sha256": "1a96fb63e19520bada58e613b5cd9d95f126c20fee36173bc58441dda4b8ac0e"
+    },
     "u15/test_sequencer_kill_after_grant_rearbitrates_pending_pull": {
       "primary_clause": "15.2.1.2.1",
       "inputs_sha256": "599c5420b807223dec32f146f97667c50a2aca972d70156237f08cdef9c89123"
@@ -3717,6 +3721,10 @@
     "u15/test_sequencer_transfers_two_sequential_requests_and_counts_them": {
       "primary_clause": "15.5.2.3",
       "inputs_sha256": "51282f371db56c63c67c1af2a842e4951d5a770d6378c34b6a3730263403f44a"
+    },
+    "u15/test_sequencer_try_next_item_recovers_after_selected_sequence_is_killed": {
+      "primary_clause": "15.5.2.4",
+      "inputs_sha256": "46abeef28f665315394a1fa3423ec0130f46bbbc51d0ff4a855d02f04cfa2bc2"
     },
     "u15/test_sequencer_try_next_item_returns_null_when_no_sequence_is_ready": {
       "primary_clause": "15.5.2.4",
@@ -6382,6 +6390,14 @@
       "primary_clause": "19.2.2.2.2",
       "inputs_sha256": "24745f01e06d537ab9342f28e9bb9e00eaefb46b106b85818f6071db1c460218"
     },
+    "u19/test_reg_tlm_adapter_bus2reg_enables_all_bytes_when_mask_is_empty": {
+      "primary_clause": "19.2.2.2.2",
+      "inputs_sha256": "5a66fb98858df90f321523c46d01a31af8aaa6ba86632181b2ea1e370a8c9d12"
+    },
+    "u19/test_reg_tlm_adapter_bus2reg_limits_active_bytes_to_data_length": {
+      "primary_clause": "19.2.2.2.2",
+      "inputs_sha256": "d46921f741a57aa66b68f89266786bc120957e96e1e321264048c8551638c9ef"
+    },
     "u19/test_reg_tlm_adapter_bus2reg_repeats_byte_enable_pattern": {
       "primary_clause": "19.2.2.2.2",
       "inputs_sha256": "0f225f3d4cf22ee0e7128e9e8cc85b04ab1b85d9637f7fee0077679418b1f505"
@@ -6425,6 +6441,10 @@
     "u19/test_reg_tlm_adapter_reg2bus_preserves_partial_byte_bits": {
       "primary_clause": "19.2.2.2.1",
       "inputs_sha256": "310430c1c465c72d23313541948e9c707b291948ce5c6c7ae42c8a6037104de7"
+    },
+    "u19/test_reg_tlm_adapter_reg2bus_preserves_partial_byte_lane_selection": {
+      "primary_clause": "19.2.2.2.1",
+      "inputs_sha256": "a54b72e2f2d1710b20b066fa30756e0251d873c7d2aeab01c6cda1035947ae25"
     },
     "u19/test_reg_tlm_adapter_reused_operation_preserve_conversion_contracts": {
       "primary_clause": "19.2.2.2.2",
