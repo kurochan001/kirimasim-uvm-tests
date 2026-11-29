@@ -1345,6 +1345,46 @@
       }
     },
     {
+      "test": "u06/test_report_handler_reset_clears_only_target_pair_action",
+      "inputs_sha256": "57bb3a0074c451fda604865ccccc269a4d78e5cec4108f4b7fdb6662467cb25b",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "6.3.8.3",
+          "6.4.4.1",
+          "6.5.1.2.14"
+        ],
+        "library": [
+          {
+            "file": "src/base/uvm_report_object.svh",
+            "text": "m_rh.initialize();"
+          },
+          {
+            "file": "src/base/uvm_report_handler.svh",
+            "text": "id_actions=new();"
+          },
+          {
+            "file": "src/base/uvm_report_handler.svh",
+            "text": "if(severity_id_actions.exists(severity)) begin"
+          },
+          {
+            "file": "src/base/uvm_report_handler.svh",
+            "text": "severity_id_actions[severity].add(id,action);"
+          }
+        ]
+      },
+      "note": {
+        "en": "reset_report_handler calls initialize, which restores verbosity and rebuilds the ID-only action table. The severity-and-ID action table survives, so the configured UVM_NO_ACTION takes precedence over the default INFO action and the reset handler still suppresses the report at the restored threshold.",
+        "ja": "reset_report_handlerが呼ぶinitializeは詳細度を復元し、ID単位のアクション表を作り直す。重要度とIDの組をキーとする表は残るため、設定済みのUVM_NO_ACTIONが既定のINFOアクションより優先され、resetしたハンドラは復元したしきい値での報告を引き続き抑止する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u06/test_report_handler_reset_clears_pair_severity_override",
       "inputs_sha256": "de39a41d29fc17e9ab9674d5561a4f18726c109d6d5ac454288242b71a9d0333",
       "kind": "runtime",

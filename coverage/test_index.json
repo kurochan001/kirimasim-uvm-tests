@@ -478,6 +478,10 @@
       "primary_clause": "6.3.8.1",
       "inputs_sha256": "0d09241cd8aab097c57cc4a5560f0b550813be48a52aeb81e00d1799c467fc29"
     },
+    "u06/test_report_handler_reset_clears_only_target_pair_action": {
+      "primary_clause": "6.3.8.3",
+      "inputs_sha256": "57bb3a0074c451fda604865ccccc269a4d78e5cec4108f4b7fdb6662467cb25b"
+    },
     "u06/test_report_handler_reset_clears_pair_severity_override": {
       "primary_clause": "6.3.8.3",
       "inputs_sha256": "de39a41d29fc17e9ab9674d5561a4f18726c109d6d5ac454288242b71a9d0333"
@@ -3018,6 +3022,10 @@
       "primary_clause": "14.4.1",
       "inputs_sha256": "c4a7bf72bed273c4e571387b1b28b8f4028390e5fdce6a4787756d0815c59287"
     },
+    "u14/test_sequence_library_item_mode_delivers_requests_without_starting_members": {
+      "primary_clause": "14.4",
+      "inputs_sha256": "ae3fab611b4a6547f15fc30c256068d16ea3f9acda5c12907acfa4900d32bba2"
+    },
     "u14/test_sequence_library_protected_counter_excludes_gated_children_and_preserves_a_peer": {
       "primary_clause": "14.4.4.5",
       "inputs_sha256": "cfdecc78720ddb918fa8e559a12347e7ee4f65ef244ca0ccc22125ba0afdfa73"
@@ -3037,6 +3045,10 @@
     "u14/test_sequence_library_randc_field_preserves_cycles_for_three_indices": {
       "primary_clause": "14.4.4.8",
       "inputs_sha256": "93bef5dfab1b2b9d129a363a694492ec73484d7f736d63825aa6ce9c72dcb638"
+    },
+    "u14/test_sequence_library_randc_mode_delivers_each_member_per_cycle": {
+      "primary_clause": "14.4.4.8",
+      "inputs_sha256": "e95b431a749c7dc36a94effc8b181f1660294a203419785e05760271e065d35b"
     },
     "u14/test_sequence_library_remove_instance_type_preserves_other_library": {
       "primary_clause": "14.4.5.5",
@@ -3081,6 +3093,10 @@
     "u14/test_sequence_library_typewide_registration_affects_only_future_instances": {
       "primary_clause": "14.4.5.1",
       "inputs_sha256": "092f210828b7f11315b077fe1cc0e2fceed87f792db8a060ce89ab9bf85f47ce"
+    },
+    "u14/test_sequence_library_user_mode_executes_selected_members": {
+      "primary_clause": "14.4.4.9",
+      "inputs_sha256": "a95e2d3210a1737f578173554288bd7dc829906100ef0a5dbf6e761a0693b121"
     },
     "u14/test_sequence_lock_blocks_other_sequence_until_unlock": {
       "primary_clause": "14.2.5.5",
