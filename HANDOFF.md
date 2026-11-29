@@ -2,9 +2,9 @@
 
 [English](#english)
 
-**テストスイートの開発**。M3に、部分バイトを含む9ビットと13ビットの書き込みで、`reg2bus` の出力が有効ビットを保持するか確認するテストを追加しました。 [部分バイトの検査](docs/history.ja.md#2026-11-29-部分バイトの書き込み変換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。M3に、4バイト読み出しに2バイト周期のバイトイネーブルを適用する `bus2reg` の検査を追加しました。固定版 UVM で後半のレーンが無効になる差分を記録しています。 [繰り返しバイトイネーブルの検査](docs/history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**Ghostのライブラリ方式**。11月29日に直近の変更15件を再実行しました。各シードで11件が通過し、4件は既知差分でした。旧試作の実行順序の不具合は単独SystemVerilogで再現し、sukimasim #4011 を起票しました。 [調査と再検証](docs/history.ja.md#2026-11-29-ghostの直近の失敗調査) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
+**Ghostのライブラリ方式**。#4011 の修正後に単独例と現行の取消テストが通過しました。旧試作に残る入れ子の `fork` の実行順序を単独例に絞り、sukimasim #4026 に起票しました。 [修正後の確認](docs/history.ja.md#2026-11-29-ghost修正後の入れ子forkの待機) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -41,9 +41,9 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Test-suite development.** The latest M3 test checks that the payload returned by `reg2bus` preserves the valid bits in 9-bit and 13-bit writes. [Partial-byte conversion](docs/history.md#2026-11-29-partial-byte-write-conversion) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
+**Test-suite development.** The latest M3 test checks a four-byte read with a two-byte enable pattern in `bus2reg`. The recorded pinned-library difference disables the last two lanes. [Repeating byte enables](docs/history.md#2026-11-29-repeating-byte-enables-in-bus2reg) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**Ghost library mode.** The November 29 retest covered 15 changed fixtures. At each seed, 11 passed and four reproduced known differences. A standalone reproducer for a scheduling discrepancy in the earlier prototype was filed as sukimasim #4011. [Failure triage](docs/history.md#2026-11-29-recent-ghost-failure-triage) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
+**Ghost library mode.** The #4011 standalone case and the current cancellation regression pass on the fixed build. A nested-fork ordering difference remains in the earlier prototype and was filed as sukimasim #4026. [Follow-up retest](docs/history.md#2026-11-29-nested-fork-wait-after-the-ghost-fix) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
 
 The notes below cover the November 26 library-mode retest.
 

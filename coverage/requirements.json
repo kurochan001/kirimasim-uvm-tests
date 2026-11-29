@@ -19797,6 +19797,43 @@
       ]
     },
     {
+      "id": "UVM-TLM-BUS2REG-REPEATED-BYTE-ENABLE",
+      "clause": "19.2.2.2.2",
+      "statement": {
+        "en": "bus2reg applies a repeated payload byte-enable pattern over the entire data extent of the read.",
+        "ja": "bus2regは読み出しのデータ範囲全体に、ペイロードの繰り返しバイトイネーブルを適用する。"
+      },
+      "conditions": {
+        "en": "Construct a successful four-byte read payload with distinct data. Supply complementary alternating masks of length four, then equivalent masks of length two. Convert each payload to a preinitialized generic bus operation.",
+        "ja": "異なる値を持つ4バイトの成功した読み出しペイロードを用意する。相補的な交互パターンを、長さ4のマスクと同等の長さ2のマスクで指定する。それぞれを設定済みの汎用バス操作へ変換する。"
+      },
+      "expected": {
+        "en": "Each result is READ with the supplied address and success status. The two patterns select source entries 0 and 2, or 1 and 3, regardless of whether the mask is explicit or repeated.",
+        "ja": "変換結果はREADで、入力アドレスと成功状態を保持する。二つのパターンが選ぶ元データは、それぞれインデックス0と2、または1と3であり、マスクを展開した場合も繰り返した場合も一致する。"
+      },
+      "limitations": {
+        "en": "This fixture checks enabled source membership for four byte-aligned data bytes and a two-byte cycle. Absolute byte order and inverse n_bits reconstruction are separate conditions.",
+        "ja": "バイト境界にそろった4バイトに、2バイト周期を適用したときの有効データの対応を検査する。絶対バイト順とn_bitsの逆変換は別条件とする。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_tlm_adapter_bus2reg_repeats_byte_enable_pattern",
+          "role": "direct",
+          "expected_observations": [
+            "UT: period 4 parity 0 read_ok 1 enabled 2 entries 0101",
+            "UT: period 4 parity 1 read_ok 1 enabled 2 entries 1010",
+            "UT: period 2 parity 0 read_ok 1 enabled 2 entries 0101",
+            "UT: period 2 parity 1 read_ok 1 enabled 2 entries 1010"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-TLM-BUS2REG-ENABLED-DATA-PAIRS",
       "clause": "19.2.2.2.2",
       "statement": {
