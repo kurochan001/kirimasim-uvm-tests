@@ -1,0 +1,4 @@
+UT: shrink low state config_unchanged 1 live_pair 1 old_range_available 1
+UT: low retry old_cfg 1 applied 1 peer_only 1 outer_rejected 1 edge 1
+UT: shrink high state config_unchanged 1 live_pair 1 old_range_available 1
+UT: high retry old_cfg 1 applied 1 peer_only 1 outer_rejected 1 edge 1

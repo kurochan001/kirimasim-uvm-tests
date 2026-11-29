@@ -1,0 +1,4 @@
+UT: width 2 to 4 now 2 start 4 end 6 len 3 bytes 6
+UT: width 2 compatible 1 previous_width 2 retained 1
+UT: width 4 to 2 now 4 start 4 end 5 len 2 bytes 8
+UT: width 4 compatible 1 previous_width 4 retained 1

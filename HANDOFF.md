@@ -2,7 +2,7 @@
 
 [English](#english)
 
-**テストスイートの開発**。最新のM3テストは、仮想レジスタ配列が使用中の領域をマネージャーが保持することを検査します。GhostとVerilatorで、固定版UVMが同じ範囲の再予約を許す差分を確認しました。 [仮想レジスタ領域の保護](docs/history.ja.md#2026-11-29-仮想レジスタ配列が使用中の領域の保護) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。最新のM3テストは、再設定で2バイト幅と4バイト幅の間を変更しようとしても、後続の予約が元の幅を使うことを検査します。幅を保つ互換な範囲変更も確認します。 [メモリ再設定時のバイト幅の保持](docs/history.ja.md#2026-11-30-メモリ再設定時のバイト幅の保持) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
 **Ghostのライブラリ方式**。11月30日に直近のテストと以前の失敗を合わせた504件を両シードで再検証しました。判定と観測は前回と一致しました。 [最新の再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
 
@@ -41,7 +41,7 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Test-suite development.** The latest M3 test checks that the memory allocation manager preserves a region while a virtual register array uses it. Ghost and Verilator reproduce the same pinned UVM difference. [Active virtual-register region protection](docs/history.md#2026-11-29-active-virtual-register-region-protection) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
+**Test-suite development.** The latest M3 test attempts to switch between two- and four-byte memory locations and checks that the next reservation still uses the original width. It also checks a compatible bounds change at the original width. [Preserving byte width on reconfiguration](docs/history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
 **Ghost library mode.** The November 30 retest covered 504 recent or previously failing fixtures at both seeds and reproduced the preceding results. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
 
