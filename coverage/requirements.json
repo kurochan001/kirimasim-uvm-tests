@@ -33383,6 +33383,43 @@
       ]
     },
     {
+      "id": "UVM-SEQUENCER-KILL-GRANTED-REQUEST-RECOVERY",
+      "clause": "15.2.1.2.1",
+      "statement": {
+        "en": "Killing the granted sequence before it sends an item removes its grab and allows the pending driver pull to receive the next eligible request.",
+        "ja": "許可を得たシーケンスをアイテム送信前にkillすると、そのgrabが解放され、待機中のドライバのpullは次に許可できる要求を受け取る。"
+      },
+      "conditions": {
+        "en": "Start one driver pull with the owner and its unrelated peer both requesting an item. Kill the owner after start_item and release its send gate in the same time slot. Acknowledge both of the peer's items through the same port.",
+        "ja": "所有者と別シーケンスの両方がアイテムを要求した状態でドライバのpullを開始する。所有者がstart_itemから戻った後でkillし、同じ時刻内で送信の待機を解除する。同じポートから別シーケンスの2件に完了を通知する。"
+      },
+      "expected": {
+        "en": "The owner reaches UVM_STOPPED, releases its grab and calls do_kill once. The pending pull receives the peer's first item, and the next pull receives its second item. The killed owner sends no item.",
+        "ja": "所有者の状態はUVM_STOPPEDになり、grabが解放され、do_killが1回呼ばれる。待機中のpullは別シーケンスの1件目を、次のpullは2件目を受け取る。停止した所有者からはアイテムが届かない。"
+      },
+      "limitations": {
+        "en": "One driver and two unrelated sequences on the default sequencer. The grant has returned and no item has been sent. The post_body and post_start contracts are covered separately.",
+        "ja": "既定シーケンサ上の1ドライバと無関係な二つのシーケンスを対象とする。許可は返ったがアイテムは未送信の状態を扱う。post_bodyとpost_startの要件は別のテストで扱う。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u15/test_sequencer_kill_after_grant_rearbitrates_pending_pull",
+          "role": "direct",
+          "expected_observations": [
+            "UT: before owner 1 peer_pending 1 sent 0 pull_returned 0",
+            "UT: killed stopped 1 grabbed 0 do_kill 1 same_time 1",
+            "UT: driver payloads 22 23 peer_context 1 sent 2",
+            "UT: finished victim_returned 1 victim_sent 0 peer_completed 2"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-PHASE-CONSTRUCTOR-DEFAULT-METADATA",
       "clause": "9.3.1.3.1",
       "statement": {
