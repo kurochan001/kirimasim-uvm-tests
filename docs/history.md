@@ -7340,3 +7340,15 @@ An initial prototype used `#0` between grant and send. In Ghost, sending had alr
 The standalone SystemVerilog reproducer in sukimasim #3995 records a separate confirmed observation. The target's status becomes `KILLED`, and the class-task waiter remains blocked in `process::await()`. Four trials across seeds 1 and 73, and a default-options run, reached the watchdog. Verilator 5.054 returned from `await()` and reported no send. The relationship between this finding and the intermittent UVM crash remains open. [sukimasim #3995](https://github.com/kurochan001/sukimasim/issues/3995)
 
 pyslang 12.1.0 elaborated the fixture. kirimasim 0.2.1 stopped before execution on the existing unsupported `uvm_object_wrapper` type. The requirement links all four observations, and the test is registered at bring-up stage 4. [Current measurements](results.md#current-snapshot)
+
+## 2026-11-29 Sequencer cancellation fix verification
+
+The fix for #3995 makes the caller of a forked class task observe completion after a suspended `process::await()` returns. #3996 tracks the UVM crash independently. Its fix keeps the fork branch's execution state and scope across the next wait. [sukimasim #3995](https://github.com/kurochan001/sukimasim/issues/3995) · [sukimasim #3996](https://github.com/kurochan001/sukimasim/issues/3996)
+
+On the same newer local build, the standalone reproducer and the original UVM fixture each passed eight trials. Both used seeds 1 and 73, with two attempts per seed in ordinary mode and two in strict mode. The standalone case reported `KILLED` and resumed its waiter. The library-mode driver received 22 and 23 in order with zero sends by the cancelled sequence, zero UVM errors or fatals and exit 0. These are targeted records on the newer build. [Rerun results (local)](../out/sequencer-recovery-retest-20261129/result.json) · [Earlier cancellation fixture](#2026-11-29-cancellation-after-grant-and-driver-recovery)
+
+## 2026-11-29 Sequence library start without a sequencer
+
+The M2 test starts one default RAND library with a sequencer and a second with null. Each registers one member type whose body performs timed work. Under IEEE 1800.2-2020 §§14.4, 14.2.3.1 and 14.1.3, starting as a sequence without a sequencer allows that body-only work. Both starts should complete ten children. Each child checks its parent and its sequencer handle, and both libraries should reach `UVM_FINISHED`. [Unbound start regression](../tests/u14/test_sequence_library_default_rand_runs_body_members_without_sequencer.sv)
+
+At seeds 1 and 73, Verilator 5.054 and Ghost with the pinned library completed the bound control, then reported `SEQLIB/VIRT_SEQ` from the null-sequencer guard before the unbound member could run. The test keeps the completion expectation and the cause record classifies the difference as library runtime. The newer Ghost build reproduced the same library outcome. pyslang 12.1.0 elaborated the fixture, and kirimasim 0.2.1 stopped on the existing unsupported `uvm_object_wrapper` type. The test is registered at bring-up stage 4. [Current measurements](results.md#current-snapshot)

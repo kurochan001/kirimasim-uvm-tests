@@ -16,10 +16,10 @@ If UVM is new to you, [the reading guide](docs/reading-guide.md#what-this-reposi
 An oracle records the expectation's basis: `spec` cites the standard and `verilator@5.054` adds reproduction;
 [Standards and expectations](docs/glossary.md#standards-and-expectations) explains spec-only cases.
 
-> **Status: M4 in progress.** 2804 tests: 2704 simulation and 100 elaboration,
-> in 22 chapter/annex directories; 2335 tagged oracles and 469 spec-only cases, eight of them four-state.
+> **Status: M4 in progress.** 2805 tests: 2705 simulation and 100 elaboration,
+> in 22 chapter/annex directories; 2335 tagged oracles and 470 spec-only cases, eight of them four-state.
 > All use `:spec_check: ai`, recording AI review as explained in [review terms](docs/glossary.md#standards-and-expectations); none records human review. M1–M3 targets remain open.
-> M4 has 4197 [observable-duty drafts](docs/requirements.md#counting-unit-and-scope-proposal) reviewed by AI, 2748 directly linked tests and an index of all 2804.
+> M4 has 4198 [observable-duty drafts](docs/requirements.md#counting-unit-and-scope-proposal) reviewed by AI, 2749 directly linked tests and an index of all 2805.
 > 0 tests lack requirement links and 0 drafts lack direct tests; the historical
 > [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted) requires review. 0 identifiers remain unassessed;
 > 2062 identifiers remain partial and 445 have AI classifications; [zero unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work) does not establish completion. Scope and denominator remain unapproved.
@@ -41,7 +41,7 @@ Factory controls object creation and phases organize execution, while TLM carrie
 - **M1: 1206 tests (1125 simulation, 81 elaboration).** Objects and policies,
   reporting, factory, hierarchy, phases, synchronization, configuration,
   recording, core services and typed utilities, including [static callback iterators](docs/faq.md#q397-do-the-new-primary-citations-complete-the-iterator-clauses) and [objection cancellation](docs/faq.md#q405-what-is-added-beyond-re-raising-during-drain) and [event delta waits](docs/faq.md#q419-what-do-the-event-delta-profiles-add) and [event cancellation/reuse](docs/faq.md#q422-what-do-the-four-cancellation-profiles-add).
-- **M2: 646 tests (638 simulation, 8 elaboration).** Sequences and sequencers,
+- **M2: 647 tests (639 simulation, 8 elaboration).** Sequences and sequencers,
   request/response lifecycle, callbacks, [recording control](docs/faq.md#q413-what-do-the-recording-disable-profiles-add-beyond-a-flag-query) and [property data](docs/faq.md#q416-what-do-the-property-profiles-add-beyond-transaction-marks) and [independent payload unpack](docs/faq.md#q425-what-do-the-independent-unpack-streams-check), TLM 1 channels and selected TLM 2 transports, including [nested input/ref paths](docs/faq.md#q402-does-a-delay-reference-mean-an-endpoint-can-replace-the-callers-handle); F.2.3 port-role, F.2.4.2 state and F.2.4.3 sequence-library fixtures in uF count as M2 under the [milestone grouping](docs/glossary.md#scope-and-coverage).
 - **M3: 952 tests (941 simulation, 11 elaboration).** Register, field, block,
   memory and virtual-register models; access paths, prediction, callbacks,
@@ -93,7 +93,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-Add `--all` to include all two-state cases, including the 461 spec-only cases.
+Add `--all` to include all two-state cases, including the 462 spec-only cases.
 `known` results do not fail that command; tagged regressions do. `-j` controls concurrent tests and `--build-jobs` controls C++ jobs within each build; [Q13](docs/faq.md#q13-why-is-compilation-heavy-and-what-do-the-two-job-options-control) explains the build cost.
 Each runtime model is built once and run in a fresh process for each seed.
 All Verilator models use `--timescale 1ns/1ps`; [Time unit and report declarations](docs/testing.md#time-unit-and-report-declarations) explains the permitted default-server `UVM_ERROR`/`UVM_FATAL` lines and their clause basis.
@@ -121,21 +121,21 @@ On 2026-11-23, Verilator matched the four revised runtime tests at both seeds an
 
 | Simulator and library | Observed result |
 | --- | --- |
-| Verilator 5.054, pinned UVM, ordinary runner | 2240 runtime matches at seeds 1/73; 95 expected compile rejections; 461 known differences |
+| Verilator 5.054, pinned UVM, ordinary runner | 2240 runtime matches at seeds 1/73; 95 expected compile rejections; 462 known differences |
 | Verilator 5.054, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
 | Verilator 5.054, VPI command-line bridge and pinned regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
-| kirimasim 0.2.1, pinned UVM | 99 expected compiler rejections, 2629 unsupported and 76 failures across 2804 inputs, assembled from local runs |
-| Ghost, bundled UVM | 205 match and 873 fail at each seed in 1078 cases; 1726 unmeasured |
-| Ghost, pinned UVM | 2320 pass and 484 fail at each seed, assembled from compatible local runs |
+| kirimasim 0.2.1, pinned UVM | 99 expected compiler rejections, 2630 unsupported and 76 failures across 2805 inputs, assembled from local runs |
+| Ghost, bundled UVM | 205 match and 873 fail at each seed in 1078 cases; 1727 unmeasured |
+| Ghost, pinned UVM | 2320 pass and 485 fail at each seed, assembled from compatible local runs |
 
-The ordinary evidence includes 315 runtime differences (314 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
+The ordinary evidence includes 316 runtime differences (315 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
 and five accepted illegal designs without runtime; [the detailed breakdown](docs/results.md#interpretation) explains API/declaration, macro and DPI categories and qualified premises.
 The VPI rows measure cases already included in the ordinary row under different conditions, so do not add them to the suite total; see [the measurement scope](docs/results.md#current-snapshot).
 
-Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 322 library, 61 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 50 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2420 inputs measure a simulator against the standard and 384 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
+Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 323 library, 61 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 50 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2420 inputs measure a simulator against the standard and 385 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
 
-Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 101 at stage 2 (factory), 114 at stage 3 (config_db), 337 at stage 4 (sequence), 252 at stage 5 (TLM) and 963 at stage 6 (register layer). kirimasim 0.2.1 stops at the same unsupported `uvm_object_wrapper` construct in every stage, the stage-0 test included; no simulation test runs yet.
+Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 101 at stage 2 (factory), 114 at stage 3 (config_db), 338 at stage 4 (sequence), 252 at stage 5 (TLM) and 963 at stage 6 (register layer). kirimasim 0.2.1 stops at the same unsupported `uvm_object_wrapper` construct in every stage, the stage-0 test included; no simulation test runs yet.
 
 Check also elaborates every test with slang, the front end that kirimasim uses unmodified: a legal test must have no error and an illegal design must be rejected at its pattern, except the 91 entries of [`coverage/slang_frontend.json`](coverage/slang_frontend.json) ([slang elaboration](docs/testing.md#slang-elaboration)). An [API census](docs/requirements.md#api-census) lists the declarations that the pinned library marks with a clause and that no test uses: 1 unused and 29 named only.
 
@@ -178,9 +178,9 @@ its counterpart; commands and API identifiers retain their original spelling.
 | --- | --- | --- |
 | M0 | Fetcher, runners, metadata/tools checks, Check and smoke test | Infrastructure implemented |
 | M1 | Core classes, policies, factory, phases and their graphs, objections, configuration and reporting | 1206 tests; reviewed two-tests-per-clause target open |
-| M2 | Sequences, sequencers, TLM and callbacks | 646 tests; target open |
+| M2 | Sequences, sequencers, TLM and callbacks | 647 tests; target open |
 | M3 | Register layer (17–19, D.3, annex E) and shared API rules | 952 tests, including model API profiles under 1.4.2/1.4.3; target open |
-| M4 | Requirement ledger and coverage | In progress: 4197 AI drafts; 4197 requirements link to 2748 tests; denominator unapproved |
+| M4 | Requirement ledger and coverage | In progress: 4198 AI drafts; 4198 requirements link to 2749 tests; denominator unapproved |
 
 M1–M3 group the UVM test areas and M4 maps their requirements, as explained in [the stage definitions](docs/glossary.md#scope-and-coverage). The primary-citation census tracks the two-tests-per-clause target; [the counting explanation](docs/requirements.md#citations-requirements-and-execution-evidence) describes the additional review needed to establish independent checks of required behavior.
 

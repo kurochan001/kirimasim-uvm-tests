@@ -38986,6 +38986,41 @@
       ]
     },
     {
+      "id": "UVM-LIBRARY-BODY-MEMBERS-WITHOUT-SEQUENCER",
+      "clause": "14.4",
+      "statement": {
+        "en": "A sequence library can run registered member bodies without a sequencer when their work does not require one.",
+        "ja": "シーケンサを必要としない処理を行う登録済みの子は、シーケンスライブラリをシーケンサなしで起動した場合にも実行できる。"
+      },
+      "conditions": {
+        "en": "Create two default RAND libraries with the same singleton member type. Each member performs timed work inside its body. Start one library with a sequencer and the other with null.",
+        "ja": "同じ型の子を一つずつ登録した既定RANDのライブラリを二つ用意する。子はbodyで時間を消費する処理を行う。一方をシーケンサ付き、もう一方をnullで起動する。"
+      },
+      "expected": {
+        "en": "Each start returns after ten member bodies have started and finished. Every member sees its own library as its parent and the corresponding sequencer handle. Both libraries reach UVM_FINISHED.",
+        "ja": "それぞれのstartは、子のbodyが10回開始して完了した後に戻る。各子の親は自身を起動したライブラリであり、シーケンサのハンドルは起動時の指定と一致する。両ライブラリはUVM_FINISHEDになる。"
+      },
+      "limitations": {
+        "en": "Default RAND with a single body-only member type. The pinned library rejects a null sequencer, so the fixture retains the standard-derived expectation as spec-only.",
+        "ja": "body内で処理が完結する子の型一つを、既定RANDで使用する。固定版ライブラリはnullのシーケンサを拒否するため、規格に基づく期待値をspec-onlyで保持する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u14/test_sequence_library_default_rand_runs_body_members_without_sequencer",
+          "role": "direct",
+          "expected_observations": [
+            "UT: bound started 10 completed 10 context 1 finished 1",
+            "UT: unbound started 10 completed 10 context 1 finished 1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-LIBRARY-ITEM-MODE-DIRECT-REQUESTS",
       "clause": "14.4",
       "statement": {

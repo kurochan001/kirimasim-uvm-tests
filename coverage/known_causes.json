@@ -3363,6 +3363,42 @@
       }
     },
     {
+      "test": "u14/test_sequence_library_default_rand_runs_body_members_without_sequencer",
+      "inputs_sha256": "6ce4c6dd5898c0954cae714648495285d952ac786964423b5579a7691426c19d",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "14.4",
+          "14.2.3.1",
+          "14.1.3"
+        ],
+        "library": [
+          {
+            "file": "src/seq/uvm_sequence_base.svh",
+            "text": "set_item_context(parent_sequence, sequencer);"
+          },
+          {
+            "file": "src/seq/uvm_sequence_library.svh",
+            "text": "if (m_sequencer == null) begin"
+          },
+          {
+            "file": "src/seq/uvm_sequence_library.svh",
+            "text": "no current support for running as a virtual sequence."
+          }
+        ]
+      },
+      "note": {
+        "en": "Clause 14.4 starts the library as a sequence under 14.2.3.1, and 14.1.3 specifies reporting when start supplies no sequencer. The member bodies perform timed work and use no item or arbitration operation. The pinned library rejects a null sequencer before it selects a member.",
+        "ja": "14.4はライブラリを14.2.3.1に従ってシーケンスとして起動し、14.1.3はstartでシーケンサを指定しない場合の報告経路を定める。子のbodyは時間を消費する処理だけを行い、アイテム操作も仲裁も使わない。固定版ライブラリは子の選択前にnullのシーケンサを拒否する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u14/test_sequence_library_randc_field_preserves_cycles_for_singleton",
       "inputs_sha256": "0e17543d5b5f888c230ad9863297be97ea9418a6aeb28022c7741b5077e1267c",
       "kind": "runtime",
