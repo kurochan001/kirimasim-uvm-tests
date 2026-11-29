@@ -1625,6 +1625,8 @@
     "u18/test_mam_policy_explicit_overrides_default_1_90": 6,
     "u18/test_mam_reconfigure_expand_request_115": 6,
     "u18/test_mam_reconfigure_expand_reserve_115": 6,
+    "u18/test_mam_reconfigure_keeps_location_width": 6,
+    "u18/test_mam_reconfigure_preserves_regions_crossing_candidate_bounds": 6,
     "u18/test_mam_reconfigure_shrink_request_115": 6,
     "u18/test_mam_reconfigure_shrink_reserve_115": 6,
     "u18/test_mam_region_live_descriptors_0_90": 6,

@@ -91862,6 +91862,80 @@
       ]
     },
     {
+      "id": "UVM-MAM-RECONFIGURATION-PROTECTS-CROSSING-REGIONS",
+      "clause": "18.12.4.2",
+      "statement": {
+        "en": "A shrink that would exclude part of a live reservation keeps the managed range and existing reservations intact. The same shrink is valid after that reservation is released and all remaining regions fit.",
+        "ja": "有効な予約の一部が範囲外になる縮小では、管理範囲と既存の予約を維持する。その予約を解放し、残る領域がすべて収まれば、同じ縮小を適用できる。"
+      },
+      "conditions": {
+        "en": "Use two bytes per location. In separate managers, shrink locations 4..27 to 8..23 while keeping a reservation at 14..15 and another at 6..9 or 22..25. Probe the old-only range on the affected side. Explicitly release the crossing reservation and retry with the same candidate configuration.",
+        "ja": "1ロケーションを2バイトとする。独立したマネージャーで、14〜15に加え6〜9または22〜25を予約している状態で、位置4〜27から8〜23への縮小を試みる。影響側の旧範囲だけに含まれる位置の予約を試す。境界をまたぐ予約を明示的に解放し、同じ設定で再試行する。"
+      },
+      "expected": {
+        "en": "The first attempt leaves both descriptors and the original usable range in place. The retry returns the old configuration and adopts the new bounds, retains the inner descriptor, rejects the old-only range, and allows a reservation at the new edge.",
+        "ja": "最初の試行では二つの記述子と元の利用可能範囲を維持する。再試行では旧設定を返して新しい範囲を適用し、内側の予約を保持する。旧範囲だけに含まれる位置の予約は拒否され、新しい境界上は予約できる。"
+      },
+      "limitations": {
+        "en": "Checks both partially crossing boundaries with a fixed byte width, allocation mode and locality. The return value and diagnostics for the incompatible call and the order of enumeration are outside the assertion.",
+        "ja": "バイト幅、割り当てモード、局所性を固定し、予約の一部が下限または上限をまたぐ条件を検査する。非互換な呼び出しの戻り値と診断、および列挙順は判定に含めない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_reconfigure_preserves_regions_crossing_candidate_bounds",
+          "role": "direct",
+          "expected_observations": [
+            "UT: shrink low state config_unchanged 1 live_pair 1 old_range_available 1",
+            "UT: low retry old_cfg 1 applied 1 peer_only 1 outer_rejected 1 edge 1",
+            "UT: shrink high state config_unchanged 1 live_pair 1 old_range_available 1",
+            "UT: high retry old_cfg 1 applied 1 peer_only 1 outer_rejected 1 edge 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-RECONFIGURATION-PRESERVES-LOCATION-WIDTH",
+      "clause": "18.12.4.2",
+      "statement": {
+        "en": "Reconfiguration preserves the number of bytes per memory location set at construction. Later reservations still use that width.",
+        "ja": "再設定後も構築時に決めた1ロケーションあたりのバイト数を保持し、後続の予約にもその幅を使う。"
+      },
+      "conditions": {
+        "en": "Construct empty managers for locations 0..15 with widths of two and four bytes. Try changing each to the other width with unchanged bounds. Reserve five bytes at location 4, then narrow the bounds to 3..12 with the original width and keep the new reservation active.",
+        "ja": "管理範囲を位置0〜15とし、幅2バイトと4バイトのマネージャーを空の状態で別々に構築する。範囲を変えずに各幅をもう一方へ変更しようとする。位置4から5バイトを予約した後、元の幅と新しい予約を保持したまま範囲を3〜12へ縮める。"
+      },
+      "expected": {
+        "en": "The width remains two or four. The five-byte reservation occupies three locations and six bytes at width two, or two locations and eight bytes at width four. The compatible call returns the previous width, sets the new bounds at the original width, and retains the existing descriptor.",
+        "ja": "幅は構築時の2バイトまたは4バイトのままとなる。5バイトの予約は幅2で3ロケーション・6バイト、幅4で2ロケーション・8バイトとなる。互換な再設定は旧幅を返し、元の幅で新しい範囲を適用して既存の記述子を保持する。"
+      },
+      "limitations": {
+        "en": "The incompatible call changes only the width. Its report and return value are outside the assertion. Reservations use explicit offsets and a fixed mode and locality.",
+        "ja": "非互換な呼び出しで変更を試みるのは幅のみとし、診断と戻り値は判定に含めない。明示した位置を予約し、モードと局所性は固定する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_reconfigure_keeps_location_width",
+          "role": "direct",
+          "expected_observations": [
+            "UT: width 2 to 4 now 2 start 4 end 6 len 3 bytes 6",
+            "UT: width 2 compatible 1 previous_width 2 retained 1",
+            "UT: width 4 to 2 now 4 start 4 end 5 len 2 bytes 8",
+            "UT: width 4 compatible 1 previous_width 4 retained 1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-MAM-AUDIT-RECONFIGURED-BOUNDS-RESERVE",
       "clause": "18.12.4.2",
       "statement": {

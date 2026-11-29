@@ -5784,11 +5784,13 @@ received an AI re-review: the 12.3.4.2.6 note supports it, but the note is
 informative and the pack list has the same form, so the two observed profiles
 stay known pending human review.
 
-Changing mode or locality together with the bounds, other byte widths,
-incompatible reconfiguration and random placement inside the new space remain
-open, as do all 2062 partial identifiers, original targets, human review and
-scope/denominator approval; [the progress guide](reading-guide.md#read-coverage-and-progress)
-explains why matching bounds do not supply completion.
+The November 30 test covers a live reservation that crosses either proposed
+bound and a retry after releasing it. A second test checks that a width change
+attempt preserves both the configuration value and the geometry of a later
+reservation. Further cases include changing mode or locality with the bounds
+and random placement in the new space. The 2,062 partial identifiers, original
+targets, human review, and scope and denominator approval are still open.
+[Crossing-reservation test](history.md#2026-11-30-reconfiguration-with-a-crossing-reservation) · [Location-width test](history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Progress guide](reading-guide.md#read-coverage-and-progress)
 
 ## RTL integration profiles
 

@@ -10978,6 +10978,14 @@
       "primary_clause": "18.9.1.1.5",
       "inputs_sha256": "cc42db859f824620cd8c1db6fc1b20de923e3947501d6700bfe0613f8e1f671c"
     },
+    "u18/test_mam_reconfigure_keeps_location_width": {
+      "primary_clause": "18.12.4.2",
+      "inputs_sha256": "b6ffc9e59731ba2e40c0350576c35a77899489afed795d64a87bcad87e3cef72"
+    },
+    "u18/test_mam_reconfigure_preserves_regions_crossing_candidate_bounds": {
+      "primary_clause": "18.12.4.2",
+      "inputs_sha256": "ca577c4dab2f5da04465829d9f96b4333895996bdf958e4cf2bd12a91e335b68"
+    },
     "u18/test_mam_stale_descriptor_cannot_release_replacement": {
       "primary_clause": "18.12.5.3",
       "inputs_sha256": "5111795d92d9f289f3c701414484b86036e126093f267708b32f3562490e8022"
