@@ -19658,6 +19658,41 @@
       ]
     },
     {
+      "id": "UVM-TLM-REG2BUS-PARTIAL-BYTE-BITS",
+      "clause": "19.2.2.2.1",
+      "statement": {
+        "en": "For a partial-byte write, reg2bus carries the valid source bits into the enabled payload bytes.",
+        "ja": "部分バイトを含む書き込みでは、reg2busが元の有効ビットをペイロードの有効バイトへ移す。"
+      },
+      "conditions": {
+        "en": "Convert 9-bit and 13-bit WRITE operations, each with both source lanes enabled. Inspect the returned payload's command, address, data extent and enabled bytes through public accessors.",
+        "ja": "二つの入力レーンを有効にした9ビットと13ビットのWRITEを変換する。戻ったペイロードのコマンド、アドレス、データ範囲、有効バイトを公開アクセサーで観測する。"
+      },
+      "expected": {
+        "en": "Each payload has the supplied address and WRITE command, covers the source bit extent, and contains the complete source byte and the valid low bits of the partial byte as its two enabled bytes.",
+        "ja": "各ペイロードは入力のアドレスとWRITEを保持し、元のビット範囲を満たす。有効な2バイトは、完全な入力バイトと、部分バイトの下位有効ビットを保持する。"
+      },
+      "limitations": {
+        "en": "The enabled bytes may appear in either order and the partial byte's padding may have any value. Reconstructing n_bits from a payload is a separate condition.",
+        "ja": "有効な2バイトの順序と、部分バイトのパディング値は任意とする。ペイロードからn_bitsを復元する条件は別に扱う。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_tlm_adapter_reg2bus_preserves_partial_byte_bits",
+          "role": "direct",
+          "expected_observations": [
+            "UT: bits 9 write 1 address 135 enabled 2 valid_data 1",
+            "UT: bits 13 write 1 address 267 enabled 2 valid_data 1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-TLM-ADAPTER-BYTE-MASKS",
       "clause": "19.2.2.2.1",
       "statement": {

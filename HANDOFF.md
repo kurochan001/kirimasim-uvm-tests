@@ -2,9 +2,9 @@
 
 [English](#english)
 
-**テストスイートの開発**。M2に、アイテムを送らない子をシーケンサなしで起動する検査を追加しました。固定版 UVM はこの起動を拒否するため、規格に基づく期待値を保持しています。 [シーケンサなしの起動](docs/history.ja.md#2026-11-29-シーケンサなしでのライブラリ起動) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。M3に、部分バイトを含む9ビットと13ビットの書き込みで、`reg2bus` の出力が有効ビットを保持するか確認するテストを追加しました。 [部分バイトの検査](docs/history.ja.md#2026-11-29-部分バイトの書き込み変換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**Ghostのライブラリ方式**。11月29日に、シーケンサの取消に関する修正を2件再検証しました。11月28日のビルドを使った回帰比較基準は、入力指紋を照合した合算で各シード2,320件通過、485件不一致です。 [取消の修正確認](docs/history.ja.md#2026-11-29-シーケンサの取消に関する修正確認) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
+**Ghostのライブラリ方式**。11月29日に、シーケンサの取消に関する修正を2件再検証しました。11月28日のビルドを使った回帰比較基準は、入力指紋を照合した合算で各シード2,321件通過、485件不一致です。 [取消の修正確認](docs/history.ja.md#2026-11-29-シーケンサの取消に関する修正確認) · [回帰の比較基準](docs/ghost-dual-handoff.ja.md#修正後の確認)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -41,9 +41,9 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Test-suite development.** The latest M2 test starts a library without a sequencer. Each member performs timed work in its body. The pinned library rejects the start, and the test retains the standard-derived expectation. [Start without a sequencer](docs/history.md#2026-11-29-sequence-library-start-without-a-sequencer) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
+**Test-suite development.** The latest M3 test checks that the payload returned by `reg2bus` preserves the valid bits in 9-bit and 13-bit writes. [Partial-byte conversion](docs/history.md#2026-11-29-partial-byte-write-conversion) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**Ghost library mode.** The November 29 retest confirmed both cancellation-related fixes. The assembled baseline on the November 28 build is 2,320 passes and 485 failures per seed. [Cancellation fix verification](docs/history.md#2026-11-29-sequencer-cancellation-fix-verification) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
+**Ghost library mode.** The November 29 retest confirmed both cancellation-related fixes. The assembled baseline on the November 28 build is 2,321 passes and 485 failures per seed. [Cancellation fix verification](docs/history.md#2026-11-29-sequencer-cancellation-fix-verification) · [Baseline](docs/ghost-dual-handoff.md#verification-after-the-fixes)
 
 The notes below cover the November 26 library-mode retest.
 

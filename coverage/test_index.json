@@ -6418,6 +6418,10 @@
       "primary_clause": "19.2.2.2.1",
       "inputs_sha256": "5126d1c59492cc2583876423a58cedb5fe700e3d3d7dd14e10b74265e86be282"
     },
+    "u19/test_reg_tlm_adapter_reg2bus_preserves_partial_byte_bits": {
+      "primary_clause": "19.2.2.2.1",
+      "inputs_sha256": "310430c1c465c72d23313541948e9c707b291948ce5c6c7ae42c8a6037104de7"
+    },
     "u19/test_reg_tlm_adapter_reused_operation_preserve_conversion_contracts": {
       "primary_clause": "19.2.2.2.2",
       "inputs_sha256": "ef9cc47c56bcb35ac14c0fbdc8311a138cc5fdf368c43d0733518d844ab75d95"
