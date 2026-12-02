@@ -6,7 +6,7 @@
 
 差分は特定のシミュレータ／ライブラリ／入力の条件に対するもので、runner出力での表示は[statusの定義](faq.ja.md#q5-passfailknownunsupportedはどう違いますか)で説明しています。
 
-現在の2817件と、固定したAccellera UVM 2020.3.1についての記録です。
+現在の2824件と、固定したAccellera UVM 2020.3.1についての記録です。
 不一致はテストの結果であり、それだけではシミュレータ・ライブラリ・期待値のどれが原因かは決まりません。原因は[原因の記録](#既知差分の原因)で別に割り当てており、照合はAIによるものです。
 
 差分の件数は[実測の内訳](results.ja.md#結果の解釈)で確認し、個別の入力を調べるときは[ライブラリの注記](known-differences.ja.md#固定版ライブラリの制約)、[ソースの分類一覧](known-differences.ja.md#specのみのテスト)、[シミュレータとライブラリの条件](known-differences.ja.md#シミュレータとライブラリの組み合わせ)を使ってください。
@@ -154,7 +154,7 @@ enumのsignature／本文とTR_HANDLE／0引数accessorの境界は限定した�
 
 elaboration 99件は抽象class直接生成36件とpure interface／const参照／禁止member／型context／非公開constructor違反63件で拒否を期待し、94件が一致します。
 subscriber／visitor／proxy／adapterの未実装と印字virtual builtin dispatcherの直接生成は受理され、runtimeなしでspec-onlyを保持します。
-既知差分468件の内訳は、simulation 463件とcompiler受理5件です。合法な派生controlを必要な拒否の代わりにはしません。
+既知差分472件の内訳は、simulation 467件とcompiler受理5件です。合法な派生controlを必要な拒否の代わりにはしません。
 
 field-access監査はseed 73結果のないseed 1 runtime差分5件を保持します。
 register write／readのpre hookは保持するRCFD期待に対してFDRCを観測し、別のcrdf post観測が一致しても入力全体をpassにしません。
@@ -483,8 +483,8 @@ event deltaの6入力は最終tag付きで両seedに一致しますが、既知4
 
 | 原因 | 意味 | 根拠 | 件数 |
 | --- | --- | --- | --- |
-| library | 固定版libraryが、引用した条項と異なる | 引用した条項、libraryのファイルとその中の文字列 | 329 |
-| interpretation | 引用した文言には別の読み方があり、libraryはそちらに従う | 引用した条項、テストの読み方と別の読み方、読み方の根拠 | 61 |
+| library | 固定版libraryが、引用した条項と異なる | 引用した条項、libraryのファイルとその中の文字列 | 331 |
+| interpretation | 引用した文言には別の読み方があり、libraryはそちらに従う | 引用した条項、テストの読み方と別の読み方、読み方の根拠 | 63 |
 | simulator | VerilatorがIEEE 1800-2023と異なる | kirimasim-testsへ移す、UVMを使わない再現例 | 21 |
 | condition | テストが通常の実行ではlinkしないDPIの実行条件を必要とし、その条件では一致する | 実行条件とそのrunner | 57 |
 | unassigned | まだ診断していない | なし | 0 |
@@ -493,15 +493,19 @@ event deltaの6入力は最終tag付きで両seedに一致しますが、既知4
 
 再現例は9個です。parameter付きの基底classのpure virtual methodを具象classが実装しない例（Verilatorは受理します。不正designの受理4件）、type parameterの既定値がそれより前のtype parameterに依存する例（Verilatorは拒否します。traversalのbuild 3件で、VISITORを明示した対照は一致します）、2つのpackageの同じ名前のparameter付きclassを$castが通す例（TLMのpackageの4入力）、$finishの後に呼出し元が再開する例（uvm_rootの3入力）、乱数化が失敗した後にpost_randomizeを呼ぶ例（memory managerの2入力）、classのmemberのeventの形（同じprocessでtriggerの後に待つと先に待っていたprocessが解放されない形1入力、processが待っている間にeventへ代入するとそのprocessが解放される形2入力、triggerの後にeventへ代入するとどの待ちも解放されない形1入力）、typedefのaliasを通じてbuiltin parameterized classのtype_idがregistry特殊化に達する例（Verilator 5.054は内部エラーで停止します。build 1件）です。146回目の整理では、裏付ける記録がなくなった再現例4つを削りました。forkした子processが動き続けるprocessのkill()と、64 bitより広いenumのname() methodと、queueの大きさの制約の2例は、対応するテストが5.054の測定で一致しましたが、queueの2例のstandaloneな再現programの観測は5.054でも違ったままです。runtimeの差分の再現例は自分で結果を確かめ、規格と異なるときは$fatalを呼びます。実行が失敗すれば、Verilatorは拒否したと数えます。
 
-interpretationの記録は、2つの読み方の根拠（`basis`）も持ちます。`printed`は、テストが宣言、名前、書式の指定を印刷されたとおりに読み、規格の別の箇所がその印刷を誤植と示すもので、10件です（`get_schedule`の戻り型、専用poolの`get_global`の2件、functionとして印刷された`all_dropped`、`is_auto_enabled_recording_enabled`、戻り型のないmapのmethod、`uvm_report_db`、`NO_MEM_SHARED_ACCESS_TEST`、`%u`の2件）。`printed-by-library`は、libraryが印刷に従いテストが別の箇所に従うもので、`get_streams`の1件です。`ambiguity`は、文言そのものが二通りに読めるもので、50件です。概要や説明文と宣言の食い違いは`ambiguity`に数えます。この区別は誤植に依存する読み方を分けるだけで、誤植かどうかの判断は人の照合に任せます。原因がlibraryの記録に、規格の印刷に従うものはありません。
+interpretationの記録は、2つの読み方の根拠（`basis`）も持ちます。`printed`は、テストが宣言、名前、書式の指定を印刷されたとおりに読み、規格の別の箇所がその印刷を誤植と示すもので、10件です（`get_schedule`の戻り型、専用poolの`get_global`の2件、functionとして印刷された`all_dropped`、`is_auto_enabled_recording_enabled`、戻り型のないmapのmethod、`uvm_report_db`、`NO_MEM_SHARED_ACCESS_TEST`、`%u`の2件）。`printed-by-library`は、libraryが印刷に従いテストが別の箇所に従うもので、`get_streams`の1件です。`ambiguity`は、文言そのものが二通りに読めるもので、52件です。概要や説明文と宣言の食い違いは`ambiguity`に数えます。この区別は誤植に依存する読み方を分けるだけで、誤植かどうかの判断は人の照合に任せます。原因がlibraryの記録に、規格の印刷に従うものはありません。
 
 `static`の記録は2値の記録と同じ根拠を持ち、原因はlibraryかinterpretationに限ります。現在は1件です。[queueのテスト](../tests/u11/test_fourstate_queue_missing_entries_117.sv)は、空のqueueの`pop_front`と`pop_back`にwarningを期待します（11.3.2.8、11.3.2.9）が、固定版のmethodは組込みのpopの結果を返すだけで、reportを出しません。ほかの4値テスト7件は、11月24日にGhostのライブラリ方式でシード1・73とも期待値に一致しました。
 
 `python3 tools/known_causes.py check`は、記録とテストが一致することを確かめます。`:oracle:`にverilator@5.054がない2値テストそれぞれにちょうど1件の記録があること、入力の指紋が現在のものであること、libraryの文字列が固定版のファイルにあること、条項が1800.2-2020のものであること、対照がtag付きのテストであることです。commentだけの編集では、codeが変わらないことを先に示す`tools/code_identity.py refresh`で指紋を持ち越します。`--results`を付けると、合算したrunner JSONのknownの記録が記録と一致することも確かめます。`reproduce`は再現例をbuildし直し、Verilatorが記録どおりに受理または拒否することを確かめます。Checkは両方を実行します。
 
-kirimasimについて、`summary`は、規格の期待値でsimulatorを測れる2426入力と、固定版libraryのためにどのsimulatorでも期待値に届かない391入力（原因がlibraryとinterpretationのもの。`static`の1件を含みます）を分けて数えます。未分類の入力はありません。測れる入力は、tag付きの2341件、原因がsimulatorとconditionのもの、記録のない4値の7件です。`candidates`は、人による照合の候補412件を、interpretation、library、simulatorの順に一覧にします。記録には固定版libraryの出力値を持たせていません。分類は終わりましたが、そうした値を加えると記録の形式が変わるため、先に案を示してユーザーの確認を得ます。
+kirimasimについて、`summary`は、規格の期待値でsimulatorを測れる2429入力と、固定版libraryのためにどのsimulatorでも期待値に届かない395入力（原因がlibraryとinterpretationのもの。`static`の1件を含みます）を分けて数えます。未分類の入力はありません。測れる入力は、tag付きの2344件、原因がsimulatorとconditionのもの、記録のない4値の7件です。`candidates`は、人による照合の候補416件を、interpretation、library、simulatorの順に一覧にします。記録には固定版libraryの出力値を持たせていません。分類は終わりましたが、そうした値を加えると記録の形式が変わるため、先に案を示してユーザーの確認を得ます。
 
 ## 固定版ライブラリの制約
+
+再設定でTHRIFTYとNEARBYの設定値は更新されます。固定版マネージャーは、新しい範囲と予約一覧を渡したポリシーの乱数化で開始位置を選びます。テストでは優先先一つと、もう一つの合法な開始位置を用意します。 [再設定後の割り当て先の選択](history.ja.md#2026-12-02-再設定後の割り当て先の選択)
+
+相対オフセットが領域長と等しい場合、固定版の単一位置アクセスは次の予約に達します。領域外の呼び出しにも境界を適用する期待値は、限定した解釈として記録しています。 [メモリ領域の直後にある位置](history.ja.md#2026-12-02-メモリ領域の直後にある位置)
 
 固定版のメモリ割り当てマネージャーは、仮想レジスタ配列がまだ使っている記述子を解放します。配列が領域のハンドルを保持したまま、マネージャーは重複予約を受け付けます。 [仮想レジスタ配列が使用中の領域の保護](history.ja.md#2026-11-29-仮想レジスタ配列が使用中の領域の保護)
 
@@ -518,6 +522,8 @@ kirimasimについて、`summary`は、規格の期待値でsimulatorを測れ�
 ![二つのビートで有効なバイトはDDとAAです。期待するミラー値は到着順によらずDD2233AAで、固定版では下位から上位の順だと1122BB44、逆順だと112233AAになります。](images/wide-register-byte-enables.ja.svg)
 
 下位、上位の順で届くと、最後の上位ビートは自身の上側のバイトを有効にします。マスクをシフトせずに使うため、有効になるのはレジスタのビット `[15:8]` で、その位置には下位ビートの `BB` が入ります。どちらの到着順でも最初のビートでは初期ミラー値を保ち、通知は0件です。二つ目のビートで通知が1件発生します。 [広幅レジスタ予測のテスト](../tests/u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables.sv)
+
+固定版のレジスタ予測器は、複数ビートにまたがる読み出しで先頭ビートの状態を保持します。最終ビートだけが `UVM_NOT_OK` を返すと、組み立てたデータでミラー値と所望値を更新します。同じアドレスへの正常な再読み出しは完了します。IEEE 1800.2ではビートごとの状態の集約方法が明示されていないため、解釈差分として記録しました。 [広幅レジスタ読み出しの失敗ビート](history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート)
 
 固定版の `bus2reg` は `rw.byte_en` を0で初期化し、マスク配列にある要素だけをコピーします。4バイトのデータに2バイトのパターンを使うと後半が無効になります。4バイトに展開した対照は有効な元データ2件を保持します。空のマスクは、規格上はバイトイネーブルを使わない指定です。固定版は、この場合も変換先の全レーンを無効にします。4バイトの配列を使った転送長2の読み出しでは、配列を転送長で制限せず、4レーンすべてを有効にします。VerilatorとGhostのシード1・73でこれらの差分を再現しました。 [繰り返しバイトイネーブルの検査](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換) · [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量)
 
@@ -927,16 +933,16 @@ type queue priorityの部分観測は一致しても両fixtureをpassにせず�
 記載pure get_type_handleを実装する合法resource-base拡張は、固定libraryが記載外pure helperも宣言するためbuildできません。
 規格hook欠落negativeの独自compatibility本体は指定拒否を分離するためだけに使い、その合法拡張を修復しません。
 
-スイート全体では、`verilator@5.054`を付けたテストは2341件、specのみのテストは476件で、うち8件は4値です。
+スイート全体では、`verilator@5.054`を付けたテストは2344件、specのみのテストは480件で、うち8件は4値です。
 9.6の子タスク停止の検査系は、5.052の固定組合せではpre-resetフェーズ終了後も子タスクが遅延書き込みを実行する既知差分でしたが、146回目の5.054の測定ではseed 1／73で一致し、tag付きになりました。
 
 wakeup resetの検査系は、trigger waiterとpersistent-trigger waiterを各1つ確立してから`reset(1)`を呼びます。
 10.1.1.2.8は、callbackなしで両方が起動することを要求します。固定Verilatorの実行は、待機状態の観測に到達してから
 watchdogが期限切れになります。原因台帳ではsimulator差分に分類しています。再現例 `class-event-trigger-then-reassign` は、クラスのメンバーeventを発火させ、同じ関数内でそのevent変数に再代入します。
 
-specのみの476件も、規格から導いた出力またはcompiler診断の期待を保持し、4値の8件は[4値の一覧](#4値のspecのみのテスト)にあります。通常runnerの既定選択と全件のRegressionはタグ付き2341件（runtime 2246・compile拒否95）を選びます。
-パスを指定せずに `--all` を付けると2値でspecのみの468件も選び、不一致やビルド不可を`known`として記録します。
-実行時差分322件のうち313件はseed 1が最初の差分で、seed 73の結果はありません。レポートハンドラのアクションのリセット、シーケンサなしのライブラリ起動、繰り返しのバイトイネーブル、空のバイトイネーブル、転送長を短くした読み出し、取消後のポーリング、広幅レジスタ予測でのバイトイネーブル、仮想レジスタが使用中の領域の解放は両シードで不一致です。下位履歴のGREEDYテストは追加シードの測定で差分を確認しました。 [リセットの測定](history.ja.md#2026-11-28-レポートハンドラのリセットと重要度id別アクション) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
+specのみの480件も、規格から導いた出力またはcompiler診断の期待を保持し、4値の8件は[4値の一覧](#4値のspecのみのテスト)にあります。通常runnerの既定選択と全件のRegressionはタグ付き2344件（runtime 2249・compile拒否95）を選びます。
+パスを指定せずに `--all` を付けると2値でspecのみの472件も選び、不一致やビルド不可を`known`として記録します。
+実行時差分326件のうち313件はseed 1が最初の差分で、seed 73の結果はありません。レポートハンドラのアクションのリセット、シーケンサなしのライブラリ起動、繰り返しのバイトイネーブル、空のバイトイネーブル、転送長を短くした読み出し、取消後のポーリング、広幅レジスタ予測でのバイトイネーブル、仮想レジスタが使用中の領域の解放、再設定後のTHRIFTYとNEARBY、メモリ領域の直後の位置へのアクセス、広幅レジスタの最終ビート失敗後のミラー更新は両シードで不一致です。下位履歴のGREEDYテストは追加シードの測定で差分を確認しました。 [リセットの測定](history.ja.md#2026-11-28-レポートハンドラのリセットと重要度id別アクション) · [広幅レジスタ読み出しの失敗ビート](history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
 simulation build 141件には通常runtimeがなく、DPI未linkの61入力（HDL 38／command-line 23）を含み、全分類は[実測の内訳](results.ja.md#結果の解釈)にあります。
 不正compiler受理5件は別のruntimeなし条件です。120回目のユーザーpackageのprofile 5件は両seedで一致し、既知差分を増やしません。124回目の段階0の入力も同じです。
 
@@ -1000,7 +1006,7 @@ specのみのケースも固定版oracle tagなしに規格から導いた期待
 
 controlは差分を解釈するために前提を変えて実行する補助検査であり、元のケースの結果との関係は[要求への対応付けの役割](requirements.ja.md#引用要求実行の証拠)で説明しています。
 
-2値のspecのみの468件へのリンクは、個別の説明と以下の一覧にあります。同じ制約を複数のテストで検査する場合があり、異なる不具合の個数ではありません。
+2値のspecのみの472件へのリンクは、個別の説明と以下の一覧にあります。同じ制約を複数のテストで検査する場合があり、異なる不具合の個数ではありません。
 
 
 
@@ -1066,6 +1072,9 @@ controlは差分を解釈するために前提を変えて実行する補助検�
 - [mam_thrifty_reuse_high_history](../tests/u18/test_mam_thrifty_reuse_high_history_89.sv).
 - [mam_nearby_one_existing](../tests/u18/test_mam_nearby_one_existing_89.sv).
 - [mam_nearby_two_existing](../tests/u18/test_mam_nearby_two_existing_89.sv).
+- [mam_nearby_uses_adjacent_space_after_reconfiguration](../tests/u18/test_mam_nearby_uses_adjacent_space_after_reconfiguration.sv).
+- [mam_thrifty_reuses_released_space_after_reconfiguration](../tests/u18/test_mam_thrifty_reuses_released_space_after_reconfiguration.sv).
+- [memory_region_first_offset_past_end_protects_neighbor](../tests/u18/test_memory_region_first_offset_past_end_protects_neighbor.sv).
 
 - [root_finish_default_after_phases](../tests/uF/test_root_finish_default_after_phases_88.sv).
 - [root_finish_reenabled_after_phases](../tests/uF/test_root_finish_reenabled_after_phases_88.sv).
@@ -1464,7 +1473,7 @@ command-line条件の2検査系は、固定版libraryが満たさない規格由
 
 以前のfield-configuration filterは互換1083記録を1082へ絞りました。その後のreraise主引用のfilterで1082件から1081件へ減りました。同梱方式の集計はその記録を引き継ぎます。[入力同一性の説明](faq.ja.md#q408-引用の修正でguestの結果が改善したり条項coverageを証明したりしますか)と[証拠の合算](results.ja.md#記録の合算)で両段階を区別します。
 
-Ghost同梱方式の互換記録は1078入力で、1739入力は未測定です。同梱UVMではseed 1・73とも205件一致・873件不一致で、不一致になるテストも同じです。
+Ghost同梱方式の互換記録は1077入力で、1747入力は未測定です。同梱UVMではseed 1・73とも205件一致・872件不一致で、不一致になるテストも同じです。
 11月24日には固定版UVMで新規16件と既存の4値テスト7件を測定し、両シードとも22件が一致しました。記録の合算は[実行結果と測定方法](results.ja.md)で説明します。
 同梱版の結果が対象にするのは供給されたライブラリです。不一致だけでシミュレータとライブラリの原因を分けたり、
 固定版ライブラリの結果を示したりはできません。非公開の識別情報・profile・診断は公開しません。

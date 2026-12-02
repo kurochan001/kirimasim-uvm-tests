@@ -2412,7 +2412,7 @@
     },
     "u12/test_tlm_fifo_flush_releases_capacity_to_an_already_blocked_producer": {
       "primary_clause": "12.2.8.2.6",
-      "inputs_sha256": "f6ac19343fc921a5416bdfeae58a7a5b420528a448e331b483a7961924be5073"
+      "inputs_sha256": "922971bfa0b4b2473734f27465d36d5325b797051614b2f1a61cd059cb7807fb"
     },
     "u12/test_tlm_fifo_flush_removes_entries_and_allows_reuse": {
       "primary_clause": "12.2.8.2.6",
@@ -11269,6 +11269,34 @@
     "uC/test_config_wildcard_wakes_two_scopes_and_exact_update_only_releases_one_rearmed_waiter": {
       "primary_clause": "C.4.2.2.4",
       "inputs_sha256": "ff878bd5e73ed58e28d08556a35dbfc3c5fb6c140b19b6459dcd54f3edbce129"
+    },
+    "u08/test_parameterized_factory_instance_override_matches_type_and_path": {
+      "primary_clause": "8.3.1.4.1",
+      "inputs_sha256": "cd49f6c102a3c90e84dff315fa9f623e1081e364fb9555cae57f080ffb7992b4"
+    },
+    "u18/test_mam_nearby_uses_adjacent_space_after_reconfiguration": {
+      "primary_clause": "18.12.2.2",
+      "inputs_sha256": "2f64ded8850f3c66a59a58e5aad1e5cfe446c9ccf2351f1582e80024a6e928d2"
+    },
+    "u18/test_mam_reconfigure_switches_bounds_and_allocation_settings": {
+      "primary_clause": "18.12.4.2",
+      "inputs_sha256": "668f34b916fce31add0d716fb6c6cbfb59cf43959b1dc9552437a1abe4ddaa0d"
+    },
+    "u18/test_mam_thrifty_reuses_released_space_after_reconfiguration": {
+      "primary_clause": "18.12.2.1",
+      "inputs_sha256": "4fd8ce97753215ae1012da493616d08d34b83f0a2a123dcbb10a24b3d7863b67"
+    },
+    "u18/test_memory_region_burst_write_updates_only_its_absolute_locations": {
+      "primary_clause": "18.12.7.2.10",
+      "inputs_sha256": "9e66c1f2adf566e14a967845dc285b416fe6fbc5a6e510b6a39a4a95e52348c8"
+    },
+    "u18/test_memory_region_first_offset_past_end_protects_neighbor": {
+      "primary_clause": "18.12.7.2.8",
+      "inputs_sha256": "5146c9f5bf7e2868f22741e26e28d6411ab1abf73c031386c6b8d736837f896b"
+    },
+    "u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat": {
+      "primary_clause": "19.3.2.1",
+      "inputs_sha256": "324e14ee144a6a7d2d83ef2d9908839cc33dc29b0d5df51c6ad2ef2877ccc118"
     }
   }
 }

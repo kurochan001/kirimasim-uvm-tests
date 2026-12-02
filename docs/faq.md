@@ -5787,10 +5787,12 @@ stay known pending human review.
 The November 30 test covers a live reservation that crosses either proposed
 bound and a retry after releasing it. A second test checks that a width change
 attempt preserves both the configuration value and the geometry of a later
-reservation. Further cases include changing mode or locality with the bounds
-and random placement in the new space. The 2,062 partial identifiers, original
-targets, human review, and scope and denominator approval are still open.
-[Crossing-reservation test](history.md#2026-11-30-reconfiguration-with-a-crossing-reservation) · [Location-width test](history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Progress guide](reading-guide.md#read-coverage-and-progress)
+reservation. The December 2 tests check both bounds, mode and locality in a
+single reconfiguration and its reversal, then observe actual placement with
+two eligible starts. Broader placement conditions, the 2,062 partial
+identifiers, original targets, human review, and scope and denominator approval
+are still open.
+[Crossing-reservation test](history.md#2026-11-30-reconfiguration-with-a-crossing-reservation) · [Location-width test](history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Combined settings test](history.md#2026-12-02-switching-bounds-and-allocation-settings) · [Placement tests](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Progress guide](reading-guide.md#read-coverage-and-progress)
 
 ## RTL integration profiles
 

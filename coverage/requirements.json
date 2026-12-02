@@ -17009,16 +17009,16 @@
         "ja": "blocking putは、storageがtransactionを受け取れるまで待つ。"
       },
       "conditions": {
-        "en": "Fill a one-entry FIFO, issue put, then remove the old entry after a delay.",
-        "ja": "容量1のFIFOを満たしてputし、遅延後に以前のentryを取り出す。"
+        "en": "Fill a one-entry FIFO and issue a blocking put. After a delay, free a slot by getting the previous entry or by flushing the FIFO in the linked cases.",
+        "ja": "容量1のFIFOを満たしてblocking putを発行する。遅延後に、対応するテストで以前の要素を取り出すかFIFOをflushし、空きを作る。"
       },
       "expected": {
-        "en": "Put stays blocked while full and completes with the new value stored after space is freed.",
-        "ja": "満杯の間はputがblockし、空きができると新しい値を保存して完了する。"
+        "en": "The put stays blocked while the FIFO is full and accepts the new value once space is freed. In the flush case, put_ap records acceptance and any remaining entry is the new value.",
+        "ja": "満杯の間はputが待機し、空きができると新しい値が受理される。flushではput_apで受理を観測し、要素が残っていれば新しい値である。"
       },
       "limitations": {
-        "en": "Positive delays establish pending/completed calls. Multiple consumers are checked as an unordered value pair, with no scheduling winner or fairness requirement. Flush races, cancellation and all simultaneous enqueue/dequeue combinations remain separate.",
-        "ja": "正の遅延で待機／完了を成立させる。複数consumerは順序のない値の組で検査し、schedule上の勝者や公平性は要求しない。flushの競合、取消、同時enqueue／dequeueの全組合せは別途扱う。"
+        "en": "Positive delays establish whether the call is pending or complete. The flush case has one pending producer and allows either legal occupancy after the overlapping calls. Cancellation and multiple concurrent producers are outside these cases.",
+        "ja": "正の遅延で呼び出しの待機と完了を観測する。flushでは待機中のproducerは1つで、重なる呼び出しの後はどちらの有効な格納状態も許容する。取消と複数producerの同時実行は別の条件とする。"
       },
       "review": {
         "status": "ai",
@@ -17038,9 +17038,8 @@
           "test": "u12/test_tlm_fifo_flush_releases_capacity_to_an_already_blocked_producer",
           "role": "direct",
           "expected_observations": [
-            "UT: before_flush blocked 1 full 1 used 1",
-            "UT: resumed 1 full 1 used 1",
-            "UT: value 42 empty 1",
+            "UT: before_flush blocked 1 full 1 used 1 accepted 1",
+            "UT: resumed 1 accepted 1 state 1 remaining_valid 1 empty 1",
             "UT: reusable value 73 empty 1"
           ]
         }
@@ -91936,6 +91935,113 @@
       ]
     },
     {
+      "id": "UVM-MAM-RECONFIGURATION-SWITCHES-BOUNDS-AND-SETTINGS",
+      "clause": "18.12.4.2",
+      "statement": {
+        "en": "A compatible reconfiguration can change both bounds, allocation mode and locality together while retaining an allocated region and returning the previous configuration.",
+        "ja": "互換な再設定では、割り当て済み領域を保持しつつ、上下限、割り当てモード、局所性を同時に変更し、以前の設定を返せる。"
+      },
+      "conditions": {
+        "en": "Use two bytes per location and keep a reservation at 8..9. Switch from 0..15 with GREEDY/BROAD to 4..19 with THRIFTY/NEARBY and back. After each switch, attempt a three-byte reservation at an old-only location and at the newly available edge, then release any probes.",
+        "ja": "1ロケーションを2バイトとし、位置8〜9の予約を保持する。GREEDY／BROADの位置0〜15からTHRIFTY／NEARBYの位置4〜19へ変更し、元の設定にも戻す。各変更後、旧範囲だけに含まれる位置と新たに使える境界の位置で3バイトの予約を試み、得られた試験用の予約は解放する。"
+      },
+      "expected": {
+        "en": "The returned configuration has the old bounds, mode, locality and width. The current configuration has the requested bounds, mode and locality at the original width. The held descriptor remains allocated at 8..9. The old-only reservation fails and the new edge supports an exact two-location reservation.",
+        "ja": "戻り値には以前の上下限、モード、局所性、幅がある。現在の設定には新しい上下限、モード、局所性が反映され、幅は元のままとなる。保持中の記述子は位置8〜9のまま有効であり、旧範囲だけに含まれる位置の予約は失敗し、新しい境界では正確に2ロケーションを予約できる。"
+      },
+      "limitations": {
+        "en": "This checks the mode and locality as configuration values and uses explicit offsets to check the new bounds. Random placement and report details are outside this assertion.",
+        "ja": "モードと局所性は設定値として検査し、明示した位置の予約で新しい範囲を確認する。乱数による配置と診断の詳細は判定に含めない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_reconfigure_switches_bounds_and_allocation_settings",
+          "role": "direct",
+          "expected_observations": [
+            "UT: shifted config previous 1 current 1 retained 1",
+            "UT: shifted reservations old_only 0 new_edge 1",
+            "UT: restored config previous 1 current 1 retained 1",
+            "UT: restored reservations old_only 0 new_edge 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-THRIFTY-REUSES-SPACE-AFTER-RECONFIGURATION",
+      "clause": "18.12.2.1",
+      "statement": {
+        "en": "After switching to THRIFTY, an allocation can reuse a region released before reconfiguration when the same range remains available.",
+        "ja": "THRIFTYへ切り替えた後も、再設定前に解放した範囲が使える場合は、割り当てでその範囲を再利用する。"
+      },
+      "conditions": {
+        "en": "Hold 12..15, reserve and release 8..11, then switch from GREEDY/BROAD at 0..23 to THRIFTY/BROAD at 4..27. Request four locations with an allocation policy that allows starts 8 and 24. Separate GREEDY/BROAD controls use fresh candidates to establish that each fixed start fits the new bounds.",
+        "ja": "12〜15を保持し、8〜11を予約して解放する。GREEDY／BROADの0〜23から、THRIFTY／BROADの4〜27へ切り替える。開始位置を8と24に限るポリシーで4ロケーションを要求する。独立したGREEDY／BROADの対照ではどちらも未使用とし、各開始位置が新しい範囲に収まることを確かめる。"
+      },
+      "expected": {
+        "en": "Both fixed-start controls succeed. Each of eight two-choice trials selects 8..11, sees the new configuration and retains the held region after releasing the new allocation.",
+        "ja": "どちらの固定開始位置の対照も成功する。二択の8試行はすべて8〜11を選択し、新設定を照会でき、新しい割り当てを解放した後も保持領域が残る。"
+      },
+      "limitations": {
+        "en": "The two candidate starts have equal policy constraints. The test covers the unique reusable candidate and makes no assertion about a distribution or a tie between released regions.",
+        "ja": "ポリシーは二つの開始位置を対等に許す。再利用先が一つだけの条件であり、乱数分布や複数の再利用候補間の優先順位は判定に含めない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_thrifty_reuses_released_space_after_reconfiguration",
+          "role": "direct",
+          "expected_observations": [
+            "UT: controls preferred 1 distant 1",
+            "UT: choices config 8 valid 8 preferred 8 retained 8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-NEARBY-USES-ADJACENCY-AFTER-RECONFIGURATION",
+      "clause": "18.12.2.2",
+      "statement": {
+        "en": "After switching to NEARBY, a request with one legal adjacent choice uses that choice.",
+        "ja": "NEARBYへ切り替えた後、隣接する候補が一つだけなら要求はその候補を使う。"
+      },
+      "conditions": {
+        "en": "Hold 12..15, switch from GREEDY/BROAD at 0..23 to GREEDY/NEARBY at 4..27, and request four locations with a policy allowing starts 16 and 24. Both ranges are fresh, and 16..19 is adjacent to the held region. Separate GREEDY/BROAD controls verify that each fixed start fits the new bounds.",
+        "ja": "12〜15を保持し、GREEDY／BROADの0〜23からGREEDY／NEARBYの4〜27へ切り替える。開始位置を16と24に限るポリシーで4ロケーションを要求する。どちらも未使用で、16〜19だけが保持領域に隣接する。独立したGREEDY／BROADの対照で各開始位置が新しい範囲に収まることを確かめる。"
+      },
+      "expected": {
+        "en": "Both fixed-start controls succeed. Each of eight two-choice trials selects 16..19, sees the new configuration and retains the held region after releasing the new allocation.",
+        "ja": "どちらの固定開始位置の対照も成功する。二択の8試行はすべて16〜19を選択し、新設定を照会でき、新しい割り当てを解放した後も保持領域が残る。"
+      },
+      "limitations": {
+        "en": "The test uses one held region and one legal adjacent choice. It makes no assertion about multiple adjacent choices or random distribution.",
+        "ja": "保持領域と合法な隣接候補がそれぞれ一つの条件を使う。隣接候補が複数ある場合や乱数分布は判定に含めない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_mam_nearby_uses_adjacent_space_after_reconfiguration",
+          "role": "direct",
+          "expected_observations": [
+            "UT: controls preferred 1 distant 1",
+            "UT: choices config 8 valid 8 preferred 8 retained 8"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-MAM-AUDIT-RECONFIGURED-BOUNDS-RESERVE",
       "clause": "18.12.4.2",
       "statement": {
@@ -92680,6 +92786,45 @@
           "role": "direct",
           "expected_observations": [
             "UT: region_read_value exact 1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-REGION-BOUNDARY-PROTECTS-NEIGHBOR",
+      "clause": "18.12.7.2.8",
+      "statement": {
+        "en": "Under the region-confinement reading, access through a descriptor cannot reach a neighboring reservation at the first offset past its end.",
+        "ja": "アクセスを領域内に限定する解釈では、最後の次の位置を指定しても、その記述子経由で隣の予約に到達しない。"
+      },
+      "conditions": {
+        "en": "Reserve locations 4..5 and 6..7 in one eight-bit memory. Use an original backdoor with modeled storage. Run read, write, peek and poke at relative offset 1 through the first descriptor, then at offset 2. Check that the second descriptor can still access its own first location.",
+        "ja": "同じ8ビットメモリの位置4〜5と6〜7を予約し、独自のバックドアとモデル化した記憶域を使う。最初の記述子で相対位置1と2にread、write、peek、pokeを行い、二番目の記述子からは自身の先頭にアクセスできることを確認する。"
+      },
+      "expected": {
+        "en": "All access methods work at relative offset 1. At offset 2 none reach the backdoor, writes leave the neighbor's value intact, and the neighbor's own descriptor can read the value.",
+        "ja": "相対位置1では各操作が成功する。位置2ではいずれもバックドアに届かず、書き込みで隣の値は変わらない。隣の記述子自身からはその値を読み取れる。"
+      },
+      "limitations": {
+        "en": "The cited access methods describe locations within the region. The fixture takes that wording to protect neighboring memory on an invalid call. Diagnostics, invalid-access status and invalid-read data are outside the assertion.",
+        "ja": "引用した操作は領域内の位置を対象とする。このテストは、その記述を領域外の呼び出しでも隣接領域を保護する意味に読む。領域外の診断、ステータス、読み出しデータは判定に含めない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_memory_region_first_offset_past_end_protects_neighbor",
+          "role": "direct",
+          "expected_observations": [
+            "UT: last_inside 1 neighbor 1",
+            "UT: past_end read_blocked 1",
+            "UT: past_end write_blocked 1 neighbor 1",
+            "UT: past_end peek_blocked 1",
+            "UT: past_end poke_blocked 1 neighbor 1",
+            "UT: neighbor_descriptor 1"
           ]
         }
       ]
@@ -163534,6 +163679,117 @@
             "UT: soft desired aa55 mirror aa55",
             "UT: high first desired 9c34 mirror 9c34",
             "UT: low last desired 9cef mirror 9cef"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-FACTORY-INSTANCE-OVERRIDE-SPECIALIZATION-AND-CONTEXT",
+      "clause": "8.3.1.4.1",
+      "statement": {
+        "en": "A type-based instance override applies only to its registered type proxy and matching instance path.",
+        "ja": "型で登録したインスタンスオーバーライドは、指定の型プロキシと一致するインスタンスパスにだけ適用される。"
+      },
+      "conditions": {
+        "en": "Define 8-bit and 16-bit specializations in one package and install the override in another. Interleave four requests with the same leaf name and change the specialization or context separately.",
+        "ja": "一方のパッケージで8ビットと16ビットの特殊化を定義し、別のパッケージでオーバーライドを設定する。葉の名前を揃え、特殊化と文脈を一方ずつ変えながら4件を生成する。"
+      },
+      "expected": {
+        "en": "The 8-bit requests at the selected path use the replacement; each one-criterion control keeps its original wrapper, payload width and leaf name.",
+        "ja": "指定パスで8ビットの要求には置換型が適用される。どちらか一方の条件だけが合う対照では、元の型ラッパー、データ幅、葉の名前が保持される。"
+      },
+      "limitations": {
+        "en": "Two width specializations, one exact path and type-based creation from separately supplied sources.",
+        "ja": "別ファイルから与えるソースによる、2種類の幅、完全一致のパス1件、型による生成を扱う。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u08/test_parameterized_factory_instance_override_matches_type_and_path",
+          "role": "direct",
+          "expected_observations": [
+            "UT: proxies distinct 1",
+            "UT: selected 1 other path 1 other type 1 selected again 1",
+            "UT: payloads a5 3c b6c1 7e names packet packet packet packet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-MAM-REGION-BURST-WRITE-ABSOLUTE-STORAGE",
+      "clause": "18.12.7.2.10",
+      "statement": {
+        "en": "A burst written at a valid relative offset updates the corresponding memory locations in the region.",
+        "ja": "有効な領域内オフセットから行うバースト書き込みは、領域に対応するメモリ位置を更新する。"
+      },
+      "conditions": {
+        "en": "Reserve four full-width locations at offsets 8–11. Write two data elements from relative offset 2 through a real uvm_mem with a user frontdoor. First use an independent absolute burst to check the backend.",
+        "ja": "8〜11番地の4位置を予約する。独自フロントドアを持つuvm_memを通し、領域内オフセット2から同じ幅のデータを2個書く。先に独立した絶対位置へのバーストでバックエンドを検査する。"
+      },
+      "expected": {
+        "en": "The frontdoor receives absolute offset 10 and two elements, the call succeeds, and only the selected storage locations receive the new data.",
+        "ja": "フロントドアには絶対オフセット10と2要素が渡る。書き込みは成功し、対象の位置だけに新しいデータが入る。"
+      },
+      "limitations": {
+        "en": "Full-width elements and a user frontdoor storage model. The underlying memory burst_write follows the starting offset described in 18.6.5.3 despite its printed omission.",
+        "ja": "メモリ幅と等しい要素と独自フロントドアの記憶モデルを扱う。下位のmemory burst_writeは、印刷された宣言にない開始オフセットについて18.6.5.3の本文に従う。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u18/test_memory_region_burst_write_updates_only_its_absolute_locations",
+          "role": "direct",
+          "expected_observations": [
+            "UT: control status 1 offset 6 size 2 storage 611 722",
+            "UT: region status 1 calls 2 offset 10 size 2 storage a83 b94",
+            "UT: sentinels 21 32 93 c4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "UVM-PREDICTOR-WIDE-READ-FAILED-BEAT",
+      "clause": "19.3.2.1",
+      "statement": {
+        "en": "A failed beat supplies no usable data for predicting a complete wide read.",
+        "ja": "失敗したビートは、広幅読み出し全体の予測に使えるデータを供給しない。"
+      },
+      "conditions": {
+        "en": "Observe a 32-bit RW register over a 16-bit bus. Fail the first beat in one trial and the last beat in a second trial. Complete a successful retry at the same addresses after each.",
+        "ja": "16ビットのバスで32ビットのRWレジスタを観測する。先頭ビートと最終ビートをそれぞれ別の試行で失敗させ、同じアドレスで正常な再読み出しを行う。"
+      },
+      "expected": {
+        "en": "The failed transfer preserves the mirror and desired value. The next complete read predicts and publishes only its own assembled data.",
+        "ja": "失敗した転送ではミラー値と所望値が保持される。次に完了した読み出しは、それ自身の再構成データを予測して通知する。"
+      },
+      "limitations": {
+        "en": "Selected two-beat reads, low address first. The fixture takes the status and complete-value rules together, with publication behavior on failure left open.",
+        "ja": "下位アドレスから始まる2ビートの読み出しが対象。状態と完全な値に関する規定を合わせて読み、失敗時の通知内容は規定しない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat",
+          "role": "direct",
+          "expected_observations": [
+            "UT: failed_first 1 partial mirror 11223344 quiet 1",
+            "UT: failed_first 1 failed mirror 11223344 desired 11223344",
+            "UT: failed_first 1 retry quiet 1 mirror b6d29a13 desired b6d29a13 publications 1 value b6d29a13 valid 1",
+            "UT: failed_first 0 partial mirror 11223344 quiet 1",
+            "UT: failed_first 0 failed mirror 11223344 desired 11223344",
+            "UT: failed_first 0 retry quiet 1 mirror b6d29a13 desired b6d29a13 publications 1 value b6d29a13 valid 1"
           ]
         }
       ]

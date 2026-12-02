@@ -14,10 +14,10 @@ their causes re-assigned in the cause record. The three DPI-condition subsets
 were remeasured on 5.054 too, and their states match the 5.052 records. The hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged checks with Verilator 5.054 on 2ae19a1b and succeeded in all 24 jobs, as recorded in the history and here.
 On November 23, four revised simulation cases matched both seeds and three revised illegal designs were rejected. The 0.1.3 kirimasim run covered the 2778 inputs present that day. On November 24, Verilator matched the fourteen new two-state simulations at both seeds and rejected the external protected-method call. Ghost ran all sixteen additions, including the four-state event. [Regression details](history.md#2026-11-24-state-changes-and-outstanding-requests)
 
-The suite has 2817 fixtures in 22 directories: 2717 simulation and 100
-elaboration. Milestone totals are M1 1206 (1125/81), M2 649 (641/8) and M3 962
-(951/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
-none records human review. Of 2756 no-DPI fixtures, 100 are illegal elaboration
+The suite has 2824 fixtures in 22 directories: 2724 simulation and 100
+elaboration. Milestone totals are M1 1207 (1126/81), M2 649 (641/8) and M3 968
+(957/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
+none records human review. Of 2763 no-DPI fixtures, 100 are illegal elaboration
 checks. The thirty-eight HDL-DPI and twenty-three command-line/regex-DPI runtime fixtures
 remain separate.
 
@@ -29,13 +29,13 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
-| Verilator 5.054, pinned UVM | 2341 `pass`: 2246 runtime + 95 compile rejection; 468 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
+| Verilator 5.054, pinned UVM | 2344 `pass`: 2249 runtime + 95 compile rejection; 472 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
 | Verilator 5.054, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
 | Verilator 5.054, original command-line VPI bridge and pinned regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
-| kirimasim 0.2.1 (commit e93839fdcbea), pinned UVM | 99 expected compiler rejections, 2642 unsupported, 76 failures | November 24 baseline plus targeted measurements for changed and added inputs |
-| Ghost, bundled UVM | 205 `pass`; 873 `fail` | 1078 unchanged inputs at each seed; identical failing sets; 1739 inputs unmeasured |
-| Ghost, pinned UVM | 2326 `pass`; 491 `fail` at each seed | Full baseline plus targeted runs for changed and added inputs, matched by fingerprint at seeds 1 and 73. [Library-mode baseline](ghost-dual-handoff.md#verification-after-the-fixes) |
+| kirimasim 0.4.0 (commit 4133d0dffc11), pinned UVM | 99 expected compiler rejections, 2649 unsupported, 76 failures | December 2 frozen suite plus seven targeted measurements, including the revised FIFO fixture |
+| Ghost, bundled UVM | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1747 inputs unmeasured |
+| Ghost, pinned UVM | 2331 `pass`; 493 `fail` at each seed | December 2 evening full run plus the predictor fixture, with matching fingerprints at seeds 1 and 73. [Library-mode baseline](ghost-dual-handoff.md#latest-library-mode-retest) |
 
 The pinned library is Accellera UVM 2020.3.1, commit `78c06547a2a0`, with
 326 files checked against [the lock](../third_party/uvm.lock). A Ghost bundled
@@ -64,17 +64,20 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 329 library, 61 interpretation,
+differences separately from the symptom categories below: 331 library, 63 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 468 measured spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 463 are simulation cases.
+The 472 measured spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 467 are simulation cases.
 Of these, 313 first differ at runtime seed 1 without seed 73. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
-virtual-register region release differ at both seeds. The low-history
+virtual-register region release differ at both seeds. Reconfigured THRIFTY
+and NEARBY placement, the region boundary, and the mirror update after a
+failed final register-read beat also differ at both seeds.
+The low-history
 GREEDY fixture matches at seeds 1 and 73 and differs at seed 2 under the same
-conditions. [Report-handler reset measurement](history.md#2026-11-28-report-handler-reset-and-pair-actions) · [Unbound sequence library](history.md#2026-11-29-sequence-library-start-without-a-sequencer) · [Repeated byte enables](history.md#2026-11-29-repeating-byte-enables-in-bus2reg) · [Empty byte enables](history.md#2026-11-29-empty-byte-enables-in-bus2reg) · [Read transfer length](history.md#2026-11-29-read-transfer-length-and-array-capacity) · [Polling after cancellation](history.md#2026-11-29-polling-after-cancellation) · [Wide-register byte enables](history.md#2026-11-29-byte-enables-in-wide-register-prediction) · [Active virtual-register region protection](history.md#2026-11-29-active-virtual-register-region-protection) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
+conditions. [Report-handler reset measurement](history.md#2026-11-28-report-handler-reset-and-pair-actions) · [Unbound sequence library](history.md#2026-11-29-sequence-library-start-without-a-sequencer) · [Repeated byte enables](history.md#2026-11-29-repeating-byte-enables-in-bus2reg) · [Empty byte enables](history.md#2026-11-29-empty-byte-enables-in-bus2reg) · [Read transfer length](history.md#2026-11-29-read-transfer-length-and-array-capacity) · [Polling after cancellation](history.md#2026-11-29-polling-after-cancellation) · [Wide-register byte enables](history.md#2026-11-29-byte-enables-in-wide-register-prediction) · [Active virtual-register region protection](history.md#2026-11-29-active-virtual-register-region-protection) · [Allocation choices after reconfiguration](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Memory-region boundary](history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Failed register-read beats](history.md#2026-12-02-failed-beats-in-wide-register-reads) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 
 Forty-three cannot build
 because of missing APIs/type names: one time API, fourteen sequence-library APIs,
@@ -137,7 +140,7 @@ failure/cancellation and four-state behavior remain open. Do not add overlapping
 matches to ordinary results; see [HDL setup](testing.md#verilator-vpi-hdl-subset)
 and [known differences](known-differences.md).
 
-kirimasim 0.2.1 reports the type `uvm_object_wrapper` as unsupported on 2581 cases, and the runner reports the 61 `:uvm_dpi: yes` cases as unsupported without running them, because it passes no DPI back end. The 76 `fail` cases are exactly the tests that [the slang record](testing.md#slang-elaboration) lists with the reason library: they do not compile with the pinned library. The 99 `pass` cases are 99 of the 100 illegal designs, rejected with a message that matches their pattern; the other, which the pinned library makes legal, reaches the unsupported type. [The bring-up stages](kirimasim-stages.md#current-kirimasim-records-by-stage)
+kirimasim 0.4.0 reports the type `uvm_object_wrapper` as unsupported on 2588 cases, and the runner reports the 61 `:uvm_dpi: yes` cases as unsupported without running them, because it passes no DPI back end. The 76 `fail` cases are exactly the tests that [the slang record](testing.md#slang-elaboration) lists with the reason library: they do not compile with the pinned library. The 99 `pass` cases are 99 of the 100 illegal designs, rejected with a message that matches their pattern; the other, which the pinned library makes legal, reaches the unsupported type. [The bring-up stages](kirimasim-stages.md#current-kirimasim-records-by-stage)
 count these records by stage: the same construct stops every stage. Neither category establishes
 execution of the UVM behavior beyond those blockers. Ghost's bundled
 mismatches do not identify whether the simulator or its library caused them,
@@ -181,15 +184,15 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2817 tests (2717 simulation/100 elaboration). Ordinary results
-are 2341 matches: 2246 runtime inputs at both seeds and 95 compiler rejections.
-Known inputs total 468: 322 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 476
+The suite has 2824 tests (2724 simulation/100 elaboration). Ordinary results
+are 2344 matches: 2249 runtime inputs at both seeds and 95 compiler rejections.
+Known inputs total 472: 326 runtime differences, 141 simulation builds
+and five accepted illegal designs without runtime; spec-only cases total 480
 with the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
-is added to the ordinary totals. The Ghost bundled subset has 1078 compatible records. Its 1739 unmeasured inputs include 1639 simulations and 100 elaboration cases. See the pinned-mode selection above for the separate library condition.
+is added to the ordinary totals. The Ghost bundled subset has 1077 compatible records. Its 1747 unmeasured inputs include 1647 simulations and 100 elaboration cases. See the pinned-mode selection above for the separate library condition.
 
-The primary-focus census has 1158 candidates with zero tests, 765 below the target and 559 with at least two. All 2062 partial identifiers, actual remaining
+The primary-focus census has 1158 candidates with zero tests, 764 below the target and 560 with at least two. All 2062 partial identifiers, actual remaining
 conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
@@ -204,7 +207,7 @@ The revised silent barrier reset fixture matches on seeds 1 and 73 in Verilator 
 Commercial simulator results are excluded under the
 [reporting policy](faq.md#commercial-simulator-and-issue-reporting-policy).
 
-The original Ghost files retain 1085 records per seed. Four earlier revisions were already excluded. The 2026-11-23 review excluded the old result of the common-phase ordering test (pass), the BODY/FINISHED sequence-state waiter (fail), and the default-map selection and recursive lock test (fail) at each seed. The other five revised tests were already outside the Ghost subset. This leaves 205 matches and 873 failures per seed on the current inputs.
+The original Ghost files retain 1085 records per seed. Four earlier revisions were already excluded. The 2026-11-23 review excluded the old result of the common-phase ordering test (pass), the BODY/FINISHED sequence-state waiter (fail), and the default-map selection and recursive lock test (fail) at each seed. The other five revised tests were already outside the Ghost subset. The December 2 FIFO revision excludes one more historical failure. The current compatible subset has 205 matches and 872 failures per seed.
 
 Earlier exclusions are recorded in `out/thin-one-hundred-sixth-guest-exclusions.json`;
 the last evidence scope assembled in this workspace is `out/thin-one-hundred-twenty-sixth-a-evidence-scope.json`. The measurements of the 127th and 128th expansions were made in another session, and their files are not in this workspace; the tests added from the 129th expansion on have one batch file for each measurement under `out/`, and no combined record includes them yet.
@@ -229,7 +232,7 @@ simulator, configuration and library identities before reusing execution records
 Before combining records, check that:
 
 - Verilator IDs cover every current two-state input exactly; the eight
-  four-state inputs have no Verilator record. The kirimasim and pinned Ghost records each cover all 2817 inputs. Keep the 1078 Ghost bundled IDs under their separate configuration.
+  four-state inputs have no Verilator record. The kirimasim and pinned Ghost records each cover all 2824 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
 - Each record's `inputs_sha256` matches its current source, expected output,
   associated inputs and library lock as collected by the runner.
 - Simulator version, configuration and `runner_sha256` match between batches,
@@ -265,10 +268,10 @@ Readability (item 8) is finished in all 22 directories. Each directory's inputs,
 | u16 (188) | [43099407618](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43099407618) | succeeded |
 | u12 (205), uF (214), uB (241), u18 (652) | [43119845864](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43119845864) | succeeded |
 
-The [draft ledger](requirements.md) has 4210 AI duties and 0 unassessed
+The [draft ledger](requirements.md) has 4217 AI duties and 0 unassessed
 identifiers: 2062 partial/445 assessed. Chapter 10 is 87/29/0; chapter 18 is
 393/63/0. Their partial contracts and original targets remain open. Direct
-links cover 2761 tests; 56 others have only controls. The Ghost bundled selection retains 1078 compatible inputs. Its 1739 unmeasured inputs include seven revised originals. Scope and denominator remain unapproved.
+links cover 2768 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1747 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
 
 ## Whole-output comparison
 
@@ -314,7 +317,7 @@ A shard runs a disjoint subset of the selected tests, and the final gate require
 
 [Check](../.github/workflows/check.yml) runs on pushes to `main`, pull requests
 and manual dispatch. Its tools job checks pinned-library integrity, all Python tool tests discovered under `tools/`,
-2817 metadata records, the draft ledger/index, the cause record of the known
+2824 metadata records, the draft ledger/index, the cause record of the known
 differences, the [report declarations](testing.md#time-unit-and-report-declarations) and the [kirimasim bring-up stages](kirimasim-stages.md). Its slang job [elaborates every test with slang](testing.md#slang-elaboration) and compares [the API census](requirements.md#api-census) with the tests; it takes about eight minutes. Its Verilator job runs the
 tagged ordinary checks whose recorded inputs changed since the base revision,
 plus the canary `tests/u09/test_common_phases_run_in_order.sv`, with runtime
@@ -325,9 +328,9 @@ and a warning asks for Regression. Another warning names changed files that only
 record's nine reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2341 tagged ordinary checks (2246
+weekly (Saturdays 17:23 UTC). It runs all 2344 tagged ordinary checks (2249
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-in 20 disjoint shards (one of 118 and nineteen of 117), at most 4 concurrent so
+in 20 disjoint shards (four of 118 and sixteen of 117), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be

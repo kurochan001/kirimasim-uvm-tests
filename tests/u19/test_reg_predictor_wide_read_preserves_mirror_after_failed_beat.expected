@@ -1,0 +1,6 @@
+UT: failed_first 1 partial mirror 11223344 quiet 1
+UT: failed_first 1 failed mirror 11223344 desired 11223344
+UT: failed_first 1 retry quiet 1 mirror b6d29a13 desired b6d29a13 publications 1 value b6d29a13 valid 1
+UT: failed_first 0 partial mirror 11223344 quiet 1
+UT: failed_first 0 failed mirror 11223344 desired 11223344
+UT: failed_first 0 retry quiet 1 mirror b6d29a13 desired b6d29a13 publications 1 value b6d29a13 valid 1
