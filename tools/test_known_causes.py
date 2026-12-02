@@ -228,6 +228,36 @@ class KnownCauses(unittest.TestCase):
                   contextlib.redirect_stdout(io.StringIO())):
                 self.assertEqual(known_causes.reproduce(self.data, "verilator"), expected)
 
+    def test_a_reproducer_requires_an_explicit_matching_compiler_segfault(self):
+        entry = self.data["reproducers"]["fixture-repro"]
+        rejection = {"stage": "run", "diagnostic": "^%Error: expected internal error$",
+                     "segfault_diagnostic": "^%Error: expected internal fault$"}
+        entry.update(conforming="accepts", verilator="rejects", rejection=rejection)
+        self.data["status"] = "complete"
+        self.rejects(self.data, "segfault diagnostic requires the build stage")
+        rejection["stage"] = "build"
+        self.validate(self.data)
+        for code, diagnostic, matches in (
+            (1, "%Error: expected internal error", True),
+            (139, "%Error: expected internal fault", True),
+            (-known_causes.SIGSEGV, "%Error: expected internal fault", True),
+            (1, "%Error: expected internal fault", False),
+            (139, "%Error: expected internal error", False),
+            (139, "%Error: unrelated compiler failure", False),
+            (137, "%Error: expected internal fault", False),
+        ):
+            outcome = subprocess.CompletedProcess([], code, "", diagnostic)
+            with (self.subTest(code=code, diagnostic=diagnostic),
+                  mock.patch.object(known_causes.subprocess, "run", return_value=outcome),
+                  contextlib.redirect_stdout(io.StringIO())):
+                self.assertEqual(known_causes.reproduce(self.data, "verilator"),
+                                 [] if matches else ["fixture-repro"])
+        del rejection["segfault_diagnostic"]
+        outcome = subprocess.CompletedProcess([], 139, "", "%Error: expected internal error")
+        with (mock.patch.object(known_causes.subprocess, "run", return_value=outcome),
+              contextlib.redirect_stdout(io.StringIO())):
+            self.assertEqual(known_causes.reproduce(self.data, "verilator"), ["fixture-repro"])
+
     def test_conditions_follow_the_test_header(self):
         data = copy.deepcopy(self.data)
         data["status"] = "complete"
