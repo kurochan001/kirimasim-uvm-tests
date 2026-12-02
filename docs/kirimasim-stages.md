@@ -13,7 +13,7 @@ The bring-up stages order the parts of UVM that a simulator meets while it learn
 
 ## Why stages
 
-kirimasim 0.2.1 reports the type `uvm_object_wrapper` as unsupported on 2581 of the 2817 inputs ([current results](results.md#current-snapshot)). Another 76 simulation tests failed to compile with the pinned library, and the runner skipped the 61 DPI inputs. No simulation reached its runtime checks. With a stage for each test and a short set for each stage, a run of the short sets shows the first stage that does not pass, and the features table below points to the language tests to look at next.
+kirimasim 0.4.0 reports the type `uvm_object_wrapper` as unsupported on 2588 of the 2824 inputs ([current results](results.md#current-snapshot)). Another 76 simulation tests failed to compile with the pinned library, and the runner skipped the 61 DPI inputs. No simulation reached its runtime checks. With a stage for each test and a short set for each stage, a run of the short sets shows the first stage that does not pass, and the features table below points to the language tests to look at next.
 
 The stages are not the M1 to M4 milestones, which group tests by the functional subject that development covers ([milestone grouping](glossary.md#scope-and-coverage)). A stage changes no expectation and adds no metadata field: the record is a separate file, so no input fingerprint changes.
 
@@ -27,12 +27,12 @@ Each of the stages 2 to 6 lists markers, regular expressions that find a use of 
 | --- | --- | --- | --- | --- | --- |
 | 0 | uvm_pkg only | None; set by an override | 1 | 1 | 1 |
 | 1 | minimal run_test | None; the default stage | 1036 | 879 | 5 |
-| 2 | factory | `::type_id`, `uvm_factory`, `uvm_object_wrapper`, overrides, `create_*_by_name`, `get_type()` | 101 | 92 | 5 |
+| 2 | factory | `::type_id`, `uvm_factory`, `uvm_object_wrapper`, overrides, `create_*_by_name`, `get_type()` | 102 | 93 | 5 |
 | 3 | config_db | `uvm_config_db`, `uvm_resource*`, `apply_config_settings` | 114 | 95 | 5 |
 | 4 | sequence | `uvm_sequence`, `uvm_sequencer`, `uvm_driver`, `start_item`, the sequence macros such as `` `uvm_do `` | 340 | 277 | 5 |
 | 5 | TLM | ports, exports and imps, `uvm_analysis_*`, `uvm_tlm_*`, `` `uvm_*_imp_decl ``, `uvm_subscriber` | 252 | 226 | 5 |
-| 6 | register layer | `uvm_reg*`, `uvm_mem*`, `uvm_vreg*`, `uvm_hdl_*`, the register-layer enumerations | 973 | 771 | 5 |
-| Total | | | 2817 | 2341 | 31 |
+| 6 | register layer | `uvm_reg*`, `uvm_mem*`, `uvm_vreg*`, `uvm_hdl_*`, the register-layer enumerations | 979 | 773 | 5 |
+| Total | | | 2824 | 2344 | 31 |
 
 A few lookalikes are left out on purpose: a sequence item alone (`uvm_sequence_item`) does not place a test at stage 4, typedefs such as `uvm_reg_data_t` do not place it at stage 6, and `` `uvm_do_callbacks `` is a callback macro, not a sequence macro. The unit tests of the tool check these cases on short snippets.
 
@@ -62,24 +62,39 @@ python3 tools/run_kirimasim.py --json out/kirimasim-stages.json $(python3 tools/
 python3 tools/kirimasim_stages.py summary --results out/kirimasim-stages.json
 ```
 
-Measuring kirimasim needs its executable, which is not part of this repository; the table below comes from a local build of kirimasim 0.2.1.
+Measuring kirimasim needs its executable, which is not part of this repository; the table below comes from a local build of kirimasim 0.4.0.
 
 ## Current kirimasim records by stage
 
-The table groups the current kirimasim 0.2.1 records by stage. It combines the November 24 baseline for 2,791 matching inputs with twenty-six targeted measurements on the same release build (simulator commit e93839fdcbea). The runner passes `--timescale=1ns/1ps` and macros with `-D`, checks exit codes and report declarations, and records fixtures requiring DPI as `unsupported` without invoking the simulator.
+The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
+
+The runner passes `--timescale=1ns/1ps` and macros with `-D`, checks exit codes and report declarations, and records fixtures requiring DPI as `unsupported` without invoking the simulator.
 
 | Stage | Tests | `pass` | `unsupported` | `fail` |
 | --- | --- | --- | --- | --- |
 | 0 | 1 | 0 | 1 | 0 |
 | 1 | 1036 | 48 | 961 | 27 |
-| 2 | 101 | 3 | 97 | 1 |
+| 2 | 102 | 3 | 98 | 1 |
 | 3 | 114 | 31 | 78 | 5 |
 | 4 | 340 | 4 | 318 | 18 |
 | 5 | 252 | 3 | 246 | 3 |
-| 6 | 973 | 10 | 941 | 22 |
-| Total | 2817 | 99 | 2642 | 76 |
+| 6 | 979 | 10 | 947 | 22 |
+| Total | 2824 | 99 | 2649 | 76 |
 
-The unsupported type `uvm_object_wrapper` occurs in every stage (2581 cases in total). The stage-0 test, which only imports uvm_pkg, stops there too. All 99 `pass` records are illegal designs rejected at their pattern; no simulation test runs. The 76 `fail` records are the tests that do not compile with the pinned library, the library entries of [the slang record](testing.md#slang-elaboration). All 31 short-set tests are `unsupported`. An earlier measurement showed that the runner's original `+define+` syntax truncated macro values containing a plus sign. The runner now uses `-D`.
+The unsupported type `uvm_object_wrapper` occurs in every stage (2588 cases in total). The stage-0 test, which only imports uvm_pkg, stops there too. All 99 `pass` records are illegal designs rejected at their pattern; no simulation test runs. The 76 `fail` records are the tests that do not compile with the pinned library, the library entries of [the slang record](testing.md#slang-elaboration). All 31 short-set tests are `unsupported`. An earlier measurement showed that the runner's original `+define+` syntax truncated macro values containing a plus sign. The runner now uses `-D`.
+
+### First blocker in stage 0
+
+![The package import reaches an associative-array declaration. A standalone integer associative array parses in kirimasim, while Verilator runs it and prints 41.](images/kirimasim-stage-zero.svg)
+
+The full diagnostic points to `m_extensions` in `uvm_policy`. That class member is an associative array of object handles indexed by wrapper handles. With the same kirimasim build, `parse` accepted a standalone example with an integer-valued associative array, and simulation rejected both the class-member and module-scope versions of `int values[int]`. A fixed-size class array completed the same store and load. Verilator 5.054 printed `UT: stored 41` for both associative-array examples. [Pinned declaration](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_policy.svh#L51) · [Local observations](../out/repository-continuation-20261202/kirimasim-040/array-control/scope-control.json) · [Additional controls (local)](../out/repository-continuation-20261202/kirimasim-040/array-control/further-controls.json)
+
+Run the two sources independently from the repository root. Each should print `UT: stored 41`. [Class member](repro/2026-12-02/class_member_associative_array.sv) · [Module scope](repro/2026-12-02/module_scope_associative_array.sv)
+
+```sh
+kirimasim --timescale=1ns/1ps docs/repro/2026-12-02/class_member_associative_array.sv
+kirimasim --timescale=1ns/1ps docs/repro/2026-12-02/module_scope_associative_array.sv
+```
 
 ## SystemVerilog features by stage
 

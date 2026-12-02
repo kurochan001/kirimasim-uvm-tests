@@ -6026,6 +6026,42 @@
       }
     },
     {
+      "test": "u18/test_mam_nearby_uses_adjacent_space_after_reconfiguration",
+      "inputs_sha256": "2f64ded8850f3c66a59a58e5aad1e5cfe446c9ccf2351f1582e80024a6e928d2",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "18.12.2.2",
+          "18.12.4.2",
+          "18.12.5.2"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "alloc.in_use     = this.in_use;"
+          },
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "if (!alloc.randomize()) begin"
+          },
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "return reserve_region(alloc.start_offset, n_bytes);"
+          }
+        ]
+      },
+      "note": {
+        "en": "The pinned manager passes the new bounds and live regions to the policy. It does not apply cfg.locality when choosing between an adjacent and a distant legal start after reconfiguration.",
+        "ja": "固定版マネージャーは新しい範囲と予約一覧をポリシーへ渡す。再設定後に隣接と遠方の合法な開始位置を選ぶ際にcfg.localityを使わない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u18/test_mam_policy_contradiction_then_repair_0_90",
       "inputs_sha256": "334f2f3084df0c965159f7ca8071cb421e3be547e5402484acdcbb08918fa346",
       "kind": "runtime",
@@ -6116,6 +6152,43 @@
       "note": {
         "en": "18.12.2.1 and 18.12.2.2 make GREEDY take unallocated memory, THRIFTY reuse released memory and NEARBY place regions next to existing ones; the pinned manager stores the mode and locality but never reads them, noting THRIFTY as not implemented, so every request is placed by the policy alone.",
         "ja": "18.12.2.1と18.12.2.2は、GREEDYは未割当てのmemoryを使い、THRIFTYは解放したmemoryを再利用し、NEARBYは既存の領域の隣に置くと定める。固定版のmanagerはmodeとlocalityを保持するが読まず、THRIFTYは未実装と注記しているため、どの要求もpolicyだけで配置される。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "u18/test_mam_thrifty_reuses_released_space_after_reconfiguration",
+      "inputs_sha256": "4fd8ce97753215ae1012da493616d08d34b83f0a2a123dcbb10a24b3d7863b67",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "18.12.2.1",
+          "18.12.4.2",
+          "18.12.5.2",
+          "18.12.5.3"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "this.in_use.delete(i);"
+          },
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "alloc.in_use     = this.in_use;"
+          },
+          {
+            "file": "src/reg/uvm_mem_mam.svh",
+            "text": "return reserve_region(alloc.start_offset, n_bytes);"
+          }
+        ]
+      },
+      "note": {
+        "en": "Release removes the earlier descriptor from in_use. The pinned manager does not keep a separate release history or apply cfg.mode when it randomizes the policy after reconfiguration.",
+        "ja": "解放で以前の記述子がin_useから削除される。固定版マネージャーは解放履歴を別に保持せず、再設定後のポリシーの乱数化でcfg.modeを使わない。"
       },
       "review": {
         "status": "ai",
@@ -7104,6 +7177,41 @@
       "note": {
         "en": "The test needs the HDL DPI condition, which the ordinary run does not link; tools/run_verilator_hdl.py runs it, and both seeds match there.",
         "ja": "このテストはHDLのDPIの実行条件を必要とし、通常の実行はこれをlinkしない。tools/run_verilator_hdl.pyで実行すると、両seedとも一致する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "u18/test_memory_region_first_offset_past_end_protects_neighbor",
+      "inputs_sha256": "5146c9f5bf7e2868f22741e26e28d6411ab1abf73c031386c6b8d736837f896b",
+      "kind": "runtime",
+      "cause": "interpretation",
+      "evidence": {
+        "clauses": [
+          "18.12",
+          "18.12.7.2.8",
+          "18.12.7.2.9",
+          "18.12.7.2.12",
+          "18.12.7.2.13"
+        ],
+        "readings": [
+          {
+            "en": "The region boundary confines access through the descriptor, so an out-of-range call cannot reach the neighbor.",
+            "ja": "領域の境界は記述子経由のアクセスを制限し、領域外の呼び出しも隣接領域には到達させない。"
+          },
+          {
+            "en": "The access methods specify in-range offsets and leave the effect of an out-of-range call unspecified.",
+            "ja": "各操作は領域内の位置を指定しており、領域外の呼び出しで起きることは規定しない。"
+          }
+        ],
+        "basis": "ambiguity"
+      },
+      "note": {
+        "en": "The pinned single-location methods reject offset > len. At offset == len all four methods reach the neighbor, and write and poke change its contents. With a guard at offset >= len the isolated library matches the region-confinement reading.",
+        "ja": "固定版の単一位置操作は offset > len を拒否する。offset == len では四つの操作が隣に達し、writeとpokeが値を変える。隔離したライブラリで offset >= len を拒否すると領域内に限定する解釈に一致する。"
       },
       "review": {
         "status": "ai",
@@ -10101,6 +10209,40 @@
       "note": {
         "en": "19.3.3.2 lets pre_predict change the value or redirect the target register; the pinned predictor uses the new value but still predicts the register it looked up before the hook, ignoring the item's new element.",
         "ja": "19.3.3.2は、pre_predictで値を変えたり、対象のregisterを向け替えたりできるとする。固定版のpredictorは新しい値は使うが、hookの前に引いたregisterを予測し続け、itemの新しいelementを無視する。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat",
+      "inputs_sha256": "324e14ee144a6a7d2d83ef2d9908839cc33dc29b0d5df51c6ad2ef2877ccc118",
+      "kind": "runtime",
+      "cause": "interpretation",
+      "evidence": {
+        "clauses": [
+          "19.3.2.1",
+          "19.1.2.6",
+          "17.2.2.1",
+          "18.4.4.15"
+        ],
+        "readings": [
+          {
+            "en": "A failed bus beat leaves a wide read without a complete observed register value, so prediction preserves the mirror and desired value.",
+            "ja": "バスのビートが失敗するとレジスタ全体の観測値が成立しないため、予測はミラー値と所望値を保持する。"
+          },
+          {
+            "en": "The clauses give no rule for combining the statuses of observed beats. The pinned predictor uses the status assigned when the pending item is created.",
+            "ja": "観測したビートの状態を集約する規則は条項に示されていない。固定版の予測器は保留項目の生成時に設定した状態を使う。"
+          }
+        ],
+        "basis": "ambiguity"
+      },
+      "note": {
+        "en": "This fixture reads 19.3.2.1 with the bus status definition: a failed beat cannot establish a complete observed read value. The standard leaves aggregation of per-beat status implicit. The pinned predictor copies the status while creating the pending item and uses that item for prediction after the last beat. If only the last beat fails, the cached successful status lets it replace the mirror. Propagating UVM_NOT_OK before completing the pair restores the expected result in an isolated library copy.",
+        "ja": "19.3.2.1とバスの状態の定義を合わせ、失敗ビートでは読み出し全体の観測値が成立しないと読む。規格はビートごとの状態をまとめる規則を明示していない。固定版の予測器は保留の項目を作るときに状態を写し、最終ビートの後に同じ項目を予測に使う。最終ビートだけが失敗すると、先に保存した成功状態でミラーを更新する。隔離したライブラリで完了前に UVM_NOT_OK を伝えると期待値に一致した。"
       },
       "review": {
         "status": "ai",

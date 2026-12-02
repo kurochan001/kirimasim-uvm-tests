@@ -2,9 +2,11 @@
 
 [English](#english)
 
-**テストスイートの開発**。最新のM3テストは、再設定で2バイト幅と4バイト幅の間を変更しようとしても、後続の予約が元の幅を使うことを検査します。幅を保つ互換な範囲変更も確認します。 [メモリ再設定時のバイト幅の保持](docs/history.ja.md#2026-11-30-メモリ再設定時のバイト幅の保持) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
+**テストスイートの開発**。メモリ再設定後に選ばれる割り当て先、領域境界でのアクセス、独自フロントドアを通したバースト書き込みを検査しました。別ファイルに定義したパラメーター付きクラスでは、指定の型とパスが揃ったときにファクトリが置換型を作ることを確認しました。広幅レジスタの読み出しでは、最終ビートだけが失敗すると固定版UVMがミラー値を更新することを確認しました。 [読み出しの失敗ビート](docs/history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [割り当て先](docs/history.ja.md#2026-12-02-再設定後の割り当て先の選択) · [領域境界](docs/history.ja.md#2026-12-02-メモリ領域の直後にある位置) · [バースト書き込み](docs/history.ja.md#2026-12-02-メモリ領域のバーストを記憶モデルへ書き込む検査) · [ファクトリ](docs/history.ja.md#2026-12-02-別ファイルに定義したパラメーター付きクラスのファクトリ置換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**Ghostのライブラリ方式**。11月30日に直近のテストと以前の失敗を合わせた504件を両シードで再検証しました。判定と観測は前回と一致しました。 [最新の再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
+**kirimasim 0.4.0**。固定版UVMで現在の2,824入力を測定しました。2,588件で `uvm_object_wrapper` の未対応に到達し、99件は期待どおりコンパイル時に拒否されました。0.2.1と照合した2,818件は判定と診断がすべて一致しました。 [立ち上げ段階別の結果](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
+
+**Ghostのライブラリ方式**。12月2日夜の全件測定と、新しい予測器テストの個別測定を合算しました。各シードで2,331件通過、493件失敗です。 [最新の再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -41,9 +43,11 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Test-suite development.** The latest M3 test attempts to switch between two- and four-byte memory locations and checks that the next reservation still uses the original width. It also checks a compatible bounds change at the original width. [Preserving byte width on reconfiguration](docs/history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
+**Test-suite development.** New memory fixtures cover placement after reconfiguration, accesses at a region boundary and burst writes through a user frontdoor. A factory fixture checks that a parameterized type declared in a separate source file is replaced only when both its specialization and instance path match. The wide-register read fixture observes the pinned predictor updating the mirror when only the final beat fails. [Failed read beats](docs/history.md#2026-12-02-failed-beats-in-wide-register-reads) [Allocation choices](docs/history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Region boundary](docs/history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst writes](docs/history.md#2026-12-02-region-burst-write-through-memory-storage) · [Factory fixture](docs/history.md#2026-12-02-parameterized-factory-instance-overrides-across-source-files) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**Ghost library mode.** The November 30 retest covered 504 recent or previously failing fixtures at both seeds and reproduced the preceding results. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
+**kirimasim 0.4.0.** The pinned-library run covers all 2,824 current inputs. The unsupported `uvm_object_wrapper` type accounts for 2,588 cases, and 99 match their expected compiler rejection. All 2,818 inputs comparable with 0.2.1 retained the same verdicts and diagnostics. [Results by bring-up stage](docs/kirimasim-stages.md#current-kirimasim-records-by-stage)
+
+**Ghost library mode.** The December 2 evening full measurement and a targeted predictor run give 2,331 passes and 493 failures per seed. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
 
 The notes below cover the November 26 library-mode retest.
 

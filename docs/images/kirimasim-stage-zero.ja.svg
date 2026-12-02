@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="351"
+     viewBox="0 0 820 351" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">kirimasimのUVMテストが段階0で止まる箇所</title>
+  <desc id="desc">段階0のテストはuvm_pkgを読み込みます。連想配列のメンバーuvm_policy::m_extensionsでシミュレーションが止まります。添字と値を整数にした単独例int values[int]は、kirimasimで構文解析を通過しますがシミュレーションは止まります。同じ単独例はVerilatorで41を出力します。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
+    .label { font-size: 20px; font-weight: 700; }
+    .body { font-size: 17px; fill: #2d4157; }
+    .code { font: 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .edge { fill: none; stroke: #52647a; stroke-width: 2; }
+    .arrow { fill: #52647a; }
+  </style>
+  <rect width="820" height="351" fill="#ffffff"/>
+  <rect x="30" y="26" width="236" height="70" rx="10" fill="#eaf2ff" stroke="#4974ae"/>
+  <rect x="320" y="26" width="470" height="70" rx="10" fill="#fff5df" stroke="#ac7929"/>
+  <path class="edge" d="M 266 61 H 309 M 555 96 V 124"/>
+  <path class="arrow" d="M 305 56 V 66 L 314 61 Z M 550 120 H 560 L 555 129 Z"/>
+  <rect x="320" y="135" width="470" height="70" rx="10" fill="#f4f6f8" stroke="#8797aa"/>
+  <path class="edge" d="M 555 205 V 224 M 210 246 V 224 H 610 V 246"/>
+  <path class="arrow" d="M 205 242 H 215 L 210 251 Z M 605 242 H 615 L 610 251 Z"/>
+  <rect x="30" y="257" width="360" height="74" rx="10" fill="#fff5df" stroke="#ac7929"/>
+  <rect x="430" y="257" width="360" height="74" rx="10" fill="#e8f5f3" stroke="#388276"/>
+  <g text-anchor="middle">
+    <text x="148" y="55" class="label">段階0</text>
+    <text x="148" y="79" class="body">uvm_pkgを読み込む</text>
+    <text x="555" y="55" class="label">最初に未対応となる宣言</text>
+    <text x="555" y="79" class="code">uvm_policy::m_extensions</text>
+    <text x="555" y="163" class="label">連想配列の単独再現例</text>
+    <text x="555" y="188" class="code">int values[int]</text>
+    <text x="210" y="282" class="label">kirimasim 0.4.0</text>
+    <text x="210" y="303" class="body">構文解析を通過</text>
+    <text x="210" y="323" class="body">シミュレーションで未対応</text>
+    <text x="610" y="282" class="label">Verilator 5.054</text>
+    <text x="610" y="303" class="body">シミュレーションを完了</text>
+    <text x="610" y="323" class="code">UT: stored 41</text>
+  </g>
+</svg>

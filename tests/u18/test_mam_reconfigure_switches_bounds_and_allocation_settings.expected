@@ -1,0 +1,4 @@
+UT: shifted config previous 1 current 1 retained 1
+UT: shifted reservations old_only 0 new_edge 1
+UT: restored config previous 1 current 1 retained 1
+UT: restored reservations old_only 0 new_edge 1
