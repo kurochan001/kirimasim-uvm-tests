@@ -650,9 +650,15 @@ python3 tools/run_ghost.py --simulator /path/to/private/simulator \
 公開JSONには`uvm_source`、`uvm_pinned`、テストが前提にする版（`test_uvm`）、実行ファイルと
 プロファイルのSHA-256を記録します。固定版とディレクトリに置かれた同梱版では、ライブラリの
 内容の指紋とファイル数も記録します。
-シミュレータの名前・版・パス、プロファイルの内容、診断は公開しません。
-実行中に実行ファイル・プロファイル・ライブラリが変わったら、結果を書きません。
 固定版モードでは、実行前にライブラリの内容がlockと一致することも確かめます。
+
+JSONを記録するときは、`--lib` や `--library` にライブラリの絶対パスを渡します。
+名前で指定する場合は、`{"dependency_files":{"bridge":"/absolute/path/libbridge.so"}}`
+のようにプロファイルでパスを設定すると、ランナーがそのパスを渡します。
+自動ロードされるDPIライブラリやファイルリストなど、プロファイルが参照する他のファイルもここに指定できます。
+`configuration.dependency_sha256` に各ファイルの内容の指紋を記録します。
+結果を書く直前に、実行ファイル、プロファイル、UVM、依存ファイルの内容を再確認します。
+シミュレータの名前・版・パス、プロファイルの内容、診断は非公開です。
 
 #### Ghostの失敗を調べる
 
@@ -740,7 +746,7 @@ python3 tools/code_identity.py refresh --base BASE
 python3 tools/code_identity.py carry --base BASE --record OLD.json --output NEW.json
 ```
 
-`check`は、`tests/`の下で編集したfileが、commentと空白を除いた字句、metadataの項目、compiler directiveの行、字句の間でのmetacomment（`// verilator ...`のようにtoolが読むcomment）の位置、引数付きのmacroの使用箇所の原文、`` `__LINE__ ``を使うfileでは最初の字句から見た各字句の行を保つことを求めます。それ以外のfileと、`tests/`の外にある入力は変えないことを求めます。
+`check`は、`tests/`の下で編集したfileが、commentと空白を除いた字句、metadataの項目、compiler directiveの行、字句の間でのmetacomment（`// verilator ...`のようにtoolが読むcomment）の位置、引数付きのmacroの使用箇所の原文、`` `__LINE__ ``を使うfileでは各字句の絶対行番号を保つことを求めます。それ以外のfileと、`tests/`の外にある入力は変えないことを求めます。
 `refresh`は、出発点で現在のものだった`coverage/test_index.json`と`coverage/known_causes.json`の指紋を持ち越し、`carry`は、もう一度は測れないrunnerのJSONで同じことを行い、持ち越した記録に印を付けます。編集した入力のVerilatorの結果は測り直します。guestの記録の規則は[記録の合算](results.ja.md#記録の合算)にあります。
 
 期待値を記録したVerilatorの版を変えると、多くのテストで`:oracle:`と`:uvm_cmdline_oracle:`のsimulatorのtagが一度に変わります。`--retag`を付けると、3つのcommandはこの変更だけを受け入れ、metadataのほかの変更は受け入れません。これらのtagはどのsimulatorも読まず、kirimasimとGhostのrunnerも使わないので、guestの記録は同じ入力の記録のままです。Verilatorの記録はtagに従うので、測り直します。

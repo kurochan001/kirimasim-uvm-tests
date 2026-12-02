@@ -81,6 +81,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "build",
+        "diagnostic": "^%Error: .*dependent_type_parameter_default\\.sv:\\d+:\\d+: Can't find typedef/interface: 'STRUCTURE'$"
+      },
       "explanation": {
         "en": "adapter#(other_node) has VISITOR = visitor#(other_node), so the design is legal and prints \"visited\". Verilator 5.054 rejects it at the default of VISITOR in adapter (\"Can't find typedef/interface: 'STRUCTURE'\").",
         "ja": "adapter#(other_node)のVISITORはvisitor#(other_node)となるので、このdesignは正しく、\"visited\"を表示する。Verilator 5.054はadapterのVISITORの既定値でこれを拒否する（\"Can't find typedef/interface: 'STRUCTURE'\"）。"
@@ -132,6 +136,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*class_event_trigger_then_wait\\.sv:\\d+: Assertion failed in [^\\n]+: the\\ waiter\\ blocked\\ before\\ the\\ trigger\\ was\\ not\\ released$"
+      },
       "explanation": {
         "en": "A conforming simulator releases the first waiter at time 2. Verilator 5.054 does not when the event is a class member and the triggering process waits on it again in the same time slice; the same pattern on a module-level event is released.",
         "ja": "規格に従うsimulatorは、時刻2で最初に待っていたprocessを解放する。Verilator 5.054は、eventがclassのmemberで、起動したprocessが同じtime sliceで再び待つと解放しない。moduleのeventでの同じ形は解放する。"
@@ -182,6 +190,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*class_event_trigger_then_reassign\\.sv:\\d+: Assertion failed in [^\\n]+: the\\ waiter\\ was\\ not\\ released\\ by\\ \\->m$"
+      },
       "explanation": {
         "en": "A conforming simulator releases the waiter that ->m triggered before the assignment. Verilator 5.054 leaves it waiting, so the check reaches $fatal.",
         "ja": "規格に従うsimulatorは、代入の前に->mが起動した待ちのprocessを解放する。Verilator 5.054は待たせたままにするため、確認が$fatalに達する。"
@@ -227,6 +239,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*package_class_cast\\.sv:\\d+: Assertion failed in [^\\n]+: a\\ first_pkg::box\\ was\\ cast\\ to\\ second_pkg::box$"
+      },
       "explanation": {
         "en": "A conforming simulator rejects the cast and prints \"cast rejected\". Verilator 5.054 lets the cast succeed between the parameterized classes, so the check reaches $fatal; the same classes without parameters are rejected.",
         "ja": "規格に従うsimulatorはcastを拒否し、\"cast rejected\"を表示する。Verilator 5.054はparameter付きのclassどうしのcastを通すため、確認が$fatalに達する。parameterのない同じclassでは拒否する。"
@@ -276,6 +292,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*class_event_merge_old_waiter\\.sv:\\d+: Assertion failed in [^\\n]+: the\\ waiter\\ blocked\\ before\\ the\\ merge\\ was\\ released$"
+      },
       "explanation": {
         "en": "A conforming simulator releases only the waiter armed after the assignment and prints \"old waiter stays blocked\". Verilator 5.054 also releases the waiter that was blocked before the assignment, so the check reaches $fatal; it does not support the same assignment between module-level events in this context.",
         "ja": "規格に従うsimulatorは代入の後に待ち始めたprocessだけを起こし、\"old waiter stays blocked\"を表示する。Verilator 5.054は代入の前から待っていたprocessも起こすため、確認が$fatalに達する。moduleのeventどうしの同じ代入は、この文脈では対応していない。"
@@ -310,6 +330,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*finish_stops_the_caller\\.sv:\\d+: Assertion failed in [^\\n]+: the\\ caller\\ resumed\\ after\\ \\$finish$"
+      },
       "explanation": {
         "en": "A conforming simulator exits at $finish, so the caller never sets resumed and the final procedure passes. Verilator 5.054 lets the caller run on after $finish, so the final check reaches $fatal; the same happens with $finish directly in the initial procedure.",
         "ja": "規格に従うsimulatorは$finishで終わるので、呼出し元はresumedを設定せず、final procedureは通る。Verilator 5.054は$finishの後も呼出し元を続けるため、finalでの確認が$fatalに達する。initial procedureで直接$finishを呼んでも同じである。"
@@ -346,6 +370,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*post_randomize_after_failure\\.sv:\\d+: Assertion failed in [^\\n]+: post_randomize\\ ran\\ after\\ a\\ failed\\ randomize$"
+      },
       "explanation": {
         "en": "A conforming simulator fails the randomization without calling post_randomize and prints \"post_randomize skipped\". Verilator 5.054 returns 0 but calls post_randomize, so the check reaches $fatal.",
         "ja": "規格に従うsimulatorはpost_randomizeを呼ばずに乱数化を失敗させ、\"post_randomize skipped\"を表示する。Verilator 5.054は0を返すがpost_randomizeを呼ぶため、確認が$fatalに達する。"
@@ -379,6 +407,10 @@
       ],
       "conforming": "accepts",
       "verilator": "rejects",
+      "rejection": {
+        "stage": "build",
+        "diagnostic": "^%Error: Internal Error: .*V3Param\\.cpp:\\d+: Expected module parameterization$"
+      },
       "explanation": {
         "en": "The typedef chain names drv #(item)::type_id, the specialization's typedef of registry #(drv #(REQ)) (6.18, 8.25.1); a conforming simulator builds the design and prints \"accepted 1\". Verilator 5.054 stops with the internal error Expected module parameterization (V3Param.cpp:2855). slang accepts the design without diagnostics.",
         "ja": "typedefの連鎖は、specializationがregistry #(drv #(REQ))をtypedefしたtype_idをdrv #(item)::type_idとして名指すもので（6.18、8.25.1）、規格に従うsimulatorはこのdesignをbuildし、\"accepted 1\"を表示する。Verilator 5.054は内部エラー「Expected module parameterization」（V3Param.cpp:2855）で止まる。slangは診断なしで受け入れる。"

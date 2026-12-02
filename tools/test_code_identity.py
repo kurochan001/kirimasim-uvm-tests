@@ -184,11 +184,12 @@ class CodeIdentity(unittest.TestCase):
     def test_a_file_that_uses_the_line_macro_keeps_its_line_layout(self):
         for old, new in (("`__LINE__ + 1;\n", "`__LINE__ + 1;\n  // between\n"),
                          ("  a = 1; expected", "  a = 1;\n  expected"),
-                         ("initial begin\n", "initial begin\n  // inside\n")):
+                         ("initial begin\n", "initial begin\n  // inside\n"),
+                         ("initial begin\n", "// above\ninitial begin\n")):
             self.edit("tests/u05/helpers/lines.svh", old, new)
-            self.rejects("line distances around `__LINE__ differ")
+            self.rejects("line positions in a source using `__LINE__ differ")
             self.git("checkout", "--", ".")
-        self.edit("tests/u05/helpers/lines.svh", "initial begin\n", "// above\ninitial begin\n")
+        self.edit("tests/u05/helpers/lines.svh", "initial begin\n", "initial begin // same line\n")
         code_identity.check(self.base)
 
     def test_metacomments_keep_their_place_and_macro_arguments_their_text(self):

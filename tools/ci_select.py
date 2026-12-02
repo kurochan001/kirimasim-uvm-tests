@@ -153,6 +153,7 @@ def regression_plan(directories: list[str]) -> dict[str, str]:
     count = shard_count(len(tests), narrowed)
     return {"shards": "[" + ",".join(str(i) for i in range(count)) + "]", "count": str(count),
             "checks": str(len(tests)),
+            "full": "false" if narrowed else "true",
             "cmdline": "true" if cmdline else "false",
             "cmdline_tests": " ".join(relative(t) for t in cmdline) if narrowed else "",
             "regex": "true" if regex else "false",
@@ -187,10 +188,14 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=LIMIT,
                     help=f"most affected checks run before falling back (default {LIMIT})")
     ap.add_argument("--output", type=Path, required=True, help="file that receives the paths")
+    ap.add_argument("--status-output", type=Path,
+                    help="append complete=true when --base selected all affected checks")
     args = ap.parse_args()
     directories = args.directories.split()
     if directories and args.base is not None:
         ap.error("--directories is for --shard or --plan")
+    if args.status_output is not None and args.base is None:
+        ap.error("--status-output is for --base")
     if args.plan:
         try:
             outputs = regression_plan(directories)
@@ -229,6 +234,9 @@ def main() -> int:
         summary(f"Changed inputs since {args.base or '(none)'}: {len(selected)} of "
                 f"{len(tests)} tagged checks selected"
                 + (f"; canary only, because {reason}" if reason else ""))
+        if args.status_output is not None:
+            with args.status_output.open("a", encoding="utf-8") as output:
+                output.write("complete=" + ("true" if reason is None else "false") + "\n")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("".join(f"{relative(t) or t}\n" for t in selected), encoding="utf-8")
     return 0

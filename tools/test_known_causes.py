@@ -1,8 +1,11 @@
 """Checks of tools/known_causes.py on a small fixture repository."""
 
 import copy
+import contextlib
+import io
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest import mock
@@ -197,6 +200,33 @@ class KnownCauses(unittest.TestCase):
         data = copy.deepcopy(self.data)
         data["reproducers"]["fixture-repro"]["verilator"] = "rejects"
         self.rejects(data, "must be different values")
+
+    def test_a_rejecting_reproducer_must_name_its_stage_and_diagnostic(self):
+        reproducers = self.data["reproducers"]
+        entry = reproducers["fixture-repro"]
+        entry.update(conforming="accepts", verilator="rejects")
+        self.rejects(self.data, "rejection")
+        entry["rejection"] = {"stage": "run", "diagnostic": "["}
+        self.rejects(self.data, "invalid rejection diagnostic")
+        entry["rejection"]["diagnostic"] = "%Fatal: expected mismatch"
+        self.data["status"] = "complete"
+        self.validate(self.data)
+
+    def test_reproducing_a_runtime_difference_requires_the_right_stage_and_fatal(self):
+        entry = self.data["reproducers"]["fixture-repro"]
+        entry.update(conforming="accepts", verilator="rejects",
+                     rejection={"stage": "run", "diagnostic": "%Fatal: expected mismatch"})
+        passed = subprocess.CompletedProcess([], 0, "", "")
+        failed = subprocess.CompletedProcess([], 1, "", "%Fatal: expected mismatch")
+        crashed = subprocess.CompletedProcess([], -9, "", "%Fatal: expected mismatch")
+        other = subprocess.CompletedProcess([], 1, "", "compiler toolchain unavailable")
+        for returned, expected in (([passed, failed], []), ([failed], ["fixture-repro"]),
+                                   ([other], ["fixture-repro"]), ([passed, crashed], ["fixture-repro"]),
+                                   ([passed, other], ["fixture-repro"])):
+            with (self.subTest(returned=returned),
+                  mock.patch.object(known_causes.subprocess, "run", side_effect=returned),
+                  contextlib.redirect_stdout(io.StringIO())):
+                self.assertEqual(known_causes.reproduce(self.data, "verilator"), expected)
 
     def test_conditions_follow_the_test_header(self):
         data = copy.deepcopy(self.data)

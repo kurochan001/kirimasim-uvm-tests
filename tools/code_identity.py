@@ -25,8 +25,8 @@ SystemVerilog source must keep:
     metacomments the same comments that a tool may read as directives (those
                  that start with verilator, synopsys, pragma, coverage, lint
                  or translate)
-    __LINE__     in a file that uses `__LINE__, the same line for every
-                 token relative to the first one
+    __LINE__     in a file that uses `__LINE__, the same absolute line for
+                 every token
     macro text   the same raw text of every macro use with arguments, which
                  a macro may turn into a string
 
@@ -148,13 +148,11 @@ def directive_lines(text):
     return out
 
 
-def line_relations(code):
-    """In a file that uses `__LINE__, the line of every token relative to the
-    first one: such a file may only gain lines above its code."""
+def observed_line_positions(code):
+    """The source line of each token in a file that observes line numbers."""
     if not any(tok == "`__LINE__" for tok, _ in code):
         return []
-    first = code[0][1]
-    return [line - first for _, line in code]
+    return [line for _, line in code]
 
 
 def macro_arguments(text):
@@ -214,8 +212,8 @@ def source_problems(old, new, retag=False):
             for comments in (old_comments, new_comments)]
     if meta[0] != meta[1]:
         problems.append("metacomments differ")
-    if line_relations(old_code) != line_relations(new_code):
-        problems.append("line distances around `__LINE__ differ")
+    if observed_line_positions(old_code) != observed_line_positions(new_code):
+        problems.append("line positions in a source using `__LINE__ differ")
     if macro_arguments(old_text) != macro_arguments(new_text):
         problems.append("the text of a macro's arguments differs")
     return problems

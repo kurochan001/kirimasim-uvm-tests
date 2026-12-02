@@ -147,6 +147,8 @@ SHA-256は記録した内容から計算する識別値であり、1つの識別
 | `inputs_sha256` | テストsource、期待値file、収集したhelper／data、library lock | 各記録を現在のテスト入力と照合する |
 | `runner_sha256` | 選択したrunner、`suite_results.py`、`uvm_common.py` | batch間で一致し、`runner_changed`がfalseであることを確認する |
 | `uvm_reports` | `coverage/uvm_reports.json`のSHA-256 | 宣言の内容が記録時と同じであることを確認する |
+| `dependency_sha256` | Ghostのプロファイルが使う非公開ファイルの内容 | 外部ライブラリやデータを使った実行を再利用する前に照合する |
+| `dpi_backend_sha256` | コンパイルするregex-DPIとcommand-line VPIのソース、互換ヘッダー | regex-DPIの実行記録を合算する前に照合する |
 | `ledger_inputs_sha256` | 正本の範囲、要求、分類、テスト索引、条項catalog | simulationの証拠と別に、生成したinventory／backlogを識別する |
 
 [台帳の識別子](requirements.ja.md#生成レポートの識別)は、生成したレビュー資料のものです。
@@ -164,7 +166,7 @@ SHA-256は記録した内容から計算する識別値であり、1つの識別
 追加時の件数と測定、過去のスモーク、build変更の詳細は[開発履歴](history.ja.md)に残します。
 更新した記録で以前の記録を置き換える場合も、現在の入力の指紋を先に確認します。
 
-guestの記録は、非公開の実行fileがなければ測り直せません。編集がcommentと改行の追加だけのときは、[codeの同一性の検査](testing.ja.md#読みやすさの編集)で、編集した入力が字句、metadataの項目、directive、metacomment、`` `__LINE__ ``の距離をすべて保つことを示します。そのような記録は新しい指紋へ持ち越し、古い指紋を`carried_from`に残し、新しい測定とは扱いません。編集した入力のVerilatorの結果は測り直します。
+guestの記録は、非公開の実行fileがなければ測り直せません。編集がcommentと改行の追加だけのときは、[codeの同一性の検査](testing.ja.md#読みやすさの編集)で、編集した入力が字句、metadataの項目、directive、metacomment、`` `__LINE__ ``を使うファイルでの絶対行番号を保つことを示します。そのような記録は新しい指紋へ持ち越し、古い指紋を`carried_from`に残し、新しい測定とは扱いません。編集した入力のVerilatorの結果は測り直します。
 
 読みやすさ（項目8）は、22のdirectoryすべてで終えました。各directoryの入力と、そのfileを集める他のdirectoryの入力は、seed 1／73で測り直してすべての状態が変わらず、指紋は`tools/code_identity.py`で持ち越し、guestの記録も持ち越しました。絞ったRegressionのrunは次のとおりです。括弧の中は、directoryごとに測り直した入力の数です。
 
@@ -195,7 +197,7 @@ python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/
 python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --json out/full-compare.json
 ```
 
-`capture`は、そのsimulatorのrunnerを通してテストを実行するので、commandはrunnerのものと同じです。runnerが読む出力を取っておくだけで、runnerのfileと指紋は変わりません。repositoryのdirectoryと一時directoryをplaceholderに置き換え、Verilator自身が実行について出す行を取り除きます。`compare`は、両方の組にあるテストごとに、出力が同一か、`UT: `行の外だけが違うか、`UT: `行も違うかを、最初に違う行とともに報告します。最初に4件を、localのVerilator 5.054で試したところ、seed 1での2回の保存どうしと、seed 1とseed 73の間で、出力は同一でした。kirimasimとの比較はまだありません。kirimasim 0.1.3は、simulationテストを1件も実行できないためです。保存した組は`out/`の下のlocalのfileで、公開しません。
+`capture`は、そのsimulatorのrunnerを通してテストを実行するので、commandはrunnerのものと同じです。runnerが読む出力を取っておくだけで、runnerのfileと指紋は変わりません。repositoryのdirectoryと一時directoryをplaceholderに置き換え、Verilator自身が実行について出す行を取り除きます。`capture`はテストごとの入力指紋を記録します。`compare`は、指紋が一致する場合に出力を比較し、最初に異なる行を報告します。指紋が異なる場合は`inputs differ`、指紋を確認できない旧キャプチャや測定中の入力変更は`inputs unverified`と表示します。最初に4件を、localのVerilator 5.054で試したところ、seed 1での2回の保存どうしと、seed 1とseed 73の間で、出力は同一でした。kirimasimとの比較はまだありません。kirimasim 0.1.3は、simulationテストを1件も実行できないためです。保存した組は`out/`の下のlocalのfileで、公開しません。
 
 ## 再現と結果の保存
 
@@ -229,7 +231,7 @@ shardは選んだテストを重複なく分担する単位で、最後のgate�
 [Check](../.github/workflows/check.yml)は`main`へのpush、pull request、手動実行で動きます。
 tools jobは、固定ライブラリの整合性、`tools/` 配下で検出したすべてのPython単体テスト、metadata 2824件、要求台帳の案／テスト索引、既知差分の原因の記録、[reportの宣言](testing.ja.md#時間単位とreportの宣言)、[kirimasimの立ち上げ段階](kirimasim-stages.ja.md)を検査します。slang jobは、[全テストをslangでelaborate](testing.ja.md#slangでのelaboration)し、[APIの集計](requirements.ja.md#apiの集計)をテストと照合します。所要は8分ほどです。
 Verilator jobは、基点の版から記録入力が変わった通常oracle付き検査と、canaryの`tests/u09/test_common_phases_run_in_order.sv`を、runtimeはseed 1／73で実行します（[選択ツール](../tools/ci_select.py)）。
-pushのときの基点は、`main`で最後に成功したCheckのheadです。新しいpushで取り消されたrunや失敗したrunの検査が、次に選び直されるようにするためです。そのようなrunがなければ、直前のpushを基点にします。基点が得られない場合、runner・正規化・library lock・fetcher・reportの宣言・準備用actionが変わった場合、影響する検査が30件を超える場合はcanaryだけを実行し、Regressionを求める警告を出します。別のDPI条件でしか動かないfileが変わったときは、Checkが実行しないfileとして、別の警告で名前を挙げます。準備用actionは、復元またはbuildしたVerilatorが5.054と報告しなければ止まります。Verilator jobは、原因の記録にある再現例9個もbuildし直します。Checkの成功は選んだ検査だけの成功です。
+pushの比較基準には、`main` 上で検証済みの最新の祖先コミットを使います。影響する検査をすべて実行して成功したpushのCheckと、成功した全体Regressionが基準を更新します。手動Check、対象を絞ったRegression、canaryへの切り替えでは更新しません。検証済みの基準がない場合、共通入力が変わった場合、影響する検査が30件を超える場合はcanaryを実行し、全体Regressionを求める警告を出します。検証済みの印を導入した後は、最初に成功した全体Regressionが初回の基準を設定します。別のDPI条件でしか動かないfileが変わったときは、Checkが実行しないfileとして、別の警告で名前を挙げます。準備用actionは、復元またはbuildしたVerilatorが5.054と報告しなければ止まります。Verilator jobは、原因の記録にある再現例9個もbuildし直します。Checkの成功は選んだ検査だけの成功です。
 
 [Regression](../.github/workflows/regression.yml)は手動実行と毎週（土曜17:23 UTC）に動きます。
 タグ付き通常検査2344件（seed 1／73のruntime 2249・実行時seedなしのcompiler拒否95）を重複しない20 shard（118件が4、117件が16）へ分け、Checkや他のrepositoryがhostedのjob枠を使えるよう同時実行は最大4、各job上限は360分です。

@@ -25,8 +25,8 @@ change the runner: it only keeps the output that the runner reads. With no
 TEST arguments it takes the tests that the runner takes (for Verilator, those
 recorded with verilator@5.054, or every two-state test with --all). Each
 output goes to DIR/<test id>.txt after these normalizations, and
-DIR/index.json lists the SHA-256 of each file with the simulator, its version,
-the seed and the runner's fingerprint:
+DIR/index.json lists the SHA-256 of each output and the test inputs, with the
+simulator, its version, the seed and the runner's fingerprint:
 
     - the repository's directory becomes <root>, and a temporary build
       directory becomes <tmp>
@@ -34,11 +34,12 @@ the seed and the runner's fingerprint:
       Verilator those that begin with "- " (the $finish line and the
       simulation report)
 
-compare reads two such directories. For each test in both it says whether the
-outputs are identical, and if not, where they first differ and whether the
-`UT: ` lines differ too. A test in only one directory is listed as missing in
-the other. Exits with 0 whatever the outputs are, and with 1 only when a
-directory is not a capture. See docs/results.md, "Whole-output comparison",
+compare reads two such directories. For tests with matching input fingerprints
+it says whether the outputs are identical, and if they differ, which line first
+differs and whether the `UT: ` lines differ too. A test in only one directory is listed as missing in
+the other. Missing or differing fingerprints are listed separately. Exits with
+0 after comparing valid captures, and with 1 for an invalid capture.
+See docs/results.md, "Whole-output comparison",
 and its Japanese counterpart.
 """
 
@@ -61,6 +62,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OBSERVED = "UT: "
 TMP = re.compile(r"(?:/private)?(?:/var/folders|/tmp|/var/tmp)/[^\s:'\"]*")
 DROP = {"verilator": re.compile(r"^- "), "kirimasim": None}
+SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 def normalize(text: str, simulator: str, root: Path = ROOT) -> str:
@@ -122,7 +124,7 @@ class _Subprocess:
 
 
 def write_capture(out: Path, simulator: str, version: str, seed, runner_sha: str,
-                  outputs: dict, statuses: dict) -> None:
+                  outputs: dict, statuses: dict, identities: dict) -> None:
     out.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, text in sorted(outputs.items()):
@@ -130,7 +132,7 @@ def write_capture(out: Path, simulator: str, version: str, seed, runner_sha: str
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(text.encode("utf-8"))
         files[name] = {"sha256": digest(text), "lines": text.count("\n"),
-                       "status": statuses.get(name)}
+                       "status": statuses.get(name), **identities[name]}
     index = {"kind": "full-output-capture", "simulator": simulator, "version": version,
              "seed": seed, "runner_sha256": runner_sha,
              "uvm": uvm_common.lock()["version"], "tests": files,
@@ -138,11 +140,21 @@ def write_capture(out: Path, simulator: str, version: str, seed, runner_sha: str
     (out / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
 
 
+def captured_inputs(tests: list[Path], before: dict, outputs: dict) -> dict:
+    identities = {}
+    for test in tests:
+        name = suite_results.test_id(test)
+        if name in outputs:
+            identities[name] = suite_results.input_identity(test, before[name])
+    return identities
+
+
 def capture_verilator(args) -> int:
     import run_verilator
     tests = args.tests or run_verilator.selected(suite_results.find_tests(), args.all)
     tests = [t for t in tests if "should_fail_because" not in suite_results.header(t)]
     declarations = run_verilator.load_declarations()
+    inputs = suite_results.fingerprints(tests)
     outputs, statuses = {}, {}
     is_run = lambda command: str(command[0]).endswith("/Vt")   # noqa: E731
     with Recorder(run_verilator, is_run) as recorder:
@@ -158,7 +170,8 @@ def capture_verilator(args) -> int:
                     outputs[name] = normalize(got[0], "verilator")
     write_capture(args.output, "verilator",
                   suite_results.tool_version([args.verilator, "--version"]), args.seed,
-                  suite_results.runner_digest("verilator"), outputs, statuses)
+                  suite_results.runner_digest("verilator"), outputs, statuses,
+                  captured_inputs(tests, inputs, outputs))
     print(f"{len(outputs)} outputs saved to {args.output}; {len(tests) - len(outputs)} tests "
           "gave none")
     return 0
@@ -175,6 +188,7 @@ def capture_kirimasim(args) -> int:
     tests = [t for t in tests if "should_fail_because" not in suite_results.header(t)]
     declarations = run_kirimasim.load_declarations()
     one_unit = run_kirimasim.single_unit_tests()
+    inputs = suite_results.fingerprints(tests)
     outputs, statuses = {}, {}
     is_run = lambda command: str(command[0]) == exe   # noqa: E731
     with Recorder(run_kirimasim, is_run) as recorder:
@@ -190,7 +204,8 @@ def capture_kirimasim(args) -> int:
                 if got and status in ("pass", "fail") and got[0].strip():
                     outputs[name] = normalize(got[0], "kirimasim")
     write_capture(args.output, "kirimasim", suite_results.tool_version([exe, "--version"]),
-                  None, suite_results.runner_digest("kirimasim"), outputs, statuses)
+                  None, suite_results.runner_digest("kirimasim"), outputs, statuses,
+                  captured_inputs(tests, inputs, outputs))
     print(f"{len(outputs)} outputs saved to {args.output}; {len(tests) - len(outputs)} tests "
           "gave none")
     return 0
@@ -218,6 +233,13 @@ def read_output(directory: Path, name: str, entry: dict) -> str:
     return output.decode("utf-8")
 
 
+def capture_input(entry: dict) -> str | None:
+    value = entry.get("inputs_sha256")
+    if isinstance(value, str) and SHA256.fullmatch(value) and not entry.get("inputs_changed"):
+        return value
+    return None
+
+
 def observed(text: str) -> list[str]:
     return [line for line in text.splitlines() if line.startswith(OBSERVED)]
 
@@ -243,8 +265,16 @@ def compare(base_dir: Path, other_dir: Path) -> dict:
     for name in names:
         a = read_output(base_dir, name, base["tests"][name]) if name in base["tests"] else None
         b = read_output(other_dir, name, other["tests"][name]) if name in other["tests"] else None
+        left = capture_input(base["tests"][name]) if a is not None else None
+        right = capture_input(other["tests"][name]) if b is not None else None
         if a is None or b is None:
             kind = "missing in base" if a is None else "missing in other"
+            tests[name] = {"result": kind}
+        elif left is None or right is None:
+            kind = "inputs unverified"
+            tests[name] = {"result": kind}
+        elif left != right:
+            kind = "inputs differ"
             tests[name] = {"result": kind}
         elif a == b:
             kind = "identical"
