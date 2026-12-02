@@ -864,10 +864,16 @@ identity is required; paths are never copied into results.
 Public JSON records `uvm_source`, `uvm_pinned`, the test's library release
 (`test_uvm`) and SHA-256 fingerprints of the executable and profile. Pinned
 and directory-backed bundled runs also record the library's content digest
-and file count. The simulator's name, version, paths, profile contents and
-diagnostics stay private. If its executable, profile or library changes
-during a run, results are not written. Pinned mode verifies the actual tree
-against the lock before executing.
+and file count. Pinned mode verifies the actual tree against the lock before executing.
+
+For JSON evidence, each library selected by `--lib` or `--library` needs an absolute
+path. A profile may map a library name to that path in `dependency_files`, for example
+`{"dependency_files":{"bridge":"/absolute/path/libbridge.so"}}`. The runner passes
+the mapped path to the simulator. Use the same map to declare other files the
+profile loads, including automatically loaded DPI libraries and file lists.
+`configuration.dependency_sha256` records content hashes. The executable, profile,
+UVM tree and dependencies are checked again before the runner writes the result.
+Simulator identity, paths, profile contents and diagnostics stay private.
 
 #### Investigating a Ghost failure
 
@@ -981,7 +987,7 @@ python3 tools/code_identity.py carry --base BASE --record OLD.json --output NEW.
 comments and whitespace, its metadata fields, its compiler-directive lines, its
 metacomments (comments that a tool may read, such as `// verilator ...`) in their
 place among the tokens, the raw text of every macro use with arguments, and, in a
-file that uses `` `__LINE__ ``, the line of every token relative to the first; any
+file that uses `` `__LINE__ ``, the absolute line of every token. Any
 other file must be unchanged, and so must every input outside `tests/`.
 `refresh` then moves the fingerprints of `coverage/test_index.json` and
 `coverage/known_causes.json` that were current at the base, and `carry` does

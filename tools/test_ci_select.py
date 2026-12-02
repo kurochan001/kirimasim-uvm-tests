@@ -1,6 +1,14 @@
 """Checks of the CI selection: changed inputs, fallbacks and exact shards."""
 
+import contextlib
+import io
+from pathlib import Path
+import sys
+import tempfile
 import unittest
+from unittest import mock
+
+import ci_baseline
 
 import ci_select
 import suite_results
@@ -67,6 +75,51 @@ class ChangedInputs(unittest.TestCase):
         self.assertEqual(selected, self.canary)
         self.assertIn(str(len(self.users)), reason)
 
+    def test_only_complete_selection_sets_complete_for_ci(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = Path(tmp) / "paths"
+            status = Path(tmp) / "status"
+            argv = ["ci_select.py", "--base", "example", "--output", str(paths),
+                    "--status-output", str(status)]
+            for changes, complete in ((None, "false"), ({"README.md"}, "true")):
+                with (self.subTest(changes=changes), mock.patch.object(sys, "argv", argv),
+                      mock.patch.object(ci_select, "tagged", return_value=self.canary),
+                      mock.patch.object(ci_select, "changed_paths", return_value=changes),
+                      contextlib.redirect_stdout(io.StringIO())):
+                    self.assertEqual(ci_select.main(), 0)
+                self.assertEqual(status.read_text().splitlines()[-1], f"complete={complete}")
+
+
+class VerifiedBaselines(unittest.TestCase):
+    def test_only_marked_successful_ancestors_are_eligible(self):
+        def run(number):
+            return {"databaseId": number, "headSha": str(number) * 40,
+                    "createdAt": f"2026-12-03T10:00:0{number}Z"}
+
+        def github(repo, command, *args):
+            if command == "list":
+                self.assertIn("success", args)
+                if "check.yml" in args:
+                    self.assertIn("--event", args)
+                    self.assertIn("push", args)
+                    return [run(4), run(2)]
+                return [run(5), run(3), run(1)]
+            self.assertEqual(command, "view")
+            self.assertNotEqual(args[0], "5")  # The newest result is on another history.
+            return {"jobs": [{"name": "verilator", "conclusion": "success",
+                              "steps": [{"name": ci_baseline.MARKER,
+                                         "conclusion": "skipped" if args[0] in ("3", "4")
+                                         else "success"}]}]}
+
+        with (mock.patch.object(ci_baseline, "github", side_effect=github),
+              mock.patch.object(ci_baseline, "is_ancestor",
+                                side_effect=lambda sha: not sha.startswith("5"))):
+            self.assertEqual(ci_baseline.verified_base("owner/repo"), "2" * 40)
+
+    def test_unverified_history_has_no_baseline(self):
+        with mock.patch.object(ci_baseline, "github", return_value=[]):
+            self.assertEqual(ci_baseline.verified_base("owner/repo"), "")
+
 
 class Shards(unittest.TestCase):
     def test_shards_cover_the_selection_exactly_once(self):
@@ -114,10 +167,12 @@ class Directories(unittest.TestCase):
     def test_the_plan_narrows_every_job(self):
         whole = ci_select.regression_plan([])
         self.assertEqual(whole["count"], str(ci_select.SHARDS))
+        self.assertEqual(whole["full"], "true")
         self.assertEqual((whole["cmdline"], whole["cmdline_tests"]), ("true", ""))
         self.assertEqual((whole["regex"], whole["regex_tests"]), ("true", ""))
         narrow = ci_select.regression_plan(["u17"])
         self.assertEqual(narrow["shards"], "[0]")
+        self.assertEqual(narrow["full"], "false")
         self.assertEqual((narrow["cmdline"], narrow["regex"]), ("false", "false"))
         uc = ci_select.regression_plan(["uC"])
         self.assertEqual(uc["cmdline"], "true")

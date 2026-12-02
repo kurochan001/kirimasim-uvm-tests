@@ -148,6 +148,15 @@ def judge_illegal(test: Path, accepted: bool, messages: str) -> tuple[bool, str]
     return False, f"no error matches {regex!r}" + (f"; the first is: {first}" if first else "")
 
 
+def judge_compile_rejection(test: Path, returncode: int, messages: str) -> tuple[bool, str]:
+    """A matching diagnostic cannot turn a compiler crash into a rejection."""
+    # The Verilator launcher can propagate a compiler signal as 128 + signal.
+    if returncode < 0 or returncode > 128:
+        signal = -returncode if returncode < 0 else returncode - 128
+        return False, f"compiler crashed (signal {signal})"
+    return judge_illegal(test, returncode == 0, messages)
+
+
 def judge_run(test: Path, returncode: int, messages: str) -> str:
     """Why the exit code of a simulation or its messages are not what
     :expected_exit: and :expected_stderr_regex: say, or "" if they are (or
@@ -261,6 +270,15 @@ def fingerprints(tests: list[Path]) -> dict[str, str]:
     return {test_id(t): input_digest(t) for t in tests}
 
 
+def input_identity(test: Path, before: str | None) -> dict:
+    """Record an input fingerprint only if it still describes the test."""
+    try:
+        current = input_digest(test)
+    except FileNotFoundError:
+        return {"inputs_changed": True}
+    return {"inputs_sha256": current} if before == current else {"inputs_changed": True}
+
+
 def write(path: Path, simulator: str, name: str, version: str,
           results: dict[str, tuple[str, str]], *,
           inputs: dict[str, str] | None = None, configuration: dict | None = None,
@@ -271,11 +289,7 @@ def write(path: Path, simulator: str, name: str, version: str,
         assert status in STATUSES, status
         tests[test] = {"status": status, **({"reason": reason} if reason else {})}
         if inputs is not None:
-            current = input_digest(ROOT / "tests" / (test + ".sv"))
-            if inputs.get(test) == current:
-                tests[test]["inputs_sha256"] = current
-            else:
-                tests[test]["inputs_changed"] = True
+            tests[test].update(input_identity(ROOT / "tests" / (test + ".sv"), inputs.get(test)))
     data = {"simulator": simulator, "name": name, "version": version, "tests": tests}
     if inputs is not None:
         data.update({"generated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),

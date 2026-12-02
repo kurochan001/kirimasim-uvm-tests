@@ -25,6 +25,8 @@ import suite_results
 import uvm_common
 
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
+LIBRARY_LIST_OPTIONS = {"--lib", "--library"}
+LIBRARY_OPTIONS = LIBRARY_LIST_OPTIONS | {"-sv_lib", "-loadvpi"}
 
 
 def parse_profile(data: bytes) -> dict:
@@ -37,6 +39,11 @@ def parse_profile(data: bytes) -> dict:
     if not isinstance(environment, dict) or not all(
             isinstance(k, str) and isinstance(v, str) for k, v in environment.items()):
         raise ValueError("invalid environment")
+    dependencies = profile.get("dependency_files", {})
+    if not isinstance(dependencies, dict) or not all(
+            isinstance(name, str) and name and isinstance(path, str) and Path(path).is_absolute()
+            for name, path in dependencies.items()):
+        raise ValueError("dependency_files must map names to absolute file paths")
     if profile["uvm_mode"] == "bundled":
         directory = profile.get("uvm_library_dir")
         embedded = profile.get("uvm_embedded", False)
@@ -48,6 +55,51 @@ def parse_profile(data: bytes) -> dict:
     elif "uvm_library_dir" in profile or "uvm_embedded" in profile:
         raise ValueError("pinned mode uses the locked library")
     return profile
+
+
+def evidence_profile(profile: dict) -> tuple[dict, list[Path]]:
+    """Use explicit files for library arguments and collect private dependencies."""
+    declared = profile.get("dependency_files", {})
+    files = set(declared.values())
+    arguments = list(profile["arguments"])
+
+    def resolve(option, value):
+        if option == "-loadvpi":
+            name, colon, startup = value.partition(":")
+        else:
+            name, colon, startup = value, "", ""
+        selected = declared.get(name, name)
+        if not Path(selected).is_absolute():
+            raise ValueError("use an absolute library path or declare it in dependency_files")
+        files.add(selected)
+        return selected + colon + startup
+
+    index = 0
+    while index < len(arguments):
+        argument = arguments[index]
+        option, separator, value = argument.partition("=")
+        index += 1
+        if option == "--":
+            break
+        if option not in LIBRARY_OPTIONS:
+            continue
+        if separator:
+            arguments[index - 1] = f"{option}={resolve(option, value)}"
+        else:
+            if index == len(arguments) or arguments[index].startswith(("-", "+")):
+                raise ValueError("missing library argument")
+            arguments[index] = resolve(option, arguments[index])
+            index += 1
+        # The native options accept more than one library per occurrence.
+        if option in LIBRARY_LIST_OPTIONS:
+            while index < len(arguments) and not arguments[index].startswith(("-", "+")):
+                arguments[index] = resolve(option, arguments[index])
+                index += 1
+    return {**profile, "arguments": arguments}, [Path(name) for name in sorted(files)]
+
+
+def dependency_state(files: list[Path]) -> list[str]:
+    return [hashlib.sha256(path.read_bytes()).hexdigest() for path in files]
 
 
 def library_state(profile: dict) -> dict:
@@ -143,8 +195,12 @@ def main() -> int:
         profile = parse_profile(profile_bytes)
         binary_hash = hashlib.sha256(Path(exe).read_bytes()).hexdigest()
         library = library_state(profile)
+        if args.json or profile.get("dependency_files"):
+            profile, dependencies = evidence_profile(profile)
+            dependency_hashes = dependency_state(dependencies)
     except (OSError, ValueError, TypeError):
-        ap.error("cannot read the private executable/profile or verify the UVM library")
+        ap.error("cannot verify the private executable, profile or libraries; "
+                 "for result records, use absolute library paths or declare dependency_files")
     profile_hash = hashlib.sha256(profile_bytes).hexdigest()
     tests = args.tests or suite_results.find_tests()
     inputs = suite_results.fingerprints(tests) if args.json else None
@@ -162,17 +218,19 @@ def main() -> int:
         try:
             changed = (hashlib.sha256(Path(exe).read_bytes()).hexdigest() != binary_hash
                        or hashlib.sha256(args.profile.read_bytes()).hexdigest() != profile_hash
-                       or library_state(profile) != library)
+                       or library_state(profile) != library
+                       or dependency_state(dependencies) != dependency_hashes)
         except (OSError, ValueError):
             changed = True
         if changed:
-            print("Private executable, profile or UVM library changed; results discarded.",
+            print("Private executable, profile, UVM library or dependency changed; results discarded.",
                   file=sys.stderr)
             return 2
         pinned = profile["uvm_mode"] == "pinned"
         configuration = {"test_uvm": uvm_common.lock()["version"],
                          "uvm_source": profile["uvm_mode"], "uvm_pinned": pinned,
                          "binary_sha256": binary_hash, "profile_sha256": profile_hash,
+                         "dependency_sha256": dependency_hashes,
                          **library}
         suite_results.write(args.json, "ghost", "Ghost", f"private build {binary_hash[:12]}",
                             statuses, inputs=inputs, runner_sha256=runner_hash,

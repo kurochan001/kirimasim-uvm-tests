@@ -116,7 +116,7 @@ def run(test: Path, verilator: str, seed: int, build_jobs: int, *,
             capture_output=True, text=True, errors="replace",
             env={k: v for k, v in os.environ.items() if k != "OBJCACHE"})
         if "should_fail_because" in fields:
-            return suite_results.judge_illegal(test, b.returncode == 0, b.stdout + b.stderr)
+            return suite_results.judge_compile_rejection(test, b.returncode, b.stdout + b.stderr)
         if b.returncode != 0:
             err = [l for l in b.stderr.splitlines() if l.startswith("%Error")]
             compiler = [l for l in (b.stdout + b.stderr).splitlines() if ": error: " in l]

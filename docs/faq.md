@@ -6074,7 +6074,7 @@ A comment or a line break changes a test's input fingerprint, so a stored
 result no longer names the inputs it was measured with. `tools/code_identity.py`
 shows that every edited file keeps what a simulator reads: its tokens without
 comments and whitespace, its metadata fields, its compiler directives, its
-metacomments and the line distances around `` `__LINE__ ``. Only then does it
+metacomments and the absolute line positions in files using `` `__LINE__ ``. Only then does it
 move the fingerprints of the ledger index and the cause record, and of a guest
 record that cannot be measured again, which keeps its old fingerprint in
 `carried_from`. Verilator results of the edited inputs are measured again, and

@@ -54,6 +54,12 @@ def declarations_digest() -> str:
             if DECLARATIONS.is_file() else "missing")
 
 
+def backend_state() -> dict[str, str]:
+    sources = [BACKEND, REGEX, BACKEND_DIR / "malloc.h",
+               uvm_common.library_dir() / "src/dpi/uvm_regex.cc"]
+    return {path.name: hashlib.sha256(path.read_bytes()).hexdigest() for path in sources}
+
+
 def undeclared_report(test: Path, output: str, declarations: dict) -> str:
     """Why an output prints a severity the test does not declare, or ""."""
     try:
@@ -194,10 +200,15 @@ def main() -> int:
     runner_hash = suite_results.runner_digest(SIMULATOR)
     declarations = load_declarations()
     declarations_sha = declarations_digest()
+    try:
+        backend = backend_state()
+    except OSError as exc:
+        ap.error(f"cannot read regex-DPI inputs: {exc}")
     statuses = {}
     configuration = {"seeds": args.seeds, "uvm": uvm_common.lock()["version"],
                      "regex_dpi": "pinned-uvm-2020.3.1", "hdl_dpi": False,
                      "uvm_cmdline_backend": "original-vpi-process-arguments",
+                     "dpi_backend_sha256": backend,
                      "uvm_reports": declarations_sha}
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = {pool.submit(run, t, args.verilator, args.seeds[0], args.build_jobs,
@@ -211,6 +222,13 @@ def main() -> int:
             print(f"{statuses[name][0].upper()} {name}" + (f": {why}" if why else ""),
                   flush=True)
             if args.json:
+                try:
+                    unchanged = backend_state() == backend
+                except OSError:
+                    unchanged = False
+                if not unchanged:
+                    print("Regex-DPI inputs changed during the run.", file=sys.stderr)
+                    return 2
                 suite_results.write(args.json, SIMULATOR, "Verilator / pinned regex DPI",
                                     version, statuses,
                                     inputs={n: inputs[n] for n in statuses},

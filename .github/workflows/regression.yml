@@ -40,6 +40,7 @@ jobs:
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
       count: ${{ steps.plan.outputs.count }}
+      full: ${{ steps.plan.outputs.full }}
       cmdline: ${{ steps.plan.outputs.cmdline }}
       cmdline_tests: ${{ steps.plan.outputs.cmdline_tests }}
       regex: ${{ steps.plan.outputs.regex }}
@@ -150,3 +151,7 @@ jobs:
           ok() { test "$1" = success || { test "$1" = skipped && test "$2" != true; }; }
           test "$PLAN_RESULT" = success && ok "$CMDLINE_RESULT" "$CMDLINE_PLANNED" &&
             ok "$REGEX_RESULT" "$REGEX_PLANNED" && ok "$SHARDS_RESULT" "$SHARDS_PLANNED"
+
+      - name: Mark verified Verilator baseline
+        if: ${{ success() && needs.plan.outputs.full == 'true' }}
+        run: echo "The full Verilator regression passed."

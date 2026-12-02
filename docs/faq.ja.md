@@ -4499,7 +4499,7 @@ B.7のversionのmacroのように、package scopeの宣言だけを使う以前�
 
 ### Q450. commentだけの編集の後も記録が残るのはなぜですか？
 
-commentや改行はテストの入力の指紋を変えるため、保存した結果は測ったときの入力を指さなくなります。`tools/code_identity.py`は、編集した各fileがsimulatorの読むものを保つこと、つまりcommentと空白を除いた字句、metadataの項目、compiler directive、metacomment、`` `__LINE__ ``の周りの行の距離を保つことを示します。
+commentや改行はテストの入力の指紋を変えるため、保存した結果は測ったときの入力を指さなくなります。`tools/code_identity.py`は、編集した各fileがsimulatorの読むものを保つこと、つまりcommentと空白を除いた字句、metadataの項目、compiler directive、metacomment、`` `__LINE__ ``を使うファイルの絶対行番号を保つことを示します。
 そのうえで、台帳の索引と原因の記録の指紋、もう一度は測れないguestの記録の指紋を持ち越します。guestの記録は古い指紋を`carried_from`に残します。編集した入力のVerilatorの結果は測り直し、編集したdirectoryに絞ったRegressionでtag付きの検査を確かめます。
 
 ## 時間単位とreportの宣言

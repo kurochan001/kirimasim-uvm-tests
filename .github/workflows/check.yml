@@ -27,7 +27,7 @@ on:
         required: false
         default: HEAD^
 
-# actions: read lets the Verilator job find the last successful run (below).
+# actions: read lets the Verilator job find a verified baseline (below).
 permissions:
   contents: read
   actions: read
@@ -102,35 +102,31 @@ jobs:
 
       - uses: ./.github/actions/setup-verilator
 
-      # A push is compared with the head of the last Check on main that
-      # succeeded, not with the previous push: a run that a newer push
-      # cancelled, or that failed, would otherwise leave its changed checks
-      # unselected for good. Without such a run the previous push is the base.
+      # Only a complete push Check or full Regression can advance this base.
+      # A canary-only fallback and a hand-picked comparison leave it in place.
       - name: Base revision of the changed checks
         id: base
         env:
           GH_TOKEN: ${{ github.token }}
           # A pull request is checked out as a merge commit on its base.
           EVENT_BASE: >-
-            ${{ github.event_name == 'push' && github.event.before
-                || github.event_name == 'pull_request' && github.event.pull_request.base.sha
+            ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha
                 || inputs.base }}
         run: |
           base="$EVENT_BASE"
           if [ "${{ github.event_name }}" = push ]; then
-            last=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow check.yml --branch main \
-                     --status success --limit 1 --json headSha --jq '.[0].headSha // empty' || true)
-            if [ -n "$last" ] && git merge-base --is-ancestor "$last" HEAD 2>/dev/null; then
-              base="$last"
-            fi
+            base=$(python3 tools/ci_baseline.py --repo "$GITHUB_REPOSITORY")
           fi
           echo "Changed checks are compared with $base"
           echo "base=$base" >> "$GITHUB_OUTPUT"
 
       - name: Select the tagged checks whose inputs changed
+        id: select
         env:
           BASE: ${{ steps.base.outputs.base }}
-        run: python3 tools/ci_select.py --base "$BASE" --output out/verilator-changed.paths
+        run: >-
+          python3 tools/ci_select.py --base "$BASE" --output out/verilator-changed.paths
+          --status-output "$GITHUB_OUTPUT"
 
       - name: Selected Verilator checks (runtime seeds 1 and 73)
         run: |
@@ -143,3 +139,7 @@ jobs:
       # UVM; Verilator must still accept or reject it as the record says.
       - name: Simulator reproducers of the known differences
         run: python3 tools/known_causes.py reproduce
+
+      - name: Mark verified Verilator baseline
+        if: ${{ github.event_name == 'push' && steps.select.outputs.complete == 'true' }}
+        run: echo "The selected Verilator changes passed."

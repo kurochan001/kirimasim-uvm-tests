@@ -57,10 +57,10 @@ measurable inputs include the tests recorded with Verilator, the simulator and
 condition causes, and the four-state tests without an entry; unassigned
 entries are counted apart until they are diagnosed. candidates lists the entries for human review.
 reproduce builds every simulator reproducer with Verilator and checks that
-Verilator still accepts or rejects it as recorded. A design is accepted when
-it builds and its run exits with 0, and rejected when it does not build or its
-run fails; a reproducer of a runtime difference checks its own result and
-calls $fatal when it differs from the standard.
+Verilator still accepts or rejects it as recorded. Acceptance requires a
+successful build and run. Rejection requires a failure at the recorded stage
+with its matching diagnostic. Runtime reproducers call $fatal with a specific
+message when the observation differs from the standard.
 
 The record never changes an expectation, which follows the standard. Causes
 are diagnosed after the expectation is frozen and keep review status ai until
@@ -75,6 +75,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from signal import SIGABRT
 import subprocess
 import sys
 import tempfile
@@ -222,7 +223,7 @@ def validate_reproducers(reproducers, where):
         require(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name),
                 f"{here}: names are lower-case words joined by hyphens")
         keys(value, {"clauses_1800_2023", "source", "conforming", "verilator", "explanation"},
-             here)
+             here, ("rejection",))
         clauses = value["clauses_1800_2023"]
         require(isinstance(clauses, list) and clauses
                 and all(isinstance(c, str) and CLAUSE.fullmatch(c) for c in clauses),
@@ -240,6 +241,19 @@ def validate_reproducers(reproducers, where):
                 and value["conforming"] != value["verilator"],
                 f"{here}: conforming and verilator must be different values of "
                 + "/".join(BEHAVIORS))
+        if value["verilator"] == "rejects":
+            rejection = value.get("rejection")
+            keys(rejection, {"stage", "diagnostic"}, f"{here}.rejection")
+            require(rejection["stage"] in ("build", "run"), f"{here}: invalid rejection stage")
+            diagnostic = rejection["diagnostic"]
+            require(isinstance(diagnostic, str) and diagnostic.strip(),
+                    f"{here}: missing rejection diagnostic")
+            try:
+                re.compile(diagnostic)
+            except re.error as exc:
+                raise CauseError(f"{here}: invalid rejection diagnostic: {exc}") from exc
+        else:
+            require("rejection" not in value, f"{here}: acceptance has no rejection diagnostic")
         bilingual(value["explanation"], f"{here}.explanation")
 
 
@@ -430,22 +444,39 @@ def reproduce(data, verilator):
     failures = []
     for name, value in sorted(data["reproducers"].items()):
         module = name.replace("-", "_")
-        with tempfile.TemporaryDirectory() as tmp:
-            source = Path(tmp) / f"{module}.sv"
-            source.write_text("\n".join(value["source"]) + "\n", encoding="utf-8")
-            build = subprocess.run(
-                [verilator, "--binary", "--timing", "-Wno-fatal", "-Wno-lint", "-Wno-style",
-                 "-Mdir", str(Path(tmp) / "obj"), str(source)],
-                capture_output=True, text=True, errors="replace", timeout=600)
-            behavior = "accepts" if build.returncode == 0 else "rejects"
-            messages = build.stderr
-            if behavior == "accepts":
-                run = subprocess.run([str(Path(tmp) / "obj" / f"V{module}")], capture_output=True,
-                                     text=True, errors="replace", timeout=60)
-                behavior = "accepts" if run.returncode == 0 else "rejects"
-                messages = run.stdout + run.stderr
-        first = next((line for line in messages.splitlines() if "%Error" in line or "%Fatal" in line),
-                     "")
+        stage = "build"
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                source = Path(tmp) / f"{module}.sv"
+                source.write_text("\n".join(value["source"]) + "\n", encoding="utf-8")
+                obj = Path(tmp) / "obj"
+                result = subprocess.run(
+                    [verilator, "--binary", "--timing", "-Wno-fatal", "-Wno-lint", "-Wno-style",
+                     "-Mdir", str(obj), str(source)],
+                    capture_output=True, text=True, errors="replace", timeout=600)
+                if result.returncode == 0:
+                    stage = "run"
+                    result = subprocess.run([str(obj / f"V{module}")], capture_output=True,
+                                            text=True, errors="replace", timeout=60)
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            print(f"{name}: {stage} failed: {exc}")
+            failures.append(name)
+            continue
+        messages = result.stdout + "\n" + result.stderr
+        rejection = value.get("rejection")
+        # Some builds of the runtime implement $fatal by aborting the process.
+        diagnostic_exit = (0 < result.returncode < 128 or
+                           (stage == "run" and result.returncode in (-SIGABRT, 128 + SIGABRT)))
+        matched = (rejection and stage == rejection["stage"] and diagnostic_exit
+                   and re.search(rejection["diagnostic"], messages, re.MULTILINE))
+        if result.returncode == 0:
+            behavior = "accepts"
+        elif matched:
+            behavior = "rejects"
+        else:
+            behavior = f"failed during {stage} (exit {result.returncode})"
+        first = next((line for line in messages.splitlines()
+                      if "%Error" in line or "%Fatal" in line), messages.strip().split("\n", 1)[0])
         print(f"{name}: Verilator {behavior}" + (f" ({first.strip()})" if first else ""))
         if behavior != value["verilator"]:
             failures.append(name)

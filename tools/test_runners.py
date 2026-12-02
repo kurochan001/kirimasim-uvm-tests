@@ -92,6 +92,18 @@ class VerilatorSeeds(RunnerTest):
         self.assertFalse(verdict[0])
         self.assertIn("crashed", verdict[1])
 
+    def test_matching_compile_diagnostic_cannot_pass_after_a_signal(self):
+        self.write(":should_fail_because: invalid declaration\n"
+                   ":expected_stderr_regex: invalid declaration")
+        error = "%Error: invalid declaration"
+        for code, expected in ((1, (True, "")),
+                               (-signal.SIGKILL, (False, "compiler crashed (signal 9)")),
+                               (128 + signal.SIGKILL, (False, "compiler crashed (signal 9)"))):
+            with self.subTest(code=code), mock.patch.object(
+                    run_verilator.subprocess, "run", return_value=result("", code, error)) as run:
+                self.assertEqual(run_verilator.run(self.test, "verilator", 1, 1), expected)
+                run.assert_called_once()
+
     def test_nonzero_exit_after_complete_observations_fails(self):
         verdict, _ = self.execute([result(code=2)])
         self.assertFalse(verdict[0])
@@ -305,16 +317,17 @@ class GhostEvidence(RunnerTest):
                         {**PROFILE, "environment": {"KEY": 1}},
                         {**PROFILE, "uvm_library_dir": "/private/uvm"},
                         {**PROFILE, "uvm_embedded": True},
+                        {**PROFILE, "dependency_files": {"dpi": "relative.so"}},
                         {k: v for k, v in PROFILE.items() if k != "uvm_mode"}):
             with self.subTest(profile=profile), self.assertRaises(ValueError):
                 run_ghost.parse_profile(json.dumps(profile).encode())
 
-    def cli(self, execute=None):
+    def cli(self, execute=None, profile_data=PROFILE):
         executable = self.root / "private-brand"
         executable.write_text(f"#!{sys.executable}\nprint('private-brand secret.cpp:42')\n")
         executable.chmod(0o700)
         profile = self.root / "private-profile.json"
-        profile.write_text(json.dumps(PROFILE))
+        profile.write_text(json.dumps(profile_data))
         output = self.root / "result.json"
         log = io.StringIO()
         with (mock.patch.object(suite_results, "ROOT", self.root),
@@ -357,6 +370,46 @@ class GhostEvidence(RunnerTest):
             code, _, output = self.cli(change_profile)
         self.assertEqual(code, 2)
         self.assertFalse(output.exists())
+
+    def test_dependent_library_contents_are_recorded_without_private_paths(self):
+        backend = self.root / "private-dpi.so"
+        before = b"first implementation"
+        backend.write_bytes(before)
+        profile = {**PROFILE, "arguments": ["--lib", str(backend)]}
+        code, _, output = self.cli(lambda *_: ("pass", ""), profile)
+        self.assertEqual(code, 0)
+        initial = json.loads(output.read_text())["configuration"]
+        self.assertNotIn(str(backend), output.read_text())
+        backend.write_bytes(b"second implementation")
+        self.cli(lambda *_: ("fail", "output differs"), profile)
+        revised = json.loads(output.read_text())["configuration"]
+        self.assertEqual(initial["profile_sha256"], revised["profile_sha256"])
+        self.assertNotEqual(initial["dependency_sha256"], revised["dependency_sha256"])
+
+    def test_named_library_resolves_to_the_recorded_file_and_changes_abort_the_run(self):
+        backend = self.root / "private-dpi.so"
+        backend.write_bytes(b"first implementation")
+        profile = {**PROFILE, "arguments": ["--library=bridge"],
+                   "dependency_files": {"bridge": str(backend)}}
+
+        def change_backend(test, executable, actual):
+            self.assertEqual(actual["arguments"], [f"--library={backend}"])
+            backend.write_bytes(b"second implementation")
+            return "pass", ""
+
+        with contextlib.redirect_stderr(io.StringIO()):
+            code, _, output = self.cli(change_backend, profile)
+        self.assertEqual(code, 2)
+        self.assertFalse(output.exists())
+
+    def test_every_library_in_a_single_argument_group_is_collected(self):
+        first = str(self.root / "first.so")
+        second = str(self.root / "second.so")
+        profile = {**PROFILE, "arguments": ["--lib", first, "bridge", "--quiet"],
+                   "dependency_files": {"bridge": second}}
+        actual, paths = run_ghost.evidence_profile(profile)
+        self.assertEqual(actual["arguments"], ["--lib", first, second, "--quiet"])
+        self.assertEqual(paths, [Path(first), Path(second)])
 
     def library(self):
         directory = self.root / "private-library"

@@ -8,8 +8,10 @@ import subprocess
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 import full_output
+import suite_results
 
 
 class FullOutput(unittest.TestCase):
@@ -18,10 +20,12 @@ class FullOutput(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name).resolve()
 
-    def capture(self, name, outputs, simulator="verilator"):
+    def capture(self, name, outputs, simulator="verilator", identities=None):
         out = self.root / name
+        if identities is None:
+            identities = {n: {"inputs_sha256": full_output.digest(n)} for n in outputs}
         full_output.write_capture(out, simulator, "Sim 1.0", 1, "abc", outputs,
-                                  {n: "match" for n in outputs})
+                                  {n: "match" for n in outputs}, identities)
         return out
 
     def test_place_and_run_lines_are_normalized(self):
@@ -62,13 +66,14 @@ class FullOutput(unittest.TestCase):
         out = self.root / "cap"
         full_output.write_capture(out, "verilator", "Sim 1.0", 73, "sha",
                                   {"u05/test_a": "UT: 1\nUT: 2\n"},
-                                  {"u05/test_a": "match", "u05/test_b": "seed 1"})
+                                  {"u05/test_a": "match", "u05/test_b": "seed 1"},
+                                  {"u05/test_a": {"inputs_sha256": "a" * 64}})
         index = json.loads((out / "index.json").read_text())
         self.assertEqual(index["seed"], 73)
         self.assertEqual(index["runner_sha256"], "sha")
         self.assertEqual(index["tests"]["u05/test_a"],
                          {"sha256": full_output.digest("UT: 1\nUT: 2\n"), "lines": 2,
-                          "status": "match"})
+                          "status": "match", "inputs_sha256": "a" * 64})
         self.assertEqual(index["without_output"], ["u05/test_b"])
         self.assertEqual((out / "u05/test_a.txt").read_text(), "UT: 1\nUT: 2\n")
 
@@ -130,6 +135,29 @@ class FullOutput(unittest.TestCase):
                 with contextlib.redirect_stderr(io.StringIO()) as err:
                     self.assertEqual(full_output.main(["compare", str(base), str(other)]), 1)
                 self.assertIn("test_a.txt", err.getvalue())
+
+    def test_compare_separates_differing_unverified_and_changed_inputs(self):
+        outputs = {f"u05/test_{letter}": "UT: same\n" for letter in "abcd"}
+        base = self.capture("base", outputs)
+        other = self.capture("other", outputs, identities={
+            "u05/test_a": {"inputs_sha256": "b" * 64},
+            "u05/test_b": {},  # A pre-fingerprint capture.
+            "u05/test_c": {"inputs_changed": True},
+            "u05/test_d": {"inputs_sha256": full_output.digest("u05/test_d")},
+        })
+        result = full_output.compare(base, other)
+        self.assertEqual(result["counts"], {
+            "inputs differ": 1, "inputs unverified": 2, "identical": 1})
+
+    def test_input_edit_during_capture_is_recorded(self):
+        test = self.root / "tests/u05/test_sample.sv"
+        test.parent.mkdir(parents=True)
+        test.write_text("module t; endmodule\n")
+        with mock.patch.object(suite_results, "ROOT", self.root):
+            before = suite_results.fingerprints([test])
+            test.write_text("module revised; endmodule\n")
+            identities = full_output.captured_inputs([test], before, {"u05/test_sample": "UT: 1\n"})
+        self.assertEqual(identities, {"u05/test_sample": {"inputs_changed": True}})
 
     def test_the_recorder_keeps_only_simulation_output_and_restores_the_module(self):
         calls = []

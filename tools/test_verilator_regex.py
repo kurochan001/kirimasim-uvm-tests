@@ -1,6 +1,10 @@
 """Checks for the regex-DPI variant list, its eligibility rules and the variant build."""
 
+import contextlib
+import io
+import json
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -75,6 +79,27 @@ class VariantBuild(unittest.TestCase):
         verdict, _ = self.execute([result(), result("UT: wrong\n")])
         self.assertFalse(verdict[0])
         self.assertIn("seed 73: output differs", verdict[1])
+
+    def test_result_configuration_fingerprints_the_compiled_backend(self):
+        wrapper = self.test.with_name("uvm_cmdline_regex.cpp")
+        fixture = suite_results.ROOT / "tests/uC/test_config_db_scope_glob_matches_descendants.sv"
+        output = self.test.with_suffix(".json")
+        with (mock.patch.object(regex, "REGEX", wrapper),
+              mock.patch.object(regex.suite_results, "tool_version",
+                                return_value="Verilator 5.054 test"),
+              mock.patch.object(regex, "run", return_value=(True, "")),
+              mock.patch.object(sys, "argv", ["run_verilator_regex.py", "--json",
+                                             str(output), str(fixture)]),
+              contextlib.redirect_stdout(io.StringIO())):
+            wrapper.write_text("// before\n")
+            self.assertEqual(regex.main(), 0)
+            before = json.loads(output.read_text())
+            wrapper.write_text("// revised\n")
+            self.assertEqual(regex.main(), 0)
+            after = json.loads(output.read_text())
+        self.assertEqual(before["tests"], after["tests"])
+        self.assertNotEqual(before["configuration"]["dpi_backend_sha256"],
+                            after["configuration"]["dpi_backend_sha256"])
 
     def test_fixtures_outside_the_condition_are_refused_before_build(self):
         for extra in (":uvm_dpi: yes\n", ":should_fail_because: illegal\n"):

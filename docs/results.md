@@ -223,6 +223,8 @@ Editing only a requirement's wording calls for a regenerated inventory, while ed
 | `inputs_sha256` | Test source, expected files, collected helpers/data and library lock | Compare each record with the current test inputs |
 | `runner_sha256` | Selected runner, `suite_results.py` and `uvm_common.py` | Match across batches and require `runner_changed` to be false |
 | `uvm_reports` | SHA-256 of `coverage/uvm_reports.json` | Check that the declarations match the record |
+| `dependency_sha256` | Contents of the private files used in a Ghost profile | Match the hashes before reusing runs with external libraries and data |
+| `dpi_backend_sha256` | Compiled regex-DPI and command-line VPI sources and compatibility header | Match the hashes before combining regex-DPI runs |
 | `ledger_inputs_sha256` | Canonical scope, requirements, assessments, test index and clause catalog | Identify a generated inventory/backlog, separately from simulation evidence |
 
 The [ledger identity](requirements.md#generated-report-identity) belongs to
@@ -250,7 +252,7 @@ ones only after their current input fingerprints are verified.
 A guest record cannot be measured again without the private executables. When
 an edit only adds comments or line breaks, [the code-identity check](testing.md#readability-edits)
 shows that the edited inputs keep every token, metadata field, directive,
-metacomment and `` `__LINE__ `` distance; such a record is carried forward to
+metacomment and absolute line positions in files using `` `__LINE__ ``. Such a record is carried forward to
 the new fingerprint, keeps its old one in `carried_from`, and is not a new
 measurement. Verilator results of the edited inputs are measured again.
 
@@ -283,7 +285,7 @@ python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/
 python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --json out/full-compare.json
 ```
 
-`capture` runs the tests through the simulator's own runner, so the commands are the runner's, and keeps the output that the runner reads; the runner files and their fingerprints do not change. It replaces the repository's directory and temporary directories by placeholders and drops the lines that Verilator itself prints about the run. `compare` reports, for each test in both sets, whether the outputs are identical, differ only outside the `UT: ` lines or differ in them, with the first differing line. A first use on four tests, with a local Verilator 5.054, gave identical outputs for two captures at seed 1 and for seeds 1 and 73. No comparison with kirimasim exists yet, because kirimasim 0.1.3 runs no simulation test; the saved sets are local files under `out/` and are not published.
+`capture` runs the tests through the simulator's own runner, so the commands are the runner's, and keeps the output that the runner reads; the runner files and their fingerprints do not change. It replaces the repository's directory and temporary directories by placeholders and drops the lines that Verilator itself prints about the run. `capture` records each fixture’s input fingerprint. `compare` reports output differences only for fixtures with matching fingerprints, with the first differing line. It reports differing inputs as `inputs differ` and captures without a verifiable fingerprint as `inputs unverified`. A first use on four tests, with a local Verilator 5.054, gave identical outputs for two captures at seed 1 and for seeds 1 and 73. No comparison with kirimasim exists yet, because kirimasim 0.1.3 runs no simulation test; the saved sets are local files under `out/` and are not published.
 
 ## Reproducing and retaining results
 
@@ -321,10 +323,14 @@ and manual dispatch. Its tools job checks pinned-library integrity, all Python t
 differences, the [report declarations](testing.md#time-unit-and-report-declarations) and the [kirimasim bring-up stages](kirimasim-stages.md). Its slang job [elaborates every test with slang](testing.md#slang-elaboration) and compares [the API census](requirements.md#api-census) with the tests; it takes about eight minutes. Its Verilator job runs the
 tagged ordinary checks whose recorded inputs changed since the base revision,
 plus the canary `tests/u09/test_common_phases_run_in_order.sv`, with runtime
-seeds 1/73 ([the selection tool](../tools/ci_select.py)). For a push, the base is the head of the last Check on `main` that succeeded, so the checks of a run that a newer push cancelled, or that failed, are selected again; without such a run it is the previous push. When the base is
-unavailable, when the runner, its normalization, the library lock, the
-fetcher, the report declarations or the setup action changed, or when more than 30 checks are affected, only the canary runs
-and a warning asks for Regression. Another warning names changed files that only a separate DPI condition exercises, which Check does not run. The setup action stops unless the Verilator it restored or built reports release 5.054. The Verilator job also rebuilds the cause
+seeds 1/73 ([the selection tool](../tools/ci_select.py)). A push compares against the newest verified ancestor on
+`main`. A successful push Check can set that baseline after running all its affected
+checks, and a successful full Regression can establish it for the entire suite.
+Hand-picked checks, narrowed Regression runs and canary fallbacks leave the
+baseline in place. When no verified baseline exists, a global input has changed,
+or more than 30 checks are affected, Check runs the canary and asks for a full
+Regression. The first full Regression after adopting the baseline marker establishes
+the initial comparison point. Another warning names changed files that only a separate DPI condition exercises, which Check does not run. The setup action stops unless the Verilator it restored or built reports release 5.054. The Verilator job also rebuilds the cause
 record's nine reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
