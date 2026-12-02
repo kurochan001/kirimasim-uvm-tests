@@ -409,11 +409,12 @@
       "verilator": "rejects",
       "rejection": {
         "stage": "build",
-        "diagnostic": "^%Error: Internal Error: .*V3Param\\.cpp:\\d+: Expected module parameterization$"
+        "diagnostic": "^%Error: Internal Error: .*V3Param\\.cpp:\\d+: Expected module parameterization$",
+        "segfault_diagnostic": "^%Error: Verilator internal fault, sorry\\. Suggest trying --debug --gdbbt$"
       },
       "explanation": {
-        "en": "The typedef chain names drv #(item)::type_id, the specialization's typedef of registry #(drv #(REQ)) (6.18, 8.25.1); a conforming simulator builds the design and prints \"accepted 1\". Verilator 5.054 stops with the internal error Expected module parameterization (V3Param.cpp:2855). slang accepts the design without diagnostics.",
-        "ja": "typedefの連鎖は、specializationがregistry #(drv #(REQ))をtypedefしたtype_idをdrv #(item)::type_idとして名指すもので（6.18、8.25.1）、規格に従うsimulatorはこのdesignをbuildし、\"accepted 1\"を表示する。Verilator 5.054は内部エラー「Expected module parameterization」（V3Param.cpp:2855）で止まる。slangは診断なしで受け入れる。"
+        "en": "The typedef chain names drv #(item)::type_id, the specialization's typedef of registry #(drv #(REQ)) (6.18, 8.25.1). A conforming simulator builds the design and prints \"accepted 1\". Verilator 5.054 on macOS reports Expected module parameterization (V3Param.cpp:2855). In the Ubuntu CI build the same reproducer exits with 139 and the wrapper reports a Verilator internal fault. slang accepts the design without diagnostics.",
+        "ja": "typedefの連鎖は、specializationがregistry #(drv #(REQ))をtypedefしたtype_idをdrv #(item)::type_idとして名指す（6.18、8.25.1）。規格に従うsimulatorはこのdesignをbuildし、\"accepted 1\"を表示する。macOS上のVerilator 5.054は「Expected module parameterization」（V3Param.cpp:2855）を報告する。UbuntuのCIでは同じ再現例が終了コード139で止まり、ラッパーがVerilatorの内部障害を報告する。slangは診断なしで受け入れる。"
       }
     }
   },

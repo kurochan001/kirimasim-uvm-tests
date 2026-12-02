@@ -60,7 +60,8 @@ reproduce builds every simulator reproducer with Verilator and checks that
 Verilator still accepts or rejects it as recorded. Acceptance requires a
 successful build and run. Rejection requires a failure at the recorded stage
 with its matching diagnostic. Runtime reproducers call $fatal with a specific
-message when the observation differs from the standard.
+message when the observation differs from the standard. A recorded compiler
+segmentation fault requires both SIGSEGV and its own diagnostic.
 
 The record never changes an expectation, which follows the standard. Causes
 are diagnosed after the expectation is frozen and keep review status ai until
@@ -75,7 +76,7 @@ import json
 from pathlib import Path
 import re
 import shutil
-from signal import SIGABRT
+from signal import SIGABRT, SIGSEGV
 import subprocess
 import sys
 import tempfile
@@ -243,15 +244,21 @@ def validate_reproducers(reproducers, where):
                 + "/".join(BEHAVIORS))
         if value["verilator"] == "rejects":
             rejection = value.get("rejection")
-            keys(rejection, {"stage", "diagnostic"}, f"{here}.rejection")
+            keys(rejection, {"stage", "diagnostic"}, f"{here}.rejection",
+                 ("segfault_diagnostic",))
             require(rejection["stage"] in ("build", "run"), f"{here}: invalid rejection stage")
-            diagnostic = rejection["diagnostic"]
-            require(isinstance(diagnostic, str) and diagnostic.strip(),
-                    f"{here}: missing rejection diagnostic")
-            try:
-                re.compile(diagnostic)
-            except re.error as exc:
-                raise CauseError(f"{here}: invalid rejection diagnostic: {exc}") from exc
+            require("segfault_diagnostic" not in rejection or rejection["stage"] == "build",
+                    f"{here}: a segfault diagnostic requires the build stage")
+            for field in ("diagnostic", "segfault_diagnostic"):
+                if field not in rejection:
+                    continue
+                diagnostic = rejection[field]
+                require(isinstance(diagnostic, str) and diagnostic.strip(),
+                        f"{here}: missing rejection diagnostic ({field})")
+                try:
+                    re.compile(diagnostic)
+                except re.error as exc:
+                    raise CauseError(f"{here}: invalid rejection diagnostic ({field}): {exc}") from exc
         else:
             require("rejection" not in value, f"{here}: acceptance has no rejection diagnostic")
         bilingual(value["explanation"], f"{here}.explanation")
@@ -467,8 +474,13 @@ def reproduce(data, verilator):
         # Some builds of the runtime implement $fatal by aborting the process.
         diagnostic_exit = (0 < result.returncode < 128 or
                            (stage == "run" and result.returncode in (-SIGABRT, 128 + SIGABRT)))
-        matched = (rejection and stage == rejection["stage"] and diagnostic_exit
-                   and re.search(rejection["diagnostic"], messages, re.MULTILINE))
+        diagnostic = None
+        if rejection and stage == rejection["stage"]:
+            if diagnostic_exit:
+                diagnostic = rejection["diagnostic"]
+            elif stage == "build" and result.returncode in (-SIGSEGV, 128 + SIGSEGV):
+                diagnostic = rejection.get("segfault_diagnostic")
+        matched = diagnostic and re.search(diagnostic, messages, re.MULTILINE)
         if result.returncode == 0:
             behavior = "accepts"
         elif matched:
