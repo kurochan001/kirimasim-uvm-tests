@@ -16,10 +16,10 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 oracleは期待値の根拠を記録し、`spec`は規格、`verilator@5.054`は固定リリースでの再現も示します。
 specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md#規格と期待値)で説明しています。
 
-> **状態：M4を進行中。** 22の章・付録directoryに全2824件（simulation 2724件・elaboration 100件）があります。
-> oracle付きが2344件、specのみが480件で、うち8件は4値です。
+> **状態：M4を進行中。** 22の章・付録directoryに全2825件（simulation 2725件・elaboration 100件）があります。
+> oracle付きが2345件、specのみが480件で、うち8件は4値です。
 > 全件が`:spec_check: ai`で、AIによる照合を記録する意味は[照合の用語](docs/glossary.ja.md#規格と期待値)で説明しています。人による照合は未記録で、M1〜M3の目標は未達です。
-> M4はAIが照合した[観測可能な義務の案](docs/requirements.ja.md#計数単位と対象範囲の案)4217件、直接対応テスト2768件と全2824件の索引があります。
+> M4はAIが照合した[観測可能な義務の案](docs/requirements.ja.md#計数単位と対象範囲の案)4217件、直接対応テスト2769件と全2825件の索引があります。
 > 未対応テスト0件、直接テストのない要求案0件で、[memory-walkの歴史的解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)は照合が必要です。
 > 未評価0番号・部分2062番号・AI分類445番号で、[未評価0は完了を意味せず](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)、範囲と分母は未承認です。
 
@@ -29,7 +29,7 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日にkirimasim `d9d77154` で再測定し、7段階の代表31件がシード1・73と `vm`・`native` の全設定で通過しました。固定版UVM・DPI無効で計124試行を確認しました。内訳はソースからの実行32試行と、検証済みSIRからの実行92試行です。[段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
-下段は固定版UVM 2020.3.1での全体集計です。kirimasimの棒はリリース版0.4.0の測定で、期待どおりの99件はすべてコンパイル拒否です。未対応にはDPIを必要とする61件を含みます。[結果と測定方法](docs/results.ja.md#現在のスナップショット)
+下段は固定版UVM 2020.3.1での2,824入力のスナップショットです。kirimasimの棒はリリース版0.4.0の測定で、期待どおりの99件はすべてコンパイル拒否です。未対応にはDPIを必要とする61件を含みます。[結果と測定方法](docs/results.ja.md#現在のスナップショット)
 
 ## 目次
 
@@ -89,7 +89,7 @@ fetcherは固定したAccellera UVM 2020.3.1を取得して検査するもので
 その1件が何を確かめるかは、ソースから期待出力、要求へ辿る[具体例](docs/reading-guide.ja.md#1件のテストをファイルで辿る)で確認できます。
 保存したJSONにはケースごとの判定があり、読み方は[ファイルを開く具体例](docs/reading-guide.ja.md#結果jsonを開く)で確認できます。差分を報告した場合は、[差分を調べる](docs/reading-guide.ja.md#差分を調べる)の手順で、検査した期待値と実行条件を確認できます。
 
-oracle付き2344件（runtime 2249・compile拒否95）をすべて実行する場合は、次のコマンドを使います。
+oracle付き2345件（runtime 2250・compile拒否95）をすべて実行する場合は、次のコマンドを使います。
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
@@ -121,6 +121,8 @@ simulation一致とcompiler拒否は別の検査なので、以下のラベル�
 
 2026年12月3日のGitHub Actionsの全体Regressionは24ジョブすべて成功しました。Verilator 5.054でタグ付きの通常検査2,344件、コマンドラインDPI 20件、regex-DPI変種26件を確認しました。実行時のシードは1・73です。4値の8件はspecのみで、Ghostのライブラリ方式で測定しています。[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [記録の合算](docs/results.ja.md#記録の合算)
 
+追加した48ビットレジスタ予測器の検査は、Verilator 5.054とGhostのライブラリ方式でシード1・73とも通過しました。 [3ワード読み出しの検証](docs/history.ja.md#2026-12-04-到着順を変えた3ワードのレジスタ読み出し)
+
 | シミュレータとライブラリ | 観測結果 |
 | --- | --- |
 | Verilator 5.054・固定版UVM・通常runner | runtime 2249件がseed 1／73一致、期待compile拒否95件、既知差分472件 |
@@ -137,7 +139,7 @@ API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](doc
 
 既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 331件、interpretation 63件、simulator 21件、DPIの実行条件57件です。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、52件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2429入力が規格の期待値でsimulatorを測る入力で、395入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
 
-各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が979件です。リリース版0.4.0では、すべての段階で`uvm_object_wrapper`が未対応でした。この全体測定で実行に達したsimulationテストは0件でした。
+各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が980件です。リリース版0.4.0では、すべての段階で`uvm_object_wrapper`が未対応でした。この全体測定で実行に達したsimulationテストは0件でした。
 
 段階0のパッケージ読み込みとreport serverの件数検査の2件で、kirimasim `d9d77154` とVerilator 5.054の全出力が正規化後に一致しました。報告元ファイルの絶対パスと相対パスも同じ表記に揃えています。[全出力の比較](docs/results.ja.md#全出力の比較)
 
@@ -150,7 +152,7 @@ Checkは固定した `pyslang` リリースで全テストをelaborateします�
 詳しい実行条件と記録の範囲は[実行結果と測定方法](docs/results.ja.md)、ライブラリの制約とspecのみのケースは
 [既知差分](docs/known-differences.ja.md)にあります。[Check](.github/workflows/check.yml)はツール・metadata・ライブラリ・台帳・原因の記録・reportの宣言・立ち上げ段階の検査と、slangでのelaborationとAPIの集計を行い、
 pushとpull requestごとに入力が変わった通常oracle付きVerilator検査と固定canary 1件を実行します。
-[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2344件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
+[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2345件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
 両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。kirimasim、Ghost、HDLのrunnerはローカルで測定します。
 
 ## ドキュメント
@@ -180,7 +182,7 @@ pushとpull requestごとに入力が変わった通常oracle付きVerilator検�
 | M1 | 基本クラス・policy・factory・phase・objection・設定・reporting | 1207件。各条項2件以上という目標の棚卸しは未完 |
 | M2 | sequence・sequencer・TLM・callback | 649件。目標は未達 |
 | M3 | レジスタ層（17〜19、D.3、付録E）と共通のAPI規則 | 1.4.2／1.4.3のmodel API profileを含め968件。目標は未達 |
-| M4 | 要求台帳とカバレッジ | 進行中。AI要求案4217件、4217要求を2768テストへ直接対応。分母は未承認 |
+| M4 | 要求台帳とカバレッジ | 進行中。AI要求案4217件、4217要求を2769テストへ直接対応。分母は未承認 |
 
 M1〜M3はUVMのテスト領域、M4は要求の対応付けを扱い、[段階の定義](docs/glossary.ja.md#範囲とカバレッジ)で役割を確認できます。各条項2件という目標の進捗は主引用ごとの棚卸しで追い、必須動作の独立した検査を確認するための追加レビューは[計数の説明](docs/requirements.ja.md#引用要求実行の証拠)で説明しています。
 
