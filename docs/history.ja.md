@@ -4778,7 +4778,7 @@ Ghostのライブラリ方式とVerilator 5.054は、シード1・73とも先頭
 
 16ビット幅のリトルエンディアンのバスで、48ビットレジスタの中央・上位・下位ワードを順に観測します。19.3.2.1に従い、最初の2ワードではミラー値と通知数を保持し、全ワードの到着時にアドレスに応じて `fed12ea57a36` を組み立てて通知します。続く読み出しでは上位・下位・中央の順で到着し、今回は最後に `54abcf980312` が通知されます。通知の対象、マップ、読み出し種別も確認します。 [テスト](../tests/u19/test_reg_predictor_three_word_reads_complete_in_address_order.sv)
 
-固定版UVM 2020.3.1でVerilator 5.054とGhostのライブラリ方式がシード1・73で全6行に一致しました。pyslang 12.1.0でもエラボレーションが通過しました。 [Verilatorの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-verilator.json) · [Ghostのシード1（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-1.json) · [Ghostのシード73（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-73.json)
+固定版UVM 2020.3.1でVerilator 5.054とGhostのライブラリ方式がシード1・73で全6行に一致しました。pyslang 12.1.0でもエラボレーションが通過しました。kirimasim開発版 `d9d77154` は、同じ入力から生成したSIRを読み込み、シード1・73と `vm`・`native` の4設定で全6行に一致しました。 [Verilatorの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-verilator.json) · [Ghostのシード1（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-1.json) · [Ghostのシード73（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-73.json) · [kirimasimの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-kirimasim-results.json)
 
 ## 2026-12-04 領域のバースト読み出しと動的配列の引数方向
 
