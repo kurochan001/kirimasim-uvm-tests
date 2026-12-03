@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 import full_output
+import run_kirimasim
 import suite_results
 
 
@@ -124,6 +125,44 @@ class FullOutput(unittest.TestCase):
                 ["capture", "--simulator", "kirimasim", "--output", str(self.root / "o"),
                  "--kirimasim", "no-such-kirimasim-4f2a"]), 1)
         self.assertIn("cannot find", stream.getvalue())
+
+    def test_kirimasim_capture_requires_the_same_configuration_after_execution(self):
+        test = self.root / "tests/u05/test_sample.sv"
+        test.parent.mkdir(parents=True)
+        test.write_text("module t; endmodule\n")
+        executable = self.root / "kirimasim"
+        configuration = {"binary_sha256": "a" * 64}
+        revised = {"binary_sha256": "b" * 64}
+
+        def simulate(test, exe, *_):
+            run_kirimasim.subprocess.run([exe], capture_output=True)
+            return "pass", ""
+
+        for changed, final_configuration in ((False, configuration), (True, revised)):
+            with self.subTest(changed=changed):
+                out = self.root / f"capture-{changed}"
+                argv = ["capture", "--simulator", "kirimasim", "--output", str(out),
+                        "--kirimasim", str(executable), str(test)]
+                with (mock.patch.object(suite_results, "ROOT", self.root),
+                      mock.patch.object(suite_results, "runner_digest", return_value="runner"),
+                      mock.patch.object(suite_results, "tool_version", return_value="test build"),
+                      mock.patch.object(full_output.shutil, "which", return_value=str(executable)),
+                      mock.patch.object(run_kirimasim, "evidence_configuration",
+                                        side_effect=[configuration, final_configuration]),
+                      mock.patch.object(run_kirimasim, "run", side_effect=simulate),
+                      mock.patch.object(run_kirimasim.subprocess, "run", return_value=
+                                        subprocess.CompletedProcess([], 0, "UT: first\n", "")),
+                      contextlib.redirect_stderr(io.StringIO()) as stderr,
+                      contextlib.redirect_stdout(io.StringIO())):
+                    self.assertEqual(full_output.main(argv), int(changed))
+                if changed:
+                    self.assertIn("changed during capture", stderr.getvalue())
+                    self.assertFalse(out.exists())
+                else:
+                    index = full_output.load_capture(out)
+                    self.assertEqual(index["configuration"], configuration)
+                    self.assertEqual(full_output.compare(out, out)["base"]["configuration"],
+                                     configuration)
 
     def test_a_directory_without_an_index_is_not_a_capture(self):
         with self.assertRaisesRegex(ValueError, "not a capture"):
