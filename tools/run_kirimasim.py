@@ -40,8 +40,10 @@ declarations file is not an input fingerprint; its SHA-256 is recorded in the
 result configuration.
 
 With --json, the result of every test is also written to FILE in the form
-that tools/suite_results.py describes. Exits with 1 if a test does not match
-or is unsupported.
+that tools/suite_results.py describes. The record identifies the executable,
+locked UVM and the runner's configuration. If these change during the run,
+the command exits with 2 without writing a record. Exits with 1 if a test
+does not match or is unsupported.
 """
 
 import argparse
@@ -55,6 +57,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import fetch_uvm
 import suite_results
 import uvm_common
 
@@ -86,6 +89,23 @@ def declarations_digest() -> str:
     """The evidence link for the declarations, which are not an input."""
     return (hashlib.sha256(DECLARATIONS.read_bytes()).hexdigest()
             if DECLARATIONS.is_file() else "missing")
+
+
+def evidence_configuration(exe: Path) -> dict:
+    """The build and settings shared by all tests in a result record."""
+    lock = uvm_common.lock()
+    library_sha256, files = fetch_uvm.digest(uvm_common.library_dir())
+    if (library_sha256, files) != (lock["content_sha256"], lock["files"]):
+        raise ValueError("the UVM library differs from the lock")
+    return {
+        "binary_sha256": hashlib.sha256(exe.read_bytes()).hexdigest(),
+        "uvm": lock["version"],
+        "uvm_commit": lock["commit"],
+        "uvm_content_sha256": library_sha256,
+        "uvm_reports": declarations_digest(),
+        "slang_frontend_sha256": (hashlib.sha256(FRONTEND.read_bytes()).hexdigest()
+                                  if FRONTEND.is_file() else "missing"),
+    }
 
 
 def undeclared_report(test: Path, output: str, declarations: dict) -> str:
@@ -176,8 +196,13 @@ def main() -> int:
     exe = str(Path(exe).resolve())   # the tests run in other directories
 
     tests = args.tests or suite_results.find_tests()
+    if args.json:
+        try:
+            configuration = evidence_configuration(Path(exe))
+        except (OSError, ValueError) as problem:
+            ap.error(f"cannot verify result configuration: {problem}")
+        version = suite_results.tool_version([exe, "--version"])
     declarations = load_declarations()
-    declarations_sha = declarations_digest()
     one_unit = single_unit_tests()
     inputs = suite_results.fingerprints(tests) if args.json else None
     runner_hash = suite_results.runner_digest("kirimasim") if args.json else None
@@ -198,11 +223,17 @@ def main() -> int:
     print(f"{len(tests) - failed - unsupported}/{len(tests)} tests match"
           + (f"; {unsupported} use what kirimasim does not support yet" if unsupported else ""))
     if args.json:
-        suite_results.write(args.json, "kirimasim", "kirimasim",
-                            suite_results.tool_version([exe, "--version"]), statuses,
+        try:
+            changed = evidence_configuration(Path(exe)) != configuration
+        except (OSError, ValueError):
+            changed = True
+        if changed:
+            print("The kirimasim executable, UVM library or runner configuration changed. "
+                  "No result record was written.", file=sys.stderr)
+            return 2
+        suite_results.write(args.json, "kirimasim", "kirimasim", version, statuses,
                             inputs=inputs, runner_sha256=runner_hash,
-                            configuration={"uvm": uvm_common.lock()["version"],
-                                           "uvm_reports": declarations_sha})
+                            configuration=configuration)
     return 1 if failed or unsupported else 0
 
 

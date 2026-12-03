@@ -1,6 +1,7 @@
 """Regression checks for multi-seed judgments and private Ghost evidence."""
 
 import contextlib
+import hashlib
 import io
 import json
 import signal
@@ -234,11 +235,13 @@ class KirimasimConditions(RunnerTest):
             "u05/test_ordinary": {"reason": "suspected-limit"},
         }}))
         output = self.root / "out/kirimasim.json"
+        executable = self.root / "kirimasim"
+        executable.write_bytes(b"kirimasim test build")
         with (mock.patch.object(suite_results, "ROOT", self.root),
               mock.patch.object(suite_results, "runner_digest", return_value="kirimasim-runner"),
               mock.patch.object(suite_results, "tool_version", return_value="kirimasim test build"),
               mock.patch.object(run_kirimasim, "FRONTEND", frontend),
-              mock.patch.object(run_kirimasim.shutil, "which", return_value="/mock/kirimasim"),
+              mock.patch.object(run_kirimasim.shutil, "which", return_value=str(executable)),
               mock.patch.object(run_kirimasim, "run", return_value=("pass", "")) as run,
               mock.patch.object(sys, "argv", ["run_kirimasim.py", "--json", str(output),
                                              str(self.test), str(ordinary)]),
@@ -250,10 +253,38 @@ class KirimasimConditions(RunnerTest):
         data = json.loads(output.read_text())
         self.assertEqual(data["runner_sha256"], "kirimasim-runner")
         self.assertFalse(data["runner_changed"])
+        self.assertEqual(data["configuration"]["binary_sha256"],
+                         hashlib.sha256(executable.read_bytes()).hexdigest())
+        self.assertEqual(data["configuration"]["uvm_content_sha256"],
+                         uvm_common.lock()["content_sha256"])
+        self.assertEqual(data["configuration"]["slang_frontend_sha256"],
+                         hashlib.sha256(frontend.read_bytes()).hexdigest())
         self.assertEqual(data["tests"], {
             name: {"status": "pass", "inputs_sha256": digest}
             for name, digest in expected_inputs.items()
         })
+
+    def test_replacing_kirimasim_mid_run_discards_the_result_record(self):
+        executable = self.root / "kirimasim"
+        executable.write_bytes(b"kirimasim before rebuild")
+        output = self.root / "kirimasim.json"
+
+        def replace_executable(*args):
+            executable.write_bytes(b"kirimasim after rebuild")
+            return "pass", ""
+
+        with (mock.patch.object(suite_results, "ROOT", self.root),
+              mock.patch.object(suite_results, "runner_digest", return_value="kirimasim-runner"),
+              mock.patch.object(suite_results, "tool_version", return_value="kirimasim test build"),
+              mock.patch.object(run_kirimasim.shutil, "which", return_value=str(executable)),
+              mock.patch.object(run_kirimasim, "run", side_effect=replace_executable),
+              mock.patch.object(sys, "argv", ["run_kirimasim.py", "--json", str(output),
+                                             str(self.test)]),
+              contextlib.redirect_stdout(io.StringIO()),
+              contextlib.redirect_stderr(io.StringIO()) as stderr):
+            self.assertEqual(run_kirimasim.main(), 2)
+        self.assertIn("configuration changed", stderr.getvalue())
+        self.assertFalse(output.exists())
 
     def test_an_undeclared_nonzero_exit_fails(self):
         verdict, _ = self.execute(result(code=1))

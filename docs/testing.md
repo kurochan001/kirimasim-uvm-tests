@@ -784,6 +784,8 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 --json out/veril
 
 A test with `:uvm_dpi: yes` is not run by `run_kirimasim.py`, which passes no DPI back end, and is reported as unsupported; the runner passes `--timescale=1ns/1ps`, as the Verilator runners do, and requires exit code 0 unless `:expected_exit:` says otherwise.
 
+With `--json`, kirimasim's result configuration identifies the executable, the locked UVM revision and contents, and the report and frontend records. The runner verifies the configuration before and after execution. A change yields exit code 2 and no new JSON record.
+
 The runners need Python 3.10 or later. The results JSON has the form of
 kirimasim-tests (`tools/suite_results.py`), so its history and report tools
 can read it. `run_verilator.py` builds each test, including the whole UVM
