@@ -3,7 +3,8 @@
 with its expected output.
 
 Usage:
-    python3 tools/run_kirimasim.py [--kirimasim PATH] [-j N] [--json FILE] [TEST ...]
+    python3 tools/run_kirimasim.py [--kirimasim PATH] [-j N] [--timeout SECONDS]
+                                [--json FILE] [TEST ...]
 
 With no TEST arguments, runs every test. Each test runs in its own temporary
 directory as `kirimasim --timescale=1ns/1ps +incdir+<uvm>/src -D<macro>...
@@ -41,9 +42,10 @@ result configuration.
 
 With --json, the result of every test is also written to FILE in the form
 that tools/suite_results.py describes. The record identifies the executable,
-locked UVM and the runner's configuration. If these change during the run,
-the command exits with 2 without writing a record. Exits with 1 if a test
-does not match or is unsupported.
+locked UVM and the runner's configuration, including the per-test timeout.
+The timeout covers the whole simulator invocation. A change to the executable,
+library or configuration during the run yields exit code 2 and no new record.
+Exits with 1 if a test does not match or is unsupported.
 """
 
 import argparse
@@ -64,6 +66,7 @@ import uvm_common
 UNSUPPORTED = re.compile(r"error: unsupported: (.*)")
 ANY_ERROR = re.compile(r"\berror: ")
 TIMESCALE = "1ns/1ps"
+DEFAULT_TIMEOUT = 300
 NO_DPI = "this runner passes no DPI back end"
 FRONTEND = suite_results.ROOT / "coverage" / "slang_frontend.json"
 
@@ -128,7 +131,7 @@ def undeclared_report(test: Path, output: str, declarations: dict) -> str:
 
 
 def run(test: Path, kirimasim: str, declarations: dict | None = None,
-        single_unit: bool = False) -> tuple[str, str]:
+        single_unit: bool = False, *, timeout_seconds: int = DEFAULT_TIMEOUT) -> tuple[str, str]:
     """The status of the test (pass, fail or unsupported) and the reason."""
     problem = uvm_common.version_problem(test)
     if problem:
@@ -146,7 +149,7 @@ def run(test: Path, kirimasim: str, declarations: dict | None = None,
                  *[f"-D{d}" for d in [*uvm_common.defines(test), *suite_results.defines(test)]],
                  *([f"--top={top}"] if top else []), *map(str, uvm_common.sources()),
                  *map(str, sources), str(test.resolve()), *suite_results.run_args(test)],
-                capture_output=True, text=True, errors="replace", cwd=tmp, timeout=300)
+                capture_output=True, text=True, errors="replace", cwd=tmp, timeout=timeout_seconds)
         except subprocess.TimeoutExpired:
             return "fail", "timed out"
     # Unsupported is what kirimasim says first and before the design runs: an
@@ -186,9 +189,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kirimasim", default="kirimasim", help="kirimasim executable")
     ap.add_argument("-j", "--jobs", type=int, default=1, help="number of tests run at once")
+    ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
+                    help=("wall-clock limit in seconds per test, including compilation "
+                          f"(default: {DEFAULT_TIMEOUT})"))
     ap.add_argument("--json", type=Path, default=None, help="also write the results to this file")
     ap.add_argument("tests", nargs="*", type=Path)
     args = ap.parse_args()
+    if args.timeout < 1:
+        ap.error("--timeout must be a positive number of seconds")
 
     exe = shutil.which(args.kirimasim)
     if exe is None:
@@ -210,7 +218,8 @@ def main() -> int:
     statuses = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = pool.map(lambda t: run(t, exe, declarations,
-                                         suite_results.test_id(t) in one_unit), tests)
+                                         suite_results.test_id(t) in one_unit,
+                                         timeout_seconds=args.timeout), tests)
         for t, (status, why) in zip(tests, results):
             name = suite_results.test_id(t)
             if status == "unsupported":
@@ -233,7 +242,7 @@ def main() -> int:
             return 2
         suite_results.write(args.json, "kirimasim", "kirimasim", version, statuses,
                             inputs=inputs, runner_sha256=runner_hash,
-                            configuration=configuration)
+                            configuration={**configuration, "timeout_seconds": args.timeout})
     return 1 if failed or unsupported else 0
 
 

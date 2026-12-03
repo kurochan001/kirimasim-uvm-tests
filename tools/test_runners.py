@@ -190,13 +190,16 @@ class KirimasimConditions(RunnerTest):
                          ("fail", "crashed (signal 11)"))
         with (mock.patch.object(run_kirimasim.uvm_common, "version_problem", return_value=""),
               mock.patch.object(run_kirimasim.subprocess, "run",
-                                side_effect=subprocess.TimeoutExpired("kirimasim", 300))):
-            self.assertEqual(run_kirimasim.run(self.test, "kirimasim", {}), ("fail", "timed out"))
+                                side_effect=subprocess.TimeoutExpired("kirimasim", 900)) as execute):
+            self.assertEqual(run_kirimasim.run(self.test, "kirimasim", {}, timeout_seconds=900),
+                             ("fail", "timed out"))
+        self.assertEqual(execute.call_args.kwargs["timeout"], 900)
 
     def test_the_default_time_scale_is_passed(self):
         verdict, execute = self.execute(result())
         self.assertEqual(verdict, ("pass", ""))
         self.assertEqual(execute.call_args.args[0][1], "--timescale=1ns/1ps")
+        self.assertEqual(execute.call_args.kwargs["timeout"], 300)
         self.assertEqual(run_kirimasim.TIMESCALE, run_verilator.TIMESCALE)
 
     def test_single_unit_is_passed_only_when_asked(self):
@@ -243,16 +246,20 @@ class KirimasimConditions(RunnerTest):
               mock.patch.object(run_kirimasim, "FRONTEND", frontend),
               mock.patch.object(run_kirimasim.shutil, "which", return_value=str(executable)),
               mock.patch.object(run_kirimasim, "run", return_value=("pass", "")) as run,
-              mock.patch.object(sys, "argv", ["run_kirimasim.py", "--json", str(output),
+              mock.patch.object(sys, "argv", ["run_kirimasim.py", "--timeout", "900",
+                                             "--json", str(output),
                                              str(self.test), str(ordinary)]),
               contextlib.redirect_stdout(io.StringIO())):
             expected_inputs = suite_results.fingerprints([self.test, ordinary])
             self.assertEqual(run_kirimasim.main(), 0)
         self.assertEqual([(call.args[0], call.args[3]) for call in run.call_args_list],
                          [(self.test, True), (ordinary, False)])
+        self.assertEqual([call.kwargs["timeout_seconds"] for call in run.call_args_list],
+                         [900, 900])
         data = json.loads(output.read_text())
         self.assertEqual(data["runner_sha256"], "kirimasim-runner")
         self.assertFalse(data["runner_changed"])
+        self.assertEqual(data["configuration"]["timeout_seconds"], 900)
         self.assertEqual(data["configuration"]["binary_sha256"],
                          hashlib.sha256(executable.read_bytes()).hexdigest())
         self.assertEqual(data["configuration"]["uvm_content_sha256"],
@@ -269,7 +276,7 @@ class KirimasimConditions(RunnerTest):
         executable.write_bytes(b"kirimasim before rebuild")
         output = self.root / "kirimasim.json"
 
-        def replace_executable(*args):
+        def replace_executable(*args, **kwargs):
             executable.write_bytes(b"kirimasim after rebuild")
             return "pass", ""
 
