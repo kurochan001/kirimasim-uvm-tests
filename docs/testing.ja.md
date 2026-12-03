@@ -707,7 +707,7 @@ runner、library lock、多数の入力を変えた後は、Checkに頼らずReg
 
 ### slangでのelaboration
 
-slangはkirimasimが無改造で使うfront endで、Verilatorより厳格です。Checkは、固定した`pyslang`と[`coverage/slang_frontend.json`](../coverage/slang_frontend.json)のoption（runnerが渡す既定の時間単位を含む）で、全テストをelaborateします。
+Checkは、固定した上流の `pyslang` リリースとfrontend記録の設定で、全テストをelaborateします。設定にはrunnerの既定の時間単位を含みます。kirimasimの開発ビルドは、クラス特殊化の同一性に関する修正を含むslangのforkを固定しています。[frontendの記録](../coverage/slang_frontend.json) · [kirimasimのslang固定版](https://github.com/kurochan001/kirimasim/blob/d9d771544d5579a976824dc7eb6d4f119ba50a24/docs/notes/slang-patches.ja.md)
 
 ```sh
 python3 -m pip install pyslang==12.1.0

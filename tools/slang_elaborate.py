@@ -7,11 +7,9 @@ Usage:
     python3 tools/slang_elaborate.py check [-j N] [--json FILE] [TEST ...]
     python3 tools/slang_elaborate.py summary [--lang en|ja]
 
-slang is the front end that kirimasim uses unmodified, and it is stricter than
-Verilator, so this check finds a test that kirimasim could not elaborate
-before the test is published. It needs the Python package pyslang (MIT
-license) in the version that the record names; nothing else in the repository
-needs it. Each test is elaborated in its own process with the files, include
+This check uses the upstream Python package pyslang (MIT license) at the
+version named by the record. The kirimasim development build pins its own
+slang fork. Each test is elaborated in its own process with the files, include
 directories, macros and top module that the runners use (tools/uvm_common.py
 and tools/suite_results.py) and with the options of the record, which include
 the default time scale that the runners pass.
