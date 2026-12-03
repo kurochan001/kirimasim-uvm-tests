@@ -3,14 +3,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="559"
      viewBox="0 0 860 559" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim UVM bring-up and simulator comparison</title>
-  <desc id="desc">The same UVM package import fixture was checked at four checkpoints. On December 2, kirimasim 0.4.0 reported uvm_object_wrapper as unsupported. On December 3, e51adae4 reported five unsupported rand-array and foreach constraint sites. The array-enabled e8812898 reached SIR verification and reported 23 internal errors. In 0084490e, the task-wait diagnostic cleared and 22 SIR errors remained before runtime. The separate suite-wide bars cover 2,824 pinned UVM inputs. Verilator 5.054 recorded 2,344 matches, 472 known differences and eight unmeasured inputs. Ghost in library mode recorded 2,331 matches and 493 failures per seed. The released kirimasim 0.4.0 recorded 99 expected compiler rejections, 2,649 unsupported inputs and 76 failures.</desc>
+  <desc id="desc">The same UVM package import fixture was checked at five checkpoints. On December 2, kirimasim 0.4.0 reported uvm_object_wrapper as unsupported. On December 3, e51adae4 reported five unsupported rand-array and foreach constraint sites. The array-enabled e8812898 reached SIR verification and reported 23 internal errors. In 0084490e, the task-wait diagnostic cleared and 22 SIR errors remained before runtime. The December 4 retest of d9d77154 matched the stage-0 output and all 31 representative tests at both seeds with both tier settings. The 124 trials comprised 32 source runs and 92 runs from verified SIR. The separate suite-wide bars cover 2,824 pinned UVM inputs. Verilator 5.054 recorded 2,344 matches, 472 known differences and eight unmeasured inputs. Ghost in library mode recorded 2,331 matches and 493 failures per seed. The released kirimasim 0.4.0 recorded 99 expected compiler rejections, 2,649 unsupported inputs and 76 failures.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
-    .subtitle, .detail, .note { font-size: 15px; fill: #40566e; }
+    .subtitle, .note { font-size: 15px; fill: #40566e; }
+    .detail { font-size: 13px; fill: #40566e; }
     .date { font-size: 13px; fill: #40566e; }
-    .build { font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
-    .phase, .simulator { font-size: 16px; font-weight: 700; }
+    .build { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
+    .phase { font-size: 15px; font-weight: 700; }
+    .simulator { font-size: 16px; font-weight: 700; }
     .summary { font-size: 15px; font-weight: 600; }
     .legend { font-size: 14px; fill: #40566e; }
     .match { fill: #197566; }
@@ -20,36 +22,43 @@
   </style>
   <rect x="1" y="1" width="858" height="557" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
   <text x="28" y="39" class="heading">kirimasim UVM bring-up</text>
-  <text x="28" y="65" class="subtitle">Where the same stage-0 package-import test stopped</text>
+  <text x="28" y="65" class="subtitle">The same stage-0 package-import test at each checkpoint</text>
   <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
   <circle cx="48" cy="88" r="5" fill="#3d6292"/>
-  <rect x="28" y="105" width="186" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="43" y="126" class="date">2026-12-02</text>
-  <text x="43" y="149" class="build">0.4.0 · 4133d0df</text>
-  <text x="43" y="177" class="phase">Class type</text>
-  <text x="43" y="200" class="detail">uvm_object_wrapper</text>
-  <text x="43" y="222" class="detail">Unsupported</text>
-  <circle cx="254" cy="88" r="5" fill="#3d6292"/>
-  <rect x="234" y="105" width="186" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="249" y="126" class="date">2026-12-03</text>
-  <text x="249" y="149" class="build">e51adae4</text>
-  <text x="249" y="177" class="phase">Array constraints</text>
-  <text x="249" y="200" class="detail">rand arrays and foreach</text>
-  <text x="249" y="222" class="detail">5 unsupported sites</text>
-  <circle cx="460" cy="88" r="5" fill="#3d6292"/>
-  <rect x="440" y="105" width="186" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="455" y="126" class="date">2026-12-03</text>
-  <text x="455" y="149" class="build">e8812898</text>
-  <text x="455" y="177" class="phase">SIR verification</text>
-  <text x="455" y="200" class="detail">Constraints lowered</text>
-  <text x="455" y="222" class="detail">23 internal errors</text>
-  <circle cx="666" cy="88" r="5" fill="#3d6292"/>
-  <rect x="646" y="105" width="186" height="132" rx="10" fill="#e7f0ff" stroke="#8daacd"/>
-  <text x="661" y="126" class="date">2026-12-03</text>
-  <text x="661" y="149" class="build">0084490e</text>
-  <text x="661" y="177" class="phase">SIR verification</text>
-  <text x="661" y="200" class="detail">Task-wait error cleared</text>
-  <text x="661" y="222" class="detail">22 internal errors</text>
+  <rect x="28" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="40" y="126" class="date">2026-12-02</text>
+  <text x="40" y="149" class="build">0.4.0 release</text>
+  <text x="40" y="177" class="phase">Class type</text>
+  <text x="40" y="200" class="detail">uvm_object_wrapper</text>
+  <text x="40" y="222" class="detail">Unsupported</text>
+  <circle cx="211" cy="88" r="5" fill="#3d6292"/>
+  <rect x="191" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="203" y="126" class="date">2026-12-03</text>
+  <text x="203" y="149" class="build">e51adae4</text>
+  <text x="203" y="177" class="phase">Array constraints</text>
+  <text x="203" y="200" class="detail">rand arrays, foreach</text>
+  <text x="203" y="222" class="detail">5 unsupported sites</text>
+  <circle cx="374" cy="88" r="5" fill="#3d6292"/>
+  <rect x="354" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="366" y="126" class="date">2026-12-03</text>
+  <text x="366" y="149" class="build">e8812898</text>
+  <text x="366" y="177" class="phase">SIR verification</text>
+  <text x="366" y="200" class="detail">Constraints lowered</text>
+  <text x="366" y="222" class="detail">23 internal errors</text>
+  <circle cx="537" cy="88" r="5" fill="#3d6292"/>
+  <rect x="517" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="529" y="126" class="date">2026-12-03</text>
+  <text x="529" y="149" class="build">0084490e</text>
+  <text x="529" y="177" class="phase">SIR verification</text>
+  <text x="529" y="200" class="detail">Task waits fixed</text>
+  <text x="529" y="222" class="detail">22 internal errors</text>
+  <circle cx="700" cy="88" r="5" fill="#197566"/>
+  <rect x="680" y="105" width="152" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
+  <text x="692" y="126" class="date">2026-12-04</text>
+  <text x="692" y="149" class="build">d9d77154</text>
+  <text x="692" y="177" class="phase">Runtime match</text>
+  <text x="692" y="200" class="detail">uvm_pkg import</text>
+  <text x="692" y="222" class="detail">Short sets 31/31</text>
   <rect x="28" y="256" width="804" height="278" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
   <text x="48" y="291" class="heading">Suite-wide comparison</text>
   <text x="48" y="315" class="subtitle">Pinned UVM 2020.3.1 · 2,824 inputs per row</text>

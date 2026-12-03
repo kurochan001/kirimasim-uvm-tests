@@ -27,6 +27,8 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 | Ghost・同梱UVM | `pass`が205件、`fail`が872件 | 各seedで未変更1077入力。失敗集合は同じ。1747入力は未測定 |
 | Ghost・固定版UVM | 各シードで `pass` 2331件、`fail` 493件 | 12月2日夜の全件測定と予測器テストの個別測定を、シード1・73の入力指紋で照合して合算。[ライブラリ方式の比較基準](ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) |
 
+12月4日のkirimasim開発ビルドの測定対象は、7段階の代表31件です。[短いセットの測定記録](kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
+
 固定ライブラリはAccellera UVM 2020.3.1、コミット`78c06547a2a0`で、326ファイルを
 [lock](../third_party/uvm.lock)と照合します。Ghostの同梱実行は、lockのパッケージではなく供給されたライブラリを使います。
 非公開シミュレータの識別情報、版、パス、profileの内容、診断は公開しません。
@@ -85,7 +87,7 @@ E.7の利用できないpathのsequenceは、保持するwarning／転送なし�
 一般型／select／array、時間単位の変換／丸め、重なる時間付き呼出し、失敗／中止、4値は未完です。
 重複する一致を通常合計へ加えず、[HDLの準備](testing.ja.md#verilatorのvpi-hdl部分集合)と[既知差分](known-differences.ja.md)を参照してください。
 
-kirimasim 0.4.0は、2588件で型`uvm_object_wrapper`をunsupportedと報告します。`:uvm_dpi: yes`の61件は、runnerがDPIのbackendを渡さないため、実行せずにunsupportedと報告します。`fail`の76件は、[slangの記録](testing.ja.md#slangでのelaboration)が理由libraryで挙げるテストとちょうど一致し、固定版libraryではcompileできないものです。`pass`の99件は、不正design 100件のうち、patternに一致するmessageで拒否された99件です。残る1件は固定版libraryでは合法になり、unsupportedの型に届きます。
+kirimasimのリリース版0.4.0では、2,588件で未対応の型 `uvm_object_wrapper` に到達しました。DPIが必要な61件はrunnerが実行を見送り、未対応と記録しました。失敗76件は、slangの記録で固定版ライブラリが原因のものに一致します。不正設計の検査100件のうち99件は期待した診断で拒否され、残る1件は固定版ライブラリでは合法になって未対応の型に到達しました。[リリース版の段階別結果](kirimasim-stages.ja.md#リリース版040の全体測定) · [slangでのelaboration](testing.ja.md#slangでのelaboration)
 いずれも、その障害より後のUVM動作を実行できた証拠ではありません。Ghostの同梱版の不一致だけでは、
 シミュレータとライブラリのどちらが原因かは決まらず、固定版ライブラリでの結果も示しません。ゲストの付録Eの一致は、
 [RO registerのskip](../tests/uE/test_single_register_access_sequence_skips_a_readonly_register.sv)、
@@ -197,7 +199,9 @@ python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/
 python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --json out/full-compare.json
 ```
 
-`capture`は、そのsimulatorのrunnerを通してテストを実行するので、commandはrunnerのものと同じです。runnerが読む出力を取っておくだけで、runnerのfileと指紋は変わりません。repositoryのdirectoryと一時directoryをplaceholderに置き換え、Verilator自身が実行について出す行を取り除きます。`capture`はテストごとの入力指紋を記録します。`compare`は、指紋が一致する場合に出力を比較し、最初に異なる行を報告します。指紋が異なる場合は`inputs differ`、指紋を確認できない旧キャプチャや測定中の入力変更は`inputs unverified`と表示します。最初に4件を、localのVerilator 5.054で試したところ、seed 1での2回の保存どうしと、seed 1とseed 73の間で、出力は同一でした。kirimasimとの比較はまだありません。kirimasim 0.1.3は、simulationテストを1件も実行できないためです。保存した組は`out/`の下のlocalのfileで、公開しません。
+`capture` は各シミュレータのrunnerで実行し、テストごとの入力指紋を記録します。実行時の作業ディレクトリからの相対パスも含め、リポジトリと一時ディレクトリのパスを置換し、Verilatorの実行情報を除きます。`compare` は指紋が一致する入力の最初の差分行を報告します。指紋の不一致は `inputs differ`、確認できない場合は `inputs unverified` と表示します。
+
+以前のVerilator 5.054の4件では、シード1での再実行とシード1・73の間で全出力が一致しました。12月4日は、段階0のパッケージ読み込みとreport serverの重要度・ID件数の2件で、正規化後の全出力が一致しました。Verilator 5.054はシード1、kirimasim `d9d77154` はrunnerの既定条件で実行しました。報告元ファイルの絶対パスと相対パスは、同じ表記に正規化しています。[ローカルの比較結果](../out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
 
 ## 再現と結果の保存
 

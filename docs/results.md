@@ -37,6 +37,8 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 | Ghost, bundled UVM | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1747 inputs unmeasured |
 | Ghost, pinned UVM | 2331 `pass`; 493 `fail` at each seed | December 2 evening full run plus the predictor fixture, with matching fingerprints at seeds 1 and 73. [Library-mode baseline](ghost-dual-handoff.md#latest-library-mode-retest) |
 
+The December 4 kirimasim development result covers the 31 representative tests across all seven stages. [Short-set evidence](kirimasim-stages.md#december-4-development-short-sets)
+
 The pinned library is Accellera UVM 2020.3.1, commit `78c06547a2a0`, with
 326 files checked against [the lock](../third_party/uvm.lock). A Ghost bundled
 run uses the supplied library rather than that lock's package. Private
@@ -140,9 +142,9 @@ failure/cancellation and four-state behavior remain open. Do not add overlapping
 matches to ordinary results; see [HDL setup](testing.md#verilator-vpi-hdl-subset)
 and [known differences](known-differences.md).
 
-kirimasim 0.4.0 reports the type `uvm_object_wrapper` as unsupported on 2588 cases, and the runner reports the 61 `:uvm_dpi: yes` cases as unsupported without running them, because it passes no DPI back end. The 76 `fail` cases are exactly the tests that [the slang record](testing.md#slang-elaboration) lists with the reason library: they do not compile with the pinned library. The 99 `pass` cases are 99 of the 100 illegal designs, rejected with a message that matches their pattern; the other, which the pinned library makes legal, reaches the unsupported type. [The bring-up stages](kirimasim-stages.md#current-kirimasim-records-by-stage)
-count these records by stage: the same construct stops every stage. Neither category establishes
-execution of the UVM behavior beyond those blockers. Ghost's bundled
+In the kirimasim 0.4.0 release measurement, 2,588 cases reached the unsupported type `uvm_object_wrapper`. The runner skipped 61 cases that require DPI and recorded them as unsupported. The 76 failures are the library entries in the slang record. Of the 100 illegal-design checks, 99 matched their expected compiler diagnostic. The remaining design is legal with the pinned library and reached the unsupported type. [Release results by stage](kirimasim-stages.md#full-suite-on-the-040-release) · [slang elaboration](testing.md#slang-elaboration)
+
+Ghost's bundled
 mismatches do not identify whether the simulator or its library caused them,
 and they do not establish results for the pinned library. Ghost's annex E matches cover only the
 [RO register skip](../tests/uE/test_single_register_access_sequence_skips_a_readonly_register.sv),
@@ -285,7 +287,9 @@ python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/
 python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --json out/full-compare.json
 ```
 
-`capture` runs the tests through the simulator's own runner, so the commands are the runner's, and keeps the output that the runner reads; the runner files and their fingerprints do not change. It replaces the repository's directory and temporary directories by placeholders and drops the lines that Verilator itself prints about the run. `capture` records each fixture’s input fingerprint. `compare` reports output differences only for fixtures with matching fingerprints, with the first differing line. It reports differing inputs as `inputs differ` and captures without a verifiable fingerprint as `inputs unverified`. A first use on four tests, with a local Verilator 5.054, gave identical outputs for two captures at seed 1 and for seeds 1 and 73. No comparison with kirimasim exists yet, because kirimasim 0.1.3 runs no simulation test; the saved sets are local files under `out/` and are not published.
+`capture` uses the simulator's runner and records each fixture's input fingerprint. It replaces checkout paths, including paths relative to the simulation's working directory, and temporary build paths with placeholders. It removes Verilator's run summary. `compare` reports the first differing line for fixtures with matching fingerprints. It reports differing inputs as `inputs differ` and unverifiable fingerprints as `inputs unverified`.
+
+An earlier check of four Verilator 5.054 fixtures produced identical normalized output on repeated captures at seed 1 and across seeds 1 and 73. On December 4, the stage-0 package import and the report server's severity and ID counts produced identical normalized output in Verilator 5.054 at seed 1 and kirimasim `d9d77154` with its runner defaults. The report source location initially appeared in absolute and relative forms. Both forms now normalize to the same checkout path. [Local comparison](../out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
 
 ## Reproducing and retaining results
 

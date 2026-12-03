@@ -27,7 +27,7 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 ![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasimの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
 
-上段は同じ段階0のテストを使った2026年12月2〜3日の推移です。`0084490e` ではタスク内の待機のエラーが解消し、コンストラクタと仮想メソッドに関するSIR検証エラーが実行前に残っています。[段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [リリース版の測定記録](https://github.com/kurochan001/kirimasim/blob/0084490eaa886fbb1c6b3fd855318726dcdf6bdb/docs/measurements/2026-12-02/uvm-bringup-0.4.0.json)
+上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日にkirimasim `d9d77154` で再測定し、7段階の代表31件がシード1・73と `vm`・`native` の全設定で通過しました。固定版UVM・DPI無効で計124試行を確認しました。内訳はソースからの実行32試行と、検証済みSIRからの実行92試行です。[段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
 下段は固定版UVM 2020.3.1での全体集計です。kirimasimの棒はリリース版0.4.0の測定で、期待どおりの99件はすべてコンパイル拒否です。未対応にはDPIを必要とする61件を含みます。[結果と測定方法](docs/results.ja.md#現在のスナップショット)
 
@@ -119,8 +119,7 @@ kirimasimとGhostは既定で全件を選びます。ライブラリ／DPI設定
 
 simulation一致とcompiler拒否は別の検査なので、以下のラベルと件数は[結果の読み方](docs/reading-guide.ja.md#結果を読む)を参照してください。
 
-当時の2値2771件のVerilator結果は、2026-11-21の5.054によるlocalの全件測定（seed 1／73）を基にします。tagを`verilator@5.054`へ付け替えたのは、この測定で一致・不一致を確かめた結果です。hostedのRegression（[run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)）はtag付き2312件をVerilator 5.054で実行して24 jobすべて成功し、結果を[履歴](docs/history.ja.md)に記録しました。DPI条件の3つの部分集合（HDL、command-line、regex）も5.054で測り直し、状態は5.052の記録と同じです。4値の7件はspecのみで、Verilatorの記録はありません。
-2026-11-23に修正した入力のうち、Verilatorでは実行テスト4件が両seedで一致し、不正設計3件が期待した理由で拒否されました。Ghostは修正前の入力に対応する3件を集計から除いています。[記録の合算](docs/results.ja.md#記録の合算)
+2026年12月3日のGitHub Actionsの全体Regressionは24ジョブすべて成功しました。Verilator 5.054でタグ付きの通常検査2,344件、コマンドラインDPI 20件、regex-DPI変種26件を確認しました。実行時のシードは1・73です。4値の8件はspecのみで、Ghostのライブラリ方式で測定しています。[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [記録の合算](docs/results.ja.md#記録の合算)
 
 | シミュレータとライブラリ | 観測結果 |
 | --- | --- |
@@ -128,7 +127,8 @@ simulation一致とcompiler拒否は別の検査なので、以下のラベル�
 | Verilator 5.054・独自VPI HDL backend | 別条件の部分集合38件で、37件が両seed一致、1件が差分 |
 | Verilator 5.054・VPI command-line bridge・固定regex DPI | 別条件の23件で20件が両seed一致、3件は既知差分 |
 | Verilator 5.054・regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の26件ですべて両seed一致 |
-| kirimasim 0.4.0・固定版UVM | 全2824件の合算記録で、期待したコンパイル拒否99件、`unsupported` 2649件、`fail` 76件 |
+| kirimasim 開発ビルド `d9d77154`・固定版UVM・短いセット | tierとシードの4設定それぞれで代表31件すべて通過 |
+| kirimasim リリース版0.4.0・固定版UVM・全体測定 | 全2824件の合算記録で、期待したコンパイル拒否99件、`unsupported` 2649件、`fail` 76件 |
 | Ghost・同梱UVM | 1077件で各seed一致205件・不一致872件、1747入力は未測定 |
 | Ghost・固定版UVM | 入力指紋を照合した合算記録で、各シード2331件通過、493件不一致 |
 
@@ -139,7 +139,9 @@ API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](doc
 
 各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が979件です。リリース版0.4.0では、すべての段階で`uvm_object_wrapper`が未対応でした。この全体測定で実行に達したsimulationテストは0件でした。
 
-Checkは、kirimasimが無改造で使うfront endであるslangでも全テストをelaborateします。合法なテストはerrorなし、不正designはpatternに一致する拒否が必要で、例外は[`coverage/slang_frontend.json`](coverage/slang_frontend.json)の91件です（[slangでのelaboration](docs/testing.ja.md#slangでのelaboration)）。[APIの集計](docs/requirements.ja.md#apiの集計)は、固定版libraryが条項を注記した宣言のうち、どのテストも使っていないものを挙げます。未使用が1個、名前だけのものが29個です。
+段階0のパッケージ読み込みとreport serverの件数検査の2件で、kirimasim `d9d77154` とVerilator 5.054の全出力が正規化後に一致しました。報告元ファイルの絶対パスと相対パスも同じ表記に揃えています。[全出力の比較](docs/results.ja.md#全出力の比較)
+
+Checkは固定した `pyslang` リリースで全テストをelaborateします。例外91件にはそれぞれ理由を記録しています。APIの集計では未使用が1個、名前だけが29個です。[例外の記録](coverage/slang_frontend.json) · [slangでのelaboration](docs/testing.ja.md#slangでのelaboration) · [APIの集計](docs/requirements.ja.md#apiの集計)
 
 各テストの先頭には、何を確かめるかと、期待出力を引用した条項からどう導いたかを書いたコメントがあります。helperは1行1文で、例外は`` `__LINE__ ``を使うため行の配置を保った`tests/uB/helpers81/report_macros81.svh`だけです。こうした編集がcodeを保つことの示し方は[読みやすさの編集](docs/testing.ja.md#読みやすさの編集)で説明しています。
 
