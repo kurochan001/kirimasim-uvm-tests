@@ -22,6 +22,8 @@
 
 ## 修正後の確認
 
+12月4日の後続ビルドでは、仮想インターフェース、RTL、DPI、コマンドラインに関する31件を選びました。シード1・73とも既存の通過12件と失敗19件を再現し、失敗時の終了コードと観測行も一致しました。 [対象と比較（ローカル）](../out/ghost-latest-followup-20261204/results.json)
+
 11月28日、前回起票した43件は最小再現92試行すべてで修正を確認しました。起票元テスト45件のうち44件はシード1・73で通過しました。残る1件は意図したUVMエラーを出し、テストが期待する終了コード0に対して、シミュレータは報告エラーを終了状態に反映して2を返しました。 [Issue別の確認（ローカル）](../out/ghost-fix-verification-20261128-010942.LLeYu6/issue-repro-results.json) · [起票元テスト（ローカル）](../out/ghost-fix-verification-20261128-010942.LLeYu6/issue-original-results.json)
 
 ライブラリ方式は2,794件すべての判定が前回と一致し、各シードで2,311件通過、483件失敗でした。 [差分集計（ローカル）](../out/ghost-fix-verification-20261128-010942.LLeYu6/comparison.json) · [シード1（ローカル）](../out/ghost-fix-verification-20261128-010942.LLeYu6/pinned-1.json) · [シード73（ローカル）](../out/ghost-fix-verification-20261128-010942.LLeYu6/pinned-73.json)

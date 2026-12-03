@@ -22,6 +22,8 @@ For the active virtual-register case, the pinned manager made the area available
 
 ## Verification after the fixes
 
+On the subsequent December 4 build, a targeted replay covered 31 virtual-interface, RTL, DPI, and command-line fixtures. At each seed it reproduced the same 12 passes and 19 failures. The failure exit codes and observed lines also matched. [Selection and comparison (local)](../out/ghost-latest-followup-20261204/results.json)
+
 On November 28, all 92 reproducer trials verified the fixes for the 43 reported issues. Of the 45 original tests, 44 passed on both seeds 1 and 73. The remaining test emitted its intended UVM error. Its expected exit code was 0, and the simulator returned 2 to reflect the reported error. [Issue-by-issue verification (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/issue-repro-results.json) · [Original tests (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/issue-original-results.json)
 
 All 2,794 library-mode verdicts matched the earlier run. Each seed had 2,311 passes and 483 failures. [Comparison (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/comparison.json) · [Seed 1 (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/pinned-1.json) · [Seed 73 (local)](../out/ghost-fix-verification-20261128-010942.LLeYu6/pinned-73.json)
