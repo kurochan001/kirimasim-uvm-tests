@@ -72,6 +72,10 @@ The kirimasim project measured Release build `82056b45` against this suite at `2
 
 A local retest on `d9d77154` also matched all 124 expected outputs. It includes 32 source runs and 92 runs from verified SIR. The four stage-0 trials matched between source execution and SIR replay. The record includes the two Release binaries' hashes and identifies the binary for each trial. [Local retest](../out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
 
+### December 4 source runs
+
+The development build `d9d77154` ran suite revision `2fee0671` with pinned UVM and DPI disabled. The first 100 completed source runs covered all seven stages and yielded 79 runtime matches, one expected compiler rejection, and 20 failures. Fourteen failures matched Ghost's observations and exit code, and six were compile differences involving pinned UVM declarations. [100-case checkpoint (local)](../out/kirimasim-uvm-main-d9d77154/checkpoint-100.json)
+
 ### Full suite on the 0.4.0 release
 
 The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
