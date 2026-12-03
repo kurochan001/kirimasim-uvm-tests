@@ -24,6 +24,14 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 > [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted) requires review. 0 identifiers remain unassessed;
 > 2062 identifiers remain partial and 445 have AI classifications; [zero unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work) does not establish completion. Scope and denominator remain unapproved.
 
+## UVM progress
+
+![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost and kirimasim on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
+
+The timeline follows the same stage-0 fixture across the December 2–3, 2026 checkpoints. In `0084490e`, the task-wait diagnostic is gone and SIR verification still reports constructor and virtual method errors before simulation starts. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Release baseline](https://github.com/kurochan001/kirimasim/blob/0084490eaa886fbb1c6b3fd855318726dcdf6bdb/docs/measurements/2026-12-02/uvm-bringup-0.4.0.json)
+
+The bars show suite-wide records with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
+
 ## Contents
 
 The `unassessed` count records unfinished clause review, while `known` records a measured difference; [the progress guide](docs/reading-guide.md#read-coverage-and-progress) and [result definitions](docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) explain the two kinds of remaining work.
@@ -135,7 +143,7 @@ The VPI rows measure cases already included in the ordinary row under different 
 
 Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 331 library, 63 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 52 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2429 inputs measure a simulator against the standard and 395 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
 
-Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 979 at stage 6 (register layer). kirimasim 0.4.0 stops at the same unsupported `uvm_object_wrapper` construct in every stage, the stage-0 test included; no simulation test runs yet.
+Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 979 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage. No simulation fixture reached runtime in that release measurement.
 
 Check also elaborates every test with slang, the front end that kirimasim uses unmodified: a legal test must have no error and an illegal design must be rejected at its pattern, except the 91 entries of [`coverage/slang_frontend.json`](coverage/slang_frontend.json) ([slang elaboration](docs/testing.md#slang-elaboration)). An [API census](docs/requirements.md#api-census) lists the declarations that the pinned library marks with a clause and that no test uses: 1 unused and 29 named only.
 
