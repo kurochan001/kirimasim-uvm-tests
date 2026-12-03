@@ -4791,3 +4791,5 @@ UVMを使わない対照で、2要素を確保した動的配列を `output` の
 16ビットのRTLワードを `0xab5d` で初期化し、レジスタモデルでは上位バイトだけをフィールドとして構成しました。バイトイネーブルに対応したフロントドアでそのフィールドに `0x43` を書くとき、18.5.5.9に従ってマスク `2` で書き込み、実際の読み戻し値を `0x435d` と期待します。 [テスト](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) · [IEEE 1800.2-2020](https://standards.ieee.org/ieee/1800.2/7567/)
 
 固定版UVM 2020.3.1では個別アクセス可能と判定されましたが、データを8ビットずらした際に下位バイトもマスクに含まれました。シード1・73ともVerilator 5.054とGhostの通常・strictでマスク `3`、読み戻し値 `0x4300` を確認しました。UVMの隔離コピーでずらした下位バイトを選択しないようにすると、Ghostは両モードと両シードの全4試行で期待値に一致しました。固定版UVMの差分として原因台帳に記録しました。 [再現と対照実験（ローカル）](../out/rtl-field-mask-isolation/summary.json) · [原因台帳](../coverage/known_causes.json)
+
+kirimasim開発版 `d9d77154` は、このRTL検査をドライバの仮想インターフェースのクラスプロパティで未対応と判定しました。同じビルドで本体の単独検査 `property` も同じ診断になりました。 [kirimasimの判定（ローカル）](../out/rtl-field-mask-isolation/kirimasim.json) · [本体の単独検査](https://github.com/kurochan001/kirimasim/blob/d9d771544d5579a976824dc7eb6d4f119ba50a24/tests/cli/run_virtual_interface_tests.py#L36)
