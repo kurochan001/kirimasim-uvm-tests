@@ -605,9 +605,10 @@ choice. The pinned manager retains the settings and sometimes chooses the
 other range. Another case records how accesses at the first offset after a
 region can reach a neighboring reservation under the pinned implementation.
 A valid two-element burst checks the translated storage addresses in a real
-memory with a user frontdoor. A burst-read probe returns an empty array because
-the region method takes `output` while the memory method uses the incoming
-array size. Review the printed declarations before adding a test expectation. [Allocation choices after reconfiguration](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Memory-region boundary](history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst write to memory storage](history.md#2026-12-02-region-burst-write-through-memory-storage) · [Burst-read size probe](history.md#2026-12-02-requested-size-in-a-region-burst-read) · [Reconfiguration with a crossing reservation](history.md#2026-11-30-reconfiguration-with-a-crossing-reservation) · [Preserving byte width on reconfiguration](history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Switching bounds and allocation settings](history.md#2026-12-02-switching-bounds-and-allocation-settings)
+memory with a user frontdoor. A standalone SystemVerilog control reproduces the
+burst-read array behavior when an `output` wrapper passes an empty array to the
+backend's `ref` parameter. The method for specifying the requested word count
+through the region API remains an interpretation question. [Allocation choices after reconfiguration](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Memory-region boundary](history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst write to memory storage](history.md#2026-12-02-region-burst-write-through-memory-storage) · [Burst-read direction control](history.md#2026-12-04-dynamic-array-direction-in-a-region-burst-read) · [Reconfiguration with a crossing reservation](history.md#2026-11-30-reconfiguration-with-a-crossing-reservation) · [Preserving byte width on reconfiguration](history.md#2026-11-30-preserving-byte-width-on-reconfiguration) · [Switching bounds and allocation settings](history.md#2026-12-02-switching-bounds-and-allocation-settings)
 RTL integration now has five direct profiles; other protocols, clock domains,
 byte enables, error responses and the remaining review items remain.
 Four-state paths now have seven spec-only profiles without Verilator records;

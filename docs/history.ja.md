@@ -4779,3 +4779,9 @@ Ghostのライブラリ方式とVerilator 5.054は、シード1・73とも先頭
 16ビット幅のリトルエンディアンのバスで、48ビットレジスタの中央・上位・下位ワードを順に観測します。19.3.2.1に従い、最初の2ワードではミラー値と通知数を保持し、全ワードの到着時にアドレスに応じて `fed12ea57a36` を組み立てて通知します。続く読み出しでは上位・下位・中央の順で到着し、今回は最後に `54abcf980312` が通知されます。通知の対象、マップ、読み出し種別も確認します。 [テスト](../tests/u19/test_reg_predictor_three_word_reads_complete_in_address_order.sv)
 
 固定版UVM 2020.3.1でVerilator 5.054とGhostのライブラリ方式がシード1・73で全6行に一致しました。pyslang 12.1.0でもエラボレーションが通過しました。 [Verilatorの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-verilator.json) · [Ghostのシード1（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-1.json) · [Ghostのシード73（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-73.json)
+
+## 2026-12-04 領域のバースト読み出しと動的配列の引数方向
+
+UVMを使わない対照で、2要素を確保した動的配列を `output` の中継タスクに渡すと、下位の `ref` 引数から見える長さは0でした。`ref` で中継した場合と、中継側で件数を明示して配列を確保した場合は、どちらも2要素を読み出せました。これはIEEE 1800-2023の7.5と13.5で定める動的配列と引数の受け渡しから期待される結果です。Verilator 5.054、Ghostの通常とstrict、kirimasim開発版 `d9d77154` の `vm` をシード1・73で実行し、全8試行で7行が一致しました。 [単独例](repro/2026-12-04/region_burst_array_direction.sv) · [期待出力](repro/2026-12-04/region_burst_array_direction.expected) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
+
+固定版UVMの `uvm_mem_region::burst_read` は、`output` の配列を確保せず、配列の長さを使う `uvm_mem::burst_read` の `ref` 引数に渡します。このため呼び出し元で配列を確保しても、領域経由の読み出しは空の配列を返します。18.12.7.2.11と18.6.5.4を合わせると、領域経由で読み出し件数をどう指定するかが解釈上の残件です。 [以前のUVMでの再現](#2026-12-02-領域のバースト読み出しで要求した要素数) · [IEEE 1800.2-2020](https://standards.ieee.org/ieee/1800.2/7567/)
