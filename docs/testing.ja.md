@@ -577,6 +577,8 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 --json out/veril
 
 `run_kirimasim.py`はDPIのbackendを渡さないので、`:uvm_dpi: yes`のテストを実行せず、unsupportedと報告します。このrunnerはVerilatorのrunnerと同じく`--timescale=1ns/1ps`を渡し、`:expected_exit:`が別の値を示さない限り終了code 0を求めます。
 
+`--json` の結果には、実行ファイル、固定版UVMのリビジョンと内容、レポートの宣言とfrontend設定の指紋を記録します。実行前後にこれらを照合し、変更があれば終了コード2を返して、結果JSONの書き込みを見送ります。
+
 ランナーにはPython 3.10以降が必要です。結果のJSONはkirimasim-testsと同じ形
 （`tools/suite_results.py`）なので、履歴やレポートのツールでそのまま読めます。
 `run_verilator.py`はテストごとにUVMパッケージ全体をビルドします。
