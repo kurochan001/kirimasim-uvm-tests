@@ -2000,6 +2000,7 @@
     "u18/test_ro_callback_removal_restores_the_rejected_register_frontdoor_operation": 6,
     "u18/test_ro_callback_remove_preserves_unrelated_callback_handles": 6,
     "u18/test_ro_callback_remove_then_readd_restores_enforcement_after_a_success": 6,
+    "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte": 6,
     "u18/test_rtl_frontdoor_update_writes_only_dirty_registers_and_preserves_other_pending_values": 6,
     "u18/test_rtl_mirror_rechecks_after_field_comparison_is_reenabled": 6,
     "u18/test_user_backdoor_decode_chain_propagates_all_value_elements": 6,

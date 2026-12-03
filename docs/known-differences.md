@@ -884,6 +884,13 @@ normative expectation is retained with `:oracle: spec`.
   no-byte-enable fallback control matches both seeds. Expected individual
   access remains spec-only; no HDL DUT storage is involved.
 
+- The high byte of a real 16-bit RTL word is the sole modeled field. The
+  pinned map reports it is individually accessible and shifts the write data
+  by eight bits. It also enables the shifted-in low byte, so mask `3`
+  overwrites the unmodeled low byte with zero. An isolated library copy that
+  disables the leading byte produces mask `2` and preserves the RTL value
+  `0x5d`. [RTL fixture](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) · [Replay and isolated control](history.md#2026-12-04-a-frontdoor-byte-mask-on-a-real-rtl-word)
+
 - Heartbeat start with an omitted event while already running dereferences
   that null argument while forming a replacement-event error in the pinned
   implementation. Clause 10.6.2.6 selects the previously configured event.

@@ -31,8 +31,8 @@ kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_
 | 3 | config_db | `uvm_config_db`、`uvm_resource*`、`apply_config_settings` | 114 | 95 | 5 |
 | 4 | sequence | `uvm_sequence`、`uvm_sequencer`、`uvm_driver`、`start_item`、`` `uvm_do ``などのsequenceのmacro | 340 | 277 | 5 |
 | 5 | TLM | port・export・imp、`uvm_analysis_*`、`uvm_tlm_*`、`` `uvm_*_imp_decl ``、`uvm_subscriber` | 252 | 226 | 5 |
-| 6 | register層 | `uvm_reg*`、`uvm_mem*`、`uvm_vreg*`、`uvm_hdl_*`、register層のenum | 980 | 774 | 5 |
-| 計 | | | 2825 | 2345 | 31 |
+| 6 | register層 | `uvm_reg*`、`uvm_mem*`、`uvm_vreg*`、`uvm_hdl_*`、register層のenum | 981 | 774 | 5 |
+| 計 | | | 2826 | 2345 | 31 |
 
 紛らわしいものは意図して除いています。sequence item（`uvm_sequence_item`）だけではテストは段階4にならず、`uvm_reg_data_t`などのtypedefだけでは段階6にならず、`` `uvm_do_callbacks ``はcallbackのmacroでsequenceのmacroではありません。toolの単体テストが、短いcodeの断片でこれらを確かめます。
 

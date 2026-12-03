@@ -8840,6 +8840,46 @@
       }
     },
     {
+      "test": "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte",
+      "inputs_sha256": "51c4c2a53477596a584cfde4de8a4f05008d2afacae1421a2847334e8c0047a3",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "18.5.5.9",
+          "18.5.5.16",
+          "19.2.1.2.2"
+        ],
+        "library": [
+          {
+            "file": "src/reg/uvm_reg_map.svh",
+            "text": "bit_shift=lsb % (get_n_bytes()*8);"
+          },
+          {
+            "file": "src/reg/uvm_reg_map.svh",
+            "text": "if(((bit_shift+f.get_n_bits()) /8) !=  ((f.get_n_bits()) /8)) begin"
+          },
+          {
+            "file": "src/reg/uvm_reg_map.svh",
+            "text": "num_stream_bytes+=extra_byte;"
+          },
+          {
+            "file": "src/reg/uvm_reg_map.svh",
+            "text": "rw_access.byte_en[z] = be[bus_width*i+z];"
+          }
+        ]
+      },
+      "note": {
+        "en": "An individually accessible high-byte field shifts its data by eight bits. The pinned map includes the added leading byte in its enabled byte count. The two-byte mask writes zero into the unmodeled low byte of the RTL word. A control that disables the leading lane writes only the high byte.",
+        "ja": "個別アクセス可能な上位バイトのフィールドはデータを8ビットずらす。固定版のマップは追加した下位バイトも有効と数えるため、RTLの下位バイトをゼロで上書きする。下位レーンを無効にする対照では上位バイトだけを書き込む。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u18/test_user_backdoor_decode_chain_propagates_all_value_elements",
       "inputs_sha256": "88c538cd8364b4a1f28de65f24b873400cb854c23f0a31e7c51c55452c7d6804",
       "kind": "runtime",
