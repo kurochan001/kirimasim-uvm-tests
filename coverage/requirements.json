@@ -20017,8 +20017,8 @@
         "ja": "広幅registerのpredictorは、必要な全bus wordを待ってから値を更新／通知する。"
       },
       "conditions": {
-        "en": "Observe two 16-bit words of 32-bit registers using little/big-endian maps.",
-        "ja": "little／big-endian mapで32-bit registerの16-bit word 2つを観測する。"
+        "en": "Observe two 16-bit words of 32-bit registers in both endian modes, or three 16-bit words of one 48-bit register in different arrival orders on a little-endian map.",
+        "ja": "リトル／ビッグエンディアンのマップで32ビットレジスタの16ビットワード2つを観測する。48ビットレジスタではリトルエンディアンのマップで16ビットワード3つの到着順を変える。"
       },
       "expected": {
         "en": "Partial observations leave the mirror/publication count unchanged; completion assembles the configured value.",
@@ -20066,6 +20066,18 @@
             "UT: partial mirrors 0 0 calls 0",
             "UT: first_complete mirrors 11223344 0 calls 1 target 1 value 11223344",
             "UT: second_complete mirrors 11223344 55667788 calls 2 target 1 value 55667788"
+          ]
+        },
+        {
+          "test": "u19/test_reg_predictor_three_word_reads_complete_in_address_order",
+          "role": "direct",
+          "expected_observations": [
+            "UT: first words 1 mirror 13579bdf2468 calls 0",
+            "UT: first words 2 mirror 13579bdf2468 calls 0",
+            "UT: first mirror fed12ea57a36 calls 1 value fed12ea57a36 read_item 1",
+            "UT: second words 1 mirror fed12ea57a36 calls 1",
+            "UT: second words 2 mirror fed12ea57a36 calls 1",
+            "UT: second mirror 54abcf980312 calls 2 value 54abcf980312 read_item 1"
           ]
         }
       ]

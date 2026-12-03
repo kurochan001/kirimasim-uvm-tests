@@ -2263,6 +2263,7 @@
     "u19/test_reg_predictor_read_clear_distinguishes_observation_from_mirror": 6,
     "u19/test_reg_predictor_read_updates_readonly_mirror": 6,
     "u19/test_reg_predictor_shared_map_decoders_use_configuration_selected_before_run": 6,
+    "u19/test_reg_predictor_three_word_reads_complete_in_address_order": 6,
     "u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat": 6,
     "u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables": 6,
     "u19/test_reg_predictor_write_byte_enables_preserve_unobserved_fields": 6,

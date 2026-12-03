@@ -16,10 +16,10 @@ If UVM is new to you, [the reading guide](docs/reading-guide.md#what-this-reposi
 An oracle records the expectation's basis: `spec` cites the standard and `verilator@5.054` adds reproduction;
 [Standards and expectations](docs/glossary.md#standards-and-expectations) explains spec-only cases.
 
-> **Status: M4 in progress.** 2824 tests: 2724 simulation and 100 elaboration,
-> in 22 chapter/annex directories; 2344 tagged oracles and 480 spec-only cases, eight of them four-state.
+> **Status: M4 in progress.** 2825 tests: 2725 simulation and 100 elaboration,
+> in 22 chapter/annex directories; 2345 tagged oracles and 480 spec-only cases, eight of them four-state.
 > All use `:spec_check: ai`, recording AI review as explained in [review terms](docs/glossary.md#standards-and-expectations); none records human review. M1–M3 targets remain open.
-> M4 has 4217 [observable-duty drafts](docs/requirements.md#counting-unit-and-scope-proposal) reviewed by AI, 2768 directly linked tests and an index of all 2824.
+> M4 has 4217 [observable-duty drafts](docs/requirements.md#counting-unit-and-scope-proposal) reviewed by AI, 2769 directly linked tests and an index of all 2825.
 > 0 tests lack requirement links and 0 drafts lack direct tests; the historical
 > [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted) requires review. 0 identifiers remain unassessed;
 > 2062 identifiers remain partial and 445 have AI classifications; [zero unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work) does not establish completion. Scope and denominator remain unapproved.
@@ -30,7 +30,7 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. The December 4 retest of kirimasim `d9d77154` passed all 31 representative tests across the seven stages at seeds 1 and 73 with both `vm` and `native` tier settings. The 124 trials used pinned UVM with DPI disabled and comprised 32 source runs and 92 runs from verified SIR. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
 
-The bars show suite-wide records with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
+The bars show the 2,824-input snapshot with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
 
 ## Contents
 
@@ -94,7 +94,7 @@ The fetcher downloads and checks the pinned Accellera UVM 2020.3.1 library; inst
 To see what that case checks, [follow the worked example](docs/reading-guide.md#follow-one-test-through-the-files) from its source to its expected output and requirement.
 The saved JSON lists each case's judgment; [an example for opening it](docs/reading-guide.md#open-the-result-json) shows how to read it. If it reports a difference, [Trace a difference](docs/reading-guide.md#trace-a-difference) shows how to locate the checked expectation and execution conditions.
 
-To run all 2344 tagged checks (2249 runtime, 95 compile rejection):
+To run all 2345 tagged checks (2250 runtime, 95 compile rejection):
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
@@ -126,6 +126,8 @@ Simulation matches and compiler rejections are different checks; [the result gui
 
 The December 3, 2026 hosted Regression passed all 24 jobs. It covered 2,344 tagged ordinary checks, 20 command-line DPI checks and 26 regex-DPI variants with Verilator 5.054, using seeds 1 and 73 for runtime tests. The eight four-state cases are spec-only and were measured with pinned UVM in Ghost library mode. [Hosted Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [Evidence assembly](docs/results.md#evidence-assembly)
 
+The new 48-bit register predictor test matched at seeds 1 and 73 in separate Verilator 5.054 and Ghost library-mode runs. [Three-word read verification](docs/history.md#2026-12-04-three-word-register-reads-in-different-arrival-orders)
+
 | Simulator and library | Observed result |
 | --- | --- |
 | Verilator 5.054, pinned UVM, ordinary runner | 2249 runtime matches at seeds 1/73; 95 expected compile rejections; 472 known differences |
@@ -143,7 +145,7 @@ The VPI rows measure cases already included in the ordinary row under different 
 
 Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 331 library, 63 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 52 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2429 inputs measure a simulator against the standard and 395 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
 
-Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 979 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage. No simulation fixture reached runtime in that release measurement.
+Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 980 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage. No simulation fixture reached runtime in that release measurement.
 
 The stage-0 package-import and report-server count fixtures produced identical normalized full output with kirimasim `d9d77154` and Verilator 5.054. The comparison includes normalization of both absolute and relative report paths. [Whole-output comparison](docs/results.md#whole-output-comparison)
 
@@ -159,7 +161,7 @@ and evidence scope. [Known differences](docs/known-differences.md) lists the
 library limitations and spec-only tests. [Check](.github/workflows/check.yml)
 runs tool, metadata, library, ledger, cause-record, report-declaration and bring-up-stage checks, the slang elaboration and the API census, and, for each push or pull request,
 the tagged ordinary Verilator checks whose inputs changed plus one canary.
-[Regression](.github/workflows/regression.yml) runs all 2344 tagged ordinary
+[Regression](.github/workflows/regression.yml) runs all 2345 tagged ordinary
 checks in 20 shards, the twenty explicit command-line checks and the twenty-six
 regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. kirimasim, Ghost and the HDL runner are measured locally.
 
@@ -190,7 +192,7 @@ its counterpart; commands and API identifiers retain their original spelling.
 | M1 | Core classes, policies, factory, phases and their graphs, objections, configuration and reporting | 1207 tests; reviewed two-tests-per-clause target open |
 | M2 | Sequences, sequencers, TLM and callbacks | 649 tests; target open |
 | M3 | Register layer (17–19, D.3, annex E) and shared API rules | 968 tests, including model API profiles under 1.4.2/1.4.3; target open |
-| M4 | Requirement ledger and coverage | In progress: 4217 AI drafts; 4217 requirements link to 2768 tests; denominator unapproved |
+| M4 | Requirement ledger and coverage | In progress: 4217 AI drafts; 4217 requirements link to 2769 tests; denominator unapproved |
 
 M1–M3 group the UVM test areas and M4 maps their requirements, as explained in [the stage definitions](docs/glossary.md#scope-and-coverage). The primary-citation census tracks the two-tests-per-clause target; [the counting explanation](docs/requirements.md#citations-requirements-and-execution-evidence) describes the additional review needed to establish independent checks of required behavior.
 

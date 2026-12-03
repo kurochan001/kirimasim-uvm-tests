@@ -11297,6 +11297,10 @@
     "u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat": {
       "primary_clause": "19.3.2.1",
       "inputs_sha256": "324e14ee144a6a7d2d83ef2d9908839cc33dc29b0d5df51c6ad2ef2877ccc118"
+    },
+    "u19/test_reg_predictor_three_word_reads_complete_in_address_order": {
+      "primary_clause": "19.3.2.1",
+      "inputs_sha256": "0d35e2a0a8913eb24c77d0dafa7dff9ad61f1f1d6a11f80a047ea2ec38e19c3c"
     }
   }
 }

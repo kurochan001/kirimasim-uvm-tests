@@ -4773,3 +4773,9 @@ pyslang 12.1.0は既定のコンパイル単位の扱いでelaborationを通過�
 32ビットのRWレジスタを16ビットずつ2回で読み、先頭と最終のビートを別々の試行で失敗させます。1ビートの時点ではミラー値が保持され、通知はありません。失敗した読み出しでミラー値と所望値が保持される期待は19.3.2.1、19.1.2.6、17.2.2.1、18.4.4.15を合わせた読み方です。ビートごとの状態をまとめる規則は明示されていないため、原因台帳では解釈差分としました。続く正常な読み出しでは、再試行の値 `b6d29a13` がミラー値と通知に反映されます。 [テスト](../tests/u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat.sv) · [原因台帳](../coverage/known_causes.json)
 
 Ghostのライブラリ方式とVerilator 5.054は、シード1・73とも先頭ビートの失敗時に元の値 `11223344` を保持しました。最終ビートだけが失敗した場合は、両方がミラー値と所望値を `cf77a53c` に更新しました。固定版の予測器は最初の状態を保留項目に保存します。隔離したUVMで完了前に `UVM_NOT_OK` を伝えると、Ghostの両シードで期待値に一致しました。再読み出しはすべての実行で成功しました。pyslang 12.1.0は検査を通過し、kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` で止まりました。 [観測記録（ローカル）](../out/predictor-failed-beat/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat/replay.json) · [隔離対照（ローカル）](../out/predictor-failed-beat/control.json)
+
+## 2026-12-04 到着順を変えた3ワードのレジスタ読み出し
+
+16ビット幅のリトルエンディアンのバスで、48ビットレジスタの中央・上位・下位ワードを順に観測します。19.3.2.1に従い、最初の2ワードではミラー値と通知数を保持し、全ワードの到着時にアドレスに応じて `fed12ea57a36` を組み立てて通知します。続く読み出しでは上位・下位・中央の順で到着し、今回は最後に `54abcf980312` が通知されます。通知の対象、マップ、読み出し種別も確認します。 [テスト](../tests/u19/test_reg_predictor_three_word_reads_complete_in_address_order.sv)
+
+固定版UVM 2020.3.1でVerilator 5.054とGhostのライブラリ方式がシード1・73で全6行に一致しました。pyslang 12.1.0でもエラボレーションが通過しました。 [Verilatorの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-verilator.json) · [Ghostのシード1（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-1.json) · [Ghostのシード73（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-73.json)

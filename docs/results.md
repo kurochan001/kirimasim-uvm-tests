@@ -14,7 +14,7 @@ their causes re-assigned in the cause record. The three DPI-condition subsets
 were remeasured on 5.054 too, and their states match the 5.052 records. The hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged checks with Verilator 5.054 on 2ae19a1b and succeeded in all 24 jobs, as recorded in the history and here.
 On November 23, four revised simulation cases matched both seeds and three revised illegal designs were rejected. The 0.1.3 kirimasim run covered the 2778 inputs present that day. On November 24, Verilator matched the fourteen new two-state simulations at both seeds and rejected the external protected-method call. Ghost ran all sixteen additions, including the four-state event. [Regression details](history.md#2026-11-24-state-changes-and-outstanding-requests)
 
-The suite has 2824 fixtures in 22 directories: 2724 simulation and 100
+The full measurement snapshot covers 2824 fixtures in 22 directories: 2724 simulation and 100
 elaboration. Milestone totals are M1 1207 (1126/81), M2 649 (641/8) and M3 968
 (957/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
 none records human review. Of 2763 no-DPI fixtures, 100 are illegal elaboration
@@ -186,7 +186,7 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2824 tests (2724 simulation/100 elaboration). Ordinary results
+The full measurement snapshot covers 2824 tests (2724 simulation/100 elaboration). Ordinary results
 are 2344 matches: 2249 runtime inputs at both seeds and 95 compiler rejections.
 Known inputs total 472: 326 runtime differences, 141 simulation builds
 and five accepted illegal designs without runtime; spec-only cases total 480
@@ -323,7 +323,7 @@ A shard runs a disjoint subset of the selected tests, and the final gate require
 
 [Check](../.github/workflows/check.yml) runs on pushes to `main`, pull requests
 and manual dispatch. Its tools job checks pinned-library integrity, all Python tool tests discovered under `tools/`,
-2824 metadata records, the draft ledger/index, the cause record of the known
+2825 metadata records, the draft ledger/index, the cause record of the known
 differences, the [report declarations](testing.md#time-unit-and-report-declarations) and the [kirimasim bring-up stages](kirimasim-stages.md). Its slang job [elaborates every test with slang](testing.md#slang-elaboration) and compares [the API census](requirements.md#api-census) with the tests; it takes about eight minutes. Its Verilator job runs the
 tagged ordinary checks whose recorded inputs changed since the base revision,
 plus the canary `tests/u09/test_common_phases_run_in_order.sv`, with runtime
@@ -338,9 +338,9 @@ the initial comparison point. Another warning names changed files that only a se
 record's nine reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2344 tagged ordinary checks (2249
+weekly (Saturdays 17:23 UTC). It runs all 2345 tagged ordinary checks (2250
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-in 20 disjoint shards (four of 118 and sixteen of 117), at most 4 concurrent so
+in 20 disjoint shards (five of 118 and fifteen of 117), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be
