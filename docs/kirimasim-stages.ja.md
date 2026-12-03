@@ -13,7 +13,7 @@
 
 ## 段階を設ける理由
 
-kirimasim 0.4.0は、2824入力のうち2588件で型`uvm_object_wrapper`をunsupportedと報告します（[現在の結果](results.ja.md#現在のスナップショット)）。ほかにsimulationテスト76件は固定版ライブラリでコンパイルに失敗し、DPIを要求する61件はrunnerが実行を見送りました。実行時の観測に到達したsimulationテストは0件です。テストごとの段階と段階ごとの短いセットがあれば、短いセットを実行して最初に通らない段階が分かり、下の機能の表から次に見るべき言語のテストをたどれます。
+kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_object_wrapper`が未対応でした。ほかにsimulationテスト76件は固定版ライブラリでコンパイルに失敗し、DPIを要求する61件はrunnerが実行を見送りました。この測定で実行時の観測に到達したsimulationテストは0件です。短いセットでは、開発ビルドを7段階にわたって確認でき、止まった段階の機能表から対応する言語のテストをたどれます。[全体測定の結果](results.ja.md#現在のスナップショット)
 
 段階は、開発が扱う機能の主題でテストをまとめるmilestone M1〜M4（[milestoneのまとめ方](glossary.ja.md#範囲とカバレッジ)）とは別のものです。段階は期待値を変えず、metadataの項目も足しません。記録は別のfileなので、入力の指紋は変わりません。
 
@@ -62,9 +62,17 @@ python3 tools/run_kirimasim.py --json out/kirimasim-stages.json $(python3 tools/
 python3 tools/kirimasim_stages.py summary --results out/kirimasim-stages.json
 ```
 
-kirimasimの測定には、このrepositoryに含まれない実行fileが必要です。下の表は、localでbuildしたkirimasim 0.4.0によるものです。
+kirimasimの測定には、ローカルで使える実行ファイルが必要です。
 
 ## kirimasimの現在の記録の段階別の内訳
+
+### 12月4日の開発ビルドと短いセット
+
+kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの `2e7f084d` を固定版UVM 2020.3.1・DPI無効で測定しました。7段階の代表31件が、シード1・73と `vm`・`native` の各設定ですべて期待値に一致しました。計124試行が通過しています。[公開測定記録](https://github.com/kurochan001/kirimasim/blob/26236f8bbf9692f1ac38ea1dd5207247dfb69624/docs/measurements/2026-12-04/p5-uvm-short-sets.json)
+
+ローカルの `d9d77154` でも124試行すべてが期待値に一致しました。ソースからの実行32試行と、検証済みSIRからの実行92試行です。段階0はソースからの実行とSIRからの実行の両方で4設定すべてが一致しました。記録には2つのReleaseビルドの指紋と各試行で使ったビルドを残しています。[ローカルの再測定](../out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
+
+### リリース版0.4.0の全体測定
 
 以下はkirimasim 0.4.0（simulatorのcommit `4133d0dffc11`、release build）の現行記録です。12月2日の固定スナップショット2,818件と、同じビルドで個別測定した7件を段階別に集計しました。個別測定には変更したFIFOテスト1件の差し替えを含みます。固定スナップショットの2,818件では、同じ入力指紋を持つ0.2.1の判定・診断とすべて一致しました。 [全件記録（ローカル）](../out/predictor-failed-beat/kirimasim-current.json)
 
@@ -83,7 +91,7 @@ runnerは `--timescale=1ns/1ps` で時間単位を指定し、`-D` でmacroを�
 
 型 `uvm_object_wrapper` の未対応はすべての段階で観測され、計2588件です。uvm_pkgをimportするだけの段階0のテストも、ここで止まります。`pass`の99件はすべて、patternどおりに拒否された不正designで、実行できたsimulationテストはありません。`fail`の76件は、固定版libraryではcompileできないテストで、[slangの記録](testing.ja.md#slangでのelaboration)のlibraryの記録と一致します。短いセットの31件は、すべてunsupportedです。以前の測定で、kirimasimのrunnerがmacroを`+define+`で渡していた誤りが見つかりました。値に`+`を含むmacroが途中で切れていたので、`-D`に直しています。
 
-### 段階0で最初に止まる箇所
+#### 段階0で最初に止まる箇所
 
 ![パッケージの読み込みが連想配列の宣言に達する。整数だけを使う最小例はkirimasimで構文解析を通過し、Verilatorでは実行して41を出力する。](images/kirimasim-stage-zero.ja.svg)
 

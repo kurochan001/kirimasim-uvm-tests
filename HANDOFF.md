@@ -2,6 +2,43 @@
 
 [English](#english)
 
+## 2026-12-04の再開
+
+2026-12-03夜から12-04朝までの記録です。テストスイート側はレビュー修正とREADMEの最初のSVG追加まで `main` に反映済みです。朝の更新では、kirimasim本体が固定版Accellera UVM 2020.3.1で段階0を通過した測定点を日英READMEに追加しました。
+
+### テストスイートの確定結果
+
+- `0bc4d788` でレビュー指摘5件を修正しました。`48998f25` で、UbuntuのVerilator内部障害を該当する再現ケースで照合できるようにしました。`2e7f084d` で日英READMEに段階0の推移とシミュレータ比較を追加しました。[レビュー修正](https://github.com/kurochan001/kirimasim-uvm-tests/commit/0bc4d788) · [Ubuntuでの確認条件](https://github.com/kurochan001/kirimasim-uvm-tests/commit/48998f25) · [READMEの図](README.ja.md#uvm対応の進捗)
+- GitHub Actionsの全体Regressionは24ジョブすべて成功しました。最新のCheckも成功し、`2e7f084d` が差分CIの比較基準として取得できることを確認しました。[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [最新Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47108485152)
+- ローカルは単体テスト297件、既知差の再現9件、通常Verilator 2,344件、コマンドラインDPI 20件、regex-DPI 26件が通過しました。HDL-DPIは38件中37件が通過し、残る1件はアクセス不能なHDLパスを固定版UVMが読み取って `UVM_ERROR` を出す既知差です。シード1・73で再現し、自動監視は完了しました。[ローカル回帰](out/repository-review-fix/regression-progress.json) · [シード73のHDLログ](out/repository-review-fix/hdl-known-seed-73/run.stdout)
+
+### kirimasim本体のUVM対応
+
+- 12月2日の測定点 `0084490e` では、段階0のSIR検証で内部エラーが22件出ました。タスク内の `semaphore.get()` の最小例は修正後のビルドで通過しました。[段階0のログ](out/readme-uvm-progress/stage-0.stderr) · [最小例](out/repository-review-fix/kirimasim-p53-check/semaphore/task-get.sv)
+- `eaa85cbd` でSIR内部エラーは10件に減りました。12月3日夜の `9a7a8f6d` をシード1・DPI無効で再測定しても、段階0と段階1の代表各1件で同じ結果でした。各テストで `unrelated virtual slot has an implementation` が10件、終了コードが3、`UT:` 出力が0行でした。[夜の再測定](out/readme-uvm-progress/followup-9a7a8f6d/summary.json)
+- 12月4日の公開測定では、Releaseビルド `82056b45` で7段階の代表31件がすべて通過しました。シード1・73、`vm`・`native` の4設定で計124試行です。このスイートのコミットは `2e7f084d` で、DPIは無効です。[代表テストの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
+- ローカルの `d9d77154` でも124試行がすべて通過しました。ソースからの実行32試行と、固定コピーで検証済みSIRから実行した92試行です。段階0を両方式で照合した4試行も一致しました。[ローカルの再測定](out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
+- 全出力比較で、報告元の絶対パスと実行ディレクトリからの相対パスを同じ表記に揃えるよう修正しました。Verilator 5.054とkirimasim `d9d77154` で、段階0とreport serverの全出力が一致しました。[比較結果](out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
+
+### 次回の測定手順
+
+1. 本体のコミットとビルドの `--version` を照合し、段階0のテストを再実行します。段階0が通ったら段階1の代表、続けて短いセットへ広げます。長い測定では実行ファイルを `out/` に複製し、SHA-256も保存します。入力と固定ライブラリを揃え、終了コード・最初の診断・`UT:` 出力を保存します。[段階と短いセット](docs/kirimasim-stages.ja.md)
+2. 仮想メソッド表の診断が残る場合は、パラメーター付きの `uvm_registry_common` と `uvm_resource` の特殊化が持つスロットと宣言元クラスを確認します。既存のLLDB記録にはクラス名と `initialize`、`get_type_name`、`do_read` などのスロット名があります。[クラス名とスロットの記録](out/repository-review-fix/kirimasim-p53-check/stage-0-class-names.log)
+3. 測定点が進んだら日英READMEのSVGを更新します。上段は同じ段階0テストで比較し、下段の全体比較には対応する全件測定を使います。
+
+```sh
+rtk proxy git -C ../kirimasim status --short --branch
+exe=../kirimasim-issue-sync-task-waits/build/release/src/driver/kirimasim
+rtk proxy "$exe" --version
+rtk proxy python3 tools/run_kirimasim.py --kirimasim "$exe" \
+  --json out/kirimasim-resume-stage-0.json \
+  tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv
+```
+
+Ghostの調査を再開する場合はライブラリ方式を使います。sukimasim固有と確認した差分は、既存Issueを照合してから起票します。この節の `out/` は同じ作業環境に保存された測定資料です。[Ghost失敗の調査手順](docs/testing.ja.md#ghostの失敗を調べる)
+
+## 2026-12-02までの記録
+
 **テストスイートの開発**。メモリ再設定後に選ばれる割り当て先、領域境界でのアクセス、独自フロントドアを通したバースト書き込みを検査しました。別ファイルに定義したパラメーター付きクラスでは、指定の型とパスが揃ったときにファクトリが置換型を作ることを確認しました。広幅レジスタの読み出しでは、最終ビートだけが失敗すると固定版UVMがミラー値を更新することを確認しました。 [読み出しの失敗ビート](docs/history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [割り当て先](docs/history.ja.md#2026-12-02-再設定後の割り当て先の選択) · [領域境界](docs/history.ja.md#2026-12-02-メモリ領域の直後にある位置) · [バースト書き込み](docs/history.ja.md#2026-12-02-メモリ領域のバーストを記憶モデルへ書き込む検査) · [ファクトリ](docs/history.ja.md#2026-12-02-別ファイルに定義したパラメーター付きクラスのファクトリ置換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
 **kirimasim 0.4.0**。固定版UVMで現在の2,824入力を測定しました。2,588件で `uvm_object_wrapper` の未対応に到達し、99件は期待どおりコンパイル時に拒否されました。0.2.1と照合した2,818件は判定と診断がすべて一致しました。 [立ち上げ段階別の結果](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
@@ -42,6 +79,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+The [December 4 checkpoint and restart commands](#2026-12-04の再開) are at the top of this file.
 
 **Test-suite development.** New memory fixtures cover placement after reconfiguration, accesses at a region boundary and burst writes through a user frontdoor. A factory fixture checks that a parameterized type declared in a separate source file is replaced only when both its specialization and instance path match. The wide-register read fixture observes the pinned predictor updating the mirror when only the final beat fails. [Failed read beats](docs/history.md#2026-12-02-failed-beats-in-wide-register-reads) [Allocation choices](docs/history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Region boundary](docs/history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst writes](docs/history.md#2026-12-02-region-burst-write-through-memory-storage) · [Factory fixture](docs/history.md#2026-12-02-parameterized-factory-instance-overrides-across-source-files) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 

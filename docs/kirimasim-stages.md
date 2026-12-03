@@ -13,7 +13,7 @@ The bring-up stages order the parts of UVM that a simulator meets while it learn
 
 ## Why stages
 
-kirimasim 0.4.0 reports the type `uvm_object_wrapper` as unsupported on 2588 of the 2824 inputs ([current results](results.md#current-snapshot)). Another 76 simulation tests failed to compile with the pinned library, and the runner skipped the 61 DPI inputs. No simulation reached its runtime checks. With a stage for each test and a short set for each stage, a run of the short sets shows the first stage that does not pass, and the features table below points to the language tests to look at next.
+The released kirimasim 0.4.0 reported the type `uvm_object_wrapper` as unsupported on 2,588 of the 2,824 inputs. Another 76 simulation tests failed to compile with the pinned library, and the runner skipped the 61 DPI inputs. No simulation reached its runtime checks in that measurement. The short sets let each development build be checked across the seven stages and point to the language tests that cover any remaining blockers. [Full-suite results](results.md#current-snapshot)
 
 The stages are not the M1 to M4 milestones, which group tests by the functional subject that development covers ([milestone grouping](glossary.md#scope-and-coverage)). A stage changes no expectation and adds no metadata field: the record is a separate file, so no input fingerprint changes.
 
@@ -38,7 +38,7 @@ A few lookalikes are left out on purpose: a sequence item alone (`uvm_sequence_i
 
 An override sets the stage of a test that the markers cannot place, with a reason in English and Japanese. Stage 0 is reached only this way: [test_uvm_pkg_import_only_reaches_package_items](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) imports uvm_pkg and names one enumeration value, through the import and through the package name, without creating a UVM object or calling run_test. Its expectation follows from 1.4.5 and F.2.2.4, and it matches with Verilator 5.054 at seeds 1 and 73.
 
-Every stage compiles the whole of uvm_pkg, so a construct that the simulator cannot compile anywhere in the library stops every stage; this is what the current records show. A stage names what the test elaborates and runs beyond the package itself: the parameterized classes that it specializes and the library code that it executes.
+Every stage compiles the whole of uvm_pkg. A construct that the simulator cannot compile anywhere in the library can stop every stage, as it did in the released 0.4.0 measurement. A stage names what the test elaborates and runs beyond the package itself, including the parameterized classes and library code it uses.
 
 ## Short sets
 
@@ -62,9 +62,17 @@ python3 tools/run_kirimasim.py --json out/kirimasim-stages.json $(python3 tools/
 python3 tools/kirimasim_stages.py summary --results out/kirimasim-stages.json
 ```
 
-Measuring kirimasim needs its executable, which is not part of this repository; the table below comes from a local build of kirimasim 0.4.0.
+Measuring kirimasim requires a locally available kirimasim executable.
 
 ## Current kirimasim records by stage
+
+### December 4 development short sets
+
+The kirimasim project measured Release build `82056b45` against this suite at `2e7f084d` with pinned UVM 2020.3.1 and DPI disabled. All 31 representative tests matched at both seeds (1 and 73) with both tier settings (`vm` and `native`), for 124/124 runs. [Published short-set record](https://github.com/kurochan001/kirimasim/blob/26236f8bbf9692f1ac38ea1dd5207247dfb69624/docs/measurements/2026-12-04/p5-uvm-short-sets.json)
+
+A local retest on `d9d77154` also matched all 124 expected outputs. It includes 32 source runs and 92 runs from verified SIR. The four stage-0 trials matched between source execution and SIR replay. The record includes the two Release binaries' hashes and identifies the binary for each trial. [Local retest](../out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
+
+### Full suite on the 0.4.0 release
 
 The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
 
@@ -83,7 +91,7 @@ The runner passes `--timescale=1ns/1ps` and macros with `-D`, checks exit codes 
 
 The unsupported type `uvm_object_wrapper` occurs in every stage (2588 cases in total). The stage-0 test, which only imports uvm_pkg, stops there too. All 99 `pass` records are illegal designs rejected at their pattern; no simulation test runs. The 76 `fail` records are the tests that do not compile with the pinned library, the library entries of [the slang record](testing.md#slang-elaboration). All 31 short-set tests are `unsupported`. An earlier measurement showed that the runner's original `+define+` syntax truncated macro values containing a plus sign. The runner now uses `-D`.
 
-### First blocker in stage 0
+#### First blocker in stage 0
 
 ![The package import reaches an associative-array declaration. A standalone integer associative array parses in kirimasim, while Verilator runs it and prints 41.](images/kirimasim-stage-zero.svg)
 

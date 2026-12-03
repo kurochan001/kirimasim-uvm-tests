@@ -28,7 +28,7 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 ![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost and kirimasim on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
 
-The timeline follows the same stage-0 fixture across the December 2–3, 2026 checkpoints. In `0084490e`, the task-wait diagnostic is gone and SIR verification still reports constructor and virtual method errors before simulation starts. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Release baseline](https://github.com/kurochan001/kirimasim/blob/0084490eaa886fbb1c6b3fd855318726dcdf6bdb/docs/measurements/2026-12-02/uvm-bringup-0.4.0.json)
+The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. The December 4 retest of kirimasim `d9d77154` passed all 31 representative tests across the seven stages at seeds 1 and 73 with both `vm` and `native` tier settings. The 124 trials used pinned UVM with DPI disabled and comprised 32 source runs and 92 runs from verified SIR. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
 
 The bars show suite-wide records with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
 
@@ -124,8 +124,7 @@ by Git; results are not automatically published.
 
 Simulation matches and compiler rejections are different checks; [the result guide](docs/reading-guide.md#read-a-result) explains the labels and counts below.
 
-The original 2771 two-state cases were included in the full local 5.054 measurement of 2026-11-21 (seeds 1/73). The tags moved to `verilator@5.054` follow its matches and differences, and the hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged cases with Verilator 5.054 and succeeded in all 24 jobs, recorded in the [history](docs/history.md). The three DPI-condition subsets (HDL, command-line, regex) were also measured on 5.054, and their states match the 5.052 records. The eight four-state cases are spec-only and have no Verilator record.
-On 2026-11-23, Verilator matched the four revised runtime tests at both seeds and rejected the three revised illegal designs as expected. Three earlier Ghost records cover superseded inputs. [Evidence assembly](docs/results.md#evidence-assembly)
+The December 3, 2026 hosted Regression passed all 24 jobs. It covered 2,344 tagged ordinary checks, 20 command-line DPI checks and 26 regex-DPI variants with Verilator 5.054, using seeds 1 and 73 for runtime tests. The eight four-state cases are spec-only and were measured with pinned UVM in Ghost library mode. [Hosted Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [Evidence assembly](docs/results.md#evidence-assembly)
 
 | Simulator and library | Observed result |
 | --- | --- |
@@ -133,7 +132,8 @@ On 2026-11-23, Verilator matched the four revised runtime tests at both seeds an
 | Verilator 5.054, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
 | Verilator 5.054, VPI command-line bridge and pinned regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
-| kirimasim 0.4.0, pinned UVM | 99 expected compiler rejections, 2649 unsupported and 76 failures across 2824 inputs, assembled from local runs |
+| kirimasim development build `d9d77154`, pinned UVM, short sets | 31/31 representative tests at each of the four tier and seed settings |
+| kirimasim 0.4.0 release, pinned UVM, full suite | 99 expected compiler rejections, 2649 unsupported and 76 failures across 2824 inputs, assembled from local runs |
 | Ghost, bundled UVM | 205 match and 872 fail at each seed in 1077 cases; 1747 unmeasured |
 | Ghost, pinned UVM | 2331 pass and 493 fail at each seed, assembled from compatible local runs |
 
@@ -145,7 +145,9 @@ Each known difference has one entry in [the cause record](coverage/known_causes.
 
 Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 979 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage. No simulation fixture reached runtime in that release measurement.
 
-Check also elaborates every test with slang, the front end that kirimasim uses unmodified: a legal test must have no error and an illegal design must be rejected at its pattern, except the 91 entries of [`coverage/slang_frontend.json`](coverage/slang_frontend.json) ([slang elaboration](docs/testing.md#slang-elaboration)). An [API census](docs/requirements.md#api-census) lists the declarations that the pinned library marks with a clause and that no test uses: 1 unused and 29 named only.
+The stage-0 package-import and report-server count fixtures produced identical normalized full output with kirimasim `d9d77154` and Verilator 5.054. The comparison includes normalization of both absolute and relative report paths. [Whole-output comparison](docs/results.md#whole-output-comparison)
+
+Check also elaborates every test with the pinned `pyslang` release. The 91 exceptions are recorded with their reasons. The API census reports one unused declaration and 29 named only. [Exception record](coverage/slang_frontend.json) · [slang elaboration](docs/testing.md#slang-elaboration) · [API census](docs/requirements.md#api-census)
 
 Every test begins with a comment that says what it checks and how its expected output follows from the cited clauses, and helpers hold one statement on each line, except `tests/uB/helpers81/report_macros81.svh`, which uses `` `__LINE__ `` and keeps its line layout. [Readability edits](docs/testing.md#readability-edits) explains how such an edit is shown to keep the code.
 
