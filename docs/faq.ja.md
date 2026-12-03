@@ -4518,7 +4518,7 @@ IEEE 1800-2023の3.14.2.3では、設計要素ごとに異なる時間単位・�
 
 ### Q453. なぜCheckは全テストをslangでelaborateするのですか？
 
-kirimasimは無改造のslangをfront endに使います。slangはVerilatorより厳格で、2回目のレビューでは、Verilatorが受理してslangが拒否する入力が81件見つかりました。[`tools/slang_elaborate.py`](../tools/slang_elaborate.py)は、固定した`pyslang`と、runnerが使うfile、include directory、macro、時間単位で、各テストをelaborateします。合法なテストはerrorなし、不正designは`:expected_stderr_regex:`に一致するerror行が必要です。[`coverage/slang_frontend.json`](../coverage/slang_frontend.json)は、これと違ってよい91件を理由とともに挙げます。固定版libraryがそこで規格と違う（76件）、1800-2023が許すcodeの警告をslangがerrorに上げる（10件）、slangが合法なcodeを拒否しているように見える（3件）、テストが1つのcompilation unitを必要とする（1件）、libraryの理由でslangが不正designを受理する（1件）です。この検査が示すのは、slangがテストをelaborateできることで、kirimasimが実行できることではありません。kirimasimが固定するslangのcommitは、固定した`pyslang`のreleaseと違う可能性があります。commandは[テストガイド](testing.ja.md#slangでのelaboration)にあります。
+2回目のレビューでは、Verilatorが受理してslangが拒否する入力が81件見つかりました。[`tools/slang_elaborate.py`](../tools/slang_elaborate.py)は、固定した`pyslang`と、runnerが使うfile、include directory、macro、時間単位で、各テストをelaborateします。合法なテストはerrorなし、不正designは`:expected_stderr_regex:`に一致するerror行が必要です。[`coverage/slang_frontend.json`](../coverage/slang_frontend.json)は、これと違ってよい91件を理由とともに挙げます。固定版libraryがそこで規格と違う（76件）、1800-2023が許すcodeの警告をslangがerrorに上げる（10件）、slangが合法なcodeを拒否しているように見える（3件）、テストが1つのcompilation unitを必要とする（1件）、libraryの理由でslangが不正designを受理する（1件）です。この検査は、固定した上流の `pyslang` リリースでelaborationを確認します。kirimasimの開発ビルドは独自のslang forkを使用します。[テストガイドとforkの参照先](testing.ja.md#slangでのelaboration)
 
 ### Q454. APIの集計は何を数え、何を示しませんか？
 

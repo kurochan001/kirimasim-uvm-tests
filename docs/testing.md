@@ -936,7 +936,7 @@ the checks that collect a file from those directories, in one shard for every
 
 ### slang elaboration
 
-slang is the front end that kirimasim uses unmodified, and it is stricter than Verilator. Check elaborates every test with the pinned `pyslang` and the options of [`coverage/slang_frontend.json`](../coverage/slang_frontend.json), which include the default time scale that the runners pass:
+Check elaborates every test with the pinned upstream `pyslang` release and the options in the frontend record, including the runners' default time scale. The kirimasim development build pins its own slang fork, which includes a patch for matching class specializations. [Frontend record](../coverage/slang_frontend.json) · [kirimasim's slang pin](https://github.com/kurochan001/kirimasim/blob/d9d771544d5579a976824dc7eb6d4f119ba50a24/docs/notes/slang-patches.md)
 
 ```sh
 python3 -m pip install pyslang==12.1.0
