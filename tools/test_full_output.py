@@ -37,6 +37,16 @@ class FullOutput(unittest.TestCase):
                               "wrote <tmp>\nUT: one\n")
         self.assertIn("- Verilator", full_output.normalize(text, "kirimasim", self.root))
 
+    def test_reports_can_name_the_checkout_relative_to_the_run_directory(self):
+        root = self.root / "checkout"
+        cwd = self.root / "runs" / "simulation"
+        absolute = f"UVM_INFO {root}/uvm.svh(3) @ 0: r [ID] message\n"
+        relative = "UVM_INFO ../../checkout/uvm.svh(3) @ 0: r [ID] message\n"
+        self.assertEqual(full_output.normalize(absolute, "verilator", root, cwd=cwd),
+                         full_output.normalize(relative, "kirimasim", root, cwd=cwd))
+        outside = "UVM_INFO ../../../checkout/uvm.svh(3) @ 0: r [ID] message\n"
+        self.assertEqual(full_output.normalize(outside, "kirimasim", root, cwd=cwd), outside)
+
     def test_compare_separates_differences_in_and_outside_the_observed_lines(self):
         base = self.capture("base", {"u05/test_a": "UVM_INFO x\nUT: 1\n",
                                      "u05/test_b": "banner\nUT: 1\n",
@@ -170,9 +180,9 @@ class FullOutput(unittest.TestCase):
         with full_output.Recorder(module, lambda c: c[0] == "model") as recorder:
             self.assertEqual(module.subprocess.PIPE, -1)
             _, got = recorder.collect(lambda: [module.subprocess.run(["build"]),
-                                               module.subprocess.run(["model"])])
+                                               module.subprocess.run(["model"], cwd=self.root)])
             module.subprocess.run(["model"])   # outside collect: not kept
-        self.assertEqual(got, ["out of model\n"])
+        self.assertEqual(got, [("out of model\n", self.root)])
         self.assertEqual(calls, ["build", "model", "model"])
         self.assertIs(module.subprocess, original)
 

@@ -28,8 +28,8 @@ output goes to DIR/<test id>.txt after these normalizations, and
 DIR/index.json lists the SHA-256 of each output and the test inputs, with the
 simulator, its version, the seed and the runner's fingerprint:
 
-    - the repository's directory becomes <root>, and a temporary build
-      directory becomes <tmp>
+    - the repository's directory becomes <root>, including paths relative to
+      the simulation's working directory. Temporary build paths become <tmp>.
     - lines that the simulator itself prints about the run are dropped: for
       Verilator those that begin with "- " (the $finish line and the
       simulation report)
@@ -48,6 +48,7 @@ from collections import Counter
 import concurrent.futures
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -65,13 +66,20 @@ DROP = {"verilator": re.compile(r"^- "), "kirimasim": None}
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
-def normalize(text: str, simulator: str, root: Path = ROOT) -> str:
+def normalize(text: str, simulator: str, root: Path = ROOT, *, cwd: Path | None = None) -> str:
     """The output without what depends on the place and the run."""
     drop = DROP[simulator]
+    relative_root = None
+    if cwd is not None and cwd.anchor == root.anchor:
+        relative = os.path.relpath(root, cwd)
+        if relative.startswith(f"..{os.sep}"):
+            relative_root = re.compile(r"(?<![\w./-])" + re.escape(relative) + r"(?=/)")
     lines = []
     for line in text.splitlines():
         if drop is not None and drop.match(line):
             continue
+        if relative_root is not None:
+            line = relative_root.sub("<root>", line)
         line = line.replace(str(root), "<root>")
         lines.append(TMP.sub("<tmp>", line))
     return "".join(line + "\n" for line in lines)
@@ -82,8 +90,7 @@ def digest(text: str) -> str:
 
 
 class Recorder:
-    """Wraps subprocess.run for one runner module and keeps the standard
-    output of each simulation by the thread that asked for it."""
+    """Keeps each simulation's output and working directory in its thread."""
 
     def __init__(self, module, is_run):
         self.module = module
@@ -95,7 +102,9 @@ class Recorder:
         def run(command, *args, **kwargs):
             result = self.real(command, *args, **kwargs)
             if self.is_run(command) and getattr(self.local, "outputs", None) is not None:
-                self.local.outputs.append(result.stdout or "")
+                cwd = kwargs.get("cwd")
+                directory = Path(cwd).resolve() if cwd is not None else None
+                self.local.outputs.append((result.stdout or "", directory))
             return result
         self.module.subprocess = _Subprocess(self.module.subprocess, run)
         return self
@@ -167,7 +176,8 @@ def capture_verilator(args) -> int:
             for name, ok, why, got in pool.map(one, tests):
                 statuses[name] = "match" if ok else why.split(":")[0]
                 if got:
-                    outputs[name] = normalize(got[0], "verilator")
+                    stdout, cwd = got[0]
+                    outputs[name] = normalize(stdout, "verilator", cwd=cwd)
     write_capture(args.output, "verilator",
                   suite_results.tool_version([args.verilator, "--version"]), args.seed,
                   suite_results.runner_digest("verilator"), outputs, statuses,
@@ -201,8 +211,10 @@ def capture_kirimasim(args) -> int:
             for name, status, got in pool.map(one, tests):
                 statuses[name] = status
                 # A test that the simulator could not run has no output to compare.
-                if got and status in ("pass", "fail") and got[0].strip():
-                    outputs[name] = normalize(got[0], "kirimasim")
+                if got and status in ("pass", "fail"):
+                    stdout, cwd = got[0]
+                    if stdout.strip():
+                        outputs[name] = normalize(stdout, "kirimasim", cwd=cwd)
     write_capture(args.output, "kirimasim", suite_results.tool_version([exe, "--version"]),
                   None, suite_results.runner_digest("kirimasim"), outputs, statuses,
                   captured_inputs(tests, inputs, outputs))
