@@ -133,7 +133,8 @@ class _Subprocess:
 
 
 def write_capture(out: Path, simulator: str, version: str, seed, runner_sha: str,
-                  outputs: dict, statuses: dict, identities: dict) -> None:
+                  outputs: dict, statuses: dict, identities: dict,
+                  *, configuration: dict | None = None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     files = {}
     for name, text in sorted(outputs.items()):
@@ -146,6 +147,8 @@ def write_capture(out: Path, simulator: str, version: str, seed, runner_sha: str
              "seed": seed, "runner_sha256": runner_sha,
              "uvm": uvm_common.lock()["version"], "tests": files,
              "without_output": sorted(n for n in statuses if n not in outputs)}
+    if configuration is not None:
+        index["configuration"] = configuration
     (out / "index.json").write_text(json.dumps(index, indent=1) + "\n", encoding="utf-8")
 
 
@@ -194,6 +197,13 @@ def capture_kirimasim(args) -> int:
         print(f"full_output: cannot find {args.kirimasim}", file=sys.stderr)
         return 1
     exe = str(Path(exe).resolve())
+    try:
+        configuration = run_kirimasim.evidence_configuration(Path(exe))
+    except (OSError, ValueError) as error:
+        print(f"full_output: cannot verify kirimasim configuration: {error}", file=sys.stderr)
+        return 1
+    version = suite_results.tool_version([exe, "--version"])
+    runner_sha = suite_results.runner_digest("kirimasim")
     tests = args.tests or suite_results.find_tests()
     tests = [t for t in tests if "should_fail_because" not in suite_results.header(t)]
     declarations = run_kirimasim.load_declarations()
@@ -215,9 +225,17 @@ def capture_kirimasim(args) -> int:
                     stdout, cwd = got[0]
                     if stdout.strip():
                         outputs[name] = normalize(stdout, "kirimasim", cwd=cwd)
-    write_capture(args.output, "kirimasim", suite_results.tool_version([exe, "--version"]),
-                  None, suite_results.runner_digest("kirimasim"), outputs, statuses,
-                  captured_inputs(tests, inputs, outputs))
+    try:
+        changed = (run_kirimasim.evidence_configuration(Path(exe)) != configuration
+                   or suite_results.runner_digest("kirimasim") != runner_sha)
+    except (OSError, ValueError):
+        changed = True
+    if changed:
+        print("full_output: the kirimasim build or configuration changed during capture",
+              file=sys.stderr)
+        return 1
+    write_capture(args.output, "kirimasim", version, None, runner_sha, outputs, statuses,
+                  captured_inputs(tests, inputs, outputs), configuration=configuration)
     print(f"{len(outputs)} outputs saved to {args.output}; {len(tests) - len(outputs)} tests "
           "gave none")
     return 0
@@ -296,8 +314,9 @@ def compare(base_dir: Path, other_dir: Path) -> dict:
             kind = "differs outside UT lines" if same_observed else "differs in UT lines"
             tests[name] = {"result": kind, "first": first_difference(a, b)}
         counts[kind] += 1
-    return {"base": {k: base[k] for k in ("simulator", "version", "seed", "uvm")},
-            "other": {k: other[k] for k in ("simulator", "version", "seed", "uvm")},
+    metadata = ("simulator", "version", "seed", "uvm", "configuration")
+    return {"base": {k: base[k] for k in metadata if k in base},
+            "other": {k: other[k] for k in metadata if k in other},
             "counts": dict(sorted(counts.items())), "tests": tests}
 
 
