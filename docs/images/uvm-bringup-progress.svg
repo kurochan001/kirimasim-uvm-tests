@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="559"
+     viewBox="0 0 860 559" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">kirimasim UVM bring-up and simulator comparison</title>
+  <desc id="desc">The same UVM package import fixture was checked at four checkpoints. On December 2, kirimasim 0.4.0 reported uvm_object_wrapper as unsupported. On December 3, e51adae4 reported five unsupported rand-array and foreach constraint sites. The array-enabled e8812898 reached SIR verification and reported 23 internal errors. In 0084490e, the task-wait diagnostic cleared and 22 SIR errors remained before runtime. The separate suite-wide bars cover 2,824 pinned UVM inputs. Verilator 5.054 recorded 2,344 matches, 472 known differences and eight unmeasured inputs. Ghost in library mode recorded 2,331 matches and 493 failures per seed. The released kirimasim 0.4.0 recorded 99 expected compiler rejections, 2,649 unsupported inputs and 76 failures.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .subtitle, .detail, .note { font-size: 15px; fill: #40566e; }
+    .date { font-size: 13px; fill: #40566e; }
+    .build { font: 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
+    .phase, .simulator { font-size: 16px; font-weight: 700; }
+    .summary { font-size: 15px; font-weight: 600; }
+    .legend { font-size: 14px; fill: #40566e; }
+    .match { fill: #197566; }
+    .diff { fill: #b35024; }
+    .unsupported { fill: #5967a2; }
+    .unmeasured { fill: #bac4d3; }
+  </style>
+  <rect x="1" y="1" width="858" height="557" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <text x="28" y="39" class="heading">kirimasim UVM bring-up</text>
+  <text x="28" y="65" class="subtitle">Where the same stage-0 package-import test stopped</text>
+  <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
+  <circle cx="48" cy="88" r="5" fill="#3d6292"/>
+  <rect x="28" y="105" width="186" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="43" y="126" class="date">2026-12-02</text>
+  <text x="43" y="149" class="build">0.4.0 · 4133d0df</text>
+  <text x="43" y="177" class="phase">Class type</text>
+  <text x="43" y="200" class="detail">uvm_object_wrapper</text>
+  <text x="43" y="222" class="detail">Unsupported</text>
+  <circle cx="254" cy="88" r="5" fill="#3d6292"/>
+  <rect x="234" y="105" width="186" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="249" y="126" class="date">2026-12-03</text>
+  <text x="249" y="149" class="build">e51adae4</text>
+  <text x="249" y="177" class="phase">Array constraints</text>
+  <text x="249" y="200" class="detail">rand arrays and foreach</text>
+  <text x="249" y="222" class="detail">5 unsupported sites</text>
+  <circle cx="460" cy="88" r="5" fill="#3d6292"/>
+  <rect x="440" y="105" width="186" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="455" y="126" class="date">2026-12-03</text>
+  <text x="455" y="149" class="build">e8812898</text>
+  <text x="455" y="177" class="phase">SIR verification</text>
+  <text x="455" y="200" class="detail">Constraints lowered</text>
+  <text x="455" y="222" class="detail">23 internal errors</text>
+  <circle cx="666" cy="88" r="5" fill="#3d6292"/>
+  <rect x="646" y="105" width="186" height="132" rx="10" fill="#e7f0ff" stroke="#8daacd"/>
+  <text x="661" y="126" class="date">2026-12-03</text>
+  <text x="661" y="149" class="build">0084490e</text>
+  <text x="661" y="177" class="phase">SIR verification</text>
+  <text x="661" y="200" class="detail">Task-wait error cleared</text>
+  <text x="661" y="222" class="detail">22 internal errors</text>
+  <rect x="28" y="256" width="804" height="278" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="48" y="291" class="heading">Suite-wide comparison</text>
+  <text x="48" y="315" class="subtitle">Pinned UVM 2020.3.1 · 2,824 inputs per row</text>
+  <!-- Every comparison bar is 764 units wide, scaled to 2,824 inputs. -->
+  <defs>
+    <clipPath id="bar0"><rect x="48" y="352" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar1"><rect x="48" y="400" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar2"><rect x="48" y="448" width="764" height="14" rx="5"/></clipPath>
+  </defs>
+  <text x="48" y="344" class="simulator">Verilator 5.054</text>
+  <text x="812" y="344" class="summary" text-anchor="end">2,344 match  ·  472 known  ·  8 unmeasured</text>
+  <g clip-path="url(#bar0)">
+    <rect class="match" x="48.000" y="352" width="634.142" height="14"/>
+    <rect class="diff" x="682.142" y="352" width="127.694" height="14"/>
+    <rect class="unmeasured" x="809.836" y="352" width="2.164" height="14"/>
+  </g>
+  <text x="48" y="392" class="simulator">Ghost library mode</text>
+  <text x="812" y="392" class="summary" text-anchor="end">2,331 match  ·  493 fail</text>
+  <g clip-path="url(#bar1)">
+    <rect class="match" x="48.000" y="400" width="630.625" height="14"/>
+    <rect class="diff" x="678.625" y="400" width="133.375" height="14"/>
+  </g>
+  <text x="48" y="440" class="simulator">kirimasim 0.4.0 release</text>
+  <text x="812" y="440" class="summary" text-anchor="end">99 expected rejections  ·  2,649 unsupported  ·  76 fail</text>
+  <g clip-path="url(#bar2)">
+    <rect class="match" x="48.000" y="448" width="26.783" height="14"/>
+    <rect class="unsupported" x="74.783" y="448" width="716.656" height="14"/>
+    <rect class="diff" x="791.439" y="448" width="20.561" height="14"/>
+  </g>
+  <rect class="match" x="48" y="482" width="13" height="13" rx="3"/>
+  <text x="67" y="493" class="legend">Expectation met</text>
+  <rect class="diff" x="237" y="482" width="13" height="13" rx="3"/>
+  <text x="256" y="493" class="legend">Known or failed</text>
+  <rect class="unsupported" x="449" y="482" width="13" height="13" rx="3"/>
+  <text x="468" y="493" class="legend">Unsupported</text>
+  <rect class="unmeasured" x="629" y="482" width="13" height="13" rx="3"/>
+  <text x="648" y="493" class="legend">Unmeasured</text>
+  <text x="48" y="518" class="note">Matches include expected compiler rejections. Ghost totals are per seed.</text>
+</svg>

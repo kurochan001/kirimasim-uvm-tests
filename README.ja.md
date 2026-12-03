@@ -23,6 +23,14 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 > 未対応テスト0件、直接テストのない要求案0件で、[memory-walkの歴史的解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)は照合が必要です。
 > 未評価0番号・部分2062番号・AI分類445番号で、[未評価0は完了を意味せず](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)、範囲と分母は未承認です。
 
+## UVM対応の進捗
+
+![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasimの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
+
+上段は同じ段階0のテストを使った2026年12月2〜3日の推移です。`0084490e` ではタスク内の待機のエラーが解消し、コンストラクタと仮想メソッドに関するSIR検証エラーが実行前に残っています。[段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [リリース版の測定記録](https://github.com/kurochan001/kirimasim/blob/0084490eaa886fbb1c6b3fd855318726dcdf6bdb/docs/measurements/2026-12-02/uvm-bringup-0.4.0.json)
+
+下段は固定版UVM 2020.3.1での全体集計です。kirimasimの棒はリリース版0.4.0の測定で、期待どおりの99件はすべてコンパイル拒否です。未対応にはDPIを必要とする61件を含みます。[結果と測定方法](docs/results.ja.md#現在のスナップショット)
+
 ## 目次
 
 `unassessed`は条項の評価が未記録の件数、`known`は実測した差分を表し、2種類の残作業の意味は[進捗のガイド](docs/reading-guide.ja.md#対応状況と進捗を読む)と[結果の定義](docs/faq.ja.md#q5-passfailknownunsupportedはどう違いますか)で確認できます。
@@ -129,7 +137,7 @@ API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](doc
 
 既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 331件、interpretation 63件、simulator 21件、DPIの実行条件57件です。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、52件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2429入力が規格の期待値でsimulatorを測る入力で、395入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
 
-各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が979件です。kirimasim 0.4.0は、段階0のテストを含め、どの段階でも同じ`uvm_object_wrapper`のunsupportedで止まります。まだ、実行できるsimulationテストはありません。
+各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が979件です。リリース版0.4.0では、すべての段階で`uvm_object_wrapper`が未対応でした。この全体測定で実行に達したsimulationテストは0件でした。
 
 Checkは、kirimasimが無改造で使うfront endであるslangでも全テストをelaborateします。合法なテストはerrorなし、不正designはpatternに一致する拒否が必要で、例外は[`coverage/slang_frontend.json`](coverage/slang_frontend.json)の91件です（[slangでのelaboration](docs/testing.ja.md#slangでのelaboration)）。[APIの集計](docs/requirements.ja.md#apiの集計)は、固定版libraryが条項を注記した宣言のうち、どのテストも使っていないものを挙げます。未使用が1個、名前だけのものが29個です。
 
