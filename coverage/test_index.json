@@ -11301,6 +11301,10 @@
     "u19/test_reg_predictor_three_word_reads_complete_in_address_order": {
       "primary_clause": "19.3.2.1",
       "inputs_sha256": "0d35e2a0a8913eb24c77d0dafa7dff9ad61f1f1d6a11f80a047ea2ec38e19c3c"
+    },
+    "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte": {
+      "primary_clause": "18.5.5.9",
+      "inputs_sha256": "51c4c2a53477596a584cfde4de8a4f05008d2afacae1421a2847334e8c0047a3"
     }
   }
 }

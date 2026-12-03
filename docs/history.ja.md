@@ -4785,3 +4785,9 @@ Ghostのライブラリ方式とVerilator 5.054は、シード1・73とも先頭
 UVMを使わない対照で、2要素を確保した動的配列を `output` の中継タスクに渡すと、下位の `ref` 引数から見える長さは0でした。`ref` で中継した場合と、中継側で件数を明示して配列を確保した場合は、どちらも2要素を読み出せました。これはIEEE 1800-2023の7.5と13.5で定める動的配列と引数の受け渡しから期待される結果です。Verilator 5.054、Ghostの通常とstrict、kirimasim開発版 `d9d77154` の `vm` をシード1・73で実行し、全8試行で7行が一致しました。 [単独例](repro/2026-12-04/region_burst_array_direction.sv) · [期待出力](repro/2026-12-04/region_burst_array_direction.expected) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
 
 固定版UVMの `uvm_mem_region::burst_read` は、`output` の配列を確保せず、配列の長さを使う `uvm_mem::burst_read` の `ref` 引数に渡します。このため呼び出し元で配列を確保しても、領域経由の読み出しは空の配列を返します。18.12.7.2.11と18.6.5.4を合わせると、領域経由で読み出し件数をどう指定するかが解釈上の残件です。 [以前のUVMでの再現](#2026-12-02-領域のバースト読み出しで要求した要素数) · [IEEE 1800.2-2020](https://standards.ieee.org/ieee/1800.2/7567/)
+
+## 2026-12-04 RTLワードへのフロントドア書き込みとバイトマスク
+
+16ビットのRTLワードを `0xab5d` で初期化し、レジスタモデルでは上位バイトだけをフィールドとして構成しました。バイトイネーブルに対応したフロントドアでそのフィールドに `0x43` を書くとき、18.5.5.9に従ってマスク `2` で書き込み、実際の読み戻し値を `0x435d` と期待します。 [テスト](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) · [IEEE 1800.2-2020](https://standards.ieee.org/ieee/1800.2/7567/)
+
+固定版UVM 2020.3.1では個別アクセス可能と判定されましたが、データを8ビットずらした際に下位バイトもマスクに含まれました。シード1・73ともVerilator 5.054とGhostの通常・strictでマスク `3`、読み戻し値 `0x4300` を確認しました。UVMの隔離コピーでずらした下位バイトを選択しないようにすると、Ghostは両モードと両シードの全4試行で期待値に一致しました。固定版UVMの差分として原因台帳に記録しました。 [再現と対照実験（ローカル）](../out/rtl-field-mask-isolation/summary.json) · [原因台帳](../coverage/known_causes.json)

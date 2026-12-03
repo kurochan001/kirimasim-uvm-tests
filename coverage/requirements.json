@@ -61514,16 +61514,16 @@
         "ja": "field個別writeは、対象のbyte laneを選ぶ。"
       },
       "conditions": {
-        "en": "Low then high field writes use a byte-enabled two-byte physical word.",
-        "ja": "byte-enable対応の2-byte物理wordで、low、次にhighのfieldを書き込む。"
+        "en": "Low then high field writes use a byte-enabled two-byte physical word. An RTL control writes a standalone high-byte field on the same bus width.",
+        "ja": "byte-enable対応の2-byte物理wordで、low、次にhighのfieldを書き込む。 RTLの対照では、同じ幅のバスで上位バイトだけを持つフィールドを書き込む。"
       },
       "expected": {
         "en": "The low write uses mask 1 and the high write mask 2.",
         "ja": "lowのwriteはmask 1、highのwriteはmask 2を使う。"
       },
       "limitations": {
-        "en": "Two 8-bit RW fields in a 16-bit little-endian physical word, explicit auto-prediction and an original mask-applying bus model only. No HDL DUT, side-effecting access policy, endian alternatives, failed transfer or unused data-lane value is established.",
-        "ja": "16-bit little-endianの物理word内の8-bit RW field 2個、明示auto-prediction、maskを適用する独自bus modelのみ。HDL DUT、副作用付きaccess policy、他のendian、転送失敗、未使用data laneの値は評価しない。"
+        "en": "A 16-bit little-endian physical word with explicit auto-prediction, an original byte-masked bus model and an RTL word with a sole high-byte field.",
+        "ja": "16ビットのリトルエンディアンの物理ワードで自動予測を明示し、バイトマスク付きのバスモデルと、上位バイトだけをフィールドとして扱うRTLワードを検査する。"
       },
       "review": {
         "status": "ai",
@@ -61538,6 +61538,13 @@
             "UT: low_write ok 1 mask 1 storage ab5a low 5a high 12 write 1",
             "UT: high_write ok 1 mask 2 storage 6c5a low 5a high 6c write 1"
           ]
+        },
+        {
+          "test": "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte",
+          "role": "direct",
+          "expected_observations": [
+            "UT: write ok 1 mask 2 high data 43 mirror 43"
+          ]
         }
       ]
     },
@@ -61549,16 +61556,16 @@
         "ja": "field個別writeは、選択していない実際のbyte値を変更しない。"
       },
       "conditions": {
-        "en": "Bus storage initially differs from the mirror, then low and high writes occur.",
-        "ja": "bus storageを最初にmirrorと異なる値にし、low、highの順にwriteする。"
+        "en": "Bus storage initially differs from the mirror, then low and high writes occur. An RTL control models only the high field and reads back the full hardware word.",
+        "ja": "bus storageを最初にmirrorと異なる値にし、low、highの順にwriteする。 RTLの対照では上位フィールドだけをモデル化し、ハードウェアのワード全体を読み戻す。"
       },
       "expected": {
-        "en": "Low write retains live high 0xab; high write retains written low 0x5a.",
-        "ja": "lowのwriteは実際のhigh値0xabを、highのwriteは書込済みlow値0x5aを保持する。"
+        "en": "Low write retains live high 0xab; high write retains written low 0x5a. The RTL word retains its original low byte, 0x5d.",
+        "ja": "lowのwriteは実際のhigh値0xabを、highのwriteは書込済みlow値0x5aを保持する。 RTLワードは元の下位バイト0x5dを保持する。"
       },
       "limitations": {
-        "en": "Two 8-bit RW fields in a 16-bit little-endian physical word, explicit auto-prediction and an original mask-applying bus model only. No HDL DUT, side-effecting access policy, endian alternatives, failed transfer or unused data-lane value is established.",
-        "ja": "16-bit little-endianの物理word内の8-bit RW field 2個、明示auto-prediction、maskを適用する独自bus modelのみ。HDL DUT、副作用付きaccess policy、他のendian、転送失敗、未使用data laneの値は評価しない。"
+        "en": "A 16-bit little-endian physical word with RW fields and explicit auto-prediction. The original bus model applies the byte mask, and the RTL control exposes an unmodeled low byte through a full read.",
+        "ja": "リトルエンディアンの16ビット物理ワードでRWフィールドを使い、自動予測を明示する。バスモデルはバイトマスクを適用し、RTLの対照ではモデル化していない下位バイトをワード全体の読み出しで観測する。"
       },
       "review": {
         "status": "ai",
@@ -61572,6 +61579,13 @@
           "expected_observations": [
             "UT: low_write ok 1 mask 1 storage ab5a low 5a high 12 write 1",
             "UT: high_write ok 1 mask 2 storage 6c5a low 5a high 6c write 1"
+          ]
+        },
+        {
+          "test": "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte",
+          "role": "direct",
+          "expected_observations": [
+            "UT: read ok 1 data 435d reads 1 writes 1 mirror 43"
           ]
         }
       ]

@@ -592,7 +592,7 @@ runtimeでは`--seeds 1 73`で各モデルを一度だけビルドし、seedご�
 要求した全runtime seedで一致した場合だけ成功です。従来の`--seed N`も使えます。
 結果JSONのconfigurationには、指定に応じて`seed`か`seeds`を記録します。
 
-Verilatorの既定の対象はoracle付き・2値の2345件（runtime 2250・期待compiler拒否95）です。`--all`を付けると2値でspecのみの472件も含めます。
+Verilatorの既定の対象はoracle付き・2値の2345件（runtime 2250・期待compiler拒否95）です。`--all`を付けると2値でspecのみの473件も含めます。
 oracleのないテストの不一致は`known`で、コマンドを失敗させません。oracle付きの不一致は失敗です。
 テストのパスを明示した場合は、そのテストだけが対象です。スモークテスト1件の実行例です。
 
