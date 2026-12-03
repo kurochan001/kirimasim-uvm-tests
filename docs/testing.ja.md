@@ -579,6 +579,8 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 --json out/veril
 
 `--json` の結果には、実行ファイル、固定版UVMのリビジョンと内容、レポートの宣言とfrontend設定の指紋を記録します。実行前後にこれらを照合し、変更があれば終了コード2を返して、結果JSONの書き込みを見送ります。
 
+`--timeout SECONDS` は、コンパイルからシミュレーション終了までの1テストあたりの実時間の上限です。既定値は300秒で、指定した値は結果の設定欄に `timeout_seconds` として記録します。
+
 ランナーにはPython 3.10以降が必要です。結果のJSONはkirimasim-testsと同じ形
 （`tools/suite_results.py`）なので、履歴やレポートのツールでそのまま読めます。
 `run_verilator.py`はテストごとにUVMパッケージ全体をビルドします。

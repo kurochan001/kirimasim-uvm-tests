@@ -786,6 +786,8 @@ A test with `:uvm_dpi: yes` is not run by `run_kirimasim.py`, which passes no DP
 
 With `--json`, kirimasim's result configuration identifies the executable, the locked UVM revision and contents, and the report and frontend records. The runner verifies the configuration before and after execution. A change yields exit code 2 and no new JSON record.
 
+`--timeout SECONDS` sets the wall-clock limit for one test, including compilation and simulation. It defaults to 300 seconds. The result configuration records the chosen value as `timeout_seconds`.
+
 The runners need Python 3.10 or later. The results JSON has the form of
 kirimasim-tests (`tools/suite_results.py`), so its history and report tools
 can read it. `run_verilator.py` builds each test, including the whole UVM
