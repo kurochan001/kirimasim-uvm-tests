@@ -470,6 +470,42 @@ class GhostEvidence(RunnerTest):
               self.assertRaises(ValueError)):
             run_ghost.library_state({"uvm_mode": "pinned"})
 
+    def test_pinned_mode_checks_the_library_selected_by_uvmhome(self):
+        directory = self.library()
+        value, count = fetch_uvm.digest(directory)
+        lock = {**uvm_common.lock(), "content_sha256": value, "files": count}
+        home = self.root / "private-home"
+        home.mkdir()
+        (home / "uvm_pkg.sv").write_text("package uvm_pkg; int changed; endpackage\n")
+        for arguments in (["--uvmhome", str(home)], ["-uvmhome", str(home)],
+                          [f"--uvmhome={home}"]):
+            with (self.subTest(arguments=arguments),
+                  mock.patch.object(uvm_common, "library_dir", return_value=directory),
+                  mock.patch.object(uvm_common, "lock", return_value=lock),
+                  self.assertRaisesRegex(ValueError, "home differs")):
+                run_ghost.library_state({**PROFILE, "arguments": arguments})
+
+    def test_changed_uvmhome_copy_discards_a_pinned_result(self):
+        directory = self.library()
+        value, count = fetch_uvm.digest(directory)
+        lock = {**uvm_common.lock(), "content_sha256": value, "files": count}
+        home = self.root / "private-home"
+        home.mkdir()
+        package = home / "uvm_pkg.sv"
+        package.write_bytes((directory / "uvm_pkg.sv").read_bytes())
+
+        def change_home(*args):
+            package.write_text("package uvm_pkg; int changed; endpackage\n")
+            return "pass", ""
+
+        profile = {**PROFILE, "arguments": ["--uvmhome", str(home)]}
+        with (mock.patch.object(uvm_common, "library_dir", return_value=directory),
+              mock.patch.object(uvm_common, "lock", return_value=lock),
+              contextlib.redirect_stderr(io.StringIO())):
+            code, _, output = self.cli(change_home, profile)
+        self.assertEqual(code, 2)
+        self.assertFalse(output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

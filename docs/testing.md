@@ -867,6 +867,9 @@ Public JSON records `uvm_source`, `uvm_pinned`, the test's library release
 (`test_uvm`) and SHA-256 fingerprints of the executable and profile. Pinned
 and directory-backed bundled runs also record the library's content digest
 and file count. Pinned mode verifies the actual tree against the lock before executing.
+When the profile supplies `--uvmhome` or `-uvmhome`, the runner checks that
+directory against the same lock too. Use an absolute path to the locked tree
+or a copy with identical contents.
 
 For JSON evidence, each library selected by `--lib` or `--library` needs an absolute
 path. A profile may map a library name to that path in `dependency_files`, for example

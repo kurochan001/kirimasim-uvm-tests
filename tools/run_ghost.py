@@ -21,6 +21,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import fetch_uvm
 import suite_results
 import uvm_common
 
@@ -102,6 +103,18 @@ def dependency_state(files: list[Path]) -> list[str]:
     return [hashlib.sha256(path.read_bytes()).hexdigest() for path in files]
 
 
+def uvm_home_arguments(arguments: list[str]):
+    """Directories whose headers can take precedence over the pinned source."""
+    words = iter(arguments)
+    for word in words:
+        if word == "--":
+            break
+        if word in ("--uvmhome", "-uvmhome"):
+            yield Path(next(words, ""))
+        elif word.startswith("--uvmhome="):
+            yield Path(word.partition("=")[2])
+
+
 def library_state(profile: dict) -> dict:
     """Hash the library tree using the lock's canonical path/content format.
 
@@ -116,17 +129,18 @@ def library_state(profile: dict) -> dict:
     if not directory.is_dir() or not any((directory / name).is_file()
                                          for name in ("uvm_pkg.sv", "src/uvm_pkg.sv")):
         raise ValueError("cannot identify the library tree")
-    paths = sorted(path for path in directory.rglob("*") if path.is_file())
-    digest = hashlib.sha256()
-    for path in paths:
-        digest.update(path.relative_to(directory).as_posix().encode() + b"\0")
-        digest.update(hashlib.sha256(path.read_bytes()).digest())
-    value = digest.hexdigest()
-    if pinned and (value != uvm_common.lock()["content_sha256"]
-                   or len(paths) != uvm_common.lock()["files"]):
-        raise ValueError("the library differs from the lock")
+    value, count = fetch_uvm.digest(directory)
+    if pinned:
+        lock = uvm_common.lock()
+        if (value, count) != (lock["content_sha256"], lock["files"]):
+            raise ValueError("the library differs from the lock")
+        for home in uvm_home_arguments(profile.get("arguments", [])):
+            if not home.is_absolute() or not home.is_dir():
+                raise ValueError("the UVM home must be an absolute directory")
+            if home.resolve() != directory.resolve() and fetch_uvm.digest(home) != (value, count):
+                raise ValueError("the UVM home differs from the lock")
     return {"uvm_library": "pinned" if pinned else "directory",
-            "uvm_content_sha256": value, "uvm_files": len(paths)}
+            "uvm_content_sha256": value, "uvm_files": count}
 
 
 def run(test: Path, simulator: str, profile: dict) -> tuple[str, str]:
@@ -200,7 +214,8 @@ def main() -> int:
             dependency_hashes = dependency_state(dependencies)
     except (OSError, ValueError, TypeError):
         ap.error("cannot verify the private executable, profile or libraries; "
-                 "for result records, use absolute library paths or declare dependency_files")
+                 "use the locked UVM for pinned mode, including any --uvmhome; "
+                 "use absolute library paths or declare dependency_files for result records")
     profile_hash = hashlib.sha256(profile_bytes).hexdigest()
     tests = args.tests or suite_results.find_tests()
     inputs = suite_results.fingerprints(tests) if args.json else None
