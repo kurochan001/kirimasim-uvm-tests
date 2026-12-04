@@ -108,6 +108,8 @@ UVMを使わない2つの最小例で `d9d77154` と `90d23767` の診断を再�
 
 隔離したUVMのコピーでキーを先に集め、走査後に削除するようにすると、kirimasimで2件とも期待値に一致しました。元の固定版ライブラリを使った後続Ghostビルドでも、2件ともシード1・73で通過しました。 [レジスタとメモリの検査](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [仮想レジスタの検査](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [対照実験（ローカル）](../out/registration-foreach-delete/summary.json)
 
+`f4010fe9` のマップ登録解除テストでも、同じ箇所でnullハンドルへのアクセスを確認しました。同じ隔離ライブラリを使うと、解除したマップと保持した別マップの両方で元の期待値に一致しました。 [マップ登録解除の検査](../tests/u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer.sv) · [対照結果（ローカル）](../out/registration-foreach-delete/map-f401.json)
+
 #### GREEDYの割り当て
 
 GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シードを `d9d77154` でも測定しました。配置の期待値との差は13シードで生じ、配置以外の割り当て検査は全224要求で一致しました。 [シード別の再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
@@ -121,6 +123,8 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 `f4010fe9` の全件測定は、スイート `6c078ee7` の2,826入力を固定版UVM・DPI無効・既定シードで、1件900秒の上限を設けて実行しています。先に完了した500件は、実行時一致390件、期待したコンパイル拒否10件、失敗78件、未対応22件でした。対応する `d9d77154` の入力と指紋・判定がすべて一致しました。 [同じ500入力の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
 
 先に完了した1,000件は、実行時一致736件、期待したコンパイル拒否52件、失敗135件、未対応77件でした。対応する `d9d77154` の記録と、1,000件の入力指紋・判定・保存された観測行がすべて一致しました。 [同じ1,000入力の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
+
+`f4010fe9` はシーケンスとTLMの全件測定も完了しました。シーケンス340件は実行時一致224件、期待した拒否4件、失敗50件、未対応62件でした。TLM252件は実行時一致226件、期待した拒否3件、失敗20件、未対応3件でした。 [段階別の完了記録（ローカル）](../out/kirimasim-targeted-f4010fe9/checkpoint-1492.json)
 
 ### リリース版0.4.0の全体測定
 
