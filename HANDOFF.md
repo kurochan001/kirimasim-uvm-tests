@@ -2,6 +2,51 @@
 
 [English](#english)
 
+## 2026-12-05 Issue #1 の引き継ぎ（WSL2）
+
+[Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) は、Lyra、iverilog-uvm、公式のIcarus Verilogを比較対象に加える提案です。Macでは段階0と代表31件まで確認しましたが、全件測定は2回とも途中で止まりました。LyraはApple silicon上のx86-64 Linuxでbuildが完了しませんでした。以降はx86-64のWSL2（Ubuntu 24.04）で進めます。Macの `out/` は引き継げないため、必要な事実をこの節に記録します。
+
+### Macでの確認結果（暫定）
+
+条件はスイート `89f9db97`、固定版UVM 2020.3.1（`78c06547a2a0`）、`UVM_NO_DPI`、時間単位 `1ns/1ps` です。代表31件は、コミット前の下書きのランナーで測りました。判定規則は確定版と同じですが、公開する結果は確定版のランナーで取り直します。
+
+| ビルド | 由来 | 段階0 | 代表31件 |
+| --- | --- | --- | --- |
+| iverilog-uvm `ab8fcba08ac9` | dsellerbrock/iverilog-uvm。`--enable-libveriuser` でビルドし、z3 5.3.1を使用 | 通過 | シード1・73とも31件通過 |
+| Icarus Verilog 14.0 devel `df626f7be8b8` | steveicarus/iverilogのmaster | 未対応。`uvm_object_globals.svh:707` で `sorry: Unpacked structs not supported.`。`-g2017` と `-g2023` でも同じ | 31件すべて同じ理由で未対応 |
+| Icarus Verilog 13.0 | Homebrewのbottle（`v13_0`） | 失敗。`uvm_svcmd_dpi.svh:81` で構文エラー | 31件すべて同じ理由で失敗 |
+| Lyra `3bdf49ae8016` | hankhsu1996/lyra | 未測定 | 未測定 |
+
+- フォークの `+ntb_random_seed=N` は、シード1と73で `$urandom` と `randomize()` の値を変え、同じシードでは同じ値を返しました。公式版にはシードを指定するoptionの記載がないため、既定のシードで1回だけ測ります。
+- `iverilog -M` で読み込まれた169ファイルを確認しました。固定版UVM、時間単位のファイル、テスト本体だけで、フォークの同梱UVMは読んでいません。
+- 中断した全件測定の途中経過では、コンパイル拒否を期待するテストの多くが失敗しました。`:expected_stderr_regex:` は `ファイル:行:列:` を求めますが、Icarus Verilogの診断には列番号がありません。正しい行で拒否しても失敗になります。期待値は変えずに、テストファイル内で拒否した件数と、位置の書式が一致しない件数を分けて報告します。
+- Lyraは、QEMUのユーザーモードではLLVMのclangとllvm-arが断続的にsegfaultしました。同じコマンドを手で繰り返すと成功しました。Rosetta 2ではメモリが不足しました。どちらもLyraの不具合とは判断していません。
+
+### WSL2での手順
+
+1. Ubuntu 24.04（x86-64）に、Python 3.10以降、git、Icarus Verilogのビルドに使うautoconf、gperf、flex、bison、g++、makeを入れます。フォークが使うZ3などは、そのREADMEに従います。Lyraには、bazelisk、libstdc++ 13.2以降の `clang++` または `c++`、16 GB以上のメモリが必要です。
+2. スイートを取得して `python3 tools/fetch_uvm.py` を実行し、3つのIcarus系を `out/` の下でソースからビルドします。13.0はタグ `v13_0` を使います。各ビルドのコミット、configureの引数、`iverilog -V` を記録します。GPL・LGPLの実装ソースは読まず、READMEと文書だけを参照します。
+3. `tools/run_iverilog.py` で、段階0、代表31件、全件の順に測ります。iverilog-uvmはシード1・73、公式版は既定のシードです。全件は `-j 4 --timeout 900` を目安にします。
+4. Lyraを `bazel build //:lyra` でビルドし、`tools/run_lyra.py` を段階0の1件で確かめます。このランナーは、Lyraの文書とcommand-lineのソース（Apache-2.0 WITH LLVM-exception）から書いたもので、実物では動かしていません。`lyra build` の `--cxx`、`--cache-dir`、`-o`、`--timescale`、`--single-unit`、`-I`、`-D`、`--top`、`--version` と、終了コード（設計の拒否が1、コンパイラ自身の失敗が2）を確認します。違う点があればランナーと単体テストを直してから測り、[testingガイド](docs/testing.ja.md#icarus-verilog)にLyraの節を加えます。Lyraにはシードを指定するoptionの記載がありません。
+5. 集計では、実行時一致と期待したコンパイル拒否を分け、失敗、未対応、未測定と区別します。iverilog-uvmは両シードで一致した場合だけ一致に数え、シード間の差は別に記録します。
+6. READMEの比較図の下段は、固定版UVMの2,822入力で4行を比べています。新しい行も同じ入力で数えます。現行2,826入力から除くのは、追加した2件と、診断の期待を更新した2件です。`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`、`u19/test_reg_predictor_three_word_reads_complete_in_address_order`、`uB/test_callback_macro_method_signature_arity_82`、`uB/test_field_macro_constant_property_is_not_a_legal_data_operation_argument` の4件です。測れなかったツールは「未測定」と示し、0%や失敗として描きません。
+7. README、results、testing、historyを日英で更新します。項目ごとにコミットし、Checkと同じ検査をローカルで通してからpushします。IssueへのコメントやCIへの追加（Issueの手順4）は、ユーザーに確認してから行います。
+
+```sh
+python3 tools/fetch_uvm.py
+uvm=out/iverilog-uvm-ab8fcba0/install/bin/iverilog
+python3 tools/run_iverilog.py --variant iverilog-uvm --iverilog "$uvm" --seed 1 \
+  --json out/issue1/iverilog-uvm-stage0-seed-1.json \
+  tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv
+for seed in 1 73; do
+  python3 tools/run_iverilog.py --variant iverilog-uvm --iverilog "$uvm" --seed "$seed" -j 4 \
+    --json "out/issue1/iverilog-uvm-short-seed-$seed.json" $(python3 tools/kirimasim_stages.py short --upto 6)
+done
+python3 tools/run_iverilog.py --variant icarus \
+  --iverilog out/icarus-master-df626f7b/install/bin/iverilog -j 4 --timeout 900 \
+  --json out/issue1/icarus-master.json
+```
+
 ## 2026-12-04の再開
 
 2026-12-03夜から12-04朝までの記録です。テストスイート側はレビュー修正とREADMEの最初のSVG追加まで `main` に反映済みです。朝の更新では、kirimasim本体が固定版Accellera UVM 2020.3.1で段階0を通過した測定点を日英READMEに追加しました。
@@ -96,7 +141,16 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-The [December 4 checkpoint and restart commands](#2026-12-04の再開) are at the top of this file.
+**Issue #1 handoff to WSL2 (December 5).** [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) proposes Lyra, iverilog-uvm and the official Icarus Verilog as comparison targets. Work continues on an x86-64 WSL2 machine with Ubuntu 24.04; the Mac's `out/` does not carry over, so the [Japanese section](#2026-12-05-issue-1-の引き継ぎwsl2) records the facts and steps. On the Mac, at suite `89f9db97` with pinned UVM 2020.3.1, `UVM_NO_DPI` and `1ns/1ps`:
+
+- iverilog-uvm `ab8fcba08ac9` passed stage 0 and all 31 representatives on seeds 1 and 73. Its `+ntb_random_seed` changed `$urandom` and `randomize()` values between seeds and repeated them for the same seed. `iverilog -M` showed that it read only the pinned UVM, the time-scale file and the test.
+- Icarus Verilog master `df626f7be8b8` stopped at stage 0 as unsupported (`sorry: Unpacked structs not supported.` at `uvm_object_globals.svh:707`, also with `-g2017` and `-g2023`). Icarus Verilog 13.0 failed with a syntax error at `uvm_svcmd_dpi.svh:81`. The official build documents no seed option, so it runs once with the default seed.
+- The 31-test records used an uncommitted draft of the runner with the same rules; rerun them with the committed runner before publishing.
+- Many expected compile rejections fail because `:expected_stderr_regex:` asks for `file:line:column:` and Icarus diagnostics have no column. Keep the expectations and report rejections in the test file apart from the format mismatch.
+- Lyra `3bdf49ae8016` is unmeasured. Under QEMU user mode its LLVM tools segfaulted intermittently, and the same commands succeeded by hand; under Rosetta 2 the Mac ran out of memory. Neither is judged a Lyra defect. `tools/run_lyra.py` was written from Lyra's documentation and command-line source and has not run against a Lyra build; check its options and exit codes with the stage-0 test first.
+- Count the new README rows over the figure's 2,822 inputs: the current 2,826 minus the four tests listed in step 6 of the Japanese section. Show a tool that could not be measured as unmeasured, never as 0% or failed. Keep runtime matches, expected rejections, failures and unsupported apart, and count iverilog-uvm as a match only when both seeds match.
+
+The [December 4 checkpoint and restart commands](#2026-12-04の再開) follow the Issue #1 section at the top of this file.
 
 **Test-suite development.** New memory fixtures cover placement after reconfiguration, accesses at a region boundary and burst writes through a user frontdoor. A factory fixture checks that a parameterized type declared in a separate source file is replaced only when both its specialization and instance path match. The wide-register read fixture observes the pinned predictor updating the mirror when only the final beat fails. [Failed read beats](docs/history.md#2026-12-02-failed-beats-in-wide-register-reads) [Allocation choices](docs/history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Region boundary](docs/history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst writes](docs/history.md#2026-12-02-region-burst-write-through-memory-storage) · [Factory fixture](docs/history.md#2026-12-02-parameterized-factory-instance-overrides-across-source-files) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
