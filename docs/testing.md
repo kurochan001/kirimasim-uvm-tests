@@ -592,7 +592,9 @@ A suspected expectation error needs a clause-based correction, so use [Q18](faq.
    - Verilator 5.054 builds and runs the library with `UVM_NO_DPI`. A test that
      does not depend on x or z and that Verilator 5.054 reproduces with seeds
      1 and 73 gets `verilator@5.054`, as in kirimasim-tests.
-   - Icarus Verilog 13.0 cannot run UVM and is not used.
+   - Icarus Verilog 13.0 cannot compile the pinned UVM. Icarus Verilog
+     measurements are for comparison and never reproduce expected outputs.
+     [Icarus Verilog](#icarus-verilog)
 4. A disagreement between a simulator and an expected output is never solved
    by copying the simulator's output; the clause decides.
 
@@ -826,7 +828,7 @@ All four Verilator runners build every model with `--timescale 1ns/1ps`. This su
 
 `coverage/uvm_reports.json` declares, per test, only whether the default report server may print a line beginning `UVM_ERROR ` or `UVM_FATAL `. Neither is allowed by default. Each declaration names the clauses that require the report in `basis`; `tools/uvm_reports.py check` requires them to be among the test's `:lrm:` clauses. Counts and report IDs are not declared.
 
-The four Verilator runners and the kirimasim runner check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost uses the fixture’s output, exit and diagnostic conditions.
+The four Verilator runners and the kirimasim and Icarus Verilog runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost uses the fixture’s output, exit and diagnostic conditions.
 
 For a runtime mismatch, follow the selected test header's `:expected_stdout:` path and compare its `UT: ` lines using [the result-reading guide](reading-guide.md#read-a-result).
 
@@ -837,6 +839,27 @@ To print the saved test IDs and judgments without a separate JSON tool, use [the
 Each run uses a temporary build directory. `out/` is ignored by Git; Check
 does not publish these JSON files. See the [FAQ](faq.md) for result
 statuses, exit codes and fingerprint interpretation.
+
+### Icarus Verilog
+
+The Icarus Verilog runner measures for comparison. It is not used to reproduce expected outputs (oracle tags). It runs external executables that the user provides; this repository includes neither their sources nor their binaries.
+
+```sh
+python3 tools/run_iverilog.py --variant iverilog-uvm \
+  --iverilog /path/to/iverilog-uvm/bin/iverilog --seed 1 -j 4 --json out/iverilog-uvm-seed-1.json
+python3 tools/run_iverilog.py --variant icarus \
+  --iverilog /path/to/icarus/bin/iverilog -j 4 --json out/icarus.json
+```
+
+`run_iverilog.py` records the official Icarus Verilog (`--variant icarus`) and the UVM fork iverilog-uvm (`--variant iverilog-uvm`) under separate names. Only the fork lists `--uvm-home` in `iverilog -h`, so the runner refuses an executable that does not match the given name. It uses the `vvp` in the same directory as `iverilog`.
+
+Both builds compile the pinned UVM's `uvm_pkg.sv` with `-DUVM_NO_DPI` before the test and run with `vvp -n`. The fork's `-uvm`, `--uvm-home` and `--uvm-no-dpi` are not used, and its bundled UVM is not read. iverilog has no option for a default time scale, so the runner passes first a file that holds only `` `timescale 1ns/1ps``. The language generation is `-g2012` unless `--generation` names another. The runner does not pass `-u`, so all files form one compilation unit.
+
+`--seed N` passes `+ntb_random_seed=N`, the plusarg the fork documents, to `vvp`. The official build documents no seed option, so `--variant icarus` refuses `--seed` and runs once with the default seed. Such a result is not called a two-seed result.
+
+A compilation whose first diagnostic is `sorry:`, the form in which Icarus Verilog reports a construct it does not implement, is unsupported. Other compilation errors fail. A test that expects a compile rejection passes only when the error is at the place `:expected_stderr_regex:` names; an error elsewhere, such as in the library, does not count.
+
+A test with `:uvm_dpi: yes` is reported as unsupported without running, and only the generic `:expected_stdout:` is compared. `--timeout` limits one test, compilation and run together, and defaults to 300 seconds. With `--json`, the record holds a SHA-256 over `iverilog`, `vvp` and every file in `lib/ivl`, the build name, the language generation, the time scale, any given seed, the UVM lock and the report declarations. If any of these change during the run, the runner exits with code 2 and writes no record.
 
 ### Ghost
 
@@ -1021,7 +1044,7 @@ The suite's license, the fetched library's license and the cited standards apply
   number and described in our own words.
 - The UVM library is Apache-2.0. It is fetched, not committed; if it is ever
   committed, its `LICENSE.txt` and `NOTICE.txt` go with it.
-- The sources of GPL or LGPL simulators (Icarus Verilog, Verilator) are not read.
+- The sources of GPL or LGPL simulators (Icarus Verilog, iverilog-uvm, Verilator) are not read.
 - The name, version, profile and paths of the unreleased simulator are not
   published.
 
