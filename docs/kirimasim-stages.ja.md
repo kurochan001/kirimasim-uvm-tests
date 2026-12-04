@@ -64,6 +64,8 @@ python3 tools/kirimasim_stages.py summary --results out/kirimasim-stages.json
 
 kirimasimの測定には、ローカルで使える実行ファイルが必要です。
 
+段階別の集計には、通過したテストのうち、実行時に一致した件数と期待どおりコンパイル時に拒否された件数が表示されます。JSONでも各段階の `pass_kinds` に記録します。
+
 ## kirimasimの現在の記録の段階別の内訳
 
 ### 12月4日の開発ビルドと短いセット
@@ -82,11 +84,17 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 ![同じ500入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint.ja.svg)
 
+シーケンスライブラリの15件は、どれも連想配列の既定値を最初の診断に出しました。同じコンパイルログには、`uvm_sequence_library` の16ビット `randc`、`sequences.size()` を使う制約範囲、単一メンバーを対象にする `randomize(select_rand)` の3つも未対応と記録されています。 [固定版の宣言と制約](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [ランダム選択](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
+
 #### マップの登録解除と連想配列の走査
 
 レジスタブロックの2件は、`unregister()` 内でnullハンドルにアクセスして停止しました。固定版UVMは `foreach` で走査している連想配列から要素を削除します。最小例では削除後にkirimasimが存在しないキーを走査し、GhostとVerilator 5.054は元の3キーを走査しました。走査を終えてから削除する対照では、3つのシミュレータが同じキーを走査しました。走査中の配列サイズの変更はIEEE 1800-2023の12.7.3で扱われます。 [最小例](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
 
 隔離したUVMのコピーでキーを先に集め、走査後に削除するようにすると、kirimasimで2件とも期待値に一致しました。元の固定版ライブラリを使った後続Ghostビルドでも、2件ともシード1・73で通過しました。 [レジスタとメモリの検査](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [仮想レジスタの検査](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [対照実験（ローカル）](../out/registration-foreach-delete/summary.json)
+
+#### kirimasimのmainでの追試
+
+`90d23767` でソース測定から6入力を再実行し、判定と診断がすべて一致しました。パッケージ読み込みとオブジェクト比較フックは通過し、登録解除の2件は同じnullハンドルへのアクセスを再現しました。シーケンスライブラリは連想配列の既定値、RTLのanalysis FIFOは仮想インターフェースの診断を再現しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/90d23767) · [入力指紋と結果の照合（ローカル）](../out/kirimasim-targeted-90d23767/comparison.json)
 
 ### リリース版0.4.0の全体測定
 

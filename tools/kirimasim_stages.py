@@ -38,7 +38,8 @@ from the markers and overrides and reports what changed; review the change
 before committing it. summary counts the tests of each stage and, for each
 --results FILE (a runner JSON), the statuses of its current records by stage:
 a record whose input fingerprint differs from the current one is counted as
-changed, and a test without a record as unmeasured. short prints the paths of
+changed, and a test without a record as unmeasured. The pass counts include
+a breakdown of runtime matches and expected compiler rejections. short prints the paths of
 a short set, one per line, for tools/run_kirimasim.py. See
 docs/kirimasim-stages.md and its Japanese counterpart.
 """
@@ -251,13 +252,13 @@ def result_tests(path):
 def summary(data, results=(), root=None):
     root = root or ROOT
     current = tests_by_id(root)
+    fields = {name: suite_results.header(path) for name, path in current.items()}
     by_stage = {stage: sorted(t for t, s in data["tests"].items() if s == stage)
                 for stage in STAGES}
     rows = []
     for stage in STAGES:
         names = by_stage[stage]
-        tagged = sum(SIMULATOR in suite_results.header(current[t]).get("oracle", "").split()
-                     for t in names)
+        tagged = sum(SIMULATOR in fields[t].get("oracle", "").split() for t in names)
         rows.append({"stage": stage, "name": data["stages"][stage]["name"], "tests": len(names),
                      "verilator_tagged": tagged, "short": len(data["stages"][stage]["short"])})
     files = []
@@ -267,6 +268,7 @@ def summary(data, results=(), root=None):
         per_stage = []
         for stage in STAGES:
             statuses, reasons = Counter(), Counter()
+            pass_kinds = Counter()
             for test_id in by_stage[stage]:
                 entry = record["tests"].get(test_id)
                 if entry is None:
@@ -283,9 +285,14 @@ def summary(data, results=(), root=None):
                         statuses["changed"] += 1
                         continue
                 statuses[entry["status"]] += 1
+                if entry["status"] == "pass":
+                    kind = ("expected rejection" if "should_fail_because" in fields[test_id]
+                            else "runtime match")
+                    pass_kinds[kind] += 1
                 if entry.get("reason"):
                     reasons[entry["reason"]] += 1
             per_stage.append({"stage": stage, "statuses": dict(sorted(statuses.items())),
+                              "pass_kinds": dict(sorted(pass_kinds.items())),
                               "top_reason": (reasons.most_common(1)[0][0] if reasons else None)})
         files.append({"file": path.name, "simulator": record.get("simulator"),
                       "by_stage": per_stage})
@@ -302,6 +309,8 @@ def write_json(path, value):
 
 
 def print_summary(s, lang):
+    pass_labels = ({"expected rejection": "期待した拒否", "runtime match": "実行時一致"}
+                   if lang == "ja" else {})
     for row in s["stages"]:
         name = row["name"][lang]
         if lang == "en":
@@ -314,7 +323,9 @@ def print_summary(s, lang):
         print(f"{f['file']} ({f['simulator']}):" if lang == "en"
               else f"{f['file']}（{f['simulator']}）：")
         for row in f["by_stage"]:
-            counts = ", ".join(f"{k} {v}" for k, v in row["statuses"].items())
+            details = ", ".join(f"{pass_labels.get(k, k)} {v}" for k, v in row["pass_kinds"].items())
+            counts = ", ".join(f"{k} {v}" + (f" ({details})" if k == "pass" else "")
+                               for k, v in row["statuses"].items())
             reason = row["top_reason"]
             if lang == "en":
                 print(f"  stage {row['stage']}: {counts}"

@@ -40,7 +40,8 @@ class Fixture(unittest.TestCase):
         self.make("u12/test_s5", "  uvm_analysis_port#(int) p;\n")
         self.make("u18/test_s6", "  uvm_reg_block b;\n")
         self.make("u12/test_untagged", "  uvm_analysis_port#(int) p;\n", oracle="spec")
-        self.make("u05/test_illegal", "  initial run_test(\"t\");\n", kind="elaboration")
+        self.make("u05/test_illegal", "  initial run_test(\"t\");\n", kind="elaboration",
+                  extra=":should_fail_because: fixture rejection\n")
         self.stages = [dict(stage=n, name=text(), description=text(), markers=[], short=[])
                        for n in range(7)]
         for n, marker in ((2, r"::type_id\b"), (3, r"\buvm_config_db\b"),
@@ -217,10 +218,27 @@ class Stages(Fixture):
         self.assertEqual(s["stages"][5]["verilator_tagged"], 1)
         by_stage = s["results"][0]["by_stage"]
         self.assertEqual(by_stage[1]["statuses"], {"changed": 1, "unsupported": 1})
+        self.assertEqual(by_stage[1]["pass_kinds"], {})
         self.assertEqual(by_stage[1]["top_reason"], "a construct")
         self.assertEqual(by_stage[5]["statuses"], {"pass": 1, "unmeasured": 1})
         self.assertEqual(by_stage[0]["statuses"], {"unmeasured": 1})
         self.assertEqual(by_stage[4]["statuses"], {"changed": 1})
+
+    def test_summary_breaks_down_runtime_and_compiler_passes(self):
+        names = ("u05/test_illegal", "u05/test_s1")
+        results = self.root / "results.json"
+        results.write_text(json.dumps({"simulator": "kirimasim", "tests": {
+            name: {"status": "pass", "inputs_sha256": suite_results.input_digest(
+                self.root / "tests" / f"{name}.sv")} for name in names}}))
+        summary = kirimasim_stages.summary(self.data, [results], self.root)
+        row = summary["results"][0]["by_stage"][1]
+        self.assertEqual(row["statuses"], {"pass": 2})
+        self.assertEqual(row["pass_kinds"], {"expected rejection": 1, "runtime match": 1})
+        for lang, details in (("en", "expected rejection 1, runtime match 1"),
+                              ("ja", "期待した拒否 1, 実行時一致 1")):
+            with self.subTest(lang=lang), contextlib.redirect_stdout(io.StringIO()) as out:
+                kirimasim_stages.print_summary(summary, lang)
+                self.assertIn(f"pass 2 ({details})", out.getvalue())
 
     def test_short_prints_paths_for_the_runner(self):
         self.write(self.data)

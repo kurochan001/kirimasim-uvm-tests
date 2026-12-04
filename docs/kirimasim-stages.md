@@ -64,6 +64,8 @@ python3 tools/kirimasim_stages.py summary --results out/kirimasim-stages.json
 
 Measuring kirimasim requires a locally available kirimasim executable.
 
+The stage summary shows how many passing fixtures matched at runtime and how many matched an expected compiler rejection. The JSON summary includes these counts in each stage's `pass_kinds`.
+
 ## Current kirimasim records by stage
 
 ### December 4 development short sets
@@ -82,11 +84,17 @@ The first 500 completed inputs yielded 389 runtime matches, ten expected compile
 
 ![The same 500 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint.svg)
 
+The 15 sequence-library inputs all report the associative-array default first. Each compiler log also reports three unsupported constructs in `uvm_sequence_library`. They are a 16-bit `randc` member, a set bound calculated from `sequences.size()`, and `randomize(select_rand)` on one member. [Pinned declarations and constraint](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [Random selection](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
+
 #### Map unregistration and associative-array traversal
 
 Two register-block tests stopped on a null handle inside `unregister()`. The pinned library deletes entries from the associative array that `foreach` is traversing. In a standalone reproduction, kirimasim visited a missing key after deletion. Ghost and Verilator 5.054 visited the three original keys, and all three simulators visited the same keys when deletion followed traversal. The reproduction covers the array mutation discussed in IEEE 1800-2023 12.7.3. [Standalone reproduction](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
 
 Both fixtures matched on kirimasim when the isolated library copy collected keys first and deleted them afterward. The original library-mode fixtures also passed on the later Ghost build at seeds 1 and 73. [Register and memory fixture](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [Virtual register fixture](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [Measured controls (local)](../out/registration-foreach-delete/summary.json)
+
+#### Follow-up on kirimasim main
+
+Build `90d23767` matched the results and diagnostics on six inputs from the source run. The package import and object comparison hook passed. Both map-unregistration cases reproduced the null handle. The sequence-library and RTL analysis FIFO cases retained their respective associative-array default and virtual-interface diagnostics. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/90d23767) · [Matched input fingerprints and results (local)](../out/kirimasim-targeted-90d23767/comparison.json)
 
 ### Full suite on the 0.4.0 release
 
