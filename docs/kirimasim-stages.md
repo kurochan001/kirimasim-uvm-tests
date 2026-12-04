@@ -82,7 +82,11 @@ The first 250 completed inputs yielded 194 runtime matches, four expected compil
 
 The first 500 completed inputs yielded 389 runtime matches, ten expected compiler rejections, 78 failures, and 23 unsupported cases. These counts include the four factory replays. Seventy-one failures involve the pinned library and seven involve interpretation of the standard. Fifteen unsupported cases use associative-array assignment patterns or custom defaults, six use virtual-interface class properties, and two require DPI. [500-case comparison (local)](../out/kirimasim-uvm-main-d9d77154/comparison-500.json)
 
-![The same 500 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint.svg)
+The first 1,000 completed inputs yielded 735 runtime matches, 52 expected compiler rejections, 136 failures and 77 unsupported cases. The runtime matches include the four verified factory replays. The failures comprise 119 pinned-library differences and 17 interpretation cases. The first unsupported diagnostic involved associative-array patterns or defaults in 30 cases, `pre_randomize` calls in 28, dynamic-container expressions in nine, and virtual-interface class properties in six. Four inputs require DPI. [1,000-case comparison (local)](../out/kirimasim-uvm-main-d9d77154/comparison-1000.json)
+
+![The same 1,000 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint.svg)
+
+On the same development executable and library, two fixtures added after the frozen snapshot also ran from source. Three-word register prediction matched, and the RTL byte-mask fixture reached the unsupported virtual-interface class property. [Two additional inputs (local)](../out/kirimasim-uvm-main-d9d77154/two-new-inputs.json)
 
 The 15 sequence-library inputs all report the associative-array default first. Each compiler log also reports three unsupported constructs in `uvm_sequence_library`. They are a 16-bit `randc` member, a set bound calculated from `sequences.size()`, and `randomize(select_rand)` on one member. [Pinned declarations and constraint](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [Random selection](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
 

@@ -82,7 +82,11 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 先に完了した500件では、実行時の一致389件、期待したコンパイル拒否10件、失敗78件、未対応23件でした。ファクトリ4件の再実行を反映しています。失敗の内訳は固定版UVMに起因する71件と規格解釈の7件です。未対応は連想配列の代入パターンまたはユーザー指定の既定値15件、仮想インターフェースのクラスプロパティ6件、DPIを必要とする2件でした。 [500件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-500.json)
 
-![同じ500入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint.ja.svg)
+先に完了した1,000件では、実行時の一致735件、期待したコンパイル拒否52件、失敗136件、未対応77件でした。ファクトリ4件の再実行を反映しています。失敗は固定版UVMの差分119件と規格解釈17件です。未対応の最初の診断は、連想配列のパターンまたは既定値30件、`pre_randomize` の呼び出し28件、動的コンテナ式9件、仮想インターフェースのクラスプロパティ6件でした。残る4件はDPIが必要です。 [1,000件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-1000.json)
+
+![同じ1,000入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint.ja.svg)
+
+固定スナップショットの後に追加した2件も、同じ開発ビルドとライブラリでソースから実行しました。3ワードのレジスタ予測は通過し、RTLバイトマスクのケースはクラス内の仮想インターフェースが未対応のため停止しました。 [追加2件の結果（ローカル）](../out/kirimasim-uvm-main-d9d77154/two-new-inputs.json)
 
 シーケンスライブラリの15件は、どれも連想配列の既定値を最初の診断に出しました。同じコンパイルログには、`uvm_sequence_library` の16ビット `randc`、`sequences.size()` を使う制約範囲、単一メンバーを対象にする `randomize(select_rand)` の3つも未対応と記録されています。 [固定版の宣言と制約](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [ランダム選択](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
 
