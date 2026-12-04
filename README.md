@@ -30,7 +30,7 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. On December 4, kirimasim `f4010fe9` passed all 31 representative tests across the seven stages at seeds 1 and 73 with both `vm` and `native` tier settings. All 124 trials compiled the test from source with pinned UVM and DPI disabled. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
 
-The bars show the 2,824-input snapshot with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
+The bars compare the same 2,824 inputs with pinned UVM 2020.3.1. The kirimasim 0.4.0 release recorded 99 expected compiler rejections. Development build `f4010fe9` kept those rejections and added 2,155 runtime matches on the shared inputs. Both kirimasim runs disabled DPI. [Results and methodology](docs/results.md#current-snapshot)
 
 The first 1,000 completed source runs on `d9d77154` yielded 735 runtime matches and 52 expected compiler rejections. [Simulator results for the same 1,000 inputs](docs/kirimasim-stages.md#december-4-source-runs)
 
@@ -140,7 +140,7 @@ The RTL field-write test exposed a pinned-library mask difference in both simula
 | Verilator 5.054, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
 | Verilator 5.054, VPI command-line bridge and pinned regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
-| kirimasim development build `d9d77154`, pinned UVM, short sets | 31/31 representative tests at each of the four tier and seed settings |
+| kirimasim development build `f4010fe9`, pinned UVM, full source run | 2,156 runtime matches, 99 expected compiler rejections, 385 failures and 186 unsupported across 2,826 inputs at suite revision `6c078ee7` |
 | kirimasim 0.4.0 release, pinned UVM, full suite | 99 expected compiler rejections, 2649 unsupported and 76 failures across 2824 inputs, assembled from local runs |
 | Ghost, bundled UVM | 205 match and 872 fail at each seed in 1077 cases; 1747 unmeasured |
 | Ghost, pinned UVM | 2331 pass and 493 fail at each seed, assembled from compatible local runs |

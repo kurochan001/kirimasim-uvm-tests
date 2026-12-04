@@ -20,14 +20,15 @@
 - ローカルの `d9d77154` でも124試行がすべて通過しました。ソースからの実行32試行と、固定コピーで検証済みSIRから実行した92試行です。段階0を両方式で照合した4試行も一致しました。[ローカルの再測定](out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
 - 全出力比較で、報告元の絶対パスと実行ディレクトリからの相対パスを同じ表記に揃えるよう修正しました。Verilator 5.054とkirimasim `d9d77154` で、段階0とreport serverの全出力が一致しました。[比較結果](out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
 
-### 12月4日朝の追加検証
+### 12月4日の追加検証
 
 - Ghostのライブラリ方式で、失敗記録493件を2つの固定ビルドで再検証しました。各ビルドでシード1・73の通常986試行とstrict 96試行が完了し、判定・終了コード・観測・原因判定用の診断が一致しました。診断設定に関するstrictの試行は全件通過し、新規Bug Issueは0件です。 [原因と再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証)
 - 新しい48ビットレジスタの読み出し検査は、到着順を変えた連続2回の読み出しで、3ワードが揃った時点のミラー更新と通知を確認します。GhostとVerilatorで両シードとも通過しました。 [検査と測定結果](docs/history.ja.md#2026-12-04-到着順を変えた3ワードのレジスタ読み出し)
 - kirimasim開発版 `d9d77154` で、`2fee0671` の2,824入力を固定版UVM・DPI無効でソースから測定しています。先に完了した1,000件は、実行時の一致735件、期待したコンパイル拒否52件、失敗136件、未対応77件でした。ファクトリ出力4件はランナー修正後の再実行を反映しました。 [1,000件の比較図](docs/kirimasim-stages.ja.md#12月4日のソース測定) · [途中集計（ローカル）](out/kirimasim-uvm-main-d9d77154/summary.json)
 - 登録解除の2件で `foreach` 中の連想配列削除を切り分けました。隔離したUVMで走査後に削除するとkirimasimで通過し、元の2件は後続Ghostビルドでも両シードが通過しました。 [再現と対照実験](docs/kirimasim-stages.ja.md#マップの登録解除と連想配列の走査)
 - kirimasim本体の `90d23767` で代表6件を再実行し、判定と診断が `d9d77154` と一致しました。 [mainでの追試](docs/kirimasim-stages.ja.md#kirimasimのmainでの追試)
-- 本体 `f4010fe9` を固定して現行2,826入力を測定しています。先に完了した1,000件は、`d9d77154` の対応する入力と指紋・判定・観測行が一致しました。代表31件はシード1・73と `vm`・`native` の全124試行をソースから実行し、すべて通過しました。 [本体mainの測定条件](docs/kirimasim-stages.ja.md#kirimasimのmainでの追試) · [途中集計（ローカル）](out/kirimasim-targeted-f4010fe9/summary.json)
+- 本体 `f4010fe9` でスイート `6c078ee7` の2,826入力の測定が完了しました。実行時一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応186件です。READMEでは4つの測定で入力指紋が一致する2,824件を比較しました。代表31件の全124試行もソースから実行して通過しました。 [段階別の全件結果](docs/kirimasim-stages.ja.md#kirimasim-f4010fe9のソースからの全件測定) · [READMEの図](README.ja.md#uvm対応の進捗)
+- Ghostの全件再測定をスイート `10bdfbbe` のライブラリ方式で開始しました。2,826入力をシード1・73で確認し、既存の2,824入力の指紋と判定を照合します。このスイートではコールバックの引数個数を誤った場合の診断位置を更新し、Ghostの両シード・通常とstrict、およびVerilatorとkirimasimで期待した拒否を確認済みです。 [テストの更新](https://github.com/kurochan001/kirimasim-uvm-tests/commit/10bdfbbe) · [実行状況（ローカル）](out/ghost-main-20261204/measure.log)
 
 ### 次回の測定手順
 
@@ -93,7 +94,7 @@ The [December 4 checkpoint and restart commands](#2026-12-04の再開) are at th
 
 **Test-suite development.** New memory fixtures cover placement after reconfiguration, accesses at a region boundary and burst writes through a user frontdoor. A factory fixture checks that a parameterized type declared in a separate source file is replaced only when both its specialization and instance path match. The wide-register read fixture observes the pinned predictor updating the mirror when only the final beat fails. [Failed read beats](docs/history.md#2026-12-02-failed-beats-in-wide-register-reads) [Allocation choices](docs/history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Region boundary](docs/history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst writes](docs/history.md#2026-12-02-region-burst-write-through-memory-storage) · [Factory fixture](docs/history.md#2026-12-02-parameterized-factory-instance-overrides-across-source-files) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**kirimasim 0.4.0.** The pinned-library run covers all 2,824 current inputs. The unsupported `uvm_object_wrapper` type accounts for 2,588 cases, and 99 match their expected compiler rejection. All 2,818 inputs comparable with 0.2.1 retained the same verdicts and diagnostics. [Results by bring-up stage](docs/kirimasim-stages.md#current-kirimasim-records-by-stage)
+**kirimasim development build `f4010fe9`.** All 2,826 source inputs at suite revision `6c078ee7` completed, with 2,156 runtime matches, 99 expected compiler rejections, 385 failures and 186 unsupported. The README compares the 2,824 shared inputs with the December 2 kirimasim 0.4.0 release, Verilator 5.054 and Ghost library mode. [Results by bring-up stage](docs/kirimasim-stages.md#kirimasim-f4010fe9-full-source-run) · [README figure](README.md#uvm-progress)
 
 **Ghost library mode.** The December 2 evening full measurement and a targeted predictor run give 2,331 passes and 493 failures per seed. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
 

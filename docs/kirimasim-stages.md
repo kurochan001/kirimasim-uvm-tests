@@ -114,17 +114,36 @@ The map-unregistration fixture reached the same null-handle access on `f4010fe9`
 
 The GREEDY low-history memory-allocation case ran at the same 28 seeds previously sampled in Verilator and Ghost. The placement preference differed at 13 seeds on `d9d77154`, with the independent allocation checks matching on all 224 requests. [Seed sweep](history.md#2026-11-28-greedy-allocation-history)
 
+#### Packer payload capacity
+
+On `f4010fe9`, both minimum-capacity fixtures matched Ghost's reports. The packer reported all requested bits as stored and consumed. Data recovered near the end differed. The pinned implementation uses a 32,768-bit vector and starts both iterators at bit 64, leaving room for 4,088 payload bytes. In the boundary control, byte 4,089 was the first mismatch. Compiling with `UVM_PACKER_MAX_BYTES=4104` gave both original fixtures enough space and restored their expected data. [Storage declaration](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_packer.svh#L52) · [Iterator initialization](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_packer.svh#L417-L428) · [Four controls (local)](../out/packer-capacity-f401/summary.json)
+
 #### Follow-up on kirimasim main
 
 Build `90d23767` matched the results and diagnostics on six inputs from the source run. The package import and object comparison hook passed. Both map-unregistration cases reproduced the null handle. The sequence-library and RTL analysis FIFO cases retained their respective associative-array default and virtual-interface diagnostics. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/90d23767) · [Matched input fingerprints and results (local)](../out/kirimasim-targeted-90d23767/comparison.json)
 
 Build `f4010fe9` and `d9d77154` both passed four matched inputs at seed 1. The inputs cover package import, sequence item randomization through the macro and explicit rerandomization paths, and the allocation policy's `post_randomize()` callback. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/f4010fe9) · [Four-input comparison (local)](../out/kirimasim-targeted-f4010fe9/four-representatives.json)
 
-The full source run on `f4010fe9` uses all 2,826 fixtures at suite revision `6c078ee7`, with pinned UVM, DPI disabled, the default seed, and a 900-second limit per input. The first 500 completed inputs had 390 runtime matches, ten expected compiler rejections, 78 failures and 22 unsupported results. Their input fingerprints and verdicts match the corresponding `d9d77154` results. [Matched 500-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
+The first 500 inputs completed on `f4010fe9` had 390 runtime matches, ten expected compiler rejections, 78 failures and 22 unsupported results. Their input fingerprints and verdicts match the corresponding `d9d77154` results. [Matched 500-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
 
 At 1,000 completed inputs, there were 736 runtime matches, 52 expected compiler rejections, 135 failures and 77 unsupported results. All 1,000 input fingerprints, verdicts and available observation lines matched the corresponding `d9d77154` records. [Matched 1,000-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
 
-The sequence and TLM stages both completed on `f4010fe9`. The 340 sequence inputs yielded 224 runtime matches, four expected rejections, 50 failures and 62 unsupported results. The 252 TLM inputs yielded 226 runtime matches, three expected rejections, 20 failures and three unsupported results. [Completed-stage counts (local)](../out/kirimasim-targeted-f4010fe9/checkpoint-1492.json)
+### kirimasim f4010fe9 full source run
+
+The December 4 run completed all 2,826 fixtures at suite revision `6c078ee7`. It used pinned UVM 2020.3.1, DPI disabled, the default seed and 900 seconds per input. The 186 unsupported results include 61 fixtures that require DPI. [Full result (local)](../out/kirimasim-targeted-f4010fe9/result.json)
+
+| Stage | Inputs | Runtime match | Expected compiler rejection | Fail | Unsupported |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 1,036 | 822 | 48 | 125 | 41 |
+| 2 | 102 | 90 | 3 | 8 | 1 |
+| 3 | 114 | 64 | 31 | 15 | 4 |
+| 4 | 340 | 224 | 4 | 50 | 62 |
+| 5 | 252 | 226 | 3 | 20 | 3 |
+| 6 | 981 | 729 | 10 | 167 | 75 |
+| Total | 2,826 | 2,156 | 99 | 385 | 186 |
+
+The README compares 2,824 shared input fingerprints with kirimasim 0.4.0, Verilator 5.054 and Ghost library mode. The two extra inputs in this source run are the passing 48-bit predictor and the RTL field-write fixture that hit an unsupported virtual interface property. A later revision allowing either observed diagnostic location in the callback arity fixture passed the same expected rejection on this executable. [README figure](../README.md#uvm-progress) · [Fingerprint comparison (local)](../out/kirimasim-targeted-f4010fe9/shared-input-comparison.json) · [Updated callback fixture (local)](../out/callback-arity-location/kirimasim-default.json)
 
 ### Full suite on the 0.4.0 release
 

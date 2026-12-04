@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="559"
-     viewBox="0 0 860 559" role="img" aria-labelledby="title desc" xml:lang="ja">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="607"
+     viewBox="0 0 860 607" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">kirimasimのUVM対応の推移とシミュレータ比較</title>
-  <desc id="desc">同じ段階0のUVMパッケージ読み込みテストによる5時点の比較。12月2日のkirimasim 0.4.0はuvm_object_wrapperで未対応。12月3日のe51adae4はrand配列とforeach制約で未対応5か所。配列対応版e8812898はSIR検証に進んで内部エラー23件。0084490eはタスク内の待機のエラーが解消し、実行前のSIR内部エラーが22件。12月4日のd9d77154の再測定では段階0の出力が一致し、代表31件すべてが両シードと両tier設定で通過。計124試行の内訳はソースからの実行32試行と検証済みSIRからの実行92試行。全体比較は固定版UVMを使った2,824入力。Verilator 5.054は期待どおり2,344件、既知差分472件、未測定8件。Ghostライブラリ方式はシードごとに一致2,331件と失敗493件。リリース版kirimasim 0.4.0は期待したコンパイル拒否99件、未対応2,649件、失敗76件。</desc>
+  <desc id="desc">段階0のパッケージ読み込みはクラス型、配列制約、SIR検証の各段階を経て実行結果が一致しました。12月4日の開発版f4010fe9では代表31件のソース124試行がすべて通過しました。下段は固定版UVMの同じ2,824入力の比較です。Verilator 5.054 実行時一致2,249件  ·  期待した拒否95件  ·  既知差分472件  ·  未測定8件。Ghost ライブラリ方式 実行時一致2,282件  ·  期待した拒否49件  ·  失敗493件。kirimasim 0.4.0 リリース版 期待した拒否99件  ·  失敗76件  ·  未対応2,649件。kirimasim 開発版 f4010fe9 実行時一致2,155件  ·  期待した拒否99件  ·  失敗385件  ·  未対応185件。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -13,14 +13,15 @@
     .build { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
     .phase { font-size: 15px; font-weight: 700; }
     .simulator { font-size: 16px; font-weight: 700; }
-    .summary { font-size: 15px; font-weight: 600; }
+    .summary { font-size: 14px; font-weight: 600; }
     .legend { font-size: 14px; fill: #40566e; }
     .match { fill: #197566; }
+    .reject { fill: #3d6292; }
     .diff { fill: #b35024; }
     .unsupported { fill: #5967a2; }
     .unmeasured { fill: #bac4d3; }
   </style>
-  <rect x="1" y="1" width="858" height="557" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <rect x="1" y="1" width="858" height="605" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
   <text x="28" y="39" class="heading">kirimasimのUVM対応の推移</text>
   <text x="28" y="65" class="subtitle">同じ段階0のパッケージ読み込みテストによる比較</text>
   <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
@@ -55,46 +56,58 @@
   <circle cx="700" cy="88" r="5" fill="#197566"/>
   <rect x="680" y="105" width="152" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
   <text x="692" y="126" class="date">2026-12-04</text>
-  <text x="692" y="149" class="build">d9d77154</text>
+  <text x="692" y="149" class="build">f4010fe9</text>
   <text x="692" y="177" class="phase">実行結果が一致</text>
   <text x="692" y="200" class="detail">uvm_pkgの読み込み</text>
-  <text x="692" y="222" class="detail">代表31件が通過</text>
-  <rect x="28" y="256" width="804" height="278" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="692" y="222" class="detail">ソース124試行通過</text>
+  <rect x="28" y="256" width="804" height="326" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
   <text x="48" y="291" class="heading">シミュレータ別の全体結果</text>
   <text x="48" y="315" class="subtitle">固定版UVM 2020.3.1 · 各行2,824入力</text>
-  <!-- Every comparison bar is 764 units wide, scaled to 2,824 inputs. -->
   <defs>
     <clipPath id="bar0"><rect x="48" y="352" width="764" height="14" rx="5"/></clipPath>
     <clipPath id="bar1"><rect x="48" y="400" width="764" height="14" rx="5"/></clipPath>
     <clipPath id="bar2"><rect x="48" y="448" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar3"><rect x="48" y="496" width="764" height="14" rx="5"/></clipPath>
   </defs>
   <text x="48" y="344" class="simulator">Verilator 5.054</text>
-  <text x="812" y="344" class="summary" text-anchor="end">期待どおり2,344件  ·  既知差分472件  ·  未測定8件</text>
+  <text x="812" y="344" class="summary" text-anchor="end">実行時一致2,249件  ·  期待した拒否95件  ·  既知差分472件  ·  未測定8件</text>
   <g clip-path="url(#bar0)">
-    <rect class="match" x="48.000" y="352" width="634.142" height="14"/>
+    <rect class="match" x="48.000" y="352" width="608.441" height="14"/>
+    <rect class="reject" x="656.441" y="352" width="25.701" height="14"/>
     <rect class="diff" x="682.142" y="352" width="127.694" height="14"/>
     <rect class="unmeasured" x="809.836" y="352" width="2.164" height="14"/>
   </g>
   <text x="48" y="392" class="simulator">Ghost ライブラリ方式</text>
-  <text x="812" y="392" class="summary" text-anchor="end">期待どおり2,331件  ·  失敗493件</text>
+  <text x="812" y="392" class="summary" text-anchor="end">実行時一致2,282件  ·  期待した拒否49件  ·  失敗493件</text>
   <g clip-path="url(#bar1)">
-    <rect class="match" x="48.000" y="400" width="630.625" height="14"/>
+    <rect class="match" x="48.000" y="400" width="617.368" height="14"/>
+    <rect class="reject" x="665.368" y="400" width="13.256" height="14"/>
     <rect class="diff" x="678.625" y="400" width="133.375" height="14"/>
   </g>
   <text x="48" y="440" class="simulator">kirimasim 0.4.0 リリース版</text>
-  <text x="812" y="440" class="summary" text-anchor="end">期待拒否99件  ·  未対応2,649件  ·  失敗76件</text>
+  <text x="812" y="440" class="summary" text-anchor="end">期待した拒否99件  ·  失敗76件  ·  未対応2,649件</text>
   <g clip-path="url(#bar2)">
-    <rect class="match" x="48.000" y="448" width="26.783" height="14"/>
-    <rect class="unsupported" x="74.783" y="448" width="716.656" height="14"/>
-    <rect class="diff" x="791.439" y="448" width="20.561" height="14"/>
+    <rect class="reject" x="48.000" y="448" width="26.783" height="14"/>
+    <rect class="diff" x="74.783" y="448" width="20.561" height="14"/>
+    <rect class="unsupported" x="95.344" y="448" width="716.656" height="14"/>
   </g>
-  <rect class="match" x="48" y="482" width="13" height="13" rx="3"/>
-  <text x="67" y="493" class="legend">期待どおり</text>
-  <rect class="diff" x="237" y="482" width="13" height="13" rx="3"/>
-  <text x="256" y="493" class="legend">既知差分・失敗</text>
-  <rect class="unsupported" x="449" y="482" width="13" height="13" rx="3"/>
-  <text x="468" y="493" class="legend">未対応</text>
-  <rect class="unmeasured" x="629" y="482" width="13" height="13" rx="3"/>
-  <text x="648" y="493" class="legend">未測定</text>
-  <text x="48" y="518" class="note">期待どおりの結果には期待したコンパイル拒否を含みます。Ghostはシードごとの件数です。</text>
+  <text x="48" y="488" class="simulator">kirimasim 開発版 f4010fe9</text>
+  <text x="812" y="488" class="summary" text-anchor="end">実行時一致2,155件  ·  期待した拒否99件  ·  失敗385件  ·  未対応185件</text>
+  <g clip-path="url(#bar3)">
+    <rect class="match" x="48.000" y="496" width="583.010" height="14"/>
+    <rect class="reject" x="631.010" y="496" width="26.783" height="14"/>
+    <rect class="diff" x="657.793" y="496" width="104.157" height="14"/>
+    <rect class="unsupported" x="761.950" y="496" width="50.050" height="14"/>
+  </g>
+  <rect class="match" x="48" y="530" width="13" height="13" rx="3"/>
+  <text x="67" y="541" class="legend">実行時一致</text>
+  <rect class="reject" x="190" y="530" width="13" height="13" rx="3"/>
+  <text x="209" y="541" class="legend">期待した拒否</text>
+  <rect class="diff" x="363" y="530" width="13" height="13" rx="3"/>
+  <text x="382" y="541" class="legend">既知差分・失敗</text>
+  <rect class="unsupported" x="525" y="530" width="13" height="13" rx="3"/>
+  <text x="544" y="541" class="legend">未対応</text>
+  <rect class="unmeasured" x="682" y="530" width="13" height="13" rx="3"/>
+  <text x="701" y="541" class="legend">未測定</text>
+  <text x="48" y="566" class="note">kirimasimの2ビルドはDPI無効で実行しました。Ghostはシードごとの件数です。</text>
 </svg>

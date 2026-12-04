@@ -9,7 +9,7 @@ runtime一致、compiler拒否、未測定入力は実行条件が異なるた�
 2026-11-21の移行で、固定リリースを5.052から5.054へ変え、2値の全2771入力を5.054のlocal全件測定（seed 1／73）で測り直しました。tagを`verilator@5.054`に付け替えた2312件はこの測定で一致したもので、既知差分の459件は一致しなかったもので、原因は原因の記録に整理し直しました。DPI条件の3つの部分集合も5.054で測り直し、状態は5.052の記録と同じです。hostedのRegression（[run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)）は2ae19a1bでtag付き2312件をVerilator 5.054で実行し、24 jobすべて成功した。結果を履歴とこの文書に記録した。4値の7件にはVerilatorの記録がありません。2026-11-23には修正後の実行テスト4件が両seedで一致し、不正設計3件が期待した診断で拒否されました。残る修正1件は4値の設定値を検査します。kirimasim 0.1.3（simulatorのcommit 21ee5a43）のrunnerで2026-11-23に当時の全2778入力を再測定し、`out/kirimasim-20261123-doc-review.json` の各入力の指紋とrunnerの指紋を作業ツリーと照合しました。
 11月24日に追加した14件の2値シミュレーションはVerilatorの両シードで一致し、protectedメソッドの外部呼出しはコンパイル時に拒否されました。Ghostのライブラリ方式では4値イベントも実行しました。[追加テストの詳細](history.ja.md#2026-11-24-状態変更と未完了要求)
 
-全件測定のスナップショットは22 directoryの2824件で、simulation 2724件とelaboration 100件です。
+共通入力のスナップショットは22 directoryの2824件で、simulation 2724件とelaboration 100件です。
 milestoneはM1 1207件（1126／81）、M2 649件（641／8）、M3 968件（957／11）で、括弧内はruntime／elaborationです。
 全件が`spec_check: ai`で、人のレビューは記録していません。DPIなし2763件のうち100件は不正elaboration検査であり、HDL-DPI 38件とcommand-line／regex-DPI runtime 23件は別です。
 
@@ -24,10 +24,11 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 | Verilator 5.054・独自command-line VPI bridge・固定regex DPI | `pass` 20件、`known` 3件 | 重複する23件の別条件。一致はseed 1／73、差分はseed 1 |
 | Verilator 5.054・regex DPIとcommand-line DPIで再実行する通常検査系 | `pass` 26件 | `coverage/regex_dpi_variants.txt`による重複する26件の別条件。一致はseed 1／73 |
 | kirimasim 0.4.0（commit 4133d0dffc11）・固定版UVM | 期待したコンパイル拒否99件、unsupported 2649件、fail 76件 | 12月2日の固定スナップショットと、変更後のFIFOテストを含む個別測定7件 |
+| kirimasim 開発ビルド `f4010fe9`・固定版UVM | 実行時一致2156件、期待したコンパイル拒否99件、失敗385件、未対応186件 | 12月4日に `6c078ee7` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
 | Ghost・同梱UVM | `pass`が205件、`fail`が872件 | 各seedで未変更1077入力。失敗集合は同じ。1747入力は未測定 |
 | Ghost・固定版UVM | 各シードで `pass` 2331件、`fail` 493件 | 12月2日夜の全件測定と予測器テストの個別測定を、シード1・73の入力指紋で照合して合算。[ライブラリ方式の比較基準](ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) |
 
-12月4日のkirimasim開発ビルドの測定対象は、7段階の代表31件です。[短いセットの測定記録](kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
+READMEの比較図は、各測定で入力指紋が一致する2,824件を使います。`f4010fe9` の共通入力では実行時一致2,155件、未対応185件でした。追加の48ビット予測器は通過し、RTLフィールド書き込みは仮想インターフェースプロパティの未対応に到達しました。その後に診断位置を更新したコールバックの引数個数テストも、`f4010fe9` で期待した拒否を確認しました。代表31件は別にシードとtierの4設定で測定しています。 [段階別結果](kirimasim-stages.ja.md#kirimasim-f4010fe9のソースからの全件測定) · [短いセットの測定記録](kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
 固定ライブラリはAccellera UVM 2020.3.1、コミット`78c06547a2a0`で、326ファイルを
 [lock](../third_party/uvm.lock)と照合します。Ghostの同梱実行は、lockのパッケージではなく供給されたライブラリを使います。

@@ -14,7 +14,7 @@ their causes re-assigned in the cause record. The three DPI-condition subsets
 were remeasured on 5.054 too, and their states match the 5.052 records. The hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged checks with Verilator 5.054 on 2ae19a1b and succeeded in all 24 jobs, as recorded in the history and here.
 On November 23, four revised simulation cases matched both seeds and three revised illegal designs were rejected. The 0.1.3 kirimasim run covered the 2778 inputs present that day. On November 24, Verilator matched the fourteen new two-state simulations at both seeds and rejected the external protected-method call. Ghost ran all sixteen additions, including the four-state event. [Regression details](history.md#2026-11-24-state-changes-and-outstanding-requests)
 
-The full measurement snapshot covers 2824 fixtures in 22 directories: 2724 simulation and 100
+The shared measurement snapshot covers 2824 fixtures in 22 directories, with 2724 simulation and 100
 elaboration. Milestone totals are M1 1207 (1126/81), M2 649 (641/8) and M3 968
 (957/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
 none records human review. Of 2763 no-DPI fixtures, 100 are illegal elaboration
@@ -34,10 +34,11 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 | Verilator 5.054, original command-line VPI bridge and pinned regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
 | kirimasim 0.4.0 (commit 4133d0dffc11), pinned UVM | 99 expected compiler rejections, 2649 unsupported, 76 failures | December 2 frozen suite plus seven targeted measurements, including the revised FIFO fixture |
+| kirimasim development build `f4010fe9`, pinned UVM | 2156 runtime matches, 99 expected compiler rejections, 385 failures, 186 unsupported | December 4 source run on all 2826 inputs at `6c078ee7`, default seed, DPI disabled and 900 seconds per input |
 | Ghost, bundled UVM | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1747 inputs unmeasured |
 | Ghost, pinned UVM | 2331 `pass`; 493 `fail` at each seed | December 2 evening full run plus the predictor fixture, with matching fingerprints at seeds 1 and 73. [Library-mode baseline](ghost-dual-handoff.md#latest-library-mode-retest) |
 
-The December 4 kirimasim development result covers the 31 representative tests across all seven stages. [Short-set evidence](kirimasim-stages.md#december-4-development-short-sets)
+The README figure uses the 2,824 inputs with matching fingerprints in the archived runs. On those inputs, `f4010fe9` had 2,155 runtime matches and 185 unsupported results. The extra 48-bit predictor test passed and the extra RTL field-write test reported an unsupported virtual interface property. The callback arity fixture's later diagnostic-location revision also retained its expected rejection on `f4010fe9`. The 31-test short set used four tier and seed settings separately. [Stage results](kirimasim-stages.md#kirimasim-f4010fe9-full-source-run) · [Short-set evidence](kirimasim-stages.md#december-4-development-short-sets)
 
 The pinned library is Accellera UVM 2020.3.1, commit `78c06547a2a0`, with
 326 files checked against [the lock](../third_party/uvm.lock). A Ghost bundled
