@@ -86,6 +86,10 @@ The first 500 completed inputs yielded 389 runtime matches, ten expected compile
 
 The 15 sequence-library inputs all report the associative-array default first. Each compiler log also reports three unsupported constructs in `uvm_sequence_library`. They are a 16-bit `randc` member, a set bound calculated from `sequences.size()`, and `randomize(select_rand)` on one member. [Pinned declarations and constraint](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [Random selection](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
 
+#### Completed factory and configuration stages
+
+The source run completed all 102 factory inputs and all 114 configuration inputs in the frozen snapshot. Factory had 90 runtime matches, three expected compiler rejections, eight failures and one unsupported result. Configuration had 64 runtime matches, 31 expected compiler rejections, 15 failures and four unsupported results. On the same 216 inputs, release 0.4.0 had zero runtime matches and 34 expected rejections. [Complete stage records and matched input fingerprints (local)](../out/kirimasim-uvm-main-d9d77154/completed-stages-2-and-3.json)
+
 #### Map unregistration and associative-array traversal
 
 Two register-block tests stopped on a null handle inside `unregister()`. The pinned library deletes entries from the associative array that `foreach` is traversing. In a standalone reproduction, kirimasim visited a missing key after deletion. Ghost and Verilator 5.054 visited the three original keys, and all three simulators visited the same keys when deletion followed traversal. The reproduction covers the array mutation discussed in IEEE 1800-2023 12.7.3. [Standalone reproduction](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)

@@ -86,6 +86,10 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 シーケンスライブラリの15件は、どれも連想配列の既定値を最初の診断に出しました。同じコンパイルログには、`uvm_sequence_library` の16ビット `randc`、`sequences.size()` を使う制約範囲、単一メンバーを対象にする `randomize(select_rand)` の3つも未対応と記録されています。 [固定版の宣言と制約](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [ランダム選択](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
 
+#### ファクトリと設定の全件測定
+
+固定スナップショットのファクトリ102件と設定114件は全件のソース測定が完了しました。ファクトリは実行時一致90件、期待したコンパイル拒否3件、失敗8件、未対応1件でした。設定は実行時一致64件、期待したコンパイル拒否31件、失敗15件、未対応4件でした。同じ216入力について公開版0.4.0は実行時一致0件、期待した拒否34件でした。 [段階別の全件結果と入力指紋（ローカル）](../out/kirimasim-uvm-main-d9d77154/completed-stages-2-and-3.json)
+
 #### マップの登録解除と連想配列の走査
 
 レジスタブロックの2件は、`unregister()` 内でnullハンドルにアクセスして停止しました。固定版UVMは `foreach` で走査している連想配列から要素を削除します。最小例では削除後にkirimasimが存在しないキーを走査し、GhostとVerilator 5.054は元の3キーを走査しました。走査を終えてから削除する対照では、3つのシミュレータが同じキーを走査しました。走査中の配列サイズの変更はIEEE 1800-2023の12.7.3で扱われます。 [最小例](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
