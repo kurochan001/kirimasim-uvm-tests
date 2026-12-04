@@ -96,6 +96,10 @@ Two register-block tests stopped on a null handle inside `unregister()`. The pin
 
 Both fixtures matched on kirimasim when the isolated library copy collected keys first and deleted them afterward. The original library-mode fixtures also passed on the later Ghost build at seeds 1 and 73. [Register and memory fixture](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [Virtual register fixture](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [Measured controls (local)](../out/registration-foreach-delete/summary.json)
 
+#### GREEDY allocation
+
+The GREEDY low-history memory-allocation case ran at the same 28 seeds previously sampled in Verilator and Ghost. The placement preference differed at 13 seeds on `d9d77154`, with the independent allocation checks matching on all 224 requests. [Seed sweep](history.md#2026-11-28-greedy-allocation-history)
+
 #### Follow-up on kirimasim main
 
 Build `90d23767` matched the results and diagnostics on six inputs from the source run. The package import and object comparison hook passed. Both map-unregistration cases reproduced the null handle. The sequence-library and RTL analysis FIFO cases retained their respective associative-array default and virtual-interface diagnostics. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/90d23767) · [Matched input fingerprints and results (local)](../out/kirimasim-targeted-90d23767/comparison.json)
