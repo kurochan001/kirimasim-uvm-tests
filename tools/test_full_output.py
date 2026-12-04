@@ -134,14 +134,15 @@ class FullOutput(unittest.TestCase):
         configuration = {"binary_sha256": "a" * 64}
         revised = {"binary_sha256": "b" * 64}
 
-        def simulate(test, exe, *_):
+        def simulate(test, exe, *_, seed):
+            self.assertEqual(seed, 73)
             run_kirimasim.subprocess.run([exe], capture_output=True)
             return "pass", ""
 
         for changed, final_configuration in ((False, configuration), (True, revised)):
             with self.subTest(changed=changed):
                 out = self.root / f"capture-{changed}"
-                argv = ["capture", "--simulator", "kirimasim", "--output", str(out),
+                argv = ["capture", "--simulator", "kirimasim", "--seed", "73", "--output", str(out),
                         "--kirimasim", str(executable), str(test)]
                 with (mock.patch.object(suite_results, "ROOT", self.root),
                       mock.patch.object(suite_results, "runner_digest", return_value="runner"),
@@ -161,6 +162,7 @@ class FullOutput(unittest.TestCase):
                 else:
                     index = full_output.load_capture(out)
                     self.assertEqual(index["configuration"], configuration)
+                    self.assertEqual(index["seed"], 73)
                     self.assertEqual(full_output.compare(out, out)["base"]["configuration"],
                                      configuration)
 

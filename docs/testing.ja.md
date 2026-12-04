@@ -581,6 +581,8 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 --json out/veril
 
 `--timeout SECONDS` は、コンパイルからシミュレーション終了までの1テストあたりの実時間の上限です。既定値は300秒で、指定した値は結果の設定欄に `timeout_seconds` として記録します。
 
+`--seed N` はkirimasimにシードを渡し、結果の設定欄にも記録します。省略時はシミュレータの既定値で実行します。
+
 シミュレーションでは、標準出力の後に標準エラーを連結した文字列を `:expected_stderr_regex:` で照合します。ファクトリの一覧出力を検査するテストは、どちらに出たレポートも照合の対象にします。
 
 ランナーにはPython 3.10以降が必要です。結果のJSONはkirimasim-testsと同じ形

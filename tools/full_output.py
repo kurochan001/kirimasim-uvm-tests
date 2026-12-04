@@ -7,7 +7,7 @@ Usage:
                                  [--seed N] [--all] [-j N] [--build-jobs N]
                                  [--verilator PATH] [TEST ...]
     python3 tools/full_output.py capture --simulator kirimasim --output DIR
-                                 --kirimasim PATH [-j N] [TEST ...]
+                                 --kirimasim PATH [--seed N] [-j N] [TEST ...]
     python3 tools/full_output.py compare BASE OTHER [--json FILE]
 
 The runners judge a test by its `UT: ` lines, which the standard determines.
@@ -163,6 +163,7 @@ def captured_inputs(tests: list[Path], before: dict, outputs: dict) -> dict:
 
 def capture_verilator(args) -> int:
     import run_verilator
+    seed = args.seed if args.seed is not None else 1
     tests = args.tests or run_verilator.selected(suite_results.find_tests(), args.all)
     tests = [t for t in tests if "should_fail_because" not in suite_results.header(t)]
     declarations = run_verilator.load_declarations()
@@ -172,7 +173,7 @@ def capture_verilator(args) -> int:
     with Recorder(run_verilator, is_run) as recorder:
         def one(test):
             (ok, why), got = recorder.collect(
-                lambda: run_verilator.run(test, args.verilator, args.seed, args.build_jobs,
+                lambda: run_verilator.run(test, args.verilator, seed, args.build_jobs,
                                           declarations=declarations))
             return suite_results.test_id(test), ok, why, got
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
@@ -182,7 +183,7 @@ def capture_verilator(args) -> int:
                     stdout, cwd = got[0]
                     outputs[name] = normalize(stdout, "verilator", cwd=cwd)
     write_capture(args.output, "verilator",
-                  suite_results.tool_version([args.verilator, "--version"]), args.seed,
+                  suite_results.tool_version([args.verilator, "--version"]), seed,
                   suite_results.runner_digest("verilator"), outputs, statuses,
                   captured_inputs(tests, inputs, outputs))
     print(f"{len(outputs)} outputs saved to {args.output}; {len(tests) - len(outputs)} tests "
@@ -215,7 +216,8 @@ def capture_kirimasim(args) -> int:
         def one(test):
             name = suite_results.test_id(test)
             (status, _), got = recorder.collect(
-                lambda: run_kirimasim.run(test, exe, declarations, name in one_unit))
+                lambda: run_kirimasim.run(test, exe, declarations, name in one_unit,
+                                          seed=args.seed))
             return name, status, got
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for name, status, got in pool.map(one, tests):
@@ -234,7 +236,7 @@ def capture_kirimasim(args) -> int:
         print("full_output: the kirimasim build or configuration changed during capture",
               file=sys.stderr)
         return 1
-    write_capture(args.output, "kirimasim", version, None, runner_sha, outputs, statuses,
+    write_capture(args.output, "kirimasim", version, args.seed, runner_sha, outputs, statuses,
                   captured_inputs(tests, inputs, outputs), configuration=configuration)
     print(f"{len(outputs)} outputs saved to {args.output}; {len(tests) - len(outputs)} tests "
           "gave none")
@@ -327,7 +329,8 @@ def main(argv=None) -> int:
     cap = commands.add_parser("capture")
     cap.add_argument("--simulator", choices=("verilator", "kirimasim"), required=True)
     cap.add_argument("--output", type=Path, required=True)
-    cap.add_argument("--seed", type=int, default=1)
+    cap.add_argument("--seed", type=int,
+                     help="random seed (default: 1 for Verilator, simulator default for kirimasim)")
     cap.add_argument("--all", action="store_true")
     cap.add_argument("-j", "--jobs", type=int, default=1)
     cap.add_argument("--build-jobs", type=int, default=0)
