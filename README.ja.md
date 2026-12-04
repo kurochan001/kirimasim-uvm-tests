@@ -27,11 +27,11 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 ![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasimの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
 
-上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日にkirimasim `d9d77154` で再測定し、7段階の代表31件がシード1・73と `vm`・`native` の全設定で通過しました。固定版UVM・DPI無効で計124試行を確認しました。内訳はソースからの実行32試行と、検証済みSIRからの実行92試行です。[段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
+上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日の `f4010fe9` では、7段階の代表31件がシード1・73と `vm`・`native` の全設定で通過しました。全124試行を固定版UVM・DPI無効でソースから実行しました。 [段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
 下段は固定版UVM 2020.3.1での2,824入力のスナップショットです。kirimasimの棒はリリース版0.4.0の測定で、期待どおりの99件はすべてコンパイル拒否です。未対応にはDPIを必要とする61件を含みます。[結果と測定方法](docs/results.ja.md#現在のスナップショット)
 
-開発版のソース測定で先に完了した1,000件は、実行時の一致735件と期待したコンパイル拒否52件でした。 [同じ1,000入力でのシミュレータ比較](docs/kirimasim-stages.ja.md#12月4日のソース測定)
+`d9d77154` のソース測定で先に完了した1,000件は、実行時の一致735件と期待したコンパイル拒否52件でした。 [同じ1,000入力でのシミュレータ比較](docs/kirimasim-stages.ja.md#12月4日のソース測定)
 
 ## 目次
 
