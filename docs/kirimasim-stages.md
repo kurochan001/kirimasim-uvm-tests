@@ -78,6 +78,8 @@ The follow-up build `f4010fe9` passed all 124 trials from source on suite revisi
 
 The 0.4.1 development build `10d5be86` passed all 124 source trials on suite revision `e3b168b0`. The input fingerprints, verdicts, exit codes and observation lines all matched `f4010fe9` at the corresponding seed and tier. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/10d5be86) · [Short-set comparison (local)](../out/kirimasim-targeted-10d5be86/short-sets/comparison-f4010fe9.json)
 
+The public main revision `56bf484f` also passed all 124 source trials on suite revision `e8b18aee`. The input fingerprints, verdicts, exit codes and observation lines all matched `10d5be86` at the corresponding seed and tier. The executable was rebuilt in Release mode from an unmodified worktree, with every dependency checked against the version that kirimasim pins. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/56bf484f) · [Build provenance (local)](../out/kirimasim-main-56bf484f/binary.json) · [Short-set comparison (local)](../out/kirimasim-targeted-56bf484f/short-sets/comparison-10d5be86.json)
+
 ### December 4 source runs
 
 The saved local executable reporting `d9d77154` ran suite revision `2fee0671` with pinned UVM and DPI disabled. Its hash matches the executable built in a worktree with in-progress `randc` changes. The first 100 completed source runs covered all seven stages and yielded 79 runtime matches, one expected compiler rejection, and 20 failures. Fourteen failures matched Ghost's observations and exit code, and six were compile differences involving pinned UVM declarations. [Build provenance (local)](../out/kirimasim-randc-replay/provenance.json) · [100-case checkpoint (local)](../out/kirimasim-uvm-main-d9d77154/checkpoint-100.json)
@@ -174,6 +176,14 @@ The December 4 run completed all 2,826 inputs at suite revision `e3b168b0` with 
 The stage-1 runtime count rose from 822 to 823 after the expected root-extension fatal was declared in the suite. The other stage counts match the `f4010fe9` run. The callback and constant-field macro diagnostics use the revised test fingerprints. Targeted `f4010fe9` reruns on those inputs and with the root fatal declaration gave the basis for comparing all 2,826 current records. The resulting verdicts and available observation lines all agree. [Comparison with the earlier build (local)](../out/kirimasim-targeted-10d5be86/comparison.json)
 
 On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `10d5be86` yielded 2,156 runtime matches and 97 expected compiler rejections. The Ghost bar uses the December 4 library-mode sweep. [README figure](../README.md#uvm-progress) · [Matched inputs and stage counts (local)](../out/kirimasim-targeted-10d5be86/shared-input-comparison.json)
+
+### kirimasim 56bf484f full source run
+
+The December 4 run completed all 2,826 inputs at suite revision `e8b18aee`, whose test inputs are the same as those of `e3b168b0` used for `10d5be86`. It used pinned UVM 2020.3.1, the default seed, DPI disabled and 900 seconds per input. There were 2,158 runtime matches, 99 expected compiler rejections, 384 failures and 185 unsupported inputs, including 61 that require DPI. The run recorded zero timeouts or crashes. [Full result (local)](../out/kirimasim-targeted-56bf484f/result.json)
+
+Compared with `10d5be86` across all inputs, the only verdict change was the stage-4 `randc` fixture. It moved from unsupported to a match: one item sent eight times cycled its two-bit value through every value twice. The other 2,825 inputs kept their verdicts and saved observation lines. The fixture also passed at seeds 1 and 73, and the standalone two-cycle example printed both cycles at seeds 0, 1 and 73. [UVM fixture](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [Standalone example](repro/2026-12-04/randc_two_cycles.sv) · [Full comparison (local)](../out/kirimasim-targeted-56bf484f/comparison.json) · [Standalone trials (local)](../out/kirimasim-targeted-56bf484f/randc-standalone.json)
+
+On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `56bf484f` yielded 2,157 runtime matches and 97 expected compiler rejections. [README figure](../README.md#uvm-progress) · [Matched inputs and stage counts (local)](../out/kirimasim-targeted-56bf484f/shared-input-comparison.json)
 
 ### Full suite on the 0.4.0 release
 
