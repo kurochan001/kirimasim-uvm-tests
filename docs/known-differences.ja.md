@@ -225,6 +225,10 @@ memory get_rightsは無関係mapへRWを返しますが必要なwarningを出さ
 runtime 2入力はseed 1で停止し、限定したrecent-set sort順とno-DPIのanchor付きregex alternationが異なります。
 これらは適用条件であり、独立に立証した5不具合ではありません。同順位listは元の古い順を保持します。印字virtualのregex／scope base呼出しは、146回目の5.054の測定で一致してtag付きになりました。固定版libraryは`lookup_regex`と`lookup_scope`をvirtualでなく宣言します（C.2.4.4.7／C.2.4.4.8はvirtualと記載）。5.052はbase handleからbase methodを呼び、5.054はderivedの`virtual`再宣言を呼びます。1800-2023 8.20の「virtualなmethodは、すべてのbase classのmethodをoverrideする」を文面どおりに読むと5.054の動作になりますが、文言は両方に読めるため、立証済み不具合ではなく読み方の記録として残します。literal名、名前付き／匿名scope集合、異なるprecedenceのsortの一致は別fixtureで、独自overrideはbuiltin algorithmを置換しません。
 
+12月4日、固定版UVMでkirimasim `d9d77154` とGhostはどちらも基底メソッドを呼びました。隔離したUVMのコピーで基底側の2宣言に `virtual` を加えると、両シミュレータで派生側のメソッドが呼ばれ、期待出力に一致しました。Ghostの対照実験はシード1・73とも通過しました。 [UVMのテスト](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · [対照実験（ローカル）](../out/resource-pool-virtual-dispatch/summary.json)
+
+UVMを使わないSystemVerilogの最小例では、両シードともkirimasimは `base hidden 11`、Verilator 5.054は `base hidden 21` を出力しました。`derived hidden 21` と `base virtual 22` は両方で一致しました。最初の観測で、リソース検索の処理に依存せず呼び出し先の違いを確認できます。 [最小例](repro/2026-12-04/resource_pool_dispatch.sv)
+
 - [typed最大値・混合型](../tests/uC/test_resource_db_typed_highest_precedence_filters_higher_values_of_other_types.sv).
 - [typed最大値・最初の同順位](../tests/uC/test_resource_db_typed_highest_precedence_returns_the_first_matching_maximum.sv).
 - [typed最大値・既定object](../tests/uC/test_resource_db_default_type_selects_the_highest_object_container.sv).

@@ -287,6 +287,10 @@ gives the 5.054 behavior, but the text admits both readings, so this stays a
 reading note rather than a proven defect. Matching literal names, named/anonymous scope sets and distinct sorting
 are separate fixtures; original overrides do not replace builtin algorithms.
 
+On December 4, kirimasim `d9d77154` and Ghost with pinned UVM reached the base methods in this fixture. Adding `virtual` to just the two base declarations in an isolated UVM copy made both simulators reach the overrides and match the expected output. The Ghost control passed at seeds 1 and 73. [UVM fixture](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · [Control results (local)](../out/resource-pool-virtual-dispatch/summary.json)
+
+A standalone SystemVerilog example produced `base hidden 11` in kirimasim and `base hidden 21` in Verilator 5.054 at both seeds. Both reported `derived hidden 21` and `base virtual 22`. The first observation isolates the disputed dispatch from the resource lookup algorithms. [Standalone example](repro/2026-12-04/resource_pool_dispatch.sv)
+
 - [typed maximum, mixed types](../tests/uC/test_resource_db_typed_highest_precedence_filters_higher_values_of_other_types.sv).
 - [typed maximum, first tie](../tests/uC/test_resource_db_typed_highest_precedence_returns_the_first_matching_maximum.sv).
 - [typed maximum, default object](../tests/uC/test_resource_db_default_type_selects_the_highest_object_container.sv).
