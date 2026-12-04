@@ -109,5 +109,5 @@
   <text x="544" y="541" class="legend">Unsupported</text>
   <rect class="unmeasured" x="682" y="530" width="13" height="13" rx="3"/>
   <text x="701" y="541" class="legend">Unmeasured</text>
-  <text x="48" y="566" class="note">Both kirimasim runs disabled DPI. Ghost counts are per seed.</text>
+  <text x="48" y="566" class="note">Both kirimasim runs disabled DPI. Ghost uses the Dec 4 results per seed.</text>
 </svg>

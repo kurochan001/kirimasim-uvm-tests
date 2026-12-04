@@ -169,7 +169,7 @@ The December 4 run completed all 2,826 inputs at suite revision `e3b168b0` with 
 
 The stage-1 runtime count rose from 822 to 823 after the expected root-extension fatal was declared in the suite. The other stage counts match the `f4010fe9` run. The callback and constant-field macro diagnostics use the revised test fingerprints. Targeted `f4010fe9` reruns on those inputs and with the root fatal declaration gave the basis for comparing all 2,826 current records. The resulting verdicts and available observation lines all agree. [Comparison with the earlier build (local)](../out/kirimasim-targeted-10d5be86/comparison.json)
 
-On the 2,822 inputs shared with the archived kirimasim release, Verilator and Ghost records, `10d5be86` yielded 2,156 runtime matches and 97 expected compiler rejections. The Ghost bar uses the December 2 library-mode archive. [README figure](../README.md#uvm-progress) · [Matched inputs and stage counts (local)](../out/kirimasim-targeted-10d5be86/shared-input-comparison.json)
+On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `10d5be86` yielded 2,156 runtime matches and 97 expected compiler rejections. The Ghost bar uses the December 4 library-mode sweep. [README figure](../README.md#uvm-progress) · [Matched inputs and stage counts (local)](../out/kirimasim-targeted-10d5be86/shared-input-comparison.json)
 
 ### Full suite on the 0.4.0 release
 

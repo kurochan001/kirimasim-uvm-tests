@@ -109,5 +109,5 @@
   <text x="544" y="541" class="legend">未対応</text>
   <rect class="unmeasured" x="682" y="530" width="13" height="13" rx="3"/>
   <text x="701" y="541" class="legend">未測定</text>
-  <text x="48" y="566" class="note">kirimasimの2ビルドはDPI無効で実行しました。Ghostはシードごとの件数です。</text>
+  <text x="48" y="566" class="note">kirimasimの2ビルドはDPI無効で実行しました。Ghostは12月4日のシード別結果です。</text>
 </svg>
