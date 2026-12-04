@@ -22,9 +22,9 @@ zero unlinked tests does not complete any milestone.
 | --- | --- |
 | M1 | 1207 tests (1126 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
 | M2 | 649 tests (641 runtime, 8 elaboration): sequences, sequencers, callbacks and TLM |
-| M3 | 968 tests (957 runtime, 11 elaboration): register/memory layer and annex E |
-| Entire suite | 2824 tests (2724 simulation, 100 elaboration) in 22 chapter/annex directories; all AI-reviewed, none human-reviewed |
-| M4 | 4217 AI requirement drafts; 4217 have direct links to 2768 tests; fifty-six control-only tests; zero tests without links |
+| M3 | 970 tests (959 runtime, 11 elaboration) for the register and memory layer and annex E |
+| Entire suite | 2826 tests (2726 simulation, 100 elaboration) in 22 chapter and annex directories with AI review |
+| M4 | 4217 AI requirement drafts with direct links to 2770 tests. The remaining 56 tests link as controls |
 | Normative inventory | 2062 of 2,507 identifiers partially decomposed; 445 explicitly assessed; 0 unassessed; zero drafts without direct tests |
 
 `scope_status` remains proposed, `normative_inventory_complete` is false,

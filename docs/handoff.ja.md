@@ -21,9 +21,9 @@ M1〜M4の薄い領域を引き続き補強します。M4は進行中で、未�
 | --- | --- |
 | M1 | 1207件（runtime 1126・elaboration 81）：core object、policy、reporting、階層、factory、phase、同期、recording、utility |
 | M2 | 649件（runtime 641・elaboration 8）：sequence、sequencer、callback、TLM |
-| M3 | 968件（runtime 957・elaboration 11）：register／memory layer、付録E |
-| 全体 | 章・付録22 directoryに2824件（simulation 2724・elaboration 100）。照合はすべてAIで、人による照合は未記録 |
-| M4 | AI要求案4217件。4217要求を2768テストへ直接対応。control専用56テスト。未対応テスト0件 |
+| M3 | レジスタ・メモリ層と付録Eの970件（runtime 959・elaboration 11） |
+| 全体 | 章・付録22ディレクトリに2826件（simulation 2726・elaboration 100）。全件にAIの照合を記録 |
+| M4 | AI要求案4217件を2770テストへ直接対応。残る56テストは対照実験として対応 |
 | 規範的棚卸し | 2,507識別子のうち2062件を一部分解、445件を明示的に分類。0件は未評価。直接テストのない要求案0件 |
 
 `scope_status`は提案、`normative_inventory_complete`はfalse、

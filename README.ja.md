@@ -51,10 +51,12 @@ factoryはオブジェクトの生成、phaseは実行段階、TLMはcomponent�
   recording、core service、[static callback iteratorを含む型付きutility](docs/faq.ja.md#q397-主引用の追加でiterator条項は完了しますか)、[objectionの取消し](docs/faq.ja.md#q405-drain中の再raiseから何を追加しましたか)と[eventのdelta待機](docs/faq.ja.md#q419-eventのdelta-profileは何を追加しますか)・[取消しと再利用](docs/faq.ja.md#q422-4件の取消しprofileは何を追加しますか)。
 - **M2：649件（simulation 641・elaboration 8）。** sequenceとsequencer、request／responseのlifecycle、callback、[記録の制御](docs/faq.ja.md#q413-recording無効化profileはflag-queryに何を追加しますか)、[propertyの記録](docs/faq.ja.md#q416-property-profileはtransaction-markに何を追加しますか)、[payloadのunpack](docs/faq.ja.md#q425-独立したunpack-streamは何を検査しますか)、
   TLM 1のchannel、[入れ子のinput／ref経路](docs/faq.ja.md#q402-delayのreferenceはendpointがcallerのhandleを置換できる意味ですか)を含む一部のTLM 2 transport。uFのF.2.3 port役割、F.2.4.2 state、F.2.4.3 sequence-library検査系は[段階の分類](docs/glossary.ja.md#範囲とカバレッジ)ではM2に数えます。
-- **M3：968件（simulation 957・elaboration 11）。** register／field／block／memory／virtual registerのモデル、access path、prediction、
+- **M3：970件（simulation 959・elaboration 11）。** register／field／block／memory／virtual registerのモデル、access path、prediction、
   callback、coverage、割り当て、組み込みtest sequence。uD内のD.3とu01内のmodel API profileは[機能対象の分類](docs/faq.ja.md#q381-同じu01-directory内のprofileを3つのmilestoneへ数える理由は)でM3に数えます。
 
-主引用でM1〜M3に数えるRTL結合テスト13件は、小さな独自のRTL designの上でUVMのcomponentを動かします。5件は、register-file designを、clocking block、configuration databaseのvirtual interface、adapterとpredictor付きのregister model、analysis FIFO経由のscoreboardで接続するもので、[Q434](docs/faq.ja.md#q434-rtl結合profileは何を検査しますか)で説明しています。5件はtestbenchの形をしています。virtual sequenceの下のactiveとpassiveのagent、parameter付きのvirtual interfaceを使うparameter付きのagent、無関係な2つのclock、resetとphaseのjumpを伴うrun-time phase、RTLでの組込みのregister sequenceで、[Q455](docs/faq.ja.md#q455-3回目のレビューのtestbench形のテストは何を検査しますか)で説明しています。 追加の3件は、不要な書込みの抑制、ミラー比較の再有効化、逆順のRTL応答と再試行を検査します。[11月24日の追加テスト](docs/history.ja.md#2026-11-24-状態変更と未完了要求)
+主引用でM1〜M3に数えるRTL結合テスト14件は、小さな独自のRTL設計でUVMコンポーネントを動かします。5件はレジスタファイルにclocking block、設定データベースの仮想インターフェース、アダプタと予測器付きのレジスタモデル、analysis FIFO経由のscoreboardを接続します。ほかの5件は、activeとpassiveのエージェント、パラメーター付きの仮想インターフェース、独立したクロック、リセットとフェーズジャンプ、組み込みレジスタシーケンスを検査します。 [レジスタファイルの検査](docs/faq.ja.md#q434-rtl結合profileは何を検査しますか) · [テストベンチ構成の検査](docs/faq.ja.md#q455-3回目のレビューのtestbench形のテストは何を検査しますか)
+
+残る4件は、不要な書き込みの抑制、ミラー比較の再有効化、逆順のRTL応答と再試行、フィールド書き込み時にモデル化していないバイトが保持されるかを検査します。 [11月24日の追加テスト](docs/history.ja.md#2026-11-24-状態変更と未完了要求) · [RTLフロントドアのバイトマスク](docs/history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク)
 4値のテスト8件（`:fourstate: yes`）は、型付きイベント、configuration、resource、TLM FIFO、pool、queue、記録、field macroのcopyでXとZの値を検査します。2値のoracleはXやZを表せないためspecのみで、規格が定めていない経路は[4値の節](docs/testing.ja.md#4値の経路)に一覧しています。Ghostのライブラリ方式では両シードで7件が一致し、範囲外のキュー参照で固定版UVMの既知差分を確認しました。
 乱数化のテスト5件は、作成後のconstraint_modeとrand_mode、inline制約とその名前の範囲、呼出し順、randcの周期という性質で、macroによる乱数化を判定します。[Q438](docs/faq.ja.md#q438-乱数化の性質profileは何を検査しますか)で説明しています。
 ユーザーpackageのテスト5件は、agent、sequence、environment、extensionのclassを別ファイルからcompileする4 packageに置き、factoryの静的登録、名前による生成、type_id::create、overrideがpackageの境界を越えて働くことを確かめます。[Q442](docs/faq.ja.md#q442-ユーザーpackageのprofileは何を検査しますか)で説明しています。
@@ -98,7 +100,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-`--all`を付けると、specのみの472件を含め、すべての2値テストを実行します。
+`--all`を付けると、specのみの473件を含め、すべての2値テストを実行します。
 `known`ではコマンドを失敗させず、oracleタグ付きの回帰では失敗させます。
 `-j`は並行するテスト数、`--build-jobs`は各ビルド内のC++ジョブ数で、ビルドに時間がかかる理由は[Q13](docs/faq.ja.md#q13-ビルドが重い理由と2種類の並列数の違いは何ですか)で説明しています。
 runtimeの各モデルは一度ビルドし、seedごとに新しいプロセスで実行します。
@@ -185,7 +187,7 @@ pushとpull requestごとに入力が変わった通常oracle付きVerilator検�
 | M0 | 取得・実行・metadataとツールの検査、Check、スモークテスト | 基盤を実装済み |
 | M1 | 基本クラス・policy・factory・phase・objection・設定・reporting | 1207件。各条項2件以上という目標の棚卸しは未完 |
 | M2 | sequence・sequencer・TLM・callback | 649件。目標は未達 |
-| M3 | レジスタ層（17〜19、D.3、付録E）と共通のAPI規則 | 1.4.2／1.4.3のmodel API profileを含め968件。目標は未達 |
+| M3 | レジスタ層（17〜19、D.3、付録E）と共通のAPI規則 | 1.4.2／1.4.3のmodel API profileを含め970件。目標は未達 |
 | M4 | 要求台帳とカバレッジ | 進行中。AI要求案4217件、4217要求を2770テストへ直接対応。分母は未承認 |
 
 M1〜M3はUVMのテスト領域、M4は要求の対応付けを扱い、[段階の定義](docs/glossary.ja.md#範囲とカバレッジ)で役割を確認できます。各条項2件という目標の進捗は主引用ごとの棚卸しで追い、必須動作の独立した検査を確認するための追加レビューは[計数の説明](docs/requirements.ja.md#引用要求実行の証拠)で説明しています。
