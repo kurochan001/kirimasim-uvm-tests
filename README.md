@@ -28,11 +28,11 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 ![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost and kirimasim on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
 
-The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. On December 4, kirimasim `f4010fe9` passed all 31 representative tests across the seven stages at seeds 1 and 73 with both `vm` and `native` tier settings. All 124 trials compiled the test from source with pinned UVM and DPI disabled. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
+The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. On December 4, kirimasim development build `10d5be86` (0.4.1) passed all 31 representative tests at seeds 1 and 73 with both `vm` and `native` tier settings. All 124 trials ran from source with pinned UVM and DPI disabled and matched the previous `f4010fe9` observations. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
 
 The bars compare the same 2,824 inputs with pinned UVM 2020.3.1. The kirimasim 0.4.0 release recorded 99 expected compiler rejections. Development build `f4010fe9` kept those rejections and added 2,155 runtime matches on the shared inputs. Both kirimasim runs disabled DPI. [Results and methodology](docs/results.md#current-snapshot)
 
-The first 1,000 completed source runs on `d9d77154` yielded 735 runtime matches and 52 expected compiler rejections. [Simulator results for the same 1,000 inputs](docs/kirimasim-stages.md#december-4-source-runs)
+The first 1,000 source runs on a local executable reporting `d9d77154` yielded 735 runtime matches and 52 expected compiler rejections. The executable included work in progress on `randc`. [Build provenance and the 1,000-input comparison](docs/kirimasim-stages.md#december-4-source-runs)
 
 ## Contents
 

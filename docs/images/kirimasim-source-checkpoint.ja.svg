@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" viewBox="0 0 880 660" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">kirimasimのソース測定</title>
-  <desc id="desc">固定版UVM 2020.3.1の同じ1,000入力で比較. kirimasim 開発版 d9d77154は実行時一致735件 · 期待どおりの拒否52件 · 失敗136件 · 未対応77件。kirimasim リリース版0.4.0は期待どおりの拒否52件 · 失敗30件 · 未対応918件。Ghost ライブラリ方式は実行時一致792件 · 期待どおりの拒否16件 · 失敗192件。Verilator 5.054は実行時一致798件 · 期待どおりの拒否52件 · 記録なし150件</desc>
+  <desc id="desc">固定版UVM 2020.3.1の同じ1,000入力で比較. kirimasim ローカル d9d77154は実行時一致735件 · 期待どおりの拒否52件 · 失敗136件 · 未対応77件。kirimasim リリース版0.4.0は期待どおりの拒否52件 · 失敗30件 · 未対応918件。Ghost ライブラリ方式は実行時一致792件 · 期待どおりの拒否16件 · 失敗192件。Verilator 5.054は実行時一致798件 · 期待どおりの拒否52件 · 記録なし150件</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .title { font-size: 24px; font-weight: 700; }
@@ -28,7 +28,7 @@
   <text x="484" y="94" class="detail">未対応</text>
   <rect x="609" y="82" width="13" height="13" rx="2" class="unrecorded"/>
   <text x="628" y="94" class="detail">記録なし</text>
-  <text x="26" y="134" class="name">kirimasim 開発版 d9d77154</text>
+  <text x="26" y="134" class="name">kirimasim ローカル d9d77154</text>
   <rect x="255.00" y="120" width="438.06" height="14" class="runtime-match"/>
   <rect x="693.06" y="120" width="30.99" height="14" class="expected-rejection"/>
   <rect x="724.05" y="120" width="81.06" height="14" class="fail"/>
