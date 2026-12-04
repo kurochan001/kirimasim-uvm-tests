@@ -35,7 +35,7 @@ READMEの比較図では、`56bf484f` と他の測定の入力指紋が一致す
 固定ライブラリはAccellera UVM 2020.3.1、コミット`78c06547a2a0`で、326ファイルを
 [lock](../third_party/uvm.lock)と照合します。Ghostの同梱実行は、lockのパッケージではなく供給されたライブラリを使います。
 非公開シミュレータの識別情報、版、パス、profileの内容、診断は公開しません。
-公開interfaceは[Ghostの設定](testing.ja.md#ghost)で説明します。Icarus VerilogはこのUVMスイートには使いません。
+公開interfaceは[Ghostの設定](testing.ja.md#ghost)で説明します。公式のIcarus VerilogとUVM対応フォークiverilog-uvmには比較用のrunnerがありますが、全件の結果はまだ公開していません。 [Icarus Verilog](testing.ja.md#icarus-verilog) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
 
 ## 結果の解釈
 

@@ -47,7 +47,7 @@ The pinned library is Accellera UVM 2020.3.1, commit `78c06547a2a0`, with
 run uses the supplied library rather than that lock's package. Private
 simulator identity, version, paths, profile contents and diagnostics are
 not published. [Ghost setup](testing.md#ghost) describes the public interface.
-Icarus Verilog is not used for this UVM suite.
+The official Icarus Verilog and the UVM fork iverilog-uvm have a comparison runner, but no full results are published yet. [Icarus Verilog](testing.md#icarus-verilog) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
 
 ## Interpretation
 

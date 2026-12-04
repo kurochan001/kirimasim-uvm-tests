@@ -430,7 +430,7 @@ builtin-sequence宣言fixtureは実際の省略／明示constructor呼出し、�
 3. 固定版での再現：
    - Verilator 5.054は、`UVM_NO_DPI`でライブラリをビルドして実行できます。x・zに依存せず、
      seed 1と73の両方で再現したテストには、kirimasim-testsと同じく`verilator@5.054`を付けます。
-   - Icarus Verilog 13.0はUVMを実行できないので使いません。
+   - Icarus Verilog 13.0は固定版UVMをコンパイルできません。Icarus Verilog系の測定は比較のためのもので、期待値の再現には使いません。 [Icarus Verilog](#icarus-verilog)
 4. シミュレータと期待出力が食い違っても、出力を写して解決しません。判断するのは条項です。
 
 ### テストから結果までの流れ
@@ -615,7 +615,7 @@ Verilatorの4つのrunnerは、すべてのモデルを`--timescale 1ns/1ps`でb
 
 `coverage/uvm_reports.json`は、既定のreport serverが`UVM_ERROR `または`UVM_FATAL `の行を出してよいテストを、severityごとの有無だけで宣言します。既定はどちらも不可です。宣言は引用した条項を`basis`に持ち、`tools/uvm_reports.py check`が、その条項がテストの`:lrm:`にあることを検査します。件数とreport IDは宣言しません。
 
-Verilatorの4つのrunnerとkirimasimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
+Verilatorの4つのrunner、kirimasim、Icarus Verilogのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
 
 runtimeの不一致は、選択したテストのヘッダーにある`:expected_stdout:`のパスを辿り、[結果の読み方](reading-guide.ja.md#結果を読む)に沿って`UT: `行を比較すると調べられます。
 
@@ -625,6 +625,27 @@ JSONは`tests`内の各ケースに`status`、記録がある場合は`reason`�
 
 各実行は一時的なビルドディレクトリを使います。`out/`はGitの対象外で、CheckはそのJSONを公開しません。
 結果の分類・終了コード・指紋の読み方は[FAQ](faq.ja.md)を参照してください。
+
+### Icarus Verilog
+
+Icarus Verilog系のrunnerは比較のための測定に使います。期待値の再現（oracleのタグ）には使いません。利用者が用意した外部の実行ファイルを指定し、このリポジトリはソースもバイナリも同梱しません。
+
+```sh
+python3 tools/run_iverilog.py --variant iverilog-uvm \
+  --iverilog /path/to/iverilog-uvm/bin/iverilog --seed 1 -j 4 --json out/iverilog-uvm-seed-1.json
+python3 tools/run_iverilog.py --variant icarus \
+  --iverilog /path/to/icarus/bin/iverilog -j 4 --json out/icarus.json
+```
+
+`run_iverilog.py`は、公式のIcarus Verilog（`--variant icarus`）と、UVM対応のフォークiverilog-uvm（`--variant iverilog-uvm`）を別の名前で記録します。`iverilog -h`に`--uvm-home`があるのはフォークだけなので、指定した名前と実行ファイルが合わなければ実行しません。`vvp`は`iverilog`と同じディレクトリのものを使います。
+
+どちらの版も、固定版UVMの`uvm_pkg.sv`をテストより先に`-DUVM_NO_DPI`でコンパイルし、`vvp -n`で実行します。フォークの`-uvm`、`--uvm-home`、`--uvm-no-dpi`は使わず、同梱のUVMも読みません。iverilogには既定の時間単位を与えるoptionがないため、`` `timescale 1ns/1ps``だけを書いたファイルを最初に渡します。言語の世代は既定で`-g2012`で、`--generation`で変えられます。`-u`を渡さないので、すべてのファイルが1つのコンパイル単位になります。
+
+`--seed N`は、フォークの文書が示す`+ntb_random_seed=N`を`vvp`に渡します。公式版にはシードを指定するoptionの記載がないため、`--variant icarus`では`--seed`を受け付けず、既定のシードで1回だけ実行します。この結果を2シードの結果とは呼びません。
+
+コンパイルの最初の診断が`sorry:`ならunsupportedとします。Icarus Verilogは実装していない構文をこの形で報告します。それ以外のコンパイルエラーはfailです。コンパイル拒否を期待するテストは、`:expected_stderr_regex:`が指す位置のエラーで拒否した場合だけ通過します。ライブラリなど別の場所のエラーは数えません。
+
+`:uvm_dpi: yes`のテストは実行せずunsupportedと報告し、比較には汎用の`:expected_stdout:`だけを使います。`--timeout`はコンパイルと実行を合わせた1テストの上限で、既定は300秒です。`--json`の結果には、`iverilog`、`vvp`、`lib/ivl`の全ファイルから求めたSHA-256、版の名前、言語の世代、時間単位、指定したシード、固定版UVMのlock、reportの宣言を記録します。実行前後でこれらが変わった場合は、終了コード2を返して結果を書きません。
 
 ### Ghost
 
@@ -768,7 +789,7 @@ python3 tools/code_identity.py carry --base BASE --record OLD.json --output NEW.
 - 1800.2の本文・図・サンプルコードは転載しません。条項番号を引用し、自分の言葉で説明します。
 - UVMライブラリはApache-2.0です。取得するもので、コミットしません。
   コミットする場合は、`LICENSE.txt`と`NOTICE.txt`を一緒に置きます。
-- GPL・LGPLのシミュレータ（Icarus Verilog、Verilator）の実装ソースは読みません。
+- GPL・LGPLのシミュレータ（Icarus Verilog、iverilog-uvm、Verilator）の実装ソースは読みません。
 - 公開前のシミュレータの名前、版、実行プロファイル、パスは公開しません。
 
 ## ドキュメントの更新
