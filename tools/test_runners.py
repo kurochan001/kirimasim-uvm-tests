@@ -200,7 +200,14 @@ class KirimasimConditions(RunnerTest):
         self.assertEqual(verdict, ("pass", ""))
         self.assertEqual(execute.call_args.args[0][1], "--timescale=1ns/1ps")
         self.assertEqual(execute.call_args.kwargs["timeout"], 300)
+        self.assertFalse(any(arg.startswith("--seed=") for arg in execute.call_args.args[0]))
         self.assertEqual(run_kirimasim.TIMESCALE, run_verilator.TIMESCALE)
+
+    def test_an_explicit_seed_is_passed_to_kirimasim(self):
+        with (mock.patch.object(run_kirimasim.uvm_common, "version_problem", return_value=""),
+              mock.patch.object(run_kirimasim.subprocess, "run", return_value=result()) as execute):
+            self.assertEqual(run_kirimasim.run(self.test, "kirimasim", seed=73), ("pass", ""))
+        self.assertIn("--seed=73", execute.call_args.args[0])
 
     def test_single_unit_is_passed_only_when_asked(self):
         with (mock.patch.object(run_kirimasim.uvm_common, "version_problem", return_value=""),
@@ -246,7 +253,7 @@ class KirimasimConditions(RunnerTest):
               mock.patch.object(run_kirimasim, "FRONTEND", frontend),
               mock.patch.object(run_kirimasim.shutil, "which", return_value=str(executable)),
               mock.patch.object(run_kirimasim, "run", return_value=("pass", "")) as run,
-              mock.patch.object(sys, "argv", ["run_kirimasim.py", "--timeout", "900",
+              mock.patch.object(sys, "argv", ["run_kirimasim.py", "--timeout", "900", "--seed", "73",
                                              "--json", str(output),
                                              str(self.test), str(ordinary)]),
               contextlib.redirect_stdout(io.StringIO())):
@@ -256,10 +263,12 @@ class KirimasimConditions(RunnerTest):
                          [(self.test, True), (ordinary, False)])
         self.assertEqual([call.kwargs["timeout_seconds"] for call in run.call_args_list],
                          [900, 900])
+        self.assertEqual([call.kwargs["seed"] for call in run.call_args_list], [73, 73])
         data = json.loads(output.read_text())
         self.assertEqual(data["runner_sha256"], "kirimasim-runner")
         self.assertFalse(data["runner_changed"])
         self.assertEqual(data["configuration"]["timeout_seconds"], 900)
+        self.assertEqual(data["configuration"]["seed"], 73)
         self.assertEqual(data["configuration"]["binary_sha256"],
                          hashlib.sha256(executable.read_bytes()).hexdigest())
         self.assertEqual(data["configuration"]["uvm_content_sha256"],

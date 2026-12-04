@@ -195,13 +195,17 @@ runnerは、規格が定める`UT: `行でテストを判定します。report�
 
 ```sh
 python3 tools/full_output.py capture --simulator verilator --seed 1 -j 2 --build-jobs 2 --output out/full-verilator
-python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/kirimasim -j 8 --output out/full-kirimasim
+python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/kirimasim --seed 1 -j 8 --output out/full-kirimasim
 python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --json out/full-compare.json
 ```
 
 `capture` は各シミュレータのrunnerで実行し、テストごとの入力指紋を記録します。実行時の作業ディレクトリからの相対パスも含め、リポジトリと一時ディレクトリのパスを置換し、Verilatorの実行情報を除きます。kirimasimの全出力を保存するときは、実行ファイル、UVM、runnerの設定も記録し、保存前にもう一度照合します。`compare` はその設定を比較結果にも残し、指紋が一致する入力の最初の差分行を報告します。指紋の不一致は `inputs differ`、確認できない場合は `inputs unverified` と表示します。
 
+両方の `capture` に `--seed` を付けると、各シミュレータにシードを指定して記録できます。省略時、Verilatorはシード1、kirimasimはシミュレータの既定値を使います。後者は索引のシード欄が `null` になります。
+
 以前のVerilator 5.054の4件では、シード1での再実行とシード1・73の間で全出力が一致しました。12月4日は、段階0のパッケージ読み込みとreport serverの重要度・ID件数の2件で、正規化後の全出力が一致しました。Verilator 5.054はシード1、kirimasim `d9d77154` はrunnerの既定条件で実行しました。報告元ファイルの絶対パスと相対パスは、同じ表記に正規化しています。[ローカルの比較結果](../out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
+
+段階0のパッケージ読み込みは、両方のシミュレータにシード73を指定した場合も、正規化後の全出力が一致しました。 [シード73の比較（ローカル）](../out/kirimasim-seed-check/comparison-73.json)
 
 ## 再現と結果の保存
 

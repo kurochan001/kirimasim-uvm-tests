@@ -788,6 +788,8 @@ With `--json`, kirimasim's result configuration identifies the executable, the l
 
 `--timeout SECONDS` sets the wall-clock limit for one test, including compilation and simulation. It defaults to 300 seconds. The result configuration records the chosen value as `timeout_seconds`.
 
+`--seed N` passes the seed to kirimasim and records it in the result configuration. Omitting it uses the simulator's default seed.
+
 For a simulation, `:expected_stderr_regex:` checks stdout followed by stderr. Factory inventory tests use this to recognize reports emitted on either stream.
 
 The runners need Python 3.10 or later. The results JSON has the form of

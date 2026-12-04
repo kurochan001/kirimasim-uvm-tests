@@ -3,7 +3,7 @@
 with its expected output.
 
 Usage:
-    python3 tools/run_kirimasim.py [--kirimasim PATH] [-j N] [--timeout SECONDS]
+    python3 tools/run_kirimasim.py [--kirimasim PATH] [-j N] [--seed N] [--timeout SECONDS]
                                 [--json FILE] [TEST ...]
 
 With no TEST arguments, runs every test. Each test runs in its own temporary
@@ -43,7 +43,9 @@ result configuration.
 With --json, the result of every test is also written to FILE in the form
 that tools/suite_results.py describes. The record identifies the executable,
 locked UVM and the runner's configuration, including the per-test timeout.
-The timeout covers the whole simulator invocation. A change to the executable,
+The timeout covers the whole simulator invocation. An explicit --seed sets
+the simulator's seed and is recorded. With no --seed, the simulator selects
+its default. A change to the executable,
 library or configuration during the run yields exit code 2 and no new record.
 Exits with 1 if a test does not match or is unsupported.
 """
@@ -131,7 +133,8 @@ def undeclared_report(test: Path, output: str, declarations: dict) -> str:
 
 
 def run(test: Path, kirimasim: str, declarations: dict | None = None,
-        single_unit: bool = False, *, timeout_seconds: int = DEFAULT_TIMEOUT) -> tuple[str, str]:
+        single_unit: bool = False, *, timeout_seconds: int = DEFAULT_TIMEOUT,
+        seed: int | None = None) -> tuple[str, str]:
     """The status of the test (pass, fail or unsupported) and the reason."""
     problem = uvm_common.version_problem(test)
     if problem:
@@ -145,6 +148,7 @@ def run(test: Path, kirimasim: str, declarations: dict | None = None,
         try:
             r = subprocess.run(
                 [kirimasim, f"--timescale={TIMESCALE}", *(["--single-unit"] if single_unit else []),
+                 *([f"--seed={seed}"] if seed is not None else []),
                  *[f"+incdir+{d}" for d in [*uvm_common.include_dirs(), *include_dirs]],
                  *[f"-D{d}" for d in [*uvm_common.defines(test), *suite_results.defines(test)]],
                  *([f"--top={top}"] if top else []), *map(str, uvm_common.sources()),
@@ -189,6 +193,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kirimasim", default="kirimasim", help="kirimasim executable")
     ap.add_argument("-j", "--jobs", type=int, default=1, help="number of tests run at once")
+    ap.add_argument("--seed", type=int, help="random seed (default: simulator's default)")
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
                     help=("wall-clock limit in seconds per test, including compilation "
                           f"(default: {DEFAULT_TIMEOUT})"))
@@ -219,7 +224,7 @@ def main() -> int:
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         results = pool.map(lambda t: run(t, exe, declarations,
                                          suite_results.test_id(t) in one_unit,
-                                         timeout_seconds=args.timeout), tests)
+                                         timeout_seconds=args.timeout, seed=args.seed), tests)
         for t, (status, why) in zip(tests, results):
             name = suite_results.test_id(t)
             if status == "unsupported":
@@ -240,9 +245,11 @@ def main() -> int:
             print("The kirimasim executable, UVM library or runner configuration changed. "
                   "No result record was written.", file=sys.stderr)
             return 2
+        configuration["timeout_seconds"] = args.timeout
+        if args.seed is not None:
+            configuration["seed"] = args.seed
         suite_results.write(args.json, "kirimasim", "kirimasim", version, statuses,
-                            inputs=inputs, runner_sha256=runner_hash,
-                            configuration={**configuration, "timeout_seconds": args.timeout})
+                            inputs=inputs, runner_sha256=runner_hash, configuration=configuration)
     return 1 if failed or unsupported else 0
 
 

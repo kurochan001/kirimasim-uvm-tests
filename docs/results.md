@@ -283,13 +283,17 @@ The runners judge a test by its `UT: ` lines, which the standard determines. The
 
 ```sh
 python3 tools/full_output.py capture --simulator verilator --seed 1 -j 2 --build-jobs 2 --output out/full-verilator
-python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/kirimasim -j 8 --output out/full-kirimasim
+python3 tools/full_output.py capture --simulator kirimasim --kirimasim /path/to/kirimasim --seed 1 -j 8 --output out/full-kirimasim
 python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --json out/full-compare.json
 ```
 
 `capture` uses the simulator's runner and records each fixture's input fingerprint. It replaces checkout paths, including paths relative to the simulation's working directory, and temporary build paths with placeholders. It removes Verilator's run summary. For kirimasim, the capture also records the executable, UVM and runner configuration and verifies them again before saving. `compare` carries that configuration into its result and reports the first differing line for fixtures with matching fingerprints. It reports differing inputs as `inputs differ` and unverifiable fingerprints as `inputs unverified`.
 
+Pass `--seed` to both captures to record an explicit seed for each simulator. By default Verilator uses seed 1, and kirimasim uses its simulator default, recorded as `null` in the capture index.
+
 An earlier check of four Verilator 5.054 fixtures produced identical normalized output on repeated captures at seed 1 and across seeds 1 and 73. On December 4, the stage-0 package import and the report server's severity and ID counts produced identical normalized output in Verilator 5.054 at seed 1 and kirimasim `d9d77154` with its runner defaults. The report source location initially appeared in absolute and relative forms. Both forms now normalize to the same checkout path. [Local comparison](../out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
+
+The stage-0 package import also produced identical normalized output with seed 73 explicitly passed to both simulators. [Seed 73 comparison (local)](../out/kirimasim-seed-check/comparison-73.json)
 
 ## Reproducing and retaining results
 
