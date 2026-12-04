@@ -90,6 +90,8 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 ![同じ1,000入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint.ja.svg)
 
+全2,824件の測定は12月4日に完了しました。全件記録の失敗389件のうち4件は、ランナーの修正後に同じビルドと入力で再実行して通過したファクトリの検査です。これを反映すると、実行時の一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応184件です。タイムアウトと異常終了は0件です。並列数を変えて再開したときと測定の終了時に、実行ファイル・ランナー・固定版UVM・入力の指紋が開始時の条件と一致することを確かめています。 [全件記録（ローカル）](../out/kirimasim-uvm-main-d9d77154/result.json) · [段階別の集計（ローカル）](../out/kirimasim-uvm-main-d9d77154/summary.json)
+
 固定スナップショットの後に追加した2件も、同じ開発ビルドとライブラリでソースから実行しました。3ワードのレジスタ予測は通過し、RTLバイトマスクのケースはクラス内の仮想インターフェースが未対応のため停止しました。 [追加2件の結果（ローカル）](../out/kirimasim-uvm-main-d9d77154/two-new-inputs.json)
 
 シーケンスライブラリの15件は、どれも連想配列の既定値を最初の診断に出しました。同じコンパイルログには、`uvm_sequence_library` の16ビット `randc`、`sequences.size()` を使う制約範囲、単一メンバーを対象にする `randomize(select_rand)` の3つも未対応と記録されています。 [固定版の宣言と制約](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [ランダム選択](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
@@ -131,6 +133,8 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 先に完了した1,000件は、実行時一致736件、期待したコンパイル拒否52件、失敗135件、未対応77件でした。対応する `d9d77154` の記録と、1,000件の入力指紋・判定・保存された観測行がすべて一致しました。 [同じ1,000入力の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
 
 その後に照合した `randc` の検査では、保存済みのローカルビルドが同じアイテムを8回送り、2ビットの値が全種類を2巡しました。`90d23767` と `f4010fe9` は `randc` を未対応と報告しました。UVMを使わない2巡の最小例でも、シード0・1・73で同じ差が再現しました。別の `randc` 対応ビルドでは通過し、main `10d5be86` の実行ファイルでは未対応を確認しました。元のUVMテストはGhostのライブラリ方式でシード1・73とも通過しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · [試行別の記録（ローカル）](../out/kirimasim-randc-replay/standalone-verified.json)
+
+両ビルドの全件測定が終わった後、入力指紋が一致する2,824件をすべて照合しました。判定または保存済みの観測行が異なったのは、この `randc` の検査1件だけでした。 [全件の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154.json)
 
 ### kirimasim f4010fe9のソースからの全件測定
 

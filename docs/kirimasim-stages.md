@@ -90,6 +90,8 @@ The first 1,000 completed inputs yielded 735 runtime matches, 52 expected compil
 
 ![The same 1,000 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint.svg)
 
+All 2,824 inputs completed on December 4. Four of the 389 failures in the full record are the factory checks that passed when rerun on the same executable and inputs after the runner fix. With those replays, the run has 2,156 runtime matches, 99 expected compiler rejections, 385 failures and 184 unsupported results. There were no timeouts or abnormal exits. When the run resumed with a different worker count and again at completion, the executable, runner, pinned UVM and input fingerprints matched the starting conditions. [Full record (local)](../out/kirimasim-uvm-main-d9d77154/result.json) · [Stage summary (local)](../out/kirimasim-uvm-main-d9d77154/summary.json)
+
 On the same development executable and library, two fixtures added after the frozen snapshot also ran from source. Three-word register prediction matched, and the RTL byte-mask fixture reached the unsupported virtual-interface class property. [Two additional inputs (local)](../out/kirimasim-uvm-main-d9d77154/two-new-inputs.json)
 
 The 15 sequence-library inputs all report the associative-array default first. Each compiler log also reports three unsupported constructs in `uvm_sequence_library`. They are a 16-bit `randc` member, a set bound calculated from `sequences.size()`, and `randomize(select_rand)` on one member. [Pinned declarations and constraint](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [Random selection](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
@@ -131,6 +133,8 @@ The first 500 inputs completed on `f4010fe9` had 390 runtime matches, ten expect
 At 1,000 completed inputs, there were 736 runtime matches, 52 expected compiler rejections, 135 failures and 77 unsupported results. All 1,000 input fingerprints, verdicts and available observation lines matched the corresponding `d9d77154` records. [Matched 1,000-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
 
 An additional matched input exposed the difference between the builds. The saved local executable passed the UVM test that sends one item eight times, cycling its two-bit `randc` field through every value twice. `90d23767` and `f4010fe9` reported `randc` as unsupported. A standalone two-cycle example reproduced the difference at seeds 0, 1 and 73. It also passed on the separate build with newer `randc` work, while the `10d5be86` main executable still reported the unsupported construct. The Ghost library-mode UVM test passed at seeds 1 and 73. [UVM fixture](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [Standalone example](repro/2026-12-04/randc_two_cycles.sv) · [Trial records (local)](../out/kirimasim-randc-replay/standalone-verified.json)
+
+After both full runs completed, all 2,824 inputs with matching fingerprints were compared. The `randc` fixture was the only input whose verdict or saved observation lines differed. [Full comparison (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154.json)
 
 ### kirimasim f4010fe9 full source run
 

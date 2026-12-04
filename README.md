@@ -32,7 +32,7 @@ The timeline follows the same stage-0 fixture across the December 2–4, 2026 ch
 
 The bars compare 2,822 matching input fingerprints with pinned UVM 2020.3.1. On those inputs, kirimasim development build `10d5be86` kept the 97 expected compiler rejections recorded by the 0.4.0 release and added 2,156 runtime matches. The latest source run covers all 2,826 inputs, including two additions and two revised diagnostic tests. Both kirimasim runs disabled DPI. [Results and methodology](docs/results.md#current-snapshot)
 
-The first 1,000 source runs on a local executable reporting `d9d77154` yielded 735 runtime matches and 52 expected compiler rejections. The executable included work in progress on `randc`. [Build provenance and the 1,000-input comparison](docs/kirimasim-stages.md#december-4-source-runs)
+The local executable reporting `d9d77154` completed all 2,824 source inputs, with 2,156 runtime matches and 99 expected compiler rejections. Its only verdict difference from the later `f4010fe9` is one test that passed with the executable's work-in-progress `randc` support. [Build provenance and the full comparison](docs/kirimasim-stages.md#december-4-source-runs)
 
 ## Contents
 
