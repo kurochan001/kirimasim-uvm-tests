@@ -7271,6 +7271,8 @@ Both simulators ran seeds 1–26, 73 and 231 with the pinned library. At least o
 
 The fixture keeps its expected output and moves to `spec` with a library cause. The ordinary runner reproduced the difference with the revised metadata and returned `known` for `--seeds 1 73 2`. The same kirimasim 0.2.1 build still reports the earlier unsupported construct.
 
+On December 4, kirimasim `d9d77154` completed the same 28 seeds with the pinned library. At least one request overlapped a released region in 13 seeds. All 224 requests matched the setup, bounds and validity, held-region state, and cleanup checks. The sweep used verified SIR, with matching source observations at seeds 0, 1 and 73. [kirimasim seed sweep (local)](../out/kirimasim-mam-seed-sweep/result.json)
+
 ## 2026-11-28 Sequencer ownership and relevance
 
 The [new M2 sequencer test](../tests/u15/test_sequencer_owner_relevance_holds_peer_until_release.sv) queues an irrelevant owner and a relevant peer under an active lock, then repeats under an active grab. Neither request is available while the owner remains irrelevant. The owner becomes relevant, sends payload 11 and retains ownership after acknowledgement. The peer then sends payload 22 after explicit release. The fixture directly checks the two eligibility conditions of IEEE 1800.2-2020 §15.3.2.17 on the same pending request and checks both transfers through the pull port.

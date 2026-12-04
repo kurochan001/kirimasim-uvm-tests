@@ -96,6 +96,10 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 隔離したUVMのコピーでキーを先に集め、走査後に削除するようにすると、kirimasimで2件とも期待値に一致しました。元の固定版ライブラリを使った後続Ghostビルドでも、2件ともシード1・73で通過しました。 [レジスタとメモリの検査](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [仮想レジスタの検査](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [対照実験（ローカル）](../out/registration-foreach-delete/summary.json)
 
+#### GREEDYの割り当て
+
+GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シードを `d9d77154` でも測定しました。配置の期待値との差は13シードで生じ、配置以外の割り当て検査は全224要求で一致しました。 [シード別の再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
+
 #### kirimasimのmainでの追試
 
 `90d23767` でソース測定から6入力を再実行し、判定と診断がすべて一致しました。パッケージ読み込みとオブジェクト比較フックは通過し、登録解除の2件は同じnullハンドルへのアクセスを再現しました。シーケンスライブラリは連想配列の既定値、RTLのanalysis FIFOは仮想インターフェースの診断を再現しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/90d23767) · [入力指紋と結果の照合（ローカル）](../out/kirimasim-targeted-90d23767/comparison.json)
