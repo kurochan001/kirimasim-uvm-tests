@@ -32,7 +32,7 @@ The timeline follows the same stage-0 fixture across the December 2–4, 2026 ch
 
 The bars show the 2,824-input snapshot with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
 
-The development build's first 250 completed source runs yielded 194 runtime matches and four expected compiler rejections. [Simulator results for the same 250 inputs](docs/kirimasim-stages.md#december-4-source-runs)
+The development build's first 500 completed source runs yielded 389 runtime matches and ten expected compiler rejections. [Simulator results for the same 500 inputs](docs/kirimasim-stages.md#december-4-source-runs)
 
 ## Contents
 
