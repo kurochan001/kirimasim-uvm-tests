@@ -28,7 +28,7 @@
 - 登録解除の2件で `foreach` 中の連想配列削除を切り分けました。隔離したUVMで走査後に削除するとkirimasimで通過し、元の2件は後続Ghostビルドでも両シードが通過しました。 [再現と対照実験](docs/kirimasim-stages.ja.md#マップの登録解除と連想配列の走査)
 - kirimasim本体の `90d23767` で代表6件を再実行し、判定と診断が `d9d77154` と一致しました。 [mainでの追試](docs/kirimasim-stages.ja.md#kirimasimのmainでの追試)
 - 本体 `f4010fe9` でスイート `6c078ee7` の2,826入力の測定が完了しました。実行時一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応186件です。READMEでは4つの測定で入力指紋が一致する2,824件を比較しました。代表31件の全124試行もソースから実行して通過しました。 [段階別の全件結果](docs/kirimasim-stages.ja.md#kirimasim-f4010fe9のソースからの全件測定) · [READMEの図](README.ja.md#uvm対応の進捗)
-- Ghostの全件再測定をスイート `10bdfbbe` のライブラリ方式で開始しました。2,826入力をシード1・73で確認し、既存の2,824入力の指紋と判定を照合します。このスイートではコールバックの引数個数を誤った場合の診断位置を更新し、Ghostの両シード・通常とstrict、およびVerilatorとkirimasimで期待した拒否を確認済みです。 [テストの更新](https://github.com/kurochan001/kirimasim-uvm-tests/commit/10bdfbbe) · [実行状況（ローカル）](out/ghost-main-20261204/measure.log)
+- Ghostのライブラリ方式はスイート `10bdfbbe` の全5,652試行を完了しました。その後の定数フィールド1件の個別再測定を反映し、現行2,826入力は各シード2,334件通過、492件失敗です。12月2日と入力指紋が一致する2,822件は、両シードですべて判定が一致しました。異常終了・タイムアウト・新規Bug Issueは0件です。 [最新の全件再測定](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) · [現行の原因別記録（ローカル）](out/ghost-main-20261204/current-failures.json)
 - `cf189633` の2,826入力は、固定したpyslang 12.1.0で既存の例外91件を含めて全件確認し、新たな問題は0件でした。Ghostの `--uvmhome` に固定版の `src` を指定できるよう更新し、Pythonの単体テスト306件と、Ghostのパッケージ読み込みを両シードで確認しました。 [全件のpyslang記録（ローカル）](out/slang-main-cf189633/result.json) · [Ghostのランナー修正](https://github.com/kurochan001/kirimasim-uvm-tests/commit/e3b168b0)
 - kirimasim `10d5be86`（0.4.1の開発ビルド）で、`e3b168b0` の全2,826入力のソース測定が完了しました。実行時一致2,157件、期待したコンパイル拒否99件、失敗384件、未対応186件です。`f4010fe9` で修正した期待の個別再実行も照合に用い、全件の判定と観測行が一致しました。代表31件も全124試行が通過しました。 [最新の全件測定](docs/kirimasim-stages.ja.md#kirimasim-10d5be86のソースからの全件測定) · [比較図](README.ja.md#uvm対応の進捗)
 
@@ -58,7 +58,7 @@ Ghostの調査を再開する場合はライブラリ方式を使います。suk
 
 **kirimasim 0.4.0**。固定版UVMで当時の2,824入力を測定しました。2,588件で `uvm_object_wrapper` の未対応に到達し、99件は期待どおりコンパイル時に拒否されました。0.2.1と照合した2,818件は判定と診断がすべて一致しました。 [立ち上げ段階別の結果](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
 
-**Ghostのライブラリ方式**。12月2日夜の全件測定と、新しい予測器テストの個別測定を合算しました。各シードで2,331件通過、493件失敗です。 [最新の再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
+**Ghostのライブラリ方式**。12月2日夜の全件測定と、新しい予測器テストの個別測定を合算しました。各シードで2,331件通過、493件失敗です。 [12月2日の比較基準](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 

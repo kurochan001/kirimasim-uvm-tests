@@ -142,8 +142,8 @@ The RTL field-write test exposed a pinned-library mask difference in both simula
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
 | kirimasim 0.4.1 development build `10d5be86`, pinned UVM, full source run | 2,157 runtime matches, 99 expected compiler rejections, 384 failures and 186 unsupported across 2,826 inputs at suite revision `e3b168b0` |
 | kirimasim 0.4.0 release, pinned UVM, full suite | 99 expected compiler rejections, 2649 unsupported and 76 failures across 2824 inputs, assembled from local runs |
-| Ghost, bundled UVM | 205 match and 872 fail at each seed in 1077 cases; 1747 unmeasured |
-| Ghost, pinned UVM | 2331 pass and 493 fail at each seed, assembled from compatible local runs |
+| Ghost, bundled UVM archive | 205 match and 872 fail at each seed in 1077 cases; 1747 unmeasured |
+| Ghost, pinned UVM | 2,334 pass and 492 fail at each seed on the current 2,826 inputs, with one revised diagnostic fixture remeasured separately. [Library-mode results](docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 
 The ordinary evidence includes 326 runtime differences (325 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
 and five accepted illegal designs without runtime; [the detailed breakdown](docs/results.md#interpretation) explains API/declaration, macro and DPI categories and qualified premises.
