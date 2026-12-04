@@ -114,6 +114,10 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 
 `90d23767` でソース測定から6入力を再実行し、判定と診断がすべて一致しました。パッケージ読み込みとオブジェクト比較フックは通過し、登録解除の2件は同じnullハンドルへのアクセスを再現しました。シーケンスライブラリは連想配列の既定値、RTLのanalysis FIFOは仮想インターフェースの診断を再現しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/90d23767) · [入力指紋と結果の照合（ローカル）](../out/kirimasim-targeted-90d23767/comparison.json)
 
+`f4010fe9` と `d9d77154` では、シード1で同じ4入力がすべて通過しました。パッケージ読み込み、マクロと明示的な再乱数化によるシーケンスアイテムの検査、割り当てポリシーの `post_randomize()` が対象です。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/f4010fe9) · [4件の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/four-representatives.json)
+
+`f4010fe9` の全件測定は、スイート `6c078ee7` の2,826入力を固定版UVM・DPI無効・既定シードで、1件900秒の上限を設けて実行しています。先に完了した500件は、実行時一致390件、期待したコンパイル拒否10件、失敗78件、未対応22件でした。対応する `d9d77154` の入力と指紋・判定がすべて一致しました。 [同じ500入力の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
+
 ### リリース版0.4.0の全体測定
 
 以下はkirimasim 0.4.0（simulatorのcommit `4133d0dffc11`、release build）の現行記録です。12月2日の固定スナップショット2,818件と、同じビルドで個別測定した7件を段階別に集計しました。個別測定には変更したFIFOテスト1件の差し替えを含みます。固定スナップショットの2,818件では、同じ入力指紋を持つ0.2.1の判定・診断とすべて一致しました。 [全件記録（ローカル）](../out/predictor-failed-beat/kirimasim-current.json)
