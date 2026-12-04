@@ -30,18 +30,21 @@
 - 本体 `f4010fe9` でスイート `6c078ee7` の2,826入力の測定が完了しました。実行時一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応186件です。READMEでは4つの測定で入力指紋が一致する2,824件を比較しました。代表31件の全124試行もソースから実行して通過しました。 [段階別の全件結果](docs/kirimasim-stages.ja.md#kirimasim-f4010fe9のソースからの全件測定) · [READMEの図](README.ja.md#uvm対応の進捗)
 - Ghostの全件再測定をスイート `10bdfbbe` のライブラリ方式で開始しました。2,826入力をシード1・73で確認し、既存の2,824入力の指紋と判定を照合します。このスイートではコールバックの引数個数を誤った場合の診断位置を更新し、Ghostの両シード・通常とstrict、およびVerilatorとkirimasimで期待した拒否を確認済みです。 [テストの更新](https://github.com/kurochan001/kirimasim-uvm-tests/commit/10bdfbbe) · [実行状況（ローカル）](out/ghost-main-20261204/measure.log)
 - `cf189633` の2,826入力は、固定したpyslang 12.1.0で既存の例外91件を含めて全件確認し、新たな問題は0件でした。Ghostの `--uvmhome` に固定版の `src` を指定できるよう更新し、Pythonの単体テスト306件と、Ghostのパッケージ読み込みを両シードで確認しました。 [全件のpyslang記録（ローカル）](out/slang-main-cf189633/result.json) · [Ghostのランナー修正](https://github.com/kurochan001/kirimasim-uvm-tests/commit/e3b168b0)
-- kirimasim `10d5be86`（0.4.1の開発ビルド）は、スイート `e3b168b0` の代表31件を全124試行ソースから実行して通過しました。`f4010fe9` と入力指紋・判定・終了コード・観測行が一致し、続けて同じ条件で既定シードの全件測定を開始しました。 [短いセットの照合](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット) · [全件測定（ローカル）](out/kirimasim-targeted-10d5be86/measure.log)
+- kirimasim `10d5be86`（0.4.1の開発ビルド）で、`e3b168b0` の全2,826入力のソース測定が完了しました。実行時一致2,157件、期待したコンパイル拒否99件、失敗384件、未対応186件です。`f4010fe9` で修正した期待の個別再実行も照合に用い、全件の判定と観測行が一致しました。代表31件も全124試行が通過しました。 [最新の全件測定](docs/kirimasim-stages.ja.md#kirimasim-10d5be86のソースからの全件測定) · [比較図](README.ja.md#uvm対応の進捗)
 
 ### 次回の測定手順
 
-1. 本体のコミットとビルドの `--version` を照合し、段階0のテストを再実行します。段階0が通ったら段階1の代表、続けて短いセットへ広げます。長い測定では実行ファイルを `out/` に複製し、SHA-256も保存します。入力と固定ライブラリを揃え、終了コード・最初の診断・`UT:` 出力を保存します。[段階と短いセット](docs/kirimasim-stages.ja.md)
+1. ビルド時に作業ツリーのコミットと追跡済みファイルの変更を記録します。測定前に実行ファイルの `--version` とSHA-256を確認します。段階0が通ったら段階1の代表と短いセットに広げます。長い測定では実行ファイルを `out/` に複製します。入力と固定ライブラリを揃え、終了コード・最初の診断・`UT:` 出力を保存します。 [段階と短いセット](docs/kirimasim-stages.ja.md)
 2. 仮想メソッド表の診断が残る場合は、パラメーター付きの `uvm_registry_common` と `uvm_resource` の特殊化が持つスロットと宣言元クラスを確認します。既存のLLDB記録にはクラス名と `initialize`、`get_type_name`、`do_read` などのスロット名があります。[クラス名とスロットの記録](out/repository-review-fix/kirimasim-p53-check/stage-0-class-names.log)
 3. 測定点が進んだら日英READMEのSVGを更新します。上段は同じ段階0テストで比較し、下段の全体比較には対応する全件測定を使います。
 
 ```sh
-rtk proxy git -C ../kirimasim status --short --branch
-exe=../kirimasim-issue-sync-task-waits/build/release/src/driver/kirimasim
+kiri_src=../kirimasim-issue-sync-task-waits
+exe="$kiri_src/build/release/src/driver/kirimasim"
+rtk proxy git -C "$kiri_src" rev-parse HEAD
+rtk proxy git -C "$kiri_src" status --short --branch --untracked-files=no
 rtk proxy "$exe" --version
+rtk proxy shasum -a 256 "$exe"
 rtk proxy python3 tools/run_kirimasim.py --kirimasim "$exe" \
   --json out/kirimasim-resume-stage-0.json \
   tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv
@@ -53,7 +56,7 @@ Ghostの調査を再開する場合はライブラリ方式を使います。suk
 
 **テストスイートの開発**。メモリ再設定後に選ばれる割り当て先、領域境界でのアクセス、独自フロントドアを通したバースト書き込みを検査しました。別ファイルに定義したパラメーター付きクラスでは、指定の型とパスが揃ったときにファクトリが置換型を作ることを確認しました。広幅レジスタの読み出しでは、最終ビートだけが失敗すると固定版UVMがミラー値を更新することを確認しました。 [読み出しの失敗ビート](docs/history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [割り当て先](docs/history.ja.md#2026-12-02-再設定後の割り当て先の選択) · [領域境界](docs/history.ja.md#2026-12-02-メモリ領域の直後にある位置) · [バースト書き込み](docs/history.ja.md#2026-12-02-メモリ領域のバーストを記憶モデルへ書き込む検査) · [ファクトリ](docs/history.ja.md#2026-12-02-別ファイルに定義したパラメーター付きクラスのファクトリ置換) · [残作業と優先候補](docs/handoff.ja.md#残作業と優先候補)
 
-**kirimasim 0.4.0**。固定版UVMで現在の2,824入力を測定しました。2,588件で `uvm_object_wrapper` の未対応に到達し、99件は期待どおりコンパイル時に拒否されました。0.2.1と照合した2,818件は判定と診断がすべて一致しました。 [立ち上げ段階別の結果](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
+**kirimasim 0.4.0**。固定版UVMで当時の2,824入力を測定しました。2,588件で `uvm_object_wrapper` の未対応に到達し、99件は期待どおりコンパイル時に拒否されました。0.2.1と照合した2,818件は判定と診断がすべて一致しました。 [立ち上げ段階別の結果](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
 
 **Ghostのライブラリ方式**。12月2日夜の全件測定と、新しい予測器テストの個別測定を合算しました。各シードで2,331件通過、493件失敗です。 [最新の再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
 
@@ -96,7 +99,7 @@ The [December 4 checkpoint and restart commands](#2026-12-04の再開) are at th
 
 **Test-suite development.** New memory fixtures cover placement after reconfiguration, accesses at a region boundary and burst writes through a user frontdoor. A factory fixture checks that a parameterized type declared in a separate source file is replaced only when both its specialization and instance path match. The wide-register read fixture observes the pinned predictor updating the mirror when only the final beat fails. [Failed read beats](docs/history.md#2026-12-02-failed-beats-in-wide-register-reads) [Allocation choices](docs/history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Region boundary](docs/history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Burst writes](docs/history.md#2026-12-02-region-burst-write-through-memory-storage) · [Factory fixture](docs/history.md#2026-12-02-parameterized-factory-instance-overrides-across-source-files) · [Remaining work](docs/handoff.md#remaining-work-and-suggested-order)
 
-**kirimasim development build `f4010fe9`.** All 2,826 source inputs at suite revision `6c078ee7` completed, with 2,156 runtime matches, 99 expected compiler rejections, 385 failures and 186 unsupported. The README compares the 2,824 shared inputs with the December 2 kirimasim 0.4.0 release, Verilator 5.054 and Ghost library mode. [Results by bring-up stage](docs/kirimasim-stages.md#kirimasim-f4010fe9-full-source-run) · [README figure](README.md#uvm-progress)
+**kirimasim 0.4.1 development build `10d5be86`.** All 2,826 source inputs at suite revision `e3b168b0` completed, with 2,157 runtime matches, 99 expected compiler rejections, 384 failures and 186 unsupported. The README compares the 2,822 shared inputs with the archived kirimasim 0.4.0 release, Verilator 5.054 and Ghost library-mode results. [Full source run](docs/kirimasim-stages.md#kirimasim-10d5be86-full-source-run) · [README figure](README.md#uvm-progress)
 
 **Ghost library mode.** The December 2 evening full measurement and a targeted predictor run give 2,331 passes and 493 failures per seed. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
 

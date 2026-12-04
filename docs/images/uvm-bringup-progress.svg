@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="607"
      viewBox="0 0 860 607" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim UVM bring-up and simulator comparison</title>
-  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 development build 10d5be86 passed all 124 source trials for the 31 representatives. The bars compare the same 2,824 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  95 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  493 failures. kirimasim 0.4.0 release 99 expected rejections  ·  76 failures  ·  2,649 unsupported. kirimasim f4010fe9 2,155 runtime matches  ·  99 expected rejections  ·  385 failures  ·  185 unsupported.</desc>
+  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 build 10d5be86 passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 0.4.0 release 97 expected rejections  ·  76 failures  ·  2,649 unsupported. kirimasim 10d5be86 2,156 runtime matches  ·  97 expected rejections  ·  384 failures  ·  185 unsupported.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -62,7 +62,7 @@
   <text x="692" y="222" class="detail">124 source trials</text>
   <rect x="28" y="256" width="804" height="326" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
   <text x="48" y="291" class="heading">Suite-wide comparison</text>
-  <text x="48" y="315" class="subtitle">Pinned UVM 2020.3.1 · 2,824 inputs per row</text>
+  <text x="48" y="315" class="subtitle">Pinned UVM 2020.3.1 · 2,822 inputs per row</text>
   <defs>
     <clipPath id="bar0"><rect x="48" y="352" width="764" height="14" rx="5"/></clipPath>
     <clipPath id="bar1"><rect x="48" y="400" width="764" height="14" rx="5"/></clipPath>
@@ -70,34 +70,34 @@
     <clipPath id="bar3"><rect x="48" y="496" width="764" height="14" rx="5"/></clipPath>
   </defs>
   <text x="48" y="344" class="simulator">Verilator 5.054</text>
-  <text x="812" y="344" class="summary" text-anchor="end">2,249 runtime matches  ·  95 expected rejections  ·  472 known  ·  8 unmeasured</text>
+  <text x="812" y="344" class="summary" text-anchor="end">2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured</text>
   <g clip-path="url(#bar0)">
-    <rect class="match" x="48.000" y="352" width="608.441" height="14"/>
-    <rect class="reject" x="656.441" y="352" width="25.701" height="14"/>
-    <rect class="diff" x="682.142" y="352" width="127.694" height="14"/>
-    <rect class="unmeasured" x="809.836" y="352" width="2.164" height="14"/>
+    <rect class="match" x="48.000" y="352" width="608.872" height="14"/>
+    <rect class="reject" x="656.872" y="352" width="25.178" height="14"/>
+    <rect class="diff" x="682.050" y="352" width="127.785" height="14"/>
+    <rect class="unmeasured" x="809.834" y="352" width="2.166" height="14"/>
   </g>
   <text x="48" y="392" class="simulator">Ghost library mode</text>
-  <text x="812" y="392" class="summary" text-anchor="end">2,282 runtime matches  ·  49 expected rejections  ·  493 failures</text>
+  <text x="812" y="392" class="summary" text-anchor="end">2,282 runtime matches  ·  49 expected rejections  ·  491 failures</text>
   <g clip-path="url(#bar1)">
-    <rect class="match" x="48.000" y="400" width="617.368" height="14"/>
-    <rect class="reject" x="665.368" y="400" width="13.256" height="14"/>
-    <rect class="diff" x="678.625" y="400" width="133.375" height="14"/>
+    <rect class="match" x="48.000" y="400" width="617.806" height="14"/>
+    <rect class="reject" x="665.806" y="400" width="13.266" height="14"/>
+    <rect class="diff" x="679.072" y="400" width="132.928" height="14"/>
   </g>
   <text x="48" y="440" class="simulator">kirimasim 0.4.0 release</text>
-  <text x="812" y="440" class="summary" text-anchor="end">99 expected rejections  ·  76 failures  ·  2,649 unsupported</text>
+  <text x="812" y="440" class="summary" text-anchor="end">97 expected rejections  ·  76 failures  ·  2,649 unsupported</text>
   <g clip-path="url(#bar2)">
-    <rect class="reject" x="48.000" y="448" width="26.783" height="14"/>
-    <rect class="diff" x="74.783" y="448" width="20.561" height="14"/>
-    <rect class="unsupported" x="95.344" y="448" width="716.656" height="14"/>
+    <rect class="reject" x="48.000" y="448" width="26.261" height="14"/>
+    <rect class="diff" x="74.261" y="448" width="20.575" height="14"/>
+    <rect class="unsupported" x="94.836" y="448" width="717.164" height="14"/>
   </g>
-  <text x="48" y="488" class="simulator">kirimasim f4010fe9</text>
-  <text x="812" y="488" class="summary" text-anchor="end">2,155 runtime matches  ·  99 expected rejections  ·  385 failures  ·  185 unsupported</text>
+  <text x="48" y="488" class="simulator">kirimasim 10d5be86</text>
+  <text x="812" y="488" class="summary" text-anchor="end">2,156 runtime matches  ·  97 expected rejections  ·  384 failures  ·  185 unsupported</text>
   <g clip-path="url(#bar3)">
-    <rect class="match" x="48.000" y="496" width="583.010" height="14"/>
-    <rect class="reject" x="631.010" y="496" width="26.783" height="14"/>
-    <rect class="diff" x="657.793" y="496" width="104.157" height="14"/>
-    <rect class="unsupported" x="761.950" y="496" width="50.050" height="14"/>
+    <rect class="match" x="48.000" y="496" width="583.694" height="14"/>
+    <rect class="reject" x="631.694" y="496" width="26.261" height="14"/>
+    <rect class="diff" x="657.955" y="496" width="103.960" height="14"/>
+    <rect class="unsupported" x="761.915" y="496" width="50.085" height="14"/>
   </g>
   <rect class="match" x="48" y="530" width="13" height="13" rx="3"/>
   <text x="67" y="541" class="legend">Runtime match</text>

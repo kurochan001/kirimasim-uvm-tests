@@ -76,7 +76,7 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 後続の `f4010fe9` は、スイート `6c078ee7` の124試行をすべてソースから実行して通過しました。各試行の入力指紋、終了コード、観測行は `d9d77154` の対応する記録と一致しました。 [ソースからの測定（ローカル）](../out/kirimasim-targeted-f4010fe9/short-sets/result.json) · [試行別の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/short-sets/comparison.json)
 
-0.4.1の開発ビルド `10d5be86` は、スイート `e3b168b0` の全124試行をソースから実行して通過しました。シードとtierが同じ `f4010fe9` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。同じ実行ファイルとスイートで全件測定を開始しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/10d5be86) · [短いセットの照合（ローカル）](../out/kirimasim-targeted-10d5be86/short-sets/comparison-f4010fe9.json)
+0.4.1の開発ビルド `10d5be86` は、スイート `e3b168b0` の全124試行をソースから実行して通過しました。シードとtierが同じ `f4010fe9` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/10d5be86) · [短いセットの照合（ローカル）](../out/kirimasim-targeted-10d5be86/short-sets/comparison-f4010fe9.json)
 
 ### 12月4日のソース測定
 
@@ -147,7 +147,7 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 | 6 | 981 | 729 | 10 | 167 | 75 |
 | 計 | 2,826 | 2,156 | 99 | 385 | 186 |
 
-READMEの図では、kirimasim 0.4.0、Verilator 5.054、Ghostのライブラリ方式と入力指紋が一致する2,824件を比較しています。このソース測定の残る2入力では、48ビットの予測器が通過し、RTLフィールド書き込みが仮想インターフェースプロパティの未対応に到達しました。その後に診断位置を更新したコールバックの引数個数テストも、同じ実行ファイルで期待した拒否を確認しました。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/shared-input-comparison.json) · [更新後のコールバック検査（ローカル）](../out/callback-arity-location/kirimasim-default.json)
+`f4010fe9` の比較では、kirimasim 0.4.0、Verilator 5.054、Ghostのライブラリ方式と入力指紋が一致する2,824件を照合しました。このソース測定の残る2入力では、48ビットの予測器が通過し、RTLフィールド書き込みが仮想インターフェースプロパティの未対応に到達しました。その後に診断位置を更新したコールバックの引数個数テストも、同じ実行ファイルで期待した拒否を確認しました。 [当時の入力指紋の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/shared-input-comparison.json) · [更新後のコールバック検査（ローカル）](../out/callback-arity-location/kirimasim-default.json)
 
 ルート拡張の失敗1件は、観測3行が一致し終了コードも0でした。ランナーは表示された `UVM/ROOT/MULTI` のfatalを未宣言として扱いました。IEEE 1800.2-2020 F.7.2.1が求めるfatalを台帳に登録した後、同じテストが `f4010fe9` の既定シード・シード1・73で通過しました。Ghostは期待したfatalの後に両シードで終了コード2を返しました。上表は先に完了した全件測定の値です。 [ルート拡張の検査](../tests/uF/test_root_extension_construction_requires_fatal_88.sv) · [報告の台帳](../coverage/uvm_reports.json) · [個別測定の比較（ローカル）](../out/root-extension-report-f401/comparison.json)
 
@@ -162,6 +162,14 @@ DPIを要求しない未対応125件のうち、次の3グループを最初の�
 - 連想配列の42件はすべて、シーケンスライブラリの `seqs_distrib[string] = '{default:0}` に到達しました。42件とも追加で `randc` と副作用のあるメンバー代入の未対応を報告しました。単独例では、未登録のキーを追加せずに既定値を読み出します。`EXPLICIT_LOOKUP` の対照は `exists()` でキーを確認し、同じ値を返します。 [固定版の宣言](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L184-L205) · [単独例](repro/2026-12-04/class_assoc_default.sv)
 - 仮想インターフェースの15件はすべて、`T` が仮想インターフェースの `uvm_resource#(T)` の `val` に到達しました。単独例では、クラスのプロパティを通して2つのインターフェースのうち選んだ方に書き込みます。`MODULE_PROPERTY` の対照では同じ仮想インターフェースをモジュール内に保持します。 [固定版のメンバー](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_resource.svh#L52-L60) · [単独例](repro/2026-12-04/class_virtual_interface.sv)
 - シーケンサの応答履歴2件は、待機を含むタスクにクラスのキューを `ref` で渡します。単独例は遅延の前後に値を1個ずつ追加します。`LOCAL_ACTUAL` の対照はローカルのキューを渡し、終了後の値をクラスのキューに反映します。 [応答履歴の検査](../tests/u15/test_sequencer_response_history_shares_exact_handles_without_affecting_a_peer.sv) · [単独例](repro/2026-12-04/class_queue_ref_argument.sv)
+
+### kirimasim 10d5be86のソースからの全件測定
+
+12月4日にスイート `e3b168b0` の全2,826入力の測定が完了しました。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。実行時一致2,157件、期待したコンパイル拒否99件、失敗384件、未対応186件でした。タイムアウトと異常終了は0件です。 [全件記録（ローカル）](../out/kirimasim-targeted-10d5be86/result.json)
+
+ルート拡張に必要なfatalを台帳に登録したことで、段階1の実行時一致は822件から823件に増えました。他の段階の件数は `f4010fe9` と同じです。コールバックと定数フィールドのマクロ検査は診断の期待を更新した入力です。これら2件とルート拡張について `f4010fe9` の個別再実行も照合に用いると、現行スイートの全2,826件で判定と保存済みの観測行が一致しました。 [以前のビルドとの照合（ローカル）](../out/kirimasim-targeted-10d5be86/comparison.json)
+
+リリース版kirimasim、Verilator、Ghostの保存済み記録と入力指紋が一致する2,822件では、実行時一致2,156件、期待したコンパイル拒否97件でした。図のGhostの棒は12月2日のライブラリ方式の記録を使っています。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合と段階別結果（ローカル）](../out/kirimasim-targeted-10d5be86/shared-input-comparison.json)
 
 ### リリース版0.4.0の全体測定
 
