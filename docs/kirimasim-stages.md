@@ -108,6 +108,8 @@ Two register-block tests stopped on a null handle inside `unregister()`. The pin
 
 Both fixtures matched on kirimasim when the isolated library copy collected keys first and deleted them afterward. The original library-mode fixtures also passed on the later Ghost build at seeds 1 and 73. [Register and memory fixture](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [Virtual register fixture](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [Measured controls (local)](../out/registration-foreach-delete/summary.json)
 
+The map-unregistration fixture reached the same null-handle access on `f4010fe9`. The same isolated copy passed the original observations for the removed map and its retained peer. [Map fixture](../tests/u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer.sv) · [Map control (local)](../out/registration-foreach-delete/map-f401.json)
+
 #### GREEDY allocation
 
 The GREEDY low-history memory-allocation case ran at the same 28 seeds previously sampled in Verilator and Ghost. The placement preference differed at 13 seeds on `d9d77154`, with the independent allocation checks matching on all 224 requests. [Seed sweep](history.md#2026-11-28-greedy-allocation-history)
@@ -121,6 +123,8 @@ Build `f4010fe9` and `d9d77154` both passed four matched inputs at seed 1. The i
 The full source run on `f4010fe9` uses all 2,826 fixtures at suite revision `6c078ee7`, with pinned UVM, DPI disabled, the default seed, and a 900-second limit per input. The first 500 completed inputs had 390 runtime matches, ten expected compiler rejections, 78 failures and 22 unsupported results. Their input fingerprints and verdicts match the corresponding `d9d77154` results. [Matched 500-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
 
 At 1,000 completed inputs, there were 736 runtime matches, 52 expected compiler rejections, 135 failures and 77 unsupported results. All 1,000 input fingerprints, verdicts and available observation lines matched the corresponding `d9d77154` records. [Matched 1,000-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
+
+The sequence and TLM stages both completed on `f4010fe9`. The 340 sequence inputs yielded 224 runtime matches, four expected rejections, 50 failures and 62 unsupported results. The 252 TLM inputs yielded 226 runtime matches, three expected rejections, 20 failures and three unsupported results. [Completed-stage counts (local)](../out/kirimasim-targeted-f4010fe9/checkpoint-1492.json)
 
 ### Full suite on the 0.4.0 release
 
