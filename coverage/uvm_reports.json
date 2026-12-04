@@ -214,6 +214,13 @@
         "1800.2-2020 18.9.1.1.6"
       ]
     },
+    "uF/test_root_extension_construction_requires_fatal_88": {
+      "error": false,
+      "fatal": true,
+      "basis": [
+        "1800.2-2020 F.7.2.1"
+      ]
+    },
     "uF/test_root_extension_fatal_positive_time_control_88": {
       "error": false,
       "fatal": true,

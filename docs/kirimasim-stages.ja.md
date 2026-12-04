@@ -145,6 +145,16 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 
 READMEの図では、kirimasim 0.4.0、Verilator 5.054、Ghostのライブラリ方式と入力指紋が一致する2,824件を比較しています。このソース測定の残る2入力では、48ビットの予測器が通過し、RTLフィールド書き込みが仮想インターフェースプロパティの未対応に到達しました。その後に診断位置を更新したコールバックの引数個数テストも、同じ実行ファイルで期待した拒否を確認しました。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/shared-input-comparison.json) · [更新後のコールバック検査（ローカル）](../out/callback-arity-location/kirimasim-default.json)
 
+ルート拡張の失敗1件は、観測3行が一致し終了コードも0でした。ランナーは表示された `UVM/ROOT/MULTI` のfatalを未宣言として扱いました。IEEE 1800.2-2020 F.7.2.1が求めるfatalを台帳に登録した後、同じテストが `f4010fe9` の既定シード・シード1・73で通過しました。Ghostは期待したfatalの後に両シードで終了コード2を返しました。上表は先に完了した全件測定の値です。 [ルート拡張の検査](../tests/uF/test_root_extension_construction_requires_fatal_88.sv) · [報告の台帳](../coverage/uvm_reports.json) · [個別測定の比較（ローカル）](../out/root-extension-report-f401/comparison.json)
+
+#### 未対応の構文をUVMから切り分けた例
+
+DPIを要求しない未対応125件のうち、次の3グループを最初の診断から切り分けました。単独例でも `f4010fe9` のシード1・73でそれぞれの診断を再現しました。各マクロで有効にする対照と元の例が期待する `UT:` 出力は同じです。GhostとVerilator 5.054では元の例と対照が両シードで通過し、`f4010fe9` では対照が通過しました。 [ケース別の全件記録（ローカル）](../out/kirimasim-targeted-f4010fe9/summary.json)
+
+- 連想配列の42件はすべて、シーケンスライブラリの `seqs_distrib[string] = '{default:0}` に到達しました。42件とも追加で `randc` と副作用のあるメンバー代入の未対応を報告しました。単独例では、未登録のキーを追加せずに既定値を読み出します。`EXPLICIT_LOOKUP` の対照は `exists()` でキーを確認し、同じ値を返します。 [固定版の宣言](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L184-L205) · [単独例](repro/2026-12-04/class_assoc_default.sv)
+- 仮想インターフェースの15件はすべて、`T` が仮想インターフェースの `uvm_resource#(T)` の `val` に到達しました。単独例では、クラスのプロパティを通して2つのインターフェースのうち選んだ方に書き込みます。`MODULE_PROPERTY` の対照では同じ仮想インターフェースをモジュール内に保持します。 [固定版のメンバー](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_resource.svh#L52-L60) · [単独例](repro/2026-12-04/class_virtual_interface.sv)
+- シーケンサの応答履歴2件は、待機を含むタスクにクラスのキューを `ref` で渡します。単独例は遅延の前後に値を1個ずつ追加します。`LOCAL_ACTUAL` の対照はローカルのキューを渡し、終了後の値をクラスのキューに反映します。 [応答履歴の検査](../tests/u15/test_sequencer_response_history_shares_exact_handles_without_affecting_a_peer.sv) · [単独例](repro/2026-12-04/class_queue_ref_argument.sv)
+
 ### リリース版0.4.0の全体測定
 
 以下はkirimasim 0.4.0（simulatorのcommit `4133d0dffc11`、release build）の現行記録です。12月2日の固定スナップショット2,818件と、同じビルドで個別測定した7件を段階別に集計しました。個別測定には変更したFIFOテスト1件の差し替えを含みます。固定スナップショットの2,818件では、同じ入力指紋を持つ0.2.1の判定・診断とすべて一致しました。 [全件記録（ローカル）](../out/predictor-failed-beat/kirimasim-current.json)
