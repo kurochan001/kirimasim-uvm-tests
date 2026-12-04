@@ -76,6 +76,10 @@ A local retest on `d9d77154` also matched all 124 expected outputs. It includes 
 
 The development build `d9d77154` ran suite revision `2fee0671` with pinned UVM and DPI disabled. The first 100 completed source runs covered all seven stages and yielded 79 runtime matches, one expected compiler rejection, and 20 failures. Fourteen failures matched Ghost's observations and exit code, and six were compile differences involving pinned UVM declarations. [100-case checkpoint (local)](../out/kirimasim-uvm-main-d9d77154/checkpoint-100.json)
 
+The first 250 completed inputs yielded 194 runtime matches, four expected compiler rejections, 45 failures, and seven unsupported cases. The failures are 43 known pinned UVM differences and two interpretation cases. Five unsupported cases use virtual-interface class properties, and two require DPI. Four factory inventory tests passed a replay on the same build and inputs after the runner began checking stdout followed by stderr. [250-case comparison (local)](../out/kirimasim-uvm-main-d9d77154/comparison-250.json) · [Factory replays (local)](../out/kirimasim-uvm-main-d9d77154/factory-streams-after.json)
+
+![The same 250 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint-250.svg)
+
 ### Full suite on the 0.4.0 release
 
 The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
