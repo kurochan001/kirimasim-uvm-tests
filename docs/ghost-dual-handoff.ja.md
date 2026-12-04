@@ -16,6 +16,8 @@
 
 12月4日の後続ビルドでも全1,082試行が完了しました。シードごとに、通常の493件の失敗とstrictの48件の通過を再現しました。先のビルドとは各判定、終了コード、観測行、原因判定に使う診断がすべて一致しました。 [ビルド間の比較（ローカル）](../out/ghost-fail-493-later-20261204/comparison.json)
 
+リソース変更を待つケースでは、固定版の `wait_modified()` が待機を抜けるとすぐに共有フラグを消します。UVMを使わない最小例で、両シードともGhostは待機者1人、kirimasimとVerilator 5.054は2人が起床しました。フラグを消すまで正の遅延を置くと、3つのシミュレータすべてで2人が起床しました。隔離したUVMでは消去前に `#0` を1つ入れ、Ghostの元のケースが両シード・通常とstrictの全4試行で通過しました。IEEE 1800-2023の9.4.3と4.4.2.2にレベル待機とActive領域のイベント順序の規定があり、この対照は固定版UVMの通知方法に起因するという分類を裏付けます。 [固定版の `wait_modified()`](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_resource_base.svh#L451-L455) · [最小例](repro/2026-12-04/resource_modification_waiters.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102) · [対照実験（ローカル）](../out/resource-modified-flag/ghost.json)
+
 12月2日、新しい固定ビルドで、アイテム許可後のシーケンサ取消テストがシード1・73とも通過しました。入力指紋が同じ11月28日の記録ではクラッシュしていました。今回も固定版UVMを使い、両シードをライブラリ方式で測定しました。FIFOのflushテストも、`put_ap` で受理を観測する修正後は新旧の両ビルドで通過しました。 [シーケンサのシード1（ローカル）](../out/repository-continuation-20261202/ghost-sequencer-control-1.json) · [シーケンサのシード73（ローカル）](../out/repository-continuation-20261202/ghost-sequencer-control-73.json) · [FIFOの修正](history.ja.md#2026-12-02-待機中の書き込みとfifoのflush)
 
 2026年11月30日、直近24件と比較基準で失敗したケースを合わせた504件を、新しいGhostビルドのシード1・73で再実行しました。各シードで14件通過、490件不一致でした。前回の対象再実行と比べ、判定、観測行、終了コード、原因判定に使う診断はすべて一致しました。直近24件に限ると各シードで14件通過、10件不一致です。9件は固定版UVMの挙動で、1件は不正な呼び出し後のTLM2接続状態についてテストが採る規格解釈との差です。下記の過去の比較記録は、当時のビルドとプロファイルに対応します。 [11月30日の比較結果（ローカル）](../out/ghost-fail-triage-0559-20261130/comparison.json)
