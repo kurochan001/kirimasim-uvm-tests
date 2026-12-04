@@ -90,6 +90,12 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 シーケンスライブラリの15件は、どれも連想配列の既定値を最初の診断に出しました。同じコンパイルログには、`uvm_sequence_library` の16ビット `randc`、`sequences.size()` を使う制約範囲、単一メンバーを対象にする `randomize(select_rand)` の3つも未対応と記録されています。 [固定版の宣言と制約](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [ランダム選択](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
 
+#### 暗黙の乱数化フックと配列引数
+
+UVMを使わない2つの最小例で `d9d77154` と `90d23767` の診断を再現しました。暗黙の基底フックを `super.pre_randomize()` で呼ぶとクラス組み込みメソッドの診断になります。基底に空のフックを明示する対照では、派生側のフックがそれぞれ1回呼ばれます。クラスハンドルの固定長配列を動的配列の入力引数に渡すとコンテナの診断になり、渡す側を動的配列にすると3つのハンドルを保持して通過します。GhostとVerilator 5.054は、元の例と対照の両方にシード1・73で一致しました。 [暗黙のフック](repro/2026-12-04/implicit_super_hooks.sv) · [配列引数](repro/2026-12-04/fixed_handle_array_argument.sv) · [各試行の結果（ローカル）](../out/kirimasim-compile-controls/standalone-verified.json)
+
+`90d23767` ではUVMの対照2件も元の期待値に一致しました。割り当てポリシーのケースは基底フックを明示し、間接レジスタのケースは2つの対象レジスタ一覧を動的配列にしました。 [割り当てポリシー](../tests/u18/test_mam_policy_default_repeated_0_90.sv) · [間接レジスタ](../tests/u18/test_indirect_register_base_view_routes_selected_real_writes_and_reads.sv) · [UVMの対照結果（ローカル）](../out/kirimasim-compile-controls/uvm-controls.json)
+
 #### ファクトリと設定の全件測定
 
 固定スナップショットのファクトリ102件と設定114件は全件のソース測定が完了しました。ファクトリは実行時一致90件、期待したコンパイル拒否3件、失敗8件、未対応1件でした。設定は実行時一致64件、期待したコンパイル拒否31件、失敗15件、未対応4件でした。同じ216入力について公開版0.4.0は実行時一致0件、期待した拒否34件でした。 [段階別の全件結果と入力指紋（ローカル）](../out/kirimasim-uvm-main-d9d77154/completed-stages-2-and-3.json)
