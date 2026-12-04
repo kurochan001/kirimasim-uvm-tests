@@ -6,7 +6,7 @@ To locate a result's source, search this page for the filename portion of its te
 
 A difference belongs to a particular simulator/library/input condition, and [the status definitions](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) explain how it appears in runner output.
 
-This describes the current 2824-test suite and the pinned Accellera UVM
+This describes the current 2826-test suite and the pinned Accellera UVM
 2020.3.1 library. A mismatch is a test result; it does not by itself assign
 the cause to the simulator, the library or the expectation; [the cause
 record](#causes-of-the-known-differences) assigns causes separately, with AI review.
@@ -1335,7 +1335,7 @@ cannot build because the pinned library also declares unlisted pure helpers.
 The missing-standard-hook negative supplies original compatibility bodies only
 to isolate the specified rejection. It does not repair that legal extension.
 
-Across the suite, 2344 tests have the `verilator@5.054` oracle tag and 480
+Across the suite, 2345 tests have the `verilator@5.054` oracle tag and 481
 cases are spec-only, eight of them four-state. The 9.6 child-task kill fixture was a known
 difference on the pinned combination of Verilator 5.052, where the child performed its
 delayed write during a later phase; the 146th expansion's 5.054 measurement
@@ -1346,8 +1346,8 @@ waiter before calling `reset(1)`. Clause 10.1.1.2.8 requires both to wake
 without callbacks. The pinned Verilator run reaches the blocked-state
 observation, then its watchdog expires. The cause record classifies this as a simulator difference. Its reproducer `class-event-trigger-then-reassign` triggers a class-member event and reassigns it in the same function.
 
-The 480 spec-only cases retain standard-derived expected output or compiler diagnostics; [the four-state list](#four-state-spec-only-tests) gives the eight four-state cases.
-The ordinary runner and the full Regression select 2344 tagged checks (2249 runtime and 95 compile rejections). With no explicit paths, `--all` also selects the 472 two-state spec-only cases and records mismatches or build failures as `known`.
+The 481 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
+The ordinary runner and the full Regression select 2345 tagged checks (2250 runtime and 95 compile rejections). With no explicit paths, `--all` also selects the 473 two-state spec-only cases and records mismatches or build failures as `known`.
 The ordinary runtime records for 313 cases establish their first difference
 at seed 1, without seed 73 results. The report-handler action reset, unbound
 sequence library, repeated byte enables, empty byte enables, read length,
@@ -1452,9 +1452,7 @@ Spec-only cases retain standard-derived expectations even without a fixed-releas
 
 A control exercises a separate premise to help interpret a difference, and [the requirement-link guide](requirements.md#citations-requirements-and-execution-evidence) explains how its result relates to the original case.
 
-The 472 two-state spec-only cases are linked in the explanatory notes and the
-grouped list below. Several exercise the same limitation, so their count is
-not a count of distinct bugs.
+The explanatory notes and grouped list below link the 473 two-state spec-only cases. Several cases exercise the same limitation.
 
 
 
