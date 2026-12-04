@@ -300,6 +300,14 @@ class KirimasimConditions(RunnerTest):
         verdict, _ = self.execute(result(code=1))
         self.assertEqual(verdict, ("pass", ""))
 
+    def test_runtime_message_can_appear_in_either_stream(self):
+        self.write(":expected_stderr_regex: FACTORY_INVENTORY")
+        for capture in (result("UT: done\nFACTORY_INVENTORY\n"),
+                        result(stderr="FACTORY_INVENTORY\n")):
+            with self.subTest(capture=capture):
+                verdict, _ = self.execute(capture)
+                self.assertEqual(verdict, ("pass", ""))
+
 
 class GhostEvidence(RunnerTest):
     def execute(self, completed):

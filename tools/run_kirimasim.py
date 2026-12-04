@@ -179,7 +179,7 @@ def run(test: Path, kirimasim: str, declarations: dict | None = None,
             f": {err[0].split(': ', 1)[-1]}" if err else ": " + suite_results.first_difference(got, want))
     if "expected_exit" not in fields and r.returncode != 0:
         return "fail", "unexpected nonzero exit code"
-    why = suite_results.judge_run(test, r.returncode, r.stderr)
+    why = suite_results.judge_run(test, r.returncode, r.stdout + r.stderr)
     if not why:
         why = undeclared_report(test, r.stdout, declarations or {})
     return ("fail" if why else "pass"), why
