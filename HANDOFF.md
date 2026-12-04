@@ -27,7 +27,7 @@
 - kirimasim開発版 `d9d77154` で、`2fee0671` の2,824入力を固定版UVM・DPI無効でソースから測定しています。先に完了した1,000件は、実行時の一致735件、期待したコンパイル拒否52件、失敗136件、未対応77件でした。ファクトリ出力4件はランナー修正後の再実行を反映しました。 [1,000件の比較図](docs/kirimasim-stages.ja.md#12月4日のソース測定) · [途中集計（ローカル）](out/kirimasim-uvm-main-d9d77154/summary.json)
 - 登録解除の2件で `foreach` 中の連想配列削除を切り分けました。隔離したUVMで走査後に削除するとkirimasimで通過し、元の2件は後続Ghostビルドでも両シードが通過しました。 [再現と対照実験](docs/kirimasim-stages.ja.md#マップの登録解除と連想配列の走査)
 - kirimasim本体の `90d23767` で代表6件を再実行し、判定と診断が `d9d77154` と一致しました。 [mainでの追試](docs/kirimasim-stages.ja.md#kirimasimのmainでの追試)
-- 本体 `f4010fe9` を固定して現行2,826入力のソース測定を始めました。先に完了した500件は、`d9d77154` の対応する入力と指紋・判定がすべて一致しました。 [本体mainの測定条件](docs/kirimasim-stages.ja.md#kirimasimのmainでの追試) · [途中集計（ローカル）](out/kirimasim-targeted-f4010fe9/summary.json)
+- 本体 `f4010fe9` を固定して現行2,826入力を測定しています。先に完了した1,000件は、`d9d77154` の対応する入力と指紋・判定・観測行が一致しました。代表31件はシード1・73と `vm`・`native` の全124試行をソースから実行し、すべて通過しました。 [本体mainの測定条件](docs/kirimasim-stages.ja.md#kirimasimのmainでの追試) · [途中集計（ローカル）](out/kirimasim-targeted-f4010fe9/summary.json)
 
 ### 次回の測定手順
 

@@ -28,11 +28,11 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 ![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost and kirimasim on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
 
-The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. The December 4 retest of kirimasim `d9d77154` passed all 31 representative tests across the seven stages at seeds 1 and 73 with both `vm` and `native` tier settings. The 124 trials used pinned UVM with DPI disabled and comprised 32 source runs and 92 runs from verified SIR. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
+The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. On December 4, kirimasim `f4010fe9` passed all 31 representative tests across the seven stages at seeds 1 and 73 with both `vm` and `native` tier settings. All 124 trials compiled the test from source with pinned UVM and DPI disabled. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
 
 The bars show the 2,824-input snapshot with pinned UVM 2020.3.1. The kirimasim bar uses the released 0.4.0 build, whose 99 matches are expected compiler rejections. Its unsupported count includes 61 inputs that require DPI. [Results and methodology](docs/results.md#current-snapshot)
 
-The development build's first 1,000 completed source runs yielded 735 runtime matches and 52 expected compiler rejections. [Simulator results for the same 1,000 inputs](docs/kirimasim-stages.md#december-4-source-runs)
+The first 1,000 completed source runs on `d9d77154` yielded 735 runtime matches and 52 expected compiler rejections. [Simulator results for the same 1,000 inputs](docs/kirimasim-stages.md#december-4-source-runs)
 
 ## Contents
 

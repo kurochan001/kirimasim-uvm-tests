@@ -74,6 +74,8 @@ The kirimasim project measured Release build `82056b45` against this suite at `2
 
 A local retest on `d9d77154` also matched all 124 expected outputs. It includes 32 source runs and 92 runs from verified SIR. The four stage-0 trials matched between source execution and SIR replay. The record includes the two Release binaries' hashes and identifies the binary for each trial. [Local retest](../out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
 
+The follow-up build `f4010fe9` passed all 124 trials from source on suite revision `6c078ee7`. Every trial's input fingerprint, exit code and observation lines matched the corresponding `d9d77154` result. [Source trials (local)](../out/kirimasim-targeted-f4010fe9/short-sets/result.json) · [Trial comparison (local)](../out/kirimasim-targeted-f4010fe9/short-sets/comparison.json)
+
 ### December 4 source runs
 
 The development build `d9d77154` ran suite revision `2fee0671` with pinned UVM and DPI disabled. The first 100 completed source runs covered all seven stages and yielded 79 runtime matches, one expected compiler rejection, and 20 failures. Fourteen failures matched Ghost's observations and exit code, and six were compile differences involving pinned UVM declarations. [100-case checkpoint (local)](../out/kirimasim-uvm-main-d9d77154/checkpoint-100.json)
@@ -117,6 +119,8 @@ Build `90d23767` matched the results and diagnostics on six inputs from the sour
 Build `f4010fe9` and `d9d77154` both passed four matched inputs at seed 1. The inputs cover package import, sequence item randomization through the macro and explicit rerandomization paths, and the allocation policy's `post_randomize()` callback. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/f4010fe9) · [Four-input comparison (local)](../out/kirimasim-targeted-f4010fe9/four-representatives.json)
 
 The full source run on `f4010fe9` uses all 2,826 fixtures at suite revision `6c078ee7`, with pinned UVM, DPI disabled, the default seed, and a 900-second limit per input. The first 500 completed inputs had 390 runtime matches, ten expected compiler rejections, 78 failures and 22 unsupported results. Their input fingerprints and verdicts match the corresponding `d9d77154` results. [Matched 500-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
+
+At 1,000 completed inputs, there were 736 runtime matches, 52 expected compiler rejections, 135 failures and 77 unsupported results. All 1,000 input fingerprints, verdicts and available observation lines matched the corresponding `d9d77154` records. [Matched 1,000-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
 
 ### Full suite on the 0.4.0 release
 
