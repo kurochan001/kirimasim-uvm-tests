@@ -114,6 +114,10 @@ The GREEDY low-history memory-allocation case ran at the same 28 seeds previousl
 
 Build `90d23767` matched the results and diagnostics on six inputs from the source run. The package import and object comparison hook passed. Both map-unregistration cases reproduced the null handle. The sequence-library and RTL analysis FIFO cases retained their respective associative-array default and virtual-interface diagnostics. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/90d23767) · [Matched input fingerprints and results (local)](../out/kirimasim-targeted-90d23767/comparison.json)
 
+Build `f4010fe9` and `d9d77154` both passed four matched inputs at seed 1. The inputs cover package import, sequence item randomization through the macro and explicit rerandomization paths, and the allocation policy's `post_randomize()` callback. [kirimasim revision](https://github.com/kurochan001/kirimasim/commit/f4010fe9) · [Four-input comparison (local)](../out/kirimasim-targeted-f4010fe9/four-representatives.json)
+
+The full source run on `f4010fe9` uses all 2,826 fixtures at suite revision `6c078ee7`, with pinned UVM, DPI disabled, the default seed, and a 900-second limit per input. The first 500 completed inputs had 390 runtime matches, ten expected compiler rejections, 78 failures and 22 unsupported results. Their input fingerprints and verdicts match the corresponding `d9d77154` results. [Matched 500-input checkpoint (local)](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
+
 ### Full suite on the 0.4.0 release
 
 The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
