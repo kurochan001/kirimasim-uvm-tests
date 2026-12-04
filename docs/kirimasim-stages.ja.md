@@ -78,6 +78,8 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 0.4.1の開発ビルド `10d5be86` は、スイート `e3b168b0` の全124試行をソースから実行して通過しました。シードとtierが同じ `f4010fe9` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/10d5be86) · [短いセットの照合（ローカル）](../out/kirimasim-targeted-10d5be86/short-sets/comparison-f4010fe9.json)
 
+公開mainの `56bf484f` も、スイート `e8b18aee` の全124試行をソースから実行して通過しました。シードとtierが同じ `10d5be86` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。測定に使った実行ファイルは、変更のない作業ツリーからReleaseで作り直したものです。依存ライブラリの版はkirimasimが固定した版と一致することを確かめています。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/56bf484f) · [ビルドの由来（ローカル）](../out/kirimasim-main-56bf484f/binary.json) · [短いセットの照合（ローカル）](../out/kirimasim-targeted-56bf484f/short-sets/comparison-10d5be86.json)
+
 ### 12月4日のソース測定
 
 `d9d77154` を表示するローカル実行ファイルでスイート `2fee0671` を固定版UVM・DPI無効で測定しました。実行ファイルの指紋は、開発中の `randc` 対応がある作業ツリーのビルドと一致しました。先に完了した100件は全7段階に分布し、実行時の一致79件、期待したコンパイル拒否1件、失敗20件でした。失敗20件のうち14件はGhostとの観測行と終了コードが一致し、6件は固定版UVMの宣言に関するコンパイル差分でした。 [ビルドの由来（ローカル）](../out/kirimasim-randc-replay/provenance.json) · [100件時点の記録（ローカル）](../out/kirimasim-uvm-main-d9d77154/checkpoint-100.json)
@@ -174,6 +176,14 @@ DPIを要求しない未対応125件のうち、次の3グループを最初の�
 ルート拡張に必要なfatalを台帳に登録したことで、段階1の実行時一致は822件から823件に増えました。他の段階の件数は `f4010fe9` と同じです。コールバックと定数フィールドのマクロ検査は診断の期待を更新した入力です。これら2件とルート拡張について `f4010fe9` の個別再実行も照合に用いると、現行スイートの全2,826件で判定と保存済みの観測行が一致しました。 [以前のビルドとの照合（ローカル）](../out/kirimasim-targeted-10d5be86/comparison.json)
 
 リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,156件、期待したコンパイル拒否97件でした。図のGhostの棒は12月4日のライブラリ方式の全件測定を使っています。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合と段階別結果（ローカル）](../out/kirimasim-targeted-10d5be86/shared-input-comparison.json)
+
+### kirimasim 56bf484fのソースからの全件測定
+
+12月4日にスイート `e8b18aee` の全2,826入力の測定が完了しました。テストの入力は `10d5be86` の測定に使った `e3b168b0` と同じです。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件でした。未対応にはDPIを要求する61件を含みます。タイムアウトと異常終了は0件です。 [全件記録（ローカル）](../out/kirimasim-targeted-56bf484f/result.json)
+
+`10d5be86` と全件を照合すると、判定が変わったのは段階4の `randc` の検査1件だけでした。未対応から通過に変わり、同じアイテムを8回送って2ビットの値が全種類を2巡しました。ほかの2,825件は判定と保存済みの観測行が一致しました。この検査はシード1・73でも通過しました。UVMを使わない2巡の単独例も、シード0・1・73で2巡を出力しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · [全件の照合（ローカル）](../out/kirimasim-targeted-56bf484f/comparison.json) · [単独例の試行（ローカル）](../out/kirimasim-targeted-56bf484f/randc-standalone.json)
+
+リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,157件、期待したコンパイル拒否97件でした。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合と段階別結果（ローカル）](../out/kirimasim-targeted-56bf484f/shared-input-comparison.json)
 
 ### リリース版0.4.0の全体測定
 
