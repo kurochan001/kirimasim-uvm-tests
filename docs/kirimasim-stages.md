@@ -78,7 +78,15 @@ The development build `d9d77154` ran suite revision `2fee0671` with pinned UVM a
 
 The first 250 completed inputs yielded 194 runtime matches, four expected compiler rejections, 45 failures, and seven unsupported cases. The failures are 43 known pinned UVM differences and two interpretation cases. Five unsupported cases use virtual-interface class properties, and two require DPI. Four factory inventory tests passed a replay on the same build and inputs after the runner began checking stdout followed by stderr. [250-case comparison (local)](../out/kirimasim-uvm-main-d9d77154/comparison-250.json) · [Factory replays (local)](../out/kirimasim-uvm-main-d9d77154/factory-streams-after.json)
 
-![The same 250 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint-250.svg)
+The first 500 completed inputs yielded 389 runtime matches, ten expected compiler rejections, 78 failures, and 23 unsupported cases. These counts include the four factory replays. Seventy-one failures involve the pinned library and seven involve interpretation of the standard. Fifteen unsupported cases use associative-array assignment patterns or custom defaults, six use virtual-interface class properties, and two require DPI. [500-case comparison (local)](../out/kirimasim-uvm-main-d9d77154/comparison-500.json)
+
+![The same 500 inputs compared across development and release kirimasim builds, Ghost, and Verilator, with development results by bring-up stage.](images/kirimasim-source-checkpoint.svg)
+
+#### Map unregistration and associative-array traversal
+
+Two register-block tests stopped on a null handle inside `unregister()`. The pinned library deletes entries from the associative array that `foreach` is traversing. In a standalone reproduction, kirimasim visited a missing key after deletion. Ghost and Verilator 5.054 visited the three original keys, and all three simulators visited the same keys when deletion followed traversal. The reproduction covers the array mutation discussed in IEEE 1800-2023 12.7.3. [Standalone reproduction](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
+
+Both fixtures matched on kirimasim when the isolated library copy collected keys first and deleted them afterward. The original library-mode fixtures also passed on the later Ghost build at seeds 1 and 73. [Register and memory fixture](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [Virtual register fixture](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [Measured controls (local)](../out/registration-foreach-delete/summary.json)
 
 ### Full suite on the 0.4.0 release
 

@@ -78,7 +78,15 @@ kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの 
 
 先に完了した250件では、実行時の一致194件、期待したコンパイル拒否4件、失敗45件、未対応7件でした。失敗は固定版UVMの既知差43件と規格解釈2件です。未対応は仮想インターフェースのクラスプロパティ5件とDPIを必要とする2件です。ファクトリの一覧を調べる4件は、標準出力と標準エラーを連結して照合するランナー修正後に、同じビルドと入力で再実行して通過しました。 [250件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-250.json) · [ファクトリ4件の再実行（ローカル）](../out/kirimasim-uvm-main-d9d77154/factory-streams-after.json)
 
-![同じ250入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint-250.ja.svg)
+先に完了した500件では、実行時の一致389件、期待したコンパイル拒否10件、失敗78件、未対応23件でした。ファクトリ4件の再実行を反映しています。失敗の内訳は固定版UVMに起因する71件と規格解釈の7件です。未対応は連想配列の代入パターンまたはユーザー指定の既定値15件、仮想インターフェースのクラスプロパティ6件、DPIを必要とする2件でした。 [500件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-500.json)
+
+![同じ500入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint.ja.svg)
+
+#### マップの登録解除と連想配列の走査
+
+レジスタブロックの2件は、`unregister()` 内でnullハンドルにアクセスして停止しました。固定版UVMは `foreach` で走査している連想配列から要素を削除します。最小例では削除後にkirimasimが存在しないキーを走査し、GhostとVerilator 5.054は元の3キーを走査しました。走査を終えてから削除する対照では、3つのシミュレータが同じキーを走査しました。走査中の配列サイズの変更はIEEE 1800-2023の12.7.3で扱われます。 [最小例](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
+
+隔離したUVMのコピーでキーを先に集め、走査後に削除するようにすると、kirimasimで2件とも期待値に一致しました。元の固定版ライブラリを使った後続Ghostビルドでも、2件ともシード1・73で通過しました。 [レジスタとメモリの検査](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [仮想レジスタの検査](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [対照実験（ローカル）](../out/registration-foreach-delete/summary.json)
 
 ### リリース版0.4.0の全体測定
 

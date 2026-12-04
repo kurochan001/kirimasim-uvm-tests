@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="640" viewBox="0 0 880 640" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">kirimasim source-run checkpoint</title>
+  <desc id="desc">The same 500 inputs with pinned UVM 2020.3.1. kirimasim d9d77154 had 389 runtime matches · 10 expected rejections · 78 failures · 23 unsupported. kirimasim 0.4.0 release had 10 expected rejections · 18 failures · 472 unsupported. Ghost library mode had 406 runtime matches · 9 expected rejections · 85 failures. Verilator 5.054 had 408 runtime matches · 10 expected rejections · 82 unrecorded</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
+    .title { font-size: 24px; font-weight: 700; }
+    .section { font-size: 18px; font-weight: 700; }
+    .name { font-size: 15px; font-weight: 650; }
+    .detail { font-size: 13px; fill: #40566e; }
+    .runtime-match { fill: #197566; }
+    .expected-rejection { fill: #3d6292; }
+    .fail { fill: #b35024; }
+    .unsupported { fill: #5967a2; }
+    .unrecorded { fill: #bac4d3; }
+  </style>
+  <rect x="1" y="1" width="878" height="638" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <text x="26" y="40" class="title">kirimasim source-run checkpoint</text>
+  <text x="26" y="64" class="detail">The same 500 inputs with pinned UVM 2020.3.1</text>
+  <rect x="26" y="82" width="13" height="13" rx="2" class="runtime-match"/>
+  <text x="45" y="94" class="detail">Runtime match</text>
+  <rect x="169" y="82" width="13" height="13" rx="2" class="expected-rejection"/>
+  <text x="188" y="94" class="detail">Expected rejection</text>
+  <rect x="341" y="82" width="13" height="13" rx="2" class="fail"/>
+  <text x="360" y="94" class="detail">Failure</text>
+  <rect x="465" y="82" width="13" height="13" rx="2" class="unsupported"/>
+  <text x="484" y="94" class="detail">Unsupported</text>
+  <rect x="609" y="82" width="13" height="13" rx="2" class="unrecorded"/>
+  <text x="628" y="94" class="detail">No record</text>
+  <text x="26" y="134" class="name">kirimasim d9d77154</text>
+  <rect x="255.00" y="120" width="463.69" height="14" class="runtime-match"/>
+  <rect x="718.69" y="120" width="11.92" height="14" class="expected-rejection"/>
+  <rect x="730.61" y="120" width="92.98" height="14" class="fail"/>
+  <rect x="823.58" y="120" width="27.42" height="14" class="unsupported"/>
+  <text x="255" y="152" class="detail">389 runtime matches · 10 expected rejections · 78 failures · 23 unsupported</text>
+  <text x="26" y="181" class="name">kirimasim 0.4.0 release</text>
+  <rect x="255.00" y="167" width="11.92" height="14" class="expected-rejection"/>
+  <rect x="266.92" y="167" width="21.46" height="14" class="fail"/>
+  <rect x="288.38" y="167" width="562.62" height="14" class="unsupported"/>
+  <text x="255" y="199" class="detail">10 expected rejections · 18 failures · 472 unsupported</text>
+  <text x="26" y="228" class="name">Ghost library mode</text>
+  <rect x="255.00" y="214" width="483.95" height="14" class="runtime-match"/>
+  <rect x="738.95" y="214" width="10.73" height="14" class="expected-rejection"/>
+  <rect x="749.68" y="214" width="101.32" height="14" class="fail"/>
+  <text x="255" y="246" class="detail">406 runtime matches · 9 expected rejections · 85 failures</text>
+  <text x="26" y="275" class="name">Verilator 5.054</text>
+  <rect x="255.00" y="261" width="486.34" height="14" class="runtime-match"/>
+  <rect x="741.34" y="261" width="11.92" height="14" class="expected-rejection"/>
+  <rect x="753.26" y="261" width="97.74" height="14" class="unrecorded"/>
+  <text x="255" y="293" class="detail">408 runtime matches · 10 expected rejections · 82 unrecorded</text>
+  <path d="M 26 312 H 854" stroke="#ccd8e7"/>
+  <text x="26" y="340" class="section">Development build by bring-up stage</text>
+  <text x="26" y="367" class="detail">0  Package import  (1)</text>
+  <rect x="245.00" y="355" width="3.15" height="12" class="runtime-match"/>
+  <text x="530" y="367" class="detail">1 match</text>
+  <text x="26" y="395" class="detail">1  Minimal run_test  (83)</text>
+  <rect x="245.00" y="383" width="201.90" height="12" class="runtime-match"/>
+  <rect x="446.90" y="383" width="6.31" height="12" class="expected-rejection"/>
+  <rect x="453.21" y="383" width="53.63" height="12" class="fail"/>
+  <text x="530" y="395" class="detail">64 matches · 2 rejections · 17 failures</text>
+  <text x="26" y="423" class="detail">2  Factory  (83)</text>
+  <rect x="245.00" y="411" width="236.61" height="12" class="runtime-match"/>
+  <rect x="481.61" y="411" width="6.31" height="12" class="expected-rejection"/>
+  <rect x="487.92" y="411" width="18.93" height="12" class="fail"/>
+  <text x="530" y="423" class="detail">75 matches · 2 rejections · 6 failures</text>
+  <text x="26" y="451" class="detail">3  Configuration  (84)</text>
+  <rect x="245.00" y="439" width="198.75" height="12" class="runtime-match"/>
+  <rect x="443.75" y="439" width="12.62" height="12" class="expected-rejection"/>
+  <rect x="456.37" y="439" width="44.17" height="12" class="fail"/>
+  <rect x="500.54" y="439" width="9.46" height="12" class="unsupported"/>
+  <text x="530" y="451" class="detail">63 matches · 4 rejections · 14 failures · 3 unsupported</text>
+  <text x="26" y="479" class="detail">4  Sequences  (84)</text>
+  <rect x="245.00" y="467" width="170.36" height="12" class="runtime-match"/>
+  <rect x="415.36" y="467" width="3.15" height="12" class="expected-rejection"/>
+  <rect x="418.51" y="467" width="44.17" height="12" class="fail"/>
+  <rect x="462.68" y="467" width="47.32" height="12" class="unsupported"/>
+  <text x="530" y="479" class="detail">54 matches · 1 rejection · 14 failures · 15 unsupported</text>
+  <text x="26" y="507" class="detail">5  TLM  (83)</text>
+  <rect x="245.00" y="495" width="230.30" height="12" class="runtime-match"/>
+  <rect x="475.30" y="495" width="3.15" height="12" class="expected-rejection"/>
+  <rect x="478.45" y="495" width="28.39" height="12" class="fail"/>
+  <text x="530" y="507" class="detail">73 matches · 1 rejection · 9 failures</text>
+  <text x="26" y="535" class="detail">6  Register layer  (82)</text>
+  <rect x="245.00" y="523" width="186.13" height="12" class="runtime-match"/>
+  <rect x="431.13" y="523" width="56.79" height="12" class="fail"/>
+  <rect x="487.92" y="523" width="15.77" height="12" class="unsupported"/>
+  <text x="530" y="535" class="detail">59 matches · 18 failures · 5 unsupported</text>
+  <text x="26" y="580" class="detail">The snapshot has 2,824 inputs. Verilator&#x27;s row uses the matching ordinary Regression records.</text>
+  <text x="26" y="600" class="detail">Ghost and Verilator used seeds 1 and 73. The development run used a 900 s timeout.</text>
+  <text x="26" y="620" class="detail">The development row uses the verified replay for 4 factory report tests.</text>
+</svg>
