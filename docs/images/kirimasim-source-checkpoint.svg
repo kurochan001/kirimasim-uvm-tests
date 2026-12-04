@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" viewBox="0 0 880 660" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim source-run checkpoint</title>
-  <desc id="desc">The same 1,000 inputs with pinned UVM 2020.3.1. kirimasim d9d77154 had 735 runtime matches · 52 expected rejections · 136 failures · 77 unsupported. kirimasim 0.4.0 release had 52 expected rejections · 30 failures · 918 unsupported. Ghost library mode had 792 runtime matches · 16 expected rejections · 192 failures. Verilator 5.054 had 798 runtime matches · 52 expected rejections · 150 unrecorded</desc>
+  <desc id="desc">The same 1,000 inputs with pinned UVM 2020.3.1. kirimasim local d9d77154 had 735 runtime matches · 52 expected rejections · 136 failures · 77 unsupported. kirimasim 0.4.0 release had 52 expected rejections · 30 failures · 918 unsupported. Ghost library mode had 792 runtime matches · 16 expected rejections · 192 failures. Verilator 5.054 had 798 runtime matches · 52 expected rejections · 150 unrecorded</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .title { font-size: 24px; font-weight: 700; }
@@ -28,7 +28,7 @@
   <text x="484" y="94" class="detail">Unsupported</text>
   <rect x="609" y="82" width="13" height="13" rx="2" class="unrecorded"/>
   <text x="628" y="94" class="detail">No record</text>
-  <text x="26" y="134" class="name">kirimasim d9d77154</text>
+  <text x="26" y="134" class="name">kirimasim local d9d77154</text>
   <rect x="255.00" y="120" width="438.06" height="14" class="runtime-match"/>
   <rect x="693.06" y="120" width="30.99" height="14" class="expected-rejection"/>
   <rect x="724.05" y="120" width="81.06" height="14" class="fail"/>

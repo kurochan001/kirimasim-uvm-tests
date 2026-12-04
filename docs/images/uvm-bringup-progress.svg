@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="607"
      viewBox="0 0 860 607" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim UVM bring-up and simulator comparison</title>
-  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 f4010fe9 build passed all 124 source trials for the 31 representatives. The bars compare the same 2,824 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  95 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  493 failures. kirimasim 0.4.0 release 99 expected rejections  ·  76 failures  ·  2,649 unsupported. kirimasim f4010fe9 2,155 runtime matches  ·  99 expected rejections  ·  385 failures  ·  185 unsupported.</desc>
+  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 development build 10d5be86 passed all 124 source trials for the 31 representatives. The bars compare the same 2,824 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  95 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  493 failures. kirimasim 0.4.0 release 99 expected rejections  ·  76 failures  ·  2,649 unsupported. kirimasim f4010fe9 2,155 runtime matches  ·  99 expected rejections  ·  385 failures  ·  185 unsupported.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -56,7 +56,7 @@
   <circle cx="700" cy="88" r="5" fill="#197566"/>
   <rect x="680" y="105" width="152" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
   <text x="692" y="126" class="date">2026-12-04</text>
-  <text x="692" y="149" class="build">f4010fe9</text>
+  <text x="692" y="149" class="build">0.4.1 · 10d5be86</text>
   <text x="692" y="177" class="phase">Runtime match</text>
   <text x="692" y="200" class="detail">uvm_pkg import</text>
   <text x="692" y="222" class="detail">124 source trials</text>
