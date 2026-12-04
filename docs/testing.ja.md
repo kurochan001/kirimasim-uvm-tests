@@ -659,8 +659,8 @@ python3 tools/run_ghost.py --simulator /path/to/private/simulator \
 プロファイルのSHA-256を記録します。固定版とディレクトリに置かれた同梱版では、ライブラリの
 内容の指紋とファイル数も記録します。
 固定版モードでは、実行前にライブラリの内容がlockと一致することも確かめます。
-プロファイルで `--uvmhome` または `-uvmhome` を渡す場合は、そのディレクトリも
-同じlockと照合します。固定版のディレクトリか、内容が一致するコピーの絶対パスを指定します。
+プロファイルで `--uvmhome` または `-uvmhome` を渡す場合は、そのライブラリも
+同じlockと照合します。固定版か内容が一致するコピーのルート、またはその `src` ディレクトリを絶対パスで指定できます。
 
 JSONを記録するときは、`--lib` や `--library` にライブラリの絶対パスを渡します。
 名前で指定する場合は、`{"dependency_files":{"bridge":"/absolute/path/libbridge.so"}}`

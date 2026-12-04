@@ -4,6 +4,7 @@ import contextlib
 import hashlib
 import io
 import json
+import shutil
 import signal
 import subprocess
 import sys
@@ -508,6 +509,28 @@ class GhostEvidence(RunnerTest):
                   mock.patch.object(uvm_common, "lock", return_value=lock),
                   self.assertRaisesRegex(ValueError, "home differs")):
                 run_ghost.library_state({**PROFILE, "arguments": arguments})
+
+    def test_pinned_mode_checks_the_whole_library_for_a_src_uvmhome(self):
+        directory = self.library()
+        source = directory / "src"
+        source.mkdir()
+        (directory / "uvm_pkg.sv").rename(source / "uvm_pkg.sv")
+        (directory / "README.md").write_text("locked library\n")
+        value, count = fetch_uvm.digest(directory)
+        lock = {**uvm_common.lock(), "content_sha256": value, "files": count}
+        copy = Path(shutil.copytree(directory, self.root / "copy"))
+
+        with (mock.patch.object(uvm_common, "library_dir", return_value=directory),
+              mock.patch.object(uvm_common, "lock", return_value=lock)):
+            for home in (source, copy / "src"):
+                with self.subTest(home=home):
+                    profile = {**PROFILE, "arguments": [f"--uvmhome={home}"]}
+                    self.assertEqual(run_ghost.library_state(profile), run_ghost.library_state(PROFILE))
+
+            (copy / "README.md").write_text("changed library\n")
+            profile = {**PROFILE, "arguments": ["-uvmhome", str(copy / "src")]}
+            with self.assertRaisesRegex(ValueError, "home differs"):
+                run_ghost.library_state(profile)
 
     def test_changed_uvmhome_copy_discards_a_pinned_result(self):
         directory = self.library()

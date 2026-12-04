@@ -137,7 +137,10 @@ def library_state(profile: dict) -> dict:
         for home in uvm_home_arguments(profile.get("arguments", [])):
             if not home.is_absolute() or not home.is_dir():
                 raise ValueError("the UVM home must be an absolute directory")
-            if home.resolve() != directory.resolve() and fetch_uvm.digest(home) != (value, count):
+            home = home.resolve()
+            if home.name == "src" and (home / "uvm_pkg.sv").is_file():
+                home = home.parent
+            if home != directory.resolve() and fetch_uvm.digest(home) != (value, count):
                 raise ValueError("the UVM home differs from the lock")
     return {"uvm_library": "pinned" if pinned else "directory",
             "uvm_content_sha256": value, "uvm_files": count}
