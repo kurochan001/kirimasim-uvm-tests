@@ -6668,7 +6668,7 @@
     },
     "uB/test_field_macro_constant_property_is_not_a_legal_data_operation_argument": {
       "primary_clause": "B.2.2",
-      "inputs_sha256": "b373d728e25541b014beeef29516fe3876f5f8f120b877231c2517df8c9bdd35"
+      "inputs_sha256": "c56bb300b17e7e34ed11f92793c78e6eb008092a3f0854e47be4dba60c8a4ce2"
     },
     "uB/test_field_macro_explicit_unpack_flag_control_preserves_the_selected_roundtrip": {
       "primary_clause": "B.2.2",

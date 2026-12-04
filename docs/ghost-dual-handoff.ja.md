@@ -20,6 +20,8 @@
 
 493件の調査で診断の期待に分類したコールバック引数のケースでは、Ghostは引数2個の `hook82` を4個で呼んだ箇所を拒否し、マクロ定義側を診断位置に示しました。対象メソッドの引数不適合を確認し、マクロ定義側と呼び出し側のどちらの位置も受け付けるように検査を修正しました。後続Ghostビルドの両シード・通常とstrictの全4試行と、kirimasim・Verilatorのコンパイル拒否が期待値に一致しました。493件の調査記録は、元の入力指紋に対応します。 [修正したテスト](../tests/uB/test_callback_macro_method_signature_arity_82.sv) · [Ghostの4試行（ローカル）](../out/callback-arity-location/ghost-comparison.json)
 
+定数フィールドをマクロに渡す検査でも、Ghostは固定版マクロの展開先で `immutable` への代入を拒否しました。呼び出し元か展開先で、対象フィールド名と読み取り専用への代入エラーが揃うように期待を更新しました。Ghostの両シード・通常とstrict、Verilator 5.054、kirimasim `f4010fe9`、pyslangで期待した拒否を確認しました。 [修正したテスト](../tests/uB/test_field_macro_constant_property_is_not_a_legal_data_operation_argument.sv) · [Ghostのシード1（ローカル）](../out/field-constant-location/ghost-1-default.json)
+
 12月2日、新しい固定ビルドで、アイテム許可後のシーケンサ取消テストがシード1・73とも通過しました。入力指紋が同じ11月28日の記録ではクラッシュしていました。今回も固定版UVMを使い、両シードをライブラリ方式で測定しました。FIFOのflushテストも、`put_ap` で受理を観測する修正後は新旧の両ビルドで通過しました。 [シーケンサのシード1（ローカル）](../out/repository-continuation-20261202/ghost-sequencer-control-1.json) · [シーケンサのシード73（ローカル）](../out/repository-continuation-20261202/ghost-sequencer-control-73.json) · [FIFOの修正](history.ja.md#2026-12-02-待機中の書き込みとfifoのflush)
 
 2026年11月30日、直近24件と比較基準で失敗したケースを合わせた504件を、新しいGhostビルドのシード1・73で再実行しました。各シードで14件通過、490件不一致でした。前回の対象再実行と比べ、判定、観測行、終了コード、原因判定に使う診断はすべて一致しました。直近24件に限ると各シードで14件通過、10件不一致です。9件は固定版UVMの挙動で、1件は不正な呼び出し後のTLM2接続状態についてテストが採る規格解釈との差です。下記の過去の比較記録は、当時のビルドとプロファイルに対応します。 [11月30日の比較結果（ローカル）](../out/ghost-fail-triage-0559-20261130/comparison.json)

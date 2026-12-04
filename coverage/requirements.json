@@ -134139,7 +134139,7 @@
           "role": "direct",
           "expected_diagnostic": {
             "stage": "compile",
-            "regex": "(?i)^(?=.*test_field_macro_constant_property_is_not_a_legal_data_operation_argument\\.sv:[0-9]+:[0-9]+:)(?=.*\\b(?:const|constant|read.only)\\b).*error"
+            "regex": "(?i)^(?=.*(?:test_field_macro_constant_property_is_not_a_legal_data_operation_argument\\.sv|\\buvm_(?:object|packer|resource)_defines\\.svh):[0-9]+:[0-9]+:)(?=.*\\b(?:const|constant|read.only)\\b)(?=.*\\bimmutable\\b).*error"
           }
         }
       ]

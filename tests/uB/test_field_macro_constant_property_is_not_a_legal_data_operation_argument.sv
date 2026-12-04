@@ -10,7 +10,7 @@
 :fourstate: no
 :nondeterministic: no
 :should_fail_because: field macro ARG must be a nonconstant variable, not a const property
-:expected_stderr_regex: (?i)^(?=.*test_field_macro_constant_property_is_not_a_legal_data_operation_argument\.sv:[0-9]+:[0-9]+:)(?=.*\b(?:const|constant|read.only)\b).*error
+:expected_stderr_regex: (?i)^(?=.*(?:test_field_macro_constant_property_is_not_a_legal_data_operation_argument\.sv|\buvm_(?:object|packer|resource)_defines\.svh):[0-9]+:[0-9]+:)(?=.*\b(?:const|constant|read.only)\b)(?=.*\bimmutable\b).*error
 */
 // What it checks:
 // A field macro ARG must not be a const property.
@@ -19,8 +19,8 @@
 // 1800.2-2020 B.2.2 (UVM-FIELD-MACRO-AUDIT-CONSTANT-ARGUMENT) gives the rule
 // above. Setup: Declare one const integral class property and pass it to the
 // COPY field macro in an otherwise original utils-registered class. Expected:
-// Compilation rejects this fixture with a diagnostic identifying its
-// const/constant restriction; no runtime binary is executed.
+// Compilation rejects the write to the constant property immutable. The
+// diagnostic may point to the macro invocation or the expanded assignment.
 // These expectations come from the cited clauses, not from the output of a
 // simulator.
 module test_field_macro_constant_property_is_not_a_legal_data_operation_argument;
