@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="640" viewBox="0 0 880 640" role="img" aria-labelledby="title desc" xml:lang="ja">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="660" viewBox="0 0 880 660" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">kirimasimのソース測定</title>
-  <desc id="desc">固定版UVM 2020.3.1の同じ500入力で比較. kirimasim 開発版 d9d77154は実行時一致389件 · 期待どおりの拒否10件 · 失敗78件 · 未対応23件。kirimasim リリース版0.4.0は期待どおりの拒否10件 · 失敗18件 · 未対応472件。Ghost ライブラリ方式は実行時一致406件 · 期待どおりの拒否9件 · 失敗85件。Verilator 5.054は実行時一致408件 · 期待どおりの拒否10件 · 記録なし82件</desc>
+  <desc id="desc">固定版UVM 2020.3.1の同じ1,000入力で比較. kirimasim 開発版 d9d77154は実行時一致735件 · 期待どおりの拒否52件 · 失敗136件 · 未対応77件。kirimasim リリース版0.4.0は期待どおりの拒否52件 · 失敗30件 · 未対応918件。Ghost ライブラリ方式は実行時一致792件 · 期待どおりの拒否16件 · 失敗192件。Verilator 5.054は実行時一致798件 · 期待どおりの拒否52件 · 記録なし150件</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .title { font-size: 24px; font-weight: 700; }
@@ -15,9 +15,9 @@
     .unsupported { fill: #5967a2; }
     .unrecorded { fill: #bac4d3; }
   </style>
-  <rect x="1" y="1" width="878" height="638" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <rect x="1" y="1" width="878" height="658" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
   <text x="26" y="40" class="title">kirimasimのソース測定</text>
-  <text x="26" y="64" class="detail">固定版UVM 2020.3.1の同じ500入力で比較</text>
+  <text x="26" y="64" class="detail">固定版UVM 2020.3.1の同じ1,000入力で比較</text>
   <rect x="26" y="82" width="13" height="13" rx="2" class="runtime-match"/>
   <text x="45" y="94" class="detail">実行時一致</text>
   <rect x="169" y="82" width="13" height="13" rx="2" class="expected-rejection"/>
@@ -29,64 +29,66 @@
   <rect x="609" y="82" width="13" height="13" rx="2" class="unrecorded"/>
   <text x="628" y="94" class="detail">記録なし</text>
   <text x="26" y="134" class="name">kirimasim 開発版 d9d77154</text>
-  <rect x="255.00" y="120" width="463.69" height="14" class="runtime-match"/>
-  <rect x="718.69" y="120" width="11.92" height="14" class="expected-rejection"/>
-  <rect x="730.61" y="120" width="92.98" height="14" class="fail"/>
-  <rect x="823.58" y="120" width="27.42" height="14" class="unsupported"/>
-  <text x="255" y="152" class="detail">実行時一致389件 · 期待どおりの拒否10件 · 失敗78件 · 未対応23件</text>
+  <rect x="255.00" y="120" width="438.06" height="14" class="runtime-match"/>
+  <rect x="693.06" y="120" width="30.99" height="14" class="expected-rejection"/>
+  <rect x="724.05" y="120" width="81.06" height="14" class="fail"/>
+  <rect x="805.11" y="120" width="45.89" height="14" class="unsupported"/>
+  <text x="255" y="152" class="detail">実行時一致735件 · 期待どおりの拒否52件 · 失敗136件 · 未対応77件</text>
   <text x="26" y="181" class="name">kirimasim リリース版0.4.0</text>
-  <rect x="255.00" y="167" width="11.92" height="14" class="expected-rejection"/>
-  <rect x="266.92" y="167" width="21.46" height="14" class="fail"/>
-  <rect x="288.38" y="167" width="562.62" height="14" class="unsupported"/>
-  <text x="255" y="199" class="detail">期待どおりの拒否10件 · 失敗18件 · 未対応472件</text>
+  <rect x="255.00" y="167" width="30.99" height="14" class="expected-rejection"/>
+  <rect x="285.99" y="167" width="17.88" height="14" class="fail"/>
+  <rect x="303.87" y="167" width="547.13" height="14" class="unsupported"/>
+  <text x="255" y="199" class="detail">期待どおりの拒否52件 · 失敗30件 · 未対応918件</text>
   <text x="26" y="228" class="name">Ghost ライブラリ方式</text>
-  <rect x="255.00" y="214" width="483.95" height="14" class="runtime-match"/>
-  <rect x="738.95" y="214" width="10.73" height="14" class="expected-rejection"/>
-  <rect x="749.68" y="214" width="101.32" height="14" class="fail"/>
-  <text x="255" y="246" class="detail">実行時一致406件 · 期待どおりの拒否9件 · 失敗85件</text>
+  <rect x="255.00" y="214" width="472.03" height="14" class="runtime-match"/>
+  <rect x="727.03" y="214" width="9.54" height="14" class="expected-rejection"/>
+  <rect x="736.57" y="214" width="114.43" height="14" class="fail"/>
+  <text x="255" y="246" class="detail">実行時一致792件 · 期待どおりの拒否16件 · 失敗192件</text>
   <text x="26" y="275" class="name">Verilator 5.054</text>
-  <rect x="255.00" y="261" width="486.34" height="14" class="runtime-match"/>
-  <rect x="741.34" y="261" width="11.92" height="14" class="expected-rejection"/>
-  <rect x="753.26" y="261" width="97.74" height="14" class="unrecorded"/>
-  <text x="255" y="293" class="detail">実行時一致408件 · 期待どおりの拒否10件 · 記録なし82件</text>
+  <rect x="255.00" y="261" width="475.61" height="14" class="runtime-match"/>
+  <rect x="730.61" y="261" width="30.99" height="14" class="expected-rejection"/>
+  <rect x="761.60" y="261" width="89.40" height="14" class="unrecorded"/>
+  <text x="255" y="293" class="detail">実行時一致798件 · 期待どおりの拒否52件 · 記録なし150件</text>
   <path d="M 26 312 H 854" stroke="#ccd8e7"/>
   <text x="26" y="340" class="section">開発版の立ち上げ段階別結果</text>
   <text x="26" y="367" class="detail">0  パッケージ読み込み  (1件)</text>
-  <rect x="245.00" y="355" width="3.15" height="12" class="runtime-match"/>
+  <rect x="245.00" y="355" width="1.35" height="12" class="runtime-match"/>
   <text x="530" y="367" class="detail">一致1件</text>
-  <text x="26" y="395" class="detail">1  最小run_test  (83件)</text>
-  <rect x="245.00" y="383" width="201.90" height="12" class="runtime-match"/>
-  <rect x="446.90" y="383" width="6.31" height="12" class="expected-rejection"/>
-  <rect x="453.21" y="383" width="53.63" height="12" class="fail"/>
-  <text x="530" y="395" class="detail">一致64件 · 期待した拒否2件 · 失敗17件</text>
-  <text x="26" y="423" class="detail">2  ファクトリ  (83件)</text>
-  <rect x="245.00" y="411" width="236.61" height="12" class="runtime-match"/>
-  <rect x="481.61" y="411" width="6.31" height="12" class="expected-rejection"/>
-  <rect x="487.92" y="411" width="18.93" height="12" class="fail"/>
-  <text x="530" y="423" class="detail">一致75件 · 期待した拒否2件 · 失敗6件</text>
-  <text x="26" y="451" class="detail">3  設定  (84件)</text>
-  <rect x="245.00" y="439" width="198.75" height="12" class="runtime-match"/>
-  <rect x="443.75" y="439" width="12.62" height="12" class="expected-rejection"/>
-  <rect x="456.37" y="439" width="44.17" height="12" class="fail"/>
-  <rect x="500.54" y="439" width="9.46" height="12" class="unsupported"/>
-  <text x="530" y="451" class="detail">一致63件 · 期待した拒否4件 · 失敗14件 · 未対応3件</text>
-  <text x="26" y="479" class="detail">4  シーケンス  (84件)</text>
-  <rect x="245.00" y="467" width="170.36" height="12" class="runtime-match"/>
-  <rect x="415.36" y="467" width="3.15" height="12" class="expected-rejection"/>
-  <rect x="418.51" y="467" width="44.17" height="12" class="fail"/>
-  <rect x="462.68" y="467" width="47.32" height="12" class="unsupported"/>
-  <text x="530" y="479" class="detail">一致54件 · 期待した拒否1件 · 失敗14件 · 未対応15件</text>
-  <text x="26" y="507" class="detail">5  TLM  (83件)</text>
-  <rect x="245.00" y="495" width="230.30" height="12" class="runtime-match"/>
-  <rect x="475.30" y="495" width="3.15" height="12" class="expected-rejection"/>
-  <rect x="478.45" y="495" width="28.39" height="12" class="fail"/>
-  <text x="530" y="507" class="detail">一致73件 · 期待した拒否1件 · 失敗9件</text>
-  <text x="26" y="535" class="detail">6  レジスタ層  (82件)</text>
-  <rect x="245.00" y="523" width="186.13" height="12" class="runtime-match"/>
-  <rect x="431.13" y="523" width="56.79" height="12" class="fail"/>
-  <rect x="487.92" y="523" width="15.77" height="12" class="unsupported"/>
-  <text x="530" y="535" class="detail">一致59件 · 失敗18件 · 未対応5件</text>
+  <text x="26" y="395" class="detail">1  最小run_test  (196件)</text>
+  <rect x="245.00" y="383" width="206.86" height="12" class="runtime-match"/>
+  <rect x="451.86" y="383" width="20.28" height="12" class="expected-rejection"/>
+  <rect x="472.14" y="383" width="37.86" height="12" class="fail"/>
+  <text x="530" y="395" class="detail">一致153件 · 期待した拒否15件 · 失敗28件</text>
+  <text x="26" y="423" class="detail">2  ファクトリ  (102件)</text>
+  <rect x="245.00" y="411" width="121.68" height="12" class="runtime-match"/>
+  <rect x="366.68" y="411" width="4.06" height="12" class="expected-rejection"/>
+  <rect x="370.74" y="411" width="10.82" height="12" class="fail"/>
+  <rect x="381.56" y="411" width="1.35" height="12" class="unsupported"/>
+  <text x="530" y="423" class="detail">一致90件 · 期待した拒否3件 · 失敗8件 · 未対応1件</text>
+  <text x="26" y="451" class="detail">3  設定  (114件)</text>
+  <rect x="245.00" y="439" width="86.53" height="12" class="runtime-match"/>
+  <rect x="331.53" y="439" width="41.91" height="12" class="expected-rejection"/>
+  <rect x="373.44" y="439" width="20.28" height="12" class="fail"/>
+  <rect x="393.72" y="439" width="5.41" height="12" class="unsupported"/>
+  <text x="530" y="451" class="detail">一致64件 · 期待した拒否31件 · 失敗15件 · 未対応4件</text>
+  <text x="26" y="479" class="detail">4  シーケンス  (195件)</text>
+  <rect x="245.00" y="467" width="160.89" height="12" class="runtime-match"/>
+  <rect x="405.89" y="467" width="2.70" height="12" class="expected-rejection"/>
+  <rect x="408.60" y="467" width="37.86" height="12" class="fail"/>
+  <rect x="446.45" y="467" width="62.19" height="12" class="unsupported"/>
+  <text x="530" y="479" class="detail">一致119件 · 期待した拒否2件 · 失敗28件 · 未対応46件</text>
+  <text x="26" y="507" class="detail">5  TLM  (196件)</text>
+  <rect x="245.00" y="495" width="237.96" height="12" class="runtime-match"/>
+  <rect x="482.96" y="495" width="1.35" height="12" class="expected-rejection"/>
+  <rect x="484.31" y="495" width="25.69" height="12" class="fail"/>
+  <text x="530" y="507" class="detail">一致176件 · 期待した拒否1件 · 失敗19件</text>
+  <text x="26" y="535" class="detail">6  レジスタ層  (196件)</text>
+  <rect x="245.00" y="523" width="178.47" height="12" class="runtime-match"/>
+  <rect x="423.47" y="523" width="51.38" height="12" class="fail"/>
+  <rect x="474.85" y="523" width="35.15" height="12" class="unsupported"/>
+  <text x="530" y="535" class="detail">一致132件 · 失敗38件 · 未対応26件</text>
   <text x="26" y="580" class="detail">対象スイートは2,824入力です。Verilatorは通常Regressionに記録がある入力を照合しました。</text>
   <text x="26" y="600" class="detail">GhostとVerilatorの参照はシード1・73です。開発版のソース測定は上限900秒で実行しました。</text>
-  <text x="26" y="620" class="detail">開発版のファクトリ出力テスト4件は、ランナー修正後の再実行を反映しています。</text>
+  <text x="26" y="620" class="detail">kirimasimの2ビルドは既定シード・DPI無効で実行しました。</text>
+  <text x="26" y="640" class="detail">開発版のファクトリ出力テスト4件は、ランナー修正後の再実行を反映しています。</text>
 </svg>
