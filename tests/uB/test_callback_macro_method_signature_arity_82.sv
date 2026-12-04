@@ -11,7 +11,7 @@
 :nondeterministic: no
 :files: helpers82/callbacks82.svh
 :should_fail_because: callback METHOD must have the required hook82 signature
-:expected_stderr_regex: (?i)^(?=.*test_callback_macro_method_signature_arity_82\.sv:[0-9]+:[0-9]+:)(?=.*\bhook82\b)(?=.*(?:argument|too many|pin)).*error
+:expected_stderr_regex: (?i)^(?=.*(?:test_callback_macro_method_signature_arity_82\.sv|uvm_callback_defines\.svh):[0-9]+:[0-9]+:)(?=.*\bhook82\b)(?=.*(?:argument|too many|pin)).*error
 */
 // What it checks:
 // The CB class method signature must accept the METHOD invocation supplied to
@@ -26,8 +26,8 @@
 // typewide state and completed-call reconfiguration. METHOD receives original
 // object/token and mutable reference arguments. No factory-utility
 // prerequisite is added. Expected: Missing-method and incompatible-argument
-// designs reject with the declared fixture/member diagnostic and execute no
-// runtime seed.
+// designs reject with the declared member diagnostic and execute no runtime
+// seed. The arity diagnostic can point to the call site or the macro body.
 // These expectations come from the cited clauses, not from the output of a
 // simulator.
 // Original callback arithmetic/trace is stimulus; no private registration bits.

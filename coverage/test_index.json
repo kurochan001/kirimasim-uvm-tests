@@ -9512,7 +9512,7 @@
     },
     "uB/test_callback_macro_method_signature_arity_82": {
       "primary_clause": "B.4.3",
-      "inputs_sha256": "d993ad31d48052fb61f4e3a37404119ad17b3f92b9b4c95d4698218e53902251"
+      "inputs_sha256": "7d7bf3ae2182a404acd3c3bd4ac72413ac45ae419c6aedaf7cdeecd73396aaf1"
     },
     "uB/test_size_version_field_flag_default_extent_83": {
       "primary_clause": "B.6.1",
