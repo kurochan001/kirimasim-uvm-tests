@@ -149762,8 +149762,8 @@
         "ja": "独自の合法object／callback派生型で実登録macroと暗黙dispatch macroを使う。parameterized callbackのglobal／class-local alias、別instance queueで共有するhandle、明示mode0／1、関連／無関係callback型、継承typewide状態、呼出し完了後の再設定を含む。METHODは元のobject／tokenと変更可能な参照引数を受ける。factory utilityの前提は追加しない。"
       },
       "expected": {
-        "en": "Missing-method and incompatible-argument designs reject with the declared fixture/member diagnostic and execute no runtime seed.",
-        "ja": "method欠落と引数不適合の設計を宣言した検査系／member診断で拒否し、runtime seedは実行しない。"
+        "en": "Missing-method and incompatible-argument designs reject with the declared method diagnostic and execute no runtime seed.",
+        "ja": "メソッド欠落と引数不適合の設計を、対象メソッドの宣言済み診断で拒否する。実行時シードは実行しない。"
       },
       "limitations": {
         "en": "Selected callback dispatch/diagnostic conditions only. Original affine arithmetic and traces expose ordered reference propagation,not a UVM algorithm. Unregistered warning windows assert presence without a diagnostic ID,text or exact count,and do not prescribe acceptance,membership or recovery. Empty-delete warning presence alone does not identify the validation mechanism. Typedef usability does not establish private registration bits or general absence of warnings. No active-iteration mutation,unspecified cross-queue order,omitted callback-mode default or complete type/hierarchy/lifecycle coverage is certified. The B.4 overview base-type wording remains unresolved despite the partial operational decomposition.",
@@ -149788,7 +149788,7 @@
           "role": "direct",
           "expected_diagnostic": {
             "stage": "compile",
-            "regex": "(?i)^(?=.*test_callback_macro_method_signature_arity_82\\.sv:[0-9]+:[0-9]+:)(?=.*\\bhook82\\b)(?=.*(?:argument|too many|pin)).*error"
+            "regex": "(?i)^(?=.*(?:test_callback_macro_method_signature_arity_82\\.sv|uvm_callback_defines\\.svh):[0-9]+:[0-9]+:)(?=.*\\bhook82\\b)(?=.*(?:argument|too many|pin)).*error"
           }
         },
         {
