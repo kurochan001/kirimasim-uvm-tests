@@ -39,4 +39,4 @@ body:
     id: reproduction
     attributes:
       label: "Independent reproducer and permitted results / 自作の再現例・確認対象ツールの結果"
-      description: "Use independently written code and permitted Verilator, kirimasim or publication-ready guest Ghost results; record versions and suite commit. Exclude commercial simulator outputs and diagnostics. / 自作コードとVerilator・kirimasim・公開用ゲストGhostの許可された結果に版・スイートのコミットを添え、商用シミュレータの出力・診断は含めないでください。"
+      description: "Use independently written code and permitted Verilator, kirimasim or Icarus Verilog results; record versions and suite commit. Ghost results are not accepted. Exclude commercial simulator outputs and diagnostics. / 自作コードとVerilator・kirimasim・Icarus Verilogの許可された結果に版・スイートのコミットを添え、Ghostの結果は使わず、商用シミュレータの出力・診断は含めないでください。"

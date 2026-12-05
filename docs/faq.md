@@ -1004,9 +1004,8 @@ vary by product, contract and jurisdiction.
 
 Expectations come from IEEE 1800.2-2020 clauses and independently written
 models. The `verilator@5.054` oracle records fixed-release reproduction;
-kirimasim and publication-ready guest Ghost results describe only their recorded
-conditions. Ghost is the project's pre-release guest, not a way to submit
-commercial results under an alias. Commercial executability and agreement
+kirimasim and Icarus Verilog results describe only their recorded
+conditions. Commercial executability and agreement
 are not established by this suite.
 
 This follows the reporting policy of
@@ -1025,9 +1024,9 @@ simulator and does not reuse prohibited material as evidence.
 
 Use IEEE 1800.2-2020 clause numbers, your own explanation and an independently
 written minimal reproducer. Permitted execution evidence is limited to
-Verilator, kirimasim and publication-ready results from the project's guest
-Ghost; include the tool version and suite commit, while preserving Ghost's
-private identity. Do not copy standard text or include personal data.
+Verilator, kirimasim and Icarus Verilog results; include the tool version and
+suite commit. Ghost results are not used as evidence in a report. Do not copy
+standard text or include personal data.
 
 The bilingual [Issue form](../.github/ISSUE_TEMPLATE/report.yml) provides a
 notice, a required confirmation and fields for the report, suite revision and
