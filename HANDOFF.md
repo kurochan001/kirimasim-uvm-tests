@@ -17,7 +17,7 @@
 - `tools/run_lyra.py` を実物で確かめて直しました。`--cxx` をリンクの先の名前で起動してリンクに失敗する誤りがあり、この版のLyraに `--version` はなく、失敗の終了コードはどれも1でした。確かめた内容は [testing](docs/testing.ja.md#lyra) にあります。
 - Lyraの全件は、1件のビルドに1コアで約6.5分かかります。`out/issue1/lyra-full/` に48件ずつの記録を置く形で測っており、`out/issue1/launch_lyra.sh` を再実行すると、済んだ区分を飛ばして続きから測ります。`out/issue1/` のスクリプトはこのホストだけにあるローカルのもので、リポジトリには入っていません。測り終えたら `out/issue1/merge.py lyra-full` で合算し、`tally.py` と `figure.py` でREADMEの図と表を更新します。記録は `tools/run_lyra.py` の指紋に結び付くので、測定が終わるまでこのファイルを変えません。
 - この種の測定では、ホストを守る設定を先に入れます。`out/issue1/guard.sh` が、core dumpの無効化、プロセスごとのアドレス空間の上限、メモリ上の一時ディレクトリを設定し、効いていなければ起動しません。上限なしでは、iverilog-uvmの `vvp` が3件のテストでメモリを70 GB以上使いました。WSL2では、異常終了したプロセスのdumpがWindows側のドライブに書かれます。
-- 残っているのは、Lyraの全件の反映、Issueへのコメント、CIへの追加（Issueの手順4）です。後の2つはユーザーに確認してから行います。
+- iverilog-uvmの全件の結果は、12月5日にフォークのメンテナーのコメントへの返信として[Issueに書きました](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1#issuecomment-7431736177)。残っているのは、Lyraの全件の反映、その結果のIssueへのコメント、CIへの追加（Issueの手順4）です。後の2つはユーザーに確認してから行います。
 
 ## 2026-12-05 Issue #1 の引き継ぎ（WSL2）
 
@@ -165,7 +165,7 @@ tail -n 10 "$run/full.err"
 - Lyra `3bdf49ae8016` passed stage 0 and all 31 representatives. Its full run is not finished: a build of one test takes about 6.5 minutes on one core. The run keeps records of 48 tests each in `out/issue1/lyra-full/`, and running `out/issue1/launch_lyra.sh` again continues after the finished parts. The scripts in `out/issue1/` are local to that host and are not in the repository. Then merge with `out/issue1/merge.py lyra-full` and update the README figure and the tables with `tally.py` and `figure.py`. The records are tied to the fingerprint of `tools/run_lyra.py`, so leave that file unchanged until the run ends.
 - `tools/run_lyra.py` was checked against the build and fixed: it ran `--cxx` under the name of the link's target, which made every link fail; this Lyra has no `--version`; and every failure ended with exit code 1. [What was checked](docs/testing.md#lyra)
 - Protect the host before such a measurement. `out/issue1/guard.sh` disables core dumps, limits the address space of each process and puts temporary files in memory, and does not start unless all three are in place. Without a limit, `vvp` of iverilog-uvm used over 70 GB in three tests. On WSL2 the dump of a process that ends abnormally is written to a Windows drive.
-- What remains: the full Lyra results, a comment on the Issue, and the addition to CI (step 4 of the Issue). Ask the user before the last two.
+- The full results of iverilog-uvm were [posted on the Issue](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1#issuecomment-7431736177) on December 5, in reply to a comment by the maintainer of the fork. What remains: the full Lyra results, a comment on the Issue about them, and the addition to CI (step 4 of the Issue). Ask the user before the last two.
 
 **Issue #1 handoff to WSL2 (December 5).** [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) proposes Lyra, iverilog-uvm and the official Icarus Verilog as comparison targets. Work continues on an x86-64 WSL2 machine with Ubuntu 24.04; the Mac's `out/` does not carry over, so the [Japanese section](#2026-12-05-issue-1-の引き継ぎwsl2) records the facts and steps. On the Mac, at suite `89f9db97` with pinned UVM 2020.3.1, `UVM_NO_DPI` and `1ns/1ps`:
 
