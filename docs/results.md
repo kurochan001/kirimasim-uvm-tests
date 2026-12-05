@@ -14,10 +14,10 @@ their causes re-assigned in the cause record. The three DPI-condition subsets
 were remeasured on 5.054 too, and their states match the 5.052 records. The hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged checks with Verilator 5.054 on 2ae19a1b and succeeded in all 24 jobs, as recorded in the history and here.
 On November 23, four revised simulation cases matched both seeds and three revised illegal designs were rejected. The 0.1.3 kirimasim run covered the 2778 inputs present that day. On November 24, Verilator matched the fourteen new two-state simulations at both seeds and rejected the external protected-method call. Ghost ran all sixteen additions, including the four-state event. [Regression details](history.md#2026-11-24-state-changes-and-outstanding-requests)
 
-The December 2 measurement snapshot covers 2824 fixtures in 22 directories, with 2724 simulation and 100
-elaboration. Milestone totals are M1 1207 (1126/81), M2 649 (641/8) and M3 968
-(957/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
-none records human review. Of 2763 no-DPI fixtures, 100 are illegal elaboration
+The suite has 2826 fixtures in 22 directories, with 2726 simulation and 100
+elaboration. Milestone totals are M1 1207 (1126/81), M2 649 (641/8) and M3 970
+(959/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
+none records human review. Of 2765 no-DPI fixtures, 100 are illegal elaboration
 checks. The thirty-eight HDL-DPI and twenty-three command-line/regex-DPI runtime fixtures
 remain separate.
 
@@ -29,7 +29,7 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
-| Verilator 5.054, pinned UVM | 2344 `pass`: 2249 runtime + 95 compile rejection; 472 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
+| Verilator 5.054, pinned UVM | 2345 `pass`: 2250 runtime + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
 | Verilator 5.054, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
 | Verilator 5.054, original command-line VPI bridge and pinned regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
@@ -43,7 +43,7 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 | Icarus Verilog master `df626f7b`, pinned UVM | 2826 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at an unsupported construct |
 | Icarus Verilog 13.0 (`v13_0`), pinned UVM | 2765 failures; 61 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at a syntax error |
 | Lyra `3bdf49ae`, pinned UVM | 2260 runtime matches; 99 expected compiler rejections; 400 failures; 67 unsupported | December 5 run of the same 2826 inputs, once with the default seed, with a build made by `bazel build -c opt //:lyra`. DPI disabled; 3600 seconds per input |
-| Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1747 inputs unmeasured |
+| Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1749 inputs unmeasured |
 | Ghost, pinned UVM | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for 2826 current inputs at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 
 Since December 6, the kirimasim row of the README figure is the development build `5fc42115`, the head of `main` after the 0.5.0 release. On the 2,822 inputs of the figure it has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported, the same counts as the 0.5.0 release commit `f4013f2c`. The test inputs of `e80f62d1`, which the run used, are those of `e8b18aee`. [5fc42115 full run](kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
@@ -211,17 +211,17 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 331 library, 63 interpretation,
+differences separately from the symptom categories below: 332 library, 63 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 472 measured spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 467 are simulation cases.
+The 473 measured spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 468 are simulation cases.
 Of these, 313 first differ at runtime seed 1 without seed 73. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
 virtual-register region release differ at both seeds. Reconfigured THRIFTY
 and NEARBY placement, the region boundary, and the mirror update after a
-failed final register-read beat also differ at both seeds.
+failed final register-read beat also differ at both seeds, and so does the byte mask of an individually accessible field on an RTL word. [RTL field byte mask](history.md#2026-12-04-a-frontdoor-byte-mask-on-a-real-rtl-word)
 The low-history
 GREEDY fixture matches at seeds 1 and 73 and differs at seed 2 under the same
 conditions. [Report-handler reset measurement](history.md#2026-11-28-report-handler-reset-and-pair-actions) · [Unbound sequence library](history.md#2026-11-29-sequence-library-start-without-a-sequencer) · [Repeated byte enables](history.md#2026-11-29-repeating-byte-enables-in-bus2reg) · [Empty byte enables](history.md#2026-11-29-empty-byte-enables-in-bus2reg) · [Read transfer length](history.md#2026-11-29-read-transfer-length-and-array-capacity) · [Polling after cancellation](history.md#2026-11-29-polling-after-cancellation) · [Wide-register byte enables](history.md#2026-11-29-byte-enables-in-wide-register-prediction) · [Active virtual-register region protection](history.md#2026-11-29-active-virtual-register-region-protection) · [Allocation choices after reconfiguration](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Memory-region boundary](history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Failed register-read beats](history.md#2026-12-02-failed-beats-in-wide-register-reads) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
@@ -331,13 +331,13 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The full measurement snapshot covers 2824 tests (2724 simulation/100 elaboration). Ordinary results
-are 2344 matches: 2249 runtime inputs at both seeds and 95 compiler rejections.
-Known inputs total 472: 326 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 480
+With the two December 4 additions, the Verilator measurements cover the 2826 tests (2726 simulation/100 elaboration) except the eight four-state inputs. Ordinary results
+are 2345 matches: 2250 runtime inputs at both seeds and 95 compiler rejections.
+Known inputs total 473: 327 runtime differences, 141 simulation builds
+and five accepted illegal designs without runtime; spec-only cases total 481
 with the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
-is added to the ordinary totals. The Ghost bundled subset has 1077 compatible records. Its 1747 unmeasured inputs include 1647 simulations and 100 elaboration cases. See the pinned-mode selection above for the separate library condition.
+is added to the ordinary totals. The Ghost bundled subset has 1077 compatible records. Its 1749 unmeasured inputs include 1649 simulations and 100 elaboration cases. See the pinned-mode selection above for the separate library condition.
 
 The primary-focus census has 1158 candidates with zero tests, 764 below the target and 560 with at least two. All 2062 partial identifiers, actual remaining
 conditions, original milestone targets, human review and scope/denominator
@@ -381,7 +381,7 @@ simulator, configuration and library identities before reusing execution records
 Before combining records, check that:
 
 - Verilator IDs cover every current two-state input exactly; the eight
-  four-state inputs have no Verilator record. The kirimasim and pinned Ghost records each cover all 2824 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
+  four-state inputs have no Verilator record. The kirimasim and pinned Ghost records each cover all 2826 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
 - Each record's `inputs_sha256` matches its current source, expected output,
   associated inputs and library lock as collected by the runner.
 - Simulator version, configuration and `runner_sha256` match between batches,
@@ -420,7 +420,7 @@ Readability (item 8) is finished in all 22 directories. Each directory's inputs,
 The [draft ledger](requirements.md) has 4217 AI duties and 0 unassessed
 identifiers: 2062 partial/445 assessed. Chapter 10 is 87/29/0; chapter 18 is
 393/63/0. Their partial contracts and original targets remain open. Direct
-links cover 2768 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1747 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
+links cover 2770 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1749 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
 
 ## Whole-output comparison
 

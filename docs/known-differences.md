@@ -175,12 +175,13 @@ independent bugs. See [macro conditions](faq.md#recording-and-scalar-macro-condi
 - [Small integer macro with omitted radix](../tests/uB/test_record_macro_int_default_radix_uses_the_declared_default_recorder_route.sv).
 - [Printed one-argument enum unpack](../tests/uB/test_unpack_macro_enum_interoperates_with_an_independent_scalar_api.sv).
 
-99 elaboration fixtures expect rejection: 36 direct abstract constructions and
-63 pure-interface/const-reference/forbidden-member/type-context/non-public-constructor violations.
-94 match. Subscriber/visitor/proxy/adapter omissions and direct construction
+100 elaboration fixtures expect rejection: 36 direct abstract constructions,
+63 pure-interface/const-reference/forbidden-member/type-context/non-public-constructor violations
+and one call of the protected `create_item` from module scope, added on November 24.
+95 match. Subscriber/visitor/proxy/adapter omissions and direct construction
 of the printed virtual builtin dispatcher remain accepted and spec-only without
-runtime. The five compiler acceptances and 467 simulation differences account
-for all 472 known differences. Legal derived controls do not replace a required rejection.
+runtime. The five compiler acceptances and 468 simulation differences account
+for all 473 known differences. Legal derived controls do not replace a required rejection.
 
 Field-access auditing retains 5 new runtime differences at seed 1 without
 seed 73. Register write/read pre hooks observe FDRC instead of the preserved
@@ -635,7 +636,7 @@ A cause explains why a known difference does not reach its expectation; it never
 
 | Cause | Meaning | Evidence | Entries |
 | --- | --- | --- | --- |
-| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 331 |
+| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 332 |
 | interpretation | The cited text admits another reading, which the library follows | Cited clauses; the test's reading and the other one; the basis of the readings | 63 |
 | simulator | Verilator differs from IEEE 1800-2023 | A reproducer without UVM, for kirimasim-tests | 21 |
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
@@ -653,7 +654,7 @@ A `static` entry carries the same evidence as a two-state entry, and its cause i
 
 `python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. With `--results`, the known records of a combined runner JSON must match the entries. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded; Check runs both.
 
-For kirimasim, `summary` separates 2429 inputs that measure a simulator against the standard from 395 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2344 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 416 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
+For kirimasim, `summary` separates 2430 inputs that measure a simulator against the standard from 396 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2345 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 417 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
 
 ## Pinned-library limitations
 
@@ -1358,7 +1359,7 @@ sequence library, repeated byte enables, empty byte enables, read length,
 polling after cancellation, wide-register byte enables and active virtual-register
 region release differ at both seeds. Both-seed differences also include
 THRIFTY and NEARBY placement after reconfiguration and the first offset past
-a memory region and the mirror update after a failed final register-read beat. [Allocation choices after reconfiguration](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Memory-region boundary](history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Failed register-read beats](history.md#2026-12-02-failed-beats-in-wide-register-reads)
+a memory region, the mirror update after a failed final register-read beat and the byte mask of an individually accessible field on an RTL word. [Allocation choices after reconfiguration](history.md#2026-12-02-allocation-choices-after-reconfiguration) · [Memory-region boundary](history.md#2026-12-02-first-offset-past-a-memory-region-boundary) · [Failed register-read beats](history.md#2026-12-02-failed-beats-in-wide-register-reads) · [RTL field byte mask](history.md#2026-12-04-a-frontdoor-byte-mask-on-a-real-rtl-word)
 The GREEDY low-history difference was found in a separate seed
 sweep. [Action reset measurement](history.md#2026-11-28-report-handler-reset-and-pair-actions) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 The 141 simulation builds have no ordinary runtime, including 61 unlinked DPI
@@ -1922,9 +1923,9 @@ One shared build blocker can stop many tests before their UVM behavior runs; [Q9
 
 A bundled library and the pinned library are different execution conditions, so compare records using [Current snapshot](results.md#current-snapshot).
 
-The earlier field-configuration filter reduced 1083 compatible records to 1082. The subsequent reraise primary-citation filter reduced 1082 to 1081; this increment retains those records without another filter or guest run, and [the input-identity explanation](faq.md#q408-does-the-citation-repair-improve-guest-results-or-prove-clause-coverage) and [evidence assembly](results.md#evidence-assembly) distinguish the two stages.
+The earlier field-configuration filter reduced 1083 compatible records to 1082. The subsequent reraise primary-citation filter reduced 1082 to 1081; that increment retained those records without another filter or guest run. The 2026-11-23 review and the December 2 FIFO revision then excluded four more, leaving 1077, and [the input-identity explanation](faq.md#q408-does-the-citation-repair-improve-guest-results-or-prove-clause-coverage) and [evidence assembly](results.md#evidence-assembly) distinguish the two stages.
 
-Ghost bundled mode has compatible records for 1077 inputs and 1747 inputs without a current measurement. Its bundled-library results contain 205 matches and 872 failures at each of seeds 1 and 73; the same tests fail at both seeds. The November 24 pinned-mode measurements cover the 16 additions and seven older four-state fixtures, with 22 matches at each seed. [Results and methodology](results.md)
+Ghost bundled mode has compatible records for 1077 inputs and 1749 inputs without a current measurement. Its bundled-library results contain 205 matches and 872 failures at each of seeds 1 and 73; the same tests fail at both seeds. The November 24 pinned-mode measurements cover the 16 additions and seven older four-state fixtures, with 22 matches at each seed. [Results and methodology](results.md)
 describes the evidence assembly. Bundled results
 cover the supplied library. Their mismatches do not distinguish a simulator
 problem from a library problem or establish results for the locked library.

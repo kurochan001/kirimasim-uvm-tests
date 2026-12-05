@@ -140,7 +140,7 @@ The RTL field-write test exposed a pinned-library mask difference in both simula
 
 | Simulator and library | Observed result |
 | --- | --- |
-| Verilator 5.054, pinned UVM, ordinary runner | 2249 runtime matches at seeds 1/73; 95 expected compile rejections; 472 known differences |
+| Verilator 5.054, pinned UVM, ordinary runner | 2250 runtime matches at seeds 1/73; 95 expected compile rejections; 473 known differences |
 | Verilator 5.054, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
 | Verilator 5.054, VPI command-line bridge and pinned regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
@@ -152,16 +152,16 @@ The RTL field-write test exposed a pinned-library mask difference in both simula
 | Icarus Verilog master `df626f7b`, pinned UVM, full run | 2,826 unsupported across the same 2,826 inputs; the pinned UVM package stops at an unsupported construct |
 | Icarus Verilog 13.0 (`v13_0`), pinned UVM, full run | 2,765 failures and 61 unsupported across the same 2,826 inputs; the pinned UVM package stops at a syntax error |
 | Lyra `3bdf49ae`, pinned UVM, full run | Once with the default seed, with a build made by `bazel build -c opt //:lyra`: 2,260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported across the same 2,826 inputs. [Comparison](docs/results.md#icarus-verilog-and-lyra-comparison) |
-| Ghost, bundled UVM archive | 205 match and 872 fail at each seed in 1077 cases; 1747 unmeasured |
+| Ghost, bundled UVM archive | 205 match and 872 fail at each seed in 1077 cases; 1749 unmeasured |
 | Ghost, pinned UVM | 2,334 pass and 492 fail at each seed on the current 2,826 inputs, with one revised diagnostic fixture remeasured separately. [Library-mode results](docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 
 The 61 unsupported in the iverilog-uvm and 13.0 rows are the tests with `:uvm_dpi: yes`, which are also among the 2,826 of master. `run_iverilog.py` does not run them and reports them as unsupported.
 
-The ordinary evidence includes 326 runtime differences (325 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
+The ordinary evidence includes 327 runtime differences (326 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
 and five accepted illegal designs without runtime; [the detailed breakdown](docs/results.md#interpretation) explains API/declaration, macro and DPI categories and qualified premises.
 The VPI rows measure cases already included in the ordinary row under different conditions, so do not add them to the suite total; see [the measurement scope](docs/results.md#current-snapshot).
 
-Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 331 library, 63 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 52 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2429 inputs measure a simulator against the standard and 395 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
+Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 332 library, 63 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 52 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2430 inputs measure a simulator against the standard and 396 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
 
 Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 981 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage. No simulation fixture reached runtime in that release measurement.
 
