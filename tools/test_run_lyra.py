@@ -91,6 +91,28 @@ class LyraRunner(unittest.TestCase):
         self.assertEqual(self.execute(result("", -11, ""))[0],
                          ("fail", "compiler crashed (signal 11)"))
 
+    def test_an_internal_error_is_the_compiler_failing_whatever_the_exit_code(self):
+        self.write(":should_fail_because: illegal\n:expected_stderr_regex: test_sample\\.sv:3")
+        rejected = "test_sample.sv:3:1: error: cannot create an abstract class\n"
+        internal = "error: internal error: boom\n"
+        verdict, calls = self.execute(result("", 1, rejected + internal))
+        self.assertEqual(verdict, ("fail", "compiler failed: error: internal error: boom"))
+        self.assertEqual(len(calls), 1)
+        gap = "t.sv:4:5: error: 'randsequence' is not yet supported\n"
+        self.assertEqual(self.execute(result("", 1, gap + internal))[0][0], "fail")
+        # A build that succeeded is judged by what the program prints.
+        self.write()
+        self.assertEqual(self.execute(result("", 0, "note: internal error: text\n"))[0],
+                         ("pass", ""))
+
+    def test_a_reason_drops_the_checkout_however_lyra_wrote_its_path(self):
+        root = str(run_lyra.suite_results.ROOT)
+        for prefix in ("", "..", "../..", "../../../../.."):
+            self.assertEqual(
+                run_lyra.short(f"{prefix}{root}/tests/u05/t.sv:30:19: error: e"),
+                "tests/u05/t.sv:30:19: error: e")
+        self.assertEqual(run_lyra.short("t.sv:1:1: error: e"), "t.sv:1:1: error: e")
+
     def test_an_illegal_design_must_be_rejected_where_the_test_says(self):
         self.write(":should_fail_because: illegal\n:expected_stderr_regex: t\\.sv:3")
         rejected = "t.sv:3:1: error: cannot create an abstract class\n"
@@ -131,7 +153,52 @@ class LyraRunner(unittest.TestCase):
         self.assertEqual(execute.call_args.kwargs["timeout"], 900)
 
 
+class LyraIdentity(unittest.TestCase):
+    DIGEST = "bafca73a61ed" + "0" * 52
+
+    def version(self, completed):
+        with mock.patch.object(run_lyra.subprocess, "run", return_value=completed) as execute:
+            name = run_lyra.lyra_version(Path("/opt/lyra"), self.DIGEST)
+        self.assertEqual(execute.call_args.args[0], ["/opt/lyra", "--version"])
+        return name
+
+    def test_a_build_without_a_version_option_is_named_by_its_digest(self):
+        refused = result("", 1, "error: '--version' is not a command\n")
+        self.assertEqual(self.version(refused), "build bafca73a61ed")
+        self.assertEqual(self.version(result("", 0, "")), "build bafca73a61ed")
+        with mock.patch.object(run_lyra.subprocess, "run", side_effect=OSError):
+            self.assertEqual(run_lyra.lyra_version(Path("/opt/lyra"), self.DIGEST),
+                             "build bafca73a61ed")
+
+    def test_a_build_with_a_version_option_is_named_by_its_first_line(self):
+        self.assertEqual(self.version(result("lyra 1.2.3\nmore\n", 0, "")), "lyra 1.2.3")
+
+
+class LyraPrograms(unittest.TestCase):
+    def test_a_compiler_keeps_the_name_it_was_given(self):
+        with tempfile.TemporaryDirectory() as temp:
+            real = Path(temp).resolve() / "llvm" / "clang"
+            real.parent.mkdir()
+            real.write_text("#!/bin/sh\n")
+            real.chmod(0o755)
+            link = real.parent.parent / "clang++"
+            link.symlink_to(real)
+            self.assertEqual(run_lyra.located(str(link)), link)
+            with mock.patch.dict(run_lyra.os.environ, {"PATH": str(link.parent)}):
+                self.assertEqual(run_lyra.located("clang++"), link)
+                self.assertIsNone(run_lyra.located("no-such-compiler"))
+            self.assertEqual(run_lyra.digest_of(link), run_lyra.digest_of(real))
+
+
 class LyraCommandLine(unittest.TestCase):
+    def test_the_revision_must_be_a_commit_hash(self):
+        for given in ("main", "3BDF49AE", "3bdf49", "3bdf49ae8016 "):
+            stderr = io.StringIO()
+            with (mock.patch("sys.argv", ["run_lyra.py", "--revision", given]),
+                  contextlib.redirect_stderr(stderr), self.assertRaises(SystemExit)):
+                run_lyra.main()
+            self.assertIn("--revision must be a commit hash", stderr.getvalue())
+
     def test_there_is_no_seed_option(self):
         stderr = io.StringIO()
         with (mock.patch("sys.argv", ["run_lyra.py", "--seed", "1"]),
