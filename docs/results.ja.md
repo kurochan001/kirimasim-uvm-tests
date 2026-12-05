@@ -9,9 +9,9 @@ runtime一致、compiler拒否、未測定入力は実行条件が異なるた�
 2026-11-21の移行で、固定リリースを5.052から5.054へ変え、2値の全2771入力を5.054のlocal全件測定（seed 1／73）で測り直しました。tagを`verilator@5.054`に付け替えた2312件はこの測定で一致したもので、既知差分の459件は一致しなかったもので、原因は原因の記録に整理し直しました。DPI条件の3つの部分集合も5.054で測り直し、状態は5.052の記録と同じです。hostedのRegression（[run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)）は2ae19a1bでtag付き2312件をVerilator 5.054で実行し、24 jobすべて成功した。結果を履歴とこの文書に記録した。4値の7件にはVerilatorの記録がありません。2026-11-23には修正後の実行テスト4件が両seedで一致し、不正設計3件が期待した診断で拒否されました。残る修正1件は4値の設定値を検査します。kirimasim 0.1.3（simulatorのcommit 21ee5a43）のrunnerで2026-11-23に当時の全2778入力を再測定し、`out/kirimasim-20261123-doc-review.json` の各入力の指紋とrunnerの指紋を作業ツリーと照合しました。
 11月24日に追加した14件の2値シミュレーションはVerilatorの両シードで一致し、protectedメソッドの外部呼出しはコンパイル時に拒否されました。Ghostのライブラリ方式では4値イベントも実行しました。[追加テストの詳細](history.ja.md#2026-11-24-状態変更と未完了要求)
 
-12月2日のスナップショットは22 directoryの2824件で、simulation 2724件とelaboration 100件です。
-milestoneはM1 1207件（1126／81）、M2 649件（641／8）、M3 968件（957／11）で、括弧内はruntime／elaborationです。
-全件が`spec_check: ai`で、人のレビューは記録していません。DPIなし2763件のうち100件は不正elaboration検査であり、HDL-DPI 38件とcommand-line／regex-DPI runtime 23件は別です。
+スイートは22 directoryの2826件で、simulation 2726件とelaboration 100件です。
+milestoneはM1 1207件（1126／81）、M2 649件（641／8）、M3 970件（959／11）で、括弧内はruntime／elaborationです。
+全件が`spec_check: ai`で、人のレビューは記録していません。DPIなし2765件のうち100件は不正elaboration検査であり、HDL-DPI 38件とcommand-line／regex-DPI runtime 23件は別です。
 
 backendの行は通常条件にも含まれる入力を条件を変えて測定した記録であり、結果を別に数える理由は[実行環境の説明](testing.ja.md#uvmライブラリ)で確認できます。
 
@@ -19,7 +19,7 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 
 | シミュレータとライブラリ | 観測結果 | 実行範囲 |
 | --- | --- | --- |
-| Verilator 5.054・固定版UVM | `pass` 2344件：runtime 2249＋compile拒否95、`known` 472件 | runtime一致はseed 1／73。期待compiler拒否は実行時seedを実行しない |
+| Verilator 5.054・固定版UVM | `pass` 2345件：runtime 2250＋compile拒否95、`known` 473件 | runtime一致はseed 1／73。期待compiler拒否は実行時seedを実行しない |
 | Verilator 5.054・独自VPI HDL backend | `pass` 37件、`fail` 1件 | 重複する38件の別条件。一致はseed 1／73、差分はseed 1 |
 | Verilator 5.054・独自command-line VPI bridge・固定regex DPI | `pass` 20件、`known` 3件 | 重複する23件の別条件。一致はseed 1／73、差分はseed 1 |
 | Verilator 5.054・regex DPIとcommand-line DPIで再実行する通常検査系 | `pass` 26件 | `coverage/regex_dpi_variants.txt`による重複する26件の別条件。一致はseed 1／73 |
@@ -33,7 +33,7 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 | Icarus Verilog master `df626f7b`・固定版UVM | 未対応2826件 | 12月5日に同じ2826入力を既定シードで1回測定。固定版UVMのパッケージが未対応の構文で止まる |
 | Icarus Verilog 13.0（`v13_0`）・固定版UVM | 失敗2765件、未対応61件 | 12月5日に同じ2826入力を既定シードで1回測定。固定版UVMのパッケージが構文エラーで止まる |
 | Lyra `3bdf49ae`・固定版UVM | 実行時一致2260件、期待したコンパイル拒否99件、失敗400件、未対応67件 | 12月5日に同じ2826入力を、`bazel build -c opt //:lyra` で作ったビルドにより既定シードで1回測定。DPI無効・1入力3600秒 |
-| Ghost・同梱UVMの過去の記録 | `pass`が205件、`fail`が872件 | 各seedで未変更1077入力。失敗集合は同じ。1747入力は未測定 |
+| Ghost・同梱UVMの過去の記録 | `pass`が205件、`fail`が872件 | 各seedで未変更1077入力。失敗集合は同じ。1749入力は未測定 |
 | Ghost・固定版UVM | 各シードで `pass` 2334件、`fail` 492件 | 12月4日の全件測定に、定数フィールドの診断を更新した1件の個別測定を反映。現行2826入力をシード1・73で照合。 [ライブラリ方式の結果](ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
 
 12月6日から、READMEの比較図のkirimasimの行は、リリース版0.5.0の後の `main` の先頭にある開発版 `5fc42115` です。図の2,822入力では、実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件で、リリース版0.5.0のcommit `f4013f2c` と同じ件数です。測定に使った `e80f62d1` のテストの入力は、`e8b18aee` と同じです。 [5fc42115の全件測定](kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
@@ -195,10 +195,10 @@ runtimeの出力差分では`reason`が最初に異なる選択行を示すた�
 不正design 5件はsubscriberのwrite、visitorのvisit、proxyのget_immediate_children、adapterのacceptの欠落、印字virtual builtin dispatcherの直接生成を受理し、拒否oracleを既知差分として保持します。
 受理されてもruntimeは実行せず、simulationの予期しないbuild 141件は別です。passには宣言した期待との一致が必要です。
 
-これらの差分の原因は、下の症状の分類とは別に[原因の記録](known-differences.ja.md#既知差分の原因)で割り当てます。library 331件、interpretation 63件、simulator 21件、DPIの実行条件57件で、未分類の記録はありません。
+これらの差分の原因は、下の症状の分類とは別に[原因の記録](known-differences.ja.md#既知差分の原因)で割り当てます。library 332件、interpretation 63件、simulator 21件、DPIの実行条件57件で、未分類の記録はありません。
 
-測定したspecのみの472件は規格由来の出力またはcompile診断期待を保持し（4値のspecのみ8件にはVerilatorの記録がありません）、不正compiler受理5件とsimulation 467件です。
-simulationのうち313件はseed 1で最初に異なり、seed 73結果はありません。レポートハンドラのリセット、シーケンサなしのライブラリ起動、繰り返しのバイトイネーブル、空のバイトイネーブル、転送長を短くした読み出し、取消後のポーリング、広幅レジスタ予測でのバイトイネーブル、仮想レジスタが使用中の領域の解放、再設定後のTHRIFTYとNEARBY、メモリ領域の直後の位置へのアクセス、広幅レジスタの最終ビート失敗後のミラー更新は両シードで不一致です。下位履歴のGREEDYテストはseed 1・73で一致し、同じ条件のseed 2で不一致でした。 [レポートハンドラのリセット](history.ja.md#2026-11-28-レポートハンドラのリセットと重要度id別アクション) · [シーケンサなしでの起動](history.ja.md#2026-11-29-シーケンサなしでのライブラリ起動) · [繰り返しバイトイネーブル](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換) · [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量) · [取消後のポーリング](history.ja.md#2026-11-29-取消後のポーリング再開) · [広幅レジスタ予測のバイトイネーブル](history.ja.md#2026-11-29-広幅レジスタ予測のバイトイネーブル) · [広幅レジスタ読み出しの失敗ビート](history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴) · [仮想レジスタ配列が使用中の領域の保護](history.ja.md#2026-11-29-仮想レジスタ配列が使用中の領域の保護)
+測定したspecのみの473件は規格由来の出力またはcompile診断期待を保持し（4値のspecのみ8件にはVerilatorの記録がありません）、不正compiler受理5件とsimulation 468件です。
+simulationのうち313件はseed 1で最初に異なり、seed 73結果はありません。レポートハンドラのリセット、シーケンサなしのライブラリ起動、繰り返しのバイトイネーブル、空のバイトイネーブル、転送長を短くした読み出し、取消後のポーリング、広幅レジスタ予測でのバイトイネーブル、仮想レジスタが使用中の領域の解放、再設定後のTHRIFTYとNEARBY、メモリ領域の直後の位置へのアクセス、広幅レジスタの最終ビート失敗後のミラー更新、RTLワードの個別にアクセスできるフィールドへの書き込みのバイトマスクは両シードで不一致です。下位履歴のGREEDYテストはseed 1・73で一致し、同じ条件のseed 2で不一致でした。 [レポートハンドラのリセット](history.ja.md#2026-11-28-レポートハンドラのリセットと重要度id別アクション) · [シーケンサなしでの起動](history.ja.md#2026-11-29-シーケンサなしでのライブラリ起動) · [繰り返しバイトイネーブル](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換) · [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量) · [取消後のポーリング](history.ja.md#2026-11-29-取消後のポーリング再開) · [広幅レジスタ予測のバイトイネーブル](history.ja.md#2026-11-29-広幅レジスタ予測のバイトイネーブル) · [広幅レジスタ読み出しの失敗ビート](history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [RTLワードのバイトマスク](history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴) · [仮想レジスタ配列が使用中の領域の保護](history.ja.md#2026-11-29-仮想レジスタ配列が使用中の領域の保護)
 
 API／型名欠落build 43件はtime API 1、sequence-library API 14、HDL slice-view 12、named-concat constructor 1、object active-policy API 5、catcher message-handle 3、印刷されたbase記録状態getter 1、印刷report callback typedef 1、built-in type_id 2、typed resource-DB helper 3です。
 
@@ -264,9 +264,9 @@ frontdoor／backdoorの転送動作の成功は示しません。
 u01の新しい段階0の入力1件は、uvm_pkgをimportし、UVM_LOWをimportとpackage名の両方から名指しするだけで、UVM objectを作らず、run_testも呼びません。最初の凍結のまま、tag付けの前後でseed 1／73が一致し、新しい義務1件で扱います。
 AI義務は4151件で、旧要求4150件と分類445件はすべて同一です。直接対応は2707テスト、control対応は158テスト、controlのみは56テストです。元の通常2755記録と旧既知463入力は全て維持します。新しい入力はM1に数えます。
 
-全件測定のスナップショットは2824テスト（simulation 2724／elaboration 100）です。通常一致は2344件で、runtime両seed 2249入力とcompiler拒否95件です。
-既知は472入力で、runtime差分326件、simulation build 141件、runtimeのない不正design受理5件です。specのみは4値の8入力を含めて480件です。
-command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghost同梱方式の互換記録は1077件、未測定は1747入力（simulation 1647件、elaboration 100件）です。
+12月4日に追加した2件を含め、Verilatorの測定は4値の8入力を除く全2826テスト（simulation 2726／elaboration 100）を覆います。通常一致は2345件で、runtime両seed 2250入力とcompiler拒否95件です。
+既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは4値の8入力を含めて481件です。
+command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghost同梱方式の互換記録は1077件、未測定は1749入力（simulation 1649件、elaboration 100件）です。
 
 主引用がある番号は1329で、candidateは0件1158／目標未満764／2件以上560です。
 部分2062番号、実際に残る条件、元の段階目標、人の照合、範囲／分母承認は未完で、条件の一致で完了にならない理由は[進捗のガイド](reading-guide.ja.md#対応状況と進捗を読む)で説明しています。
@@ -303,7 +303,7 @@ SHA-256は記録した内容から計算する識別値であり、1つの識別
 
 合算する前に、次を確認します。
 
-- Verilatorの記録は現在の2値の全入力を覆い、kirimasimとGhost固定版方式の記録はそれぞれ全2824入力を覆うこと。Ghost同梱方式の1077件は、その方式の実行条件で照合すること。
+- Verilatorの記録は現在の2値の全入力を覆い、kirimasimとGhost固定版方式の記録はそれぞれ全2826入力を覆うこと。Ghost同梱方式の1077件は、その方式の実行条件で照合すること。
 - 各記録の`inputs_sha256`が、ランナーの集めた現在のソース、期待出力、関連入力、ライブラリのlockと一致すること。
 - batch間でシミュレータの版、configuration、`runner_sha256`が一致し、`runner_changed`がfalseであること。
 - このスナップショットでは、Verilatorタグ付きの全ケースが`pass`、現在の2値のタグなしケースがすべて`known`であること。
@@ -331,7 +331,7 @@ guestの記録は、非公開の実行fileがなければ測り直せません�
 
 [要求台帳の案](requirements.ja.md)はAI義務4217件と未評価0番号、部分2062／分類445です。
 第10章は87／29／0、第18章は393／63／0で、部分契約と元の目標は未完です。
-直接対応2768テスト、他の56テストはcontrol専用です。Ghostの互換記録は1077入力で、修正した元入力8件を含む1747入力は未測定です。
+直接対応2770テスト、他の56テストはcontrol専用です。Ghostの互換記録は1077入力で、修正した元入力8件を含む1749入力は未測定です。
 範囲と分母は未承認です。
 
 ## 全出力の比較
