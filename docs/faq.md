@@ -89,7 +89,7 @@ python3 tools/run_verilator.py --all --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator-all.json
 ```
 
-kirimasim and Ghost select all tests by default. `--all` belongs to the
+The kirimasim, Ghost, Icarus Verilog and Lyra runners select all tests by default. `--all` belongs to the
 Verilator runner; it is not a shared option for the other runners.
 
 ## Understanding a result

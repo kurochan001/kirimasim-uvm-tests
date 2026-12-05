@@ -25,11 +25,13 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 ## UVM対応の進捗
 
-![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasimの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
+![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasim、iverilog-uvm、Icarus Verilog、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
 
 上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日の開発版 `56bf484f`（0.4.1）では、代表31件がシード1・73と `vm`・`native` の全設定で通過しました。全124試行を固定版UVM・DPI無効でソースから実行し、前の `10d5be86` と観測行が一致しました。 [段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
 下段は固定版UVM 2020.3.1で、入力指紋が一致する2,822件の比較です。開発版 `56bf484f` では、リリース版0.4.0と同じ97件がコンパイル時に期待どおり拒否され、加えて2,157件の実行時観測が一致しました。前の `10d5be86` からの変化は、`randc` の検査1件が未対応から通過に変わったことだけです。最新のソース測定は、追加2件と診断の期待を更新した2件を含む全2,826入力です。kirimasimの2ビルドはDPI無効です。 [結果と測定方法](docs/results.ja.md#現在のスナップショット)
+
+12月5日に、同じ2,822件でIcarus Verilog系とLyraの行を加えました。UVM対応フォークのiverilog-uvm `ab8fcba0` は、シード1・73の両方で実行時観測2,243件が一致し、期待したコンパイル拒否は2件でした。拒否を期待するほかのテストのうち80件は、テストのファイルの中で期待した語を含むエラーを出しましたが、診断に列番号がないため期待の書式に一致しません。公式のIcarus Verilogは、master `df626f7b` が固定版UVMのパッケージを未対応の構文として、13.0が構文エラーとして止め、どちらもテストのコードに達しません。Lyra `3bdf49ae` は段階0と代表31件が一致し、残りは未測定です。 [比較測定の詳細](docs/results.ja.md#icarus-verilogとlyraの比較測定) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
 
 `d9d77154` を表示するローカルビルドでは、全2,824入力のソース測定が完了し、実行時の一致2,156件と期待したコンパイル拒否99件でした。後続の `f4010fe9` と判定が異なったのは、このビルドに含まれる開発中の `randc` 対応で通過した1件だけです。 [ビルドの由来と全件の比較](docs/kirimasim-stages.ja.md#12月4日のソース測定)
 
@@ -115,7 +117,9 @@ python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim -j 8 \
 
 kirimasimの進み具合を段階ごとに追うときは、代わりに`$(python3 tools/kirimasim_stages.py short --upto 1)`のように短いセットを渡します。各段階の代表は[短いセット](docs/kirimasim-stages.ja.md#短いセット)に一覧しています。
 
-kirimasimとGhostは既定で全件を選びます。ライブラリ／DPI設定、Ghostのprofile、テストのmetadata、判定規則、検査は
+比較用に、Icarus Verilog系（UVM対応フォークのiverilog-uvmと公式版）には`tools/run_iverilog.py`、Lyraには`tools/run_lyra.py`があります。ビルドの指定、シード、判定は[Icarus Verilog](docs/testing.ja.md#icarus-verilog)と[Lyra](docs/testing.ja.md#lyra)で説明しています。
+
+kirimasim、Ghost、Icarus Verilog、Lyraのrunnerは既定で全件を選びます。ライブラリ／DPI設定、Ghostのprofile、テストのmetadata、判定規則、検査は
 [テストと開発のガイド](docs/testing.ja.md#スイートの実行)を参照してください。
 `out/`はGitの対象外で、結果は自動公開しません。
 
@@ -137,8 +141,14 @@ RTLのフィールド書き込みでは、両シミュレータで固定版UVM�
 | Verilator 5.054・regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の26件ですべて両seed一致 |
 | kirimasim 0.4.1 開発ビルド `56bf484f`・固定版UVM・ソースからの全件測定 | スイート `e8b18aee` の2,826入力で、実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件 |
 | kirimasim リリース版0.4.0・固定版UVM・全体測定 | 全2824件の合算記録で、期待したコンパイル拒否99件、`unsupported` 2649件、`fail` 76件 |
+| iverilog-uvm `ab8fcba0`・固定版UVM・全件測定 | スイート `761b6441` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
+| Icarus Verilog master `df626f7b`・固定版UVM・全件測定 | 同じ2,826入力で、未対応2,826件。固定版UVMのパッケージが未対応の構文で止まる |
+| Icarus Verilog 13.0（`v13_0`）・固定版UVM・全件測定 | 同じ2,826入力で、失敗2,765件、未対応61件。固定版UVMのパッケージが構文エラーで止まる |
+| Lyra `3bdf49ae`・固定版UVM | 段階0と代表31件が一致。残り2,795入力は未測定 |
 | Ghost・同梱UVMの過去の記録 | 1077件で各seed一致205件・不一致872件、1747入力は未測定 |
 | Ghost・固定版UVM | 現行2,826入力で、各シード2,334件通過、492件失敗。診断の期待を更新した1件は個別再測定を反映。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
+
+iverilog-uvmと13.0の行の未対応61件は `:uvm_dpi: yes` のテストで、masterの2,826件にも含まれます。`run_iverilog.py` はこれらを実行せず、未対応と報告します。
 
 通常条件での測定では、実行時差分326件（seed 1で325件、追加シードで1件）、simulation build 141件、実行せずに不正な設計が受理されたケース5件を記録しています。
 API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](docs/results.ja.md#結果の解釈)で説明し、VPIの行は通常条件にも含まれるケースを別条件で測定したもので、スイート総数へ加算しない理由は[測定範囲](docs/results.ja.md#現在のスナップショット)で確認できます。
@@ -153,13 +163,13 @@ Checkは固定した `pyslang` リリースで全テストをelaborateします�
 
 各テストの先頭には、何を確かめるかと、期待出力を引用した条項からどう導いたかを書いたコメントがあります。helperは1行1文で、例外は`` `__LINE__ ``を使うため行の配置を保った`tests/uB/helpers81/report_macros81.svh`だけです。こうした編集がcodeを保つことの示し方は[読みやすさの編集](docs/testing.ja.md#読みやすさの編集)で説明しています。
 
-`known`・`unsupported`は成功に数えません。Ghostの同梱UVMの結果は、固定版ライブラリでの結果を示すものではありません。
+`known`・`unsupported`は成功に数えません。未測定は、失敗にも一致にも数えません。Ghostの同梱UVMの結果は、固定版ライブラリでの結果を示すものではありません。
 
 詳しい実行条件と記録の範囲は[実行結果と測定方法](docs/results.ja.md)、ライブラリの制約とspecのみのケースは
 [既知差分](docs/known-differences.ja.md)にあります。[Check](.github/workflows/check.yml)はツール・metadata・ライブラリ・台帳・原因の記録・reportの宣言・立ち上げ段階の検査と、slangでのelaborationとAPIの集計を行い、
 pushとpull requestごとに入力が変わった通常oracle付きVerilator検査と固定canary 1件を実行します。
 [Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2345件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
-両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。kirimasim、Ghost、HDLのrunnerはローカルで測定します。
+両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。kirimasim、Ghost、HDL、Icarus Verilog、Lyraのrunnerはローカルで測定します。
 
 ## ドキュメント
 

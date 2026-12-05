@@ -87,7 +87,7 @@ python3 tools/run_verilator.py --all --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator-all.json
 ```
 
-kirimasimとGhostは既定で全件を選びます。`--all`はVerilatorランナーのoptionで、他のランナーの共通optionではありません。
+kirimasim、Ghost、Icarus Verilog、Lyraのランナーは既定で全件を選びます。`--all`はVerilatorランナーのoptionで、他のランナーの共通optionではありません。
 
 ## 結果の読み方
 

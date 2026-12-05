@@ -126,7 +126,7 @@ result; newer commits may supersede that run. Local checks are not proof
 of a successful full CI run. Check runs tool,
 metadata, ledger, library, cause-record, report-declaration and stage checks, the slang elaboration and the API census, and the tagged ordinary Verilator checks
 whose inputs changed, plus a canary; Regression runs all tagged ordinary checks
-and twenty command-line checks and twenty-six regex-DPI variants, manually and weekly. Their ordinary Verilator jobs select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, kirimasim and the HDL runner are measured locally. There is no automatic result publication.
+and twenty command-line checks and twenty-six regex-DPI variants, manually and weekly. Their ordinary Verilator jobs select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, kirimasim, the HDL runner, the Icarus Verilog builds and Lyra are measured locally. There is no automatic result publication.
 
 ## Evidence and latest differences
 
