@@ -4803,3 +4803,5 @@ Issue #1の提案に沿って、UVM対応フォークのiverilog-uvm、公式の
 iverilog-uvm `ab8fcba0` は段階0と代表31件を両シードで通過し、全2,826入力ではシード1・73の両方で実行時観測2,244件が一致し、期待したコンパイル拒否は2件でした。公式版は、master `df626f7b` が固定版UVMの構造体を未対応と報告し、13.0が固定版UVMの構文エラーで止まり、どちらも段階0を通りません。Lyra `3bdf49ae` は段階0と代表31件が一致し、全件は測り終えていません。
 
 測定の途中で分かったことを3点記録します。Lyraのrunnerは実物で動かしていない下書きでした。`clang++` をリンクの先の名前で起動してリンクに失敗する誤りを直し、版を表示しないビルドを実行ファイルのSHA-256で識別するようにしました。iverilog-uvmの3件は `vvp` がメモリを使い続けるため、各プロセスのアドレス空間を8 GBに制限して全件を測りました。コンパイル拒否を期待するテストのうち80件は、Icarus Verilogの診断に列番号がないことだけが不一致の理由でした。 [Lyraのrunner](testing.ja.md#lyra) · [Icarus Verilogのrunner](testing.ja.md#icarus-verilog)
+
+Issueの手順4として、手動のworkflowである[Compare](../.github/workflows/compare.yml)を加えました。GitHub Actionsでiverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。CheckとRegressionとは別のworkflowで、記録は変えません。最初の実行である[run 47492798698](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698)では、31件すべてが両シードで一致しました。公式のIcarus Verilogは `uvm_pkg` で止まり、Lyraは全件を測り終えていないため、どちらのjobもありません。 [テスト手順のCompare](testing.ja.md#icarus-verilog)
