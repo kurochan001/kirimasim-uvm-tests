@@ -2,6 +2,12 @@
 
 [English](#english)
 
+## 2026-12-06 kirimasim 5fc42115の全件測定
+
+- kirimasimの `main` の先頭 `5fc42115` をMac上で `release` presetでビルドし、`e80f62d1` の全2,826入力を0.5.0と同じ条件で測りました。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、段階ごとの件数まで0.5.0と同じです。4並列で16分でした。 [全件測定](docs/kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
+- READMEの比較図では、0.5.0の行を `5fc42115` に置き換えました。件数は変わらず、行の名前と注記だけが変わります。WSL2の `out/issue1/figure.py`（ローカル）は0.5.0の行を描くので、図を描き直すときは行の名前を `5fc42115` にしてください。
+- ビルドは `out/kirimasim-main-5fc42115/`、測定は `out/kirimasim-targeted-5fc42115/` にあります（どちらもローカル）。
+
 ## 2026-12-05 Lyraの全件測定
 
 - Lyra `3bdf49ae` の全2,826入力を、`bazel build -c opt //:lyra` でビルドした実行ファイルで測りました。既定シードの1回で、実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件です。16並列で4時間40分でした。READMEの比較図と表、results、testing、historyを日英で更新しました。 [結果](docs/results.ja.md#icarus-verilogとlyraの比較測定)
@@ -168,6 +174,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+**kirimasim 5fc42115 (December 6).** The head of kirimasim `main`, `5fc42115`, was built on the Mac with the `release` preset and ran all 2,826 inputs of `e80f62d1` under the conditions of the 0.5.0 run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of 0.5.0 in every stage, in 16 minutes with 4 at a time. Its row replaces that of 0.5.0 in the README figure with the same counts. `out/issue1/figure.py` (local, on WSL2) still draws the 0.5.0 row, so name the row `5fc42115` when you redraw the figure. The build is in `out/kirimasim-main-5fc42115/` and the run in `out/kirimasim-targeted-5fc42115/` (both local). [5fc42115 full run](docs/kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
 
 **Lyra over every input (December 5).** Lyra `3bdf49ae` ran all 2,826 inputs with an executable built by `bazel build -c opt //:lyra`, once with the default seed: 2,260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported, in 4 hours 40 minutes with 16 at a time. The README figure and table, results, testing and history are updated in both languages. The `bazel build //:lyra` of Lyra's README builds in Bazel's default mode `fastbuild`; under the same load its build of the stage 0 test took 510 seconds, against 95 for `-c opt`. A run with that executable was stopped after 912 tests, whose verdicts and reasons are the same as with `-c opt`. The record is `out/issue1/lyra-opt-full.json` (local), and that of the stopped run is `out/issue1/lyra-full/` (local). What remains: a comment on Issue #1 about the Lyra results, after asking the user. [Results](docs/results.md#icarus-verilog-and-lyra-comparison)
 

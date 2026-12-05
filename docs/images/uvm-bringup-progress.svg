@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="699"
      viewBox="0 0 860 699" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim UVM bring-up and simulator comparison</title>
-  <desc id="desc">The stage-0 package import moves from unsupported array constraints through SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 0.5.0 2,170 runtime matches  ·  97 expected rejections  ·  385 failures  ·  170 unsupported. Rows added on December 5 for the same inputs: iverilog-uvm 2,243 runtime matches  ·  2 expected rejections  ·  516 failures  ·  61 unsupported. Lyra 3bdf49ae 2,259 runtime matches  ·  97 expected rejections  ·  399 failures  ·  67 unsupported.</desc>
+  <desc id="desc">The stage-0 package import moves from unsupported array constraints through SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 5fc42115 2,170 runtime matches  ·  97 expected rejections  ·  385 failures  ·  170 unsupported. Rows added on December 5 for the same inputs: iverilog-uvm 2,243 runtime matches  ·  2 expected rejections  ·  516 failures  ·  61 unsupported. Lyra 3bdf49ae 2,259 runtime matches  ·  97 expected rejections  ·  399 failures  ·  67 unsupported.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -78,7 +78,7 @@
     <rect class="reject" x="665.806" y="400" width="13.266" height="14"/>
     <rect class="diff" x="679.072" y="400" width="132.928" height="14"/>
   </g>
-  <text x="48" y="440" class="simulator">kirimasim 0.5.0</text>
+  <text x="48" y="440" class="simulator">kirimasim 5fc42115</text>
   <text x="812" y="440" class="summary" text-anchor="end">2,170 runtime matches  ·  97 expected rejections  ·  385 failures  ·  170 unsupported</text>
   <g clip-path="url(#bar2)">
     <rect class="match" x="48.000" y="448" width="587.484" height="14"/>
@@ -112,7 +112,7 @@
   <text x="544" y="589" class="legend">Unsupported</text>
   <rect class="unmeasured" x="682" y="578" width="13" height="13" rx="3"/>
   <text x="701" y="589" class="legend">Unmeasured</text>
-  <text x="48" y="614" class="note">kirimasim 0.5.0 ran with DPI disabled. Ghost uses the Dec 4 results per seed.</text>
+  <text x="48" y="614" class="note">kirimasim 5fc42115 ran with DPI disabled. Ghost uses the Dec 4 results per seed.</text>
   <text x="48" y="636" class="note">iverilog-uvm is build ab8fcba0 and counts a match only when seeds 1 and 73 both match.</text>
   <text x="48" y="658" class="note">Lyra ran once with the default seed.</text>
 </svg>
