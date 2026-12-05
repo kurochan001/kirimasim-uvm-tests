@@ -89,7 +89,7 @@ READMEの比較図では、`56bf484f` と他の測定の入力指紋が一致す
 | specのみの実行時テスト | 476 | 31 | 384 | 61 |
 | specのみのコンパイル拒否 | 5 | 0 | 5 | 0 |
 
-specのみの実行時テストで失敗した384件は、[原因の記録](known-differences.ja.md#既知差分の原因)では、library 321件、interpretation 59件、simulator 4件です。一致した31件は、4値のテスト8件のうちの7件、原因がsimulatorの13件、libraryの7件、interpretationの4件です。原因がlibraryやinterpretationのテストが、同じ固定版UVMで一致した理由は調べていません。コンパイル拒否の表で設計を受理した3件は、tag付きのテスト2件と、原因がlibraryのspecのみのテスト1件です。
+specのみの実行時テストで失敗した384件は、[原因の記録](known-differences.ja.md#既知差分の原因)では、library 321件、interpretation 59件、simulator 4件です。一致した31件は、4値のテスト8件のうちの7件、原因がsimulatorの13件、libraryの7件、interpretationの4件です。原因がlibraryやinterpretationの11件が一致するのは、原因の記録が挙げる箇所を、iverilog-uvmが止まらずに通るためです。10件では、固定版UVMがnullのhandleを通してmethodを呼ぶか、memberに書き込みます。Verilator 5.054はそこで `Null pointer dereferenced` を出して実行を止めます。iverilog-uvmはnullのhandleについて何も表示せず、最後まで実行します。残る1件では、テストが、constructorを宣言していない固定版のclassに引数つきの `new` を渡します。Verilator 5.054はbuildで拒否し、iverilog-uvmは引数を無視するという警告を出して受理します。UVMを使わない小さなプログラムでも、2つのシミュレータは同じ動作でした。iverilog-uvmでは、nullのhandleを通した呼び出しが型の既定値を返しました。原因の記録は変えていません。コンパイル拒否の表で設計を受理した3件は、tag付きのテスト2件と、原因がlibraryのspecのみのテスト1件です。
 
 tag付きの実行時テストで一致しなかった37件は、観測行の不一致23件、コンパイルの失敗13件、異常終了1件で、記録した理由は両シードで同じです。異常終了は上のu18の1件です。コンパイルの失敗13件が記録した診断は、テストのファイルの `syntax error` が7件、テストのファイルの代入の型についてのエラーが5件（`the type of the variable … doesn't match the context type` 4件、`class value is not assignment-compatible with the context type` 1件）、固定版UVMのファイルを指す `Enumeration name UVM_CVR_ALL has a negative value` が1件です。観測行の不一致23件のうち12件は `tests/u10` にあります。
 
