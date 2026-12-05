@@ -185,6 +185,25 @@ Compared with `10d5be86` across all inputs, the only verdict change was the stag
 
 On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `56bf484f` yielded 2,157 runtime matches and 97 expected compiler rejections. [README figure](../README.md#uvm-progress) · [Matched inputs and stage counts (local)](../out/kirimasim-targeted-56bf484f/shared-input-comparison.json)
 
+### kirimasim 0.5.0 release full run
+
+The December 5 run completed all 2,826 inputs of suite revision `761b6441`, whose test inputs are those of `e8b18aee` used for `56bf484f`. The executable was built from the 0.5.0 release commit `f4013f2c` with the `release` preset on x86-64 Ubuntu 24.04 and reports `kirimasim 0.5.0 (commit f4013f2c6934), built with Clang 20.1.8`. The run used pinned UVM 2020.3.1, the default seed, DPI disabled and 900 seconds per input. 0.5.0 provides the DPI functions of the UVM library through `--uvm-dpi`, but the runner does not pass it, so the conditions are those of `56bf484f`. There were 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported inputs, including 61 that require DPI. The run recorded no timeouts or crashes. [Full result (local)](../out/issue1/kirimasim-0.5.0-full.json)
+
+| Stage | Inputs | Runtime match | Expected compiler rejection | Fail | Unsupported |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 1,036 | 823 | 48 | 124 | 41 |
+| 2 | 102 | 90 | 3 | 8 | 1 |
+| 3 | 114 | 65 | 31 | 15 | 3 |
+| 4 | 340 | 225 | 4 | 50 | 61 |
+| 5 | 252 | 227 | 3 | 20 | 2 |
+| 6 | 981 | 740 | 10 | 169 | 62 |
+| Total | 2,826 | 2,171 | 99 | 386 | 170 |
+
+Of the 2,250 runtime tests recorded with Verilator 5.054, 2,151 match, 93 are unsupported and 6 fail. Three register tests in `tests/u18` that unregister maps or blocks stop with `null class handle access`, and three tests in `tests/uB` and `tests/uC` print other values. All 95 recorded compile rejections pass. Of the 476 spec-only runtime tests, 20 match: 7 of the 8 four-state tests and 13 whose difference the cause record attributes to Verilator. 379 fail, all with a recorded cause (316 library, 63 interpretation), and 77 are unsupported, 61 of them for DPI. Of the 5 spec-only rejection tests, 4 pass and 1 illegal design is accepted.
+
+On the 2,822 inputs of the README figure, 0.5.0 has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported. Compared with the counts of `56bf484f` over all inputs, runtime matches rose from 2,158 to 2,171 and failures from 384 to 386, and unsupported results fell from 185 to 170. The `56bf484f` record is not on the machine of this run, so the tests whose verdict changed are not listed. [README figure](../README.md#uvm-progress)
+
 ### Full suite on the 0.4.0 release
 
 The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
