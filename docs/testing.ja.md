@@ -52,6 +52,11 @@ tools/uvm_common.py          ライブラリと一緒にコンパイルする方
 tools/run_kirimasim.py       kirimasimのランナー
 tools/run_verilator.py       Verilatorのランナー
 tools/run_ghost.py           非公開プロファイルを使うGhostのランナー
+tools/run_verilator_hdl.py   VPI HDLの部分集合を測るVerilatorのランナー（tools/uvm_hdl_vpi.cppを使う）
+tools/run_verilator_cmdline.py  command-lineの部分集合を測るVerilatorのランナー（tools/cmdline_backend/を使う）
+tools/run_verilator_regex.py 一覧のテストをregex DPIで再実行するVerilatorのランナー
+tools/run_iverilog.py        Icarus Verilogとiverilog-uvmの比較用のランナー
+tools/run_lyra.py            Lyraの比較用のランナー
 tools/suite_results.py       判定と結果JSON（kirimasim-testsから写したもの）
 tools/lint_metadata.py       メタデータとテストの形式の検査
 tools/requirements.py        要求台帳の案の検査と棚卸し
@@ -63,6 +68,8 @@ tools/slang_elaborate.py     全テストをslangでelaborateし、coverage/slan
 tools/full_output.py         出力の全体の保存と2組の比較（判定とは別）
 tools/code_identity.py       読みやすさの編集がcodeを保つことの検査と、指紋の持ち越し
 tools/ci_select.py           CIで実行する変更分またはshard分のタグ付き検査を選ぶ
+tools/ci_baseline.py         pushのCheckのために、検証済みのHEADの祖先で最も新しいものを探す
+tools/slang-requirements.txt slangの検査で使う固定版pyslang（ハッシュ付き）
 tools/sv_lifetimes.py        初期化付き手続き内ローカル変数の字句チェック
 tools/clauses_1800_2.txt     1800.2-2020の条項番号（番号だけ）
 tools/UPSTREAM               写したツールの元と、変えた点
@@ -472,7 +479,7 @@ DPIはSystemVerilogから外部コードを呼ぶ仕組みで、DPIを有効に�
   （`UVM_HDL_NO_DPI`ならバックドアだけを外せます）。
 - ユーザー定義の`uvm_reg_backdoor`による記憶域handlerはHDL DPIなしで使えます。
   商用シミュレータの実行・結果はプロジェクトの方針で除外し、組み込みHDL path／DPIの検査は未完です。
-- 現在の2724件は`UVM_NO_DPI`を使い、38件はHDL DPIを明示的に有効にします。
+- 現在の2765件は`UVM_NO_DPI`を使い、61件が`:uvm_dpi: yes`を指定します。HDL backendが38件、command-line bridgeが23件です。
   `:uvm_dpi: yes`はこのマクロを外す指定で、
   C/C++のDPI実装を自動でビルド・リンクする指定ではありません。
   現在のVerilatorランナーはDPIのC/C++ソースを追加しません。
@@ -751,7 +758,7 @@ python3 tools/slang_elaborate.py check
 python3 tools/api_census.py check
 ```
 
-最後の2つには、固定版の`pyslang`が要ります（[slangでのelaboration](#slangでのelaboration)）。ツールの単体テスト件数は上のunittestコマンドで確認できます。メタデータの対象はテスト2778件（simulation 2679件・elaboration 99件）です。
+最後の2つには、固定版の`pyslang`が要ります（[slangでのelaboration](#slangでのelaboration)）。ツールの単体テスト件数は上のunittestコマンドで確認できます。メタデータの対象はテスト2826件（simulation 2726件・elaboration 100件）です。
 [台帳の検査](requirements.ja.md)は、範囲案、明示した期待値への対応、入力の指紋を検査し、カバレッジを主張しません。
 [Check](../.github/workflows/check.yml)は`main`へのpush・pull request・手動実行で動きます。
 Verilator jobは[Regression](../.github/workflows/regression.yml)のshardと同じく5.054・`UVM_NO_DPI`・seed 1と73でoracle付きのテストを実行し、

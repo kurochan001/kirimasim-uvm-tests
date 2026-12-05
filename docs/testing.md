@@ -58,6 +58,11 @@ tools/uvm_common.py          how a test is compiled with the library, what is ob
 tools/run_kirimasim.py       runner for kirimasim
 tools/run_verilator.py       runner for Verilator
 tools/run_ghost.py           private-profile runner under the public alias Ghost
+tools/run_verilator_hdl.py   Verilator runner for the VPI HDL subset, with tools/uvm_hdl_vpi.cpp
+tools/run_verilator_cmdline.py  Verilator runner for the command-line subset, with tools/cmdline_backend/
+tools/run_verilator_regex.py Verilator runner that reruns listed fixtures with the regex DPI
+tools/run_iverilog.py        comparison runner for Icarus Verilog and iverilog-uvm
+tools/run_lyra.py            comparison runner for Lyra
 tools/suite_results.py       judgment and result JSON, copied from kirimasim-tests
 tools/lint_metadata.py       checks of the metadata and the form of the tests
 tools/requirements.py        validates and inventories the draft requirement ledger
@@ -69,6 +74,8 @@ tools/slang_elaborate.py     elaborates every test with slang against coverage/s
 tools/full_output.py         saves whole outputs and compares two sets, apart from the verdicts
 tools/code_identity.py       checks that a readability edit keeps the code, moves fingerprints
 tools/ci_select.py           selects the changed or sharded tagged checks for CI
+tools/ci_baseline.py         finds the newest verified ancestor of HEAD for a push Check
+tools/slang-requirements.txt the pinned pyslang of the slang check, with hashes
 tools/sv_lifetimes.py        lexical guard for initialized procedural locals
 tools/clauses_1800_2.txt     clause numbers of 1800.2-2020 (numbers only)
 tools/UPSTREAM               where the copied tool comes from, and what changed
@@ -643,7 +650,7 @@ DPI lets SystemVerilog call external code, and [Q12](faq.md#q12-does-uvm_dpi-yes
 - User-defined `uvm_reg_backdoor` storage handlers work without HDL DPI.
   Commercial simulator execution/results are excluded by the project policy;
   built-in HDL-path/DPI coverage remains open.
-- 2724 current cases use `UVM_NO_DPI`; thirty-eight explicitly enable HDL DPI.
+- 2765 current cases use `UVM_NO_DPI`; 61 set `:uvm_dpi: yes`, thirty-eight for the HDL backend and twenty-three for the command-line bridge.
   `:uvm_dpi: yes` removes that macro;
   it does not automatically compile or link the C/C++ DPI implementation.
   The current Verilator runner does not add DPI C/C++ sources.
@@ -970,7 +977,7 @@ python3 tools/api_census.py check
 ```
 
 The last two need the pinned `pyslang` ([slang elaboration](#slang-elaboration)). The unittest command reports the current number of tool tests. Metadata validation checks all
-2778 tests (2679 simulation, 99 elaboration). The [ledger check](requirements.md) validates the draft
+2826 tests (2726 simulation, 100 elaboration). The [ledger check](requirements.md) validates the draft
 scope, explicit oracle links and input fingerprints without claiming coverage. [Check](../.github/workflows/check.yml) runs on pushes to
 `main`, pull requests and manual dispatch. Its Verilator job, like the
 [Regression](../.github/workflows/regression.yml) shards, uses
