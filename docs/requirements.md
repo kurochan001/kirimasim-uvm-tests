@@ -76,7 +76,7 @@ execution records carry the measured status and conditions.
 
 A test's first UVM `:lrm:` reference is its **primary focus**; later UVM
 references are **supporting citations**. Of the catalog identifiers, 1329
-have a primary-focus test and 2,102 have either kind of citation. Supporting
+have a primary-focus test and 2,103 have either kind of citation. Supporting
 references often describe setup APIs. No reference creates a requirement link,
 and a child-clause reference is not automatically rolled up to its parent.
 
@@ -284,8 +284,8 @@ The table retains every catalog root, including context and deferred roots; cont
 | 15 | 139 | 131 | 0 | 18 | 0 |
 | 16 | 281 | 189 | 0 | 32 | 0 |
 | 17 | 42 | 11 | 0 | 8 | 0 |
-| 18 | 953 | 666 | 0 | 63 | 0 |
-| 19 | 212 | 178 | 0 | 24 | 0 |
+| 18 | 953 | 667 | 0 | 63 | 0 |
+| 19 | 212 | 179 | 0 | 24 | 0 |
 | B | 280 | 245 | 0 | 9 | 0 |
 | C | 105 | 78 | 0 | 13 | 0 |
 | D | 120 | 28 | 0 | 8 | 0 |
@@ -317,10 +317,10 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The full measurement snapshot has 2824 tests (2724 simulation/100 elaboration). Ordinary results
-are 2344 matches: 2249 runtime inputs at both seeds and 95 compiler rejections.
-Known inputs total 472: 326 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 480
+The full measurement snapshot has 2826 tests (2726 simulation/100 elaboration). Ordinary results
+are 2345 matches: 2250 runtime inputs at both seeds and 95 compiler rejections.
+Known inputs total 473: 327 runtime differences, 141 simulation builds
+and five accepted illegal designs without runtime; spec-only cases total 481
 with the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
