@@ -3,9 +3,8 @@ name: Compare
 # Builds the UVM fork iverilog-uvm from source at a fixed commit and runs the
 # 31 representatives of the bring-up stages (tools/kirimasim_stages.py short)
 # with it, once with seed 1 and once with seed 73. This is the hosted form of
-# the comparison of Issue #1 for the one added simulator that runs the pinned
-# UVM library; the full comparison over every input is measured locally
-# (docs/results.md).
+# the comparison of Issue #1 for iverilog-uvm; the full comparison over every
+# input, also of Lyra, is measured locally (docs/results.md).
 #
 # Manual only, and separate from Check and Regression: a difference here is
 # not a failure of the suite's own checks, and no expected output comes from

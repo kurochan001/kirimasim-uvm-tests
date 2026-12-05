@@ -885,9 +885,10 @@ A build whose first error is `… is not yet supported`, the form in which Lyra 
 The runner's commands, messages and exit codes were checked on 2026-12-05 against a build of commit `3bdf49ae`.
 
 - This build has no `--version`. A record names Lyra by the first 12 digits of the executable's SHA-256, and also holds the commit given with `--revision`, as a statement of the person who built it. The runner cannot verify that commit.
-- A rejected design, an unsupported construct and an unusable command line all ended with exit code 1. No failure of the compiler itself occurred, and exit code 2 was not observed.
+- A rejected design, an unsupported construct and an unusable command line all ended with exit code 1. No failure of the compiler itself occurred, and exit code 2 was not observed, also in the full run of December 5.
 - Diagnostics go to standard error as `file:line:column: error: …`. A file is named relative to the working directory, so the runner removes the path to the checkout from a reason.
-- A build of the stage 0 test took about 6.5 minutes on one core and about 1.8 GB of memory. One trial that built another test with the same cache still took about 6 minutes.
+- The `bazel build //:lyra` of Lyra's README uses Bazel's default compilation mode `fastbuild`. With that executable, a build of the stage 0 test took about 6.5 minutes on one core and about 1.8 GB of memory, and one trial that built another test with the same cache still took about 6 minutes. With an executable from `bazel build -c opt //:lyra`, the same build took 95 seconds, against 510 seconds for the `fastbuild` executable measured right after it under the same load. Both used about 1.8 GB. The December 5 full run used the `-c opt` executable.
+- A copy of the executable alone could not find its runfiles. The full run used a copy with its `lyra.runfiles` directory and `lyra.repo_mapping`.
 
 `--timeout` limits one test, build and run together, and defaults to 1800 seconds. With `--json`, the record holds the SHA-256 of the Lyra executable and of the C++ compiler, the compiler's version, the time scale, the UVM lock, the report declarations and the `--single-unit` list. If any of these change during the run, the runner exits with code 2 and writes no record.
 

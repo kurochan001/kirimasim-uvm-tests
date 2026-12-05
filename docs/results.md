@@ -41,7 +41,7 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 | iverilog-uvm `ab8fcba0`, pinned UVM | 2244 runtime matches; 2 expected compiler rejections; 519 failures; 61 unsupported | December 5 run of the 2826 inputs at `761b6441` on seeds 1 and 73; a test counts as a match only when both seeds match. DPI disabled; 900 seconds per input |
 | Icarus Verilog master `df626f7b`, pinned UVM | 2826 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at an unsupported construct |
 | Icarus Verilog 13.0 (`v13_0`), pinned UVM | 2765 failures; 61 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at a syntax error |
-| Lyra `3bdf49ae`, pinned UVM | Stage 0 and the 31 representatives match; the rest is unmeasured | December 5, once with the default seed. DPI disabled; 3600 seconds per input |
+| Lyra `3bdf49ae`, pinned UVM | 2260 runtime matches; 99 expected compiler rejections; 400 failures; 67 unsupported | December 5 run of the same 2826 inputs, once with the default seed, with a build made by `bazel build -c opt //:lyra`. DPI disabled; 3600 seconds per input |
 | Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1747 inputs unmeasured |
 | Ghost, pinned UVM | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for 2826 current inputs at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 
@@ -58,14 +58,14 @@ The next section holds the results of the official Icarus Verilog, the UVM fork 
 
 ### Icarus Verilog and Lyra comparison
 
-On December 5, the three Icarus Verilog builds ran all 2,826 inputs of suite `761b6441`. The test inputs are those of `e8b18aee`, which the `56bf484f` run used. The conditions were pinned UVM 2020.3.1, `UVM_NO_DPI`, the time scale `1ns/1ps` and the language generation `-g2012`. Every build was made from source on Ubuntu 24.04 (x86-64), and no implementation source was read. Lyra was measured up to stage 0 and the 31 representatives. [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilog runner](testing.md#icarus-verilog) · [Lyra runner](testing.md#lyra)
+On December 5, the three Icarus Verilog builds and Lyra ran all 2,826 inputs of suite `761b6441`. The test inputs are those of `e8b18aee`, which the `56bf484f` run used. The conditions were pinned UVM 2020.3.1, `UVM_NO_DPI` and the time scale `1ns/1ps`, and for Icarus Verilog also the language generation `-g2012`. Every build was made from source on Ubuntu 24.04 (x86-64), and no implementation source of Icarus Verilog was read. [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilog runner](testing.md#icarus-verilog) · [Lyra runner](testing.md#lyra)
 
 | Build | Origin | Reported version | Result over all 2,826 inputs |
 | --- | --- | --- | --- |
 | iverilog-uvm | dsellerbrock/iverilog-uvm `ab8fcba08ac9`; `./configure --enable-libveriuser`; Z3 4.8.12 | `Icarus Verilog version 13.0 (devel) (ab8fcba08)` | On both seeds: 2,244 runtime matches, 2 expected compiler rejections, 519 failures, 61 unsupported |
 | Icarus Verilog master | steveicarus/iverilog `df626f7be8b8`; `./configure` without arguments | `Icarus Verilog version 14.0 (devel) (s20260301-1375-gdf626f7be)` | 2,826 unsupported |
 | Icarus Verilog 13.0 | steveicarus/iverilog tag `v13_0` (`dfeee909ed9f`); `./configure` without arguments | `Icarus Verilog version 13.0 (stable) (v13_0)` | 2,765 failures, 61 unsupported |
-| Lyra | hankhsu1996/lyra `3bdf49ae8016`; `bazel build //:lyra` | None; the executable's SHA-256 begins `bafca73a61ed` | Stage 0 and the 31 representatives match; the other 2,795 inputs are unmeasured |
+| Lyra | hankhsu1996/lyra `3bdf49ae8016`; `bazel build -c opt //:lyra` | None; the executable's SHA-256 begins `118168e2a235` | Once with the default seed: 2,260 runtime matches, 99 expected compiler rejections, 400 failures, 67 unsupported |
 
 Each `./configure` also got a `--prefix` for the install directory. For 13.0, `autoconf.sh` regenerates the tracked `configure`, and a build of that tree reports `v13_0-dirty`. The measured build restored the tracked `configure` after running it and before `make`, and reports `v13_0`.
 
@@ -152,11 +152,41 @@ The 23 differences in observed lines:
 
 **Official Icarus Verilog.** For master, all 2,765 tests other than the 61 with `:uvm_dpi: yes` are unsupported with the first diagnostic `sorry: Unpacked structs not supported.`. The runner counts a diagnostic of that form as unsupported. For the stage 0 test and the 100 tests that expect a compile rejection, whose diagnostics were saved with their place, it was at `uvm_object_globals.svh:707` of the pinned UVM. The stage 0 test gave the same result with `-g2017` and `-g2023`. For 13.0, the same 2,765 tests all stopped at a syntax error at `dpi/uvm_svcmd_dpi.svh:81` of the pinned UVM. Both stop in the pinned UVM package before any code of a test is reached, so these results do not measure what the individual tests check. The official build documents no seed option, so it ran once with the default seed. [master record (local)](../out/issue1/icarus-master-full.json) · [13.0 record (local)](../out/issue1/icarus-v13_0-full.json)
 
-**Lyra.** The stage 0 test and the 31 representatives of stages 0 to 6 all matched in one run with the default seed. A build of one test takes about 6.5 minutes on one core, so the full run is not finished. The figure and the tables count an input that was not run as unmeasured. [Stage 0 record (local)](../out/issue1/lyra-stage0.json) · [Record of the 31 representatives (local)](../out/issue1/lyra-short.json)
+**Lyra.** The measured executable was built with `bazel build -c opt //:lyra`. Lyra's README builds with `bazel build //:lyra`, which uses Bazel's default compilation mode `fastbuild`. Measured one after the other under the same load, the build of the stage 0 test took 510 seconds with the `fastbuild` executable and 95 seconds with the `-c opt` one. The `-c opt` executable was copied out of Bazel's output directory with its `lyra.runfiles` directory and `lyra.repo_mapping`, and the runner ran the copy. A full run with the `fastbuild` executable was stopped after 912 tests; for all 912, the verdict and the recorded reason are the same as with the `-c opt` executable. The `-c opt` run gave 2,359 `pass`, 400 `fail` and 67 unsupported, and no test timed out. Lyra documents no seed option, so every test ran once with the default seed. [Stage 0 record (local)](../out/issue1/lyra-opt-stage0.json) · [Record of the 31 representatives (local)](../out/issue1/lyra-opt-short.json) · [Full record (local)](../out/issue1/lyra-opt-full.json)
 
-**README figure.** Over the 2,822 inputs of the other rows, iverilog-uvm has 2,243 runtime matches, 2 expected compiler rejections, 516 failures and 61 unsupported; Icarus Verilog master has 2,822 unsupported; 13.0 has 2,761 failures and 61 unsupported; Lyra has 31 runtime matches and 2,791 unmeasured.
+| Stage | Tests | Runtime matches | Expected rejections | Failures | Unsupported |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 (uvm_pkg only) | 1 | 1 | 0 | 0 | 0 |
+| 1 (minimal run_test) | 1,036 | 842 | 48 | 122 | 24 |
+| 2 (factory) | 102 | 90 | 3 | 8 | 1 |
+| 3 (config_db) | 114 | 64 | 31 | 16 | 3 |
+| 4 (sequence) | 340 | 274 | 4 | 61 | 1 |
+| 5 (TLM) | 252 | 225 | 3 | 24 | 0 |
+| 6 (register layer) | 981 | 764 | 10 | 169 | 38 |
 
-**Method.** The full runs were taken in parts of 150 tests and merged into one record. Before a merge, the runner fingerprint, the build fingerprint and the configuration were checked to be the same in every part, the inputs to be unchanged during the run, and all 2,826 inputs to appear exactly once. The full runs used 4 tests at once and 900 seconds per input. Stage 0 and the 31 representatives of iverilog-uvm were measured with the same runner before the full run, and all 31 matched on both seeds.
+The 400 failures are 319 differences in observed lines, 78 failed compilations, 2 undeclared `UVM_ERROR` reports and 1 accepted design. In 26 of the differences in observed lines the program ended with exit code 1; for 7 of them the recorded reason is the runtime error `a member reached through a null object handle` at a line of the pinned UVM. The first error of 71 failed compilations is in a file of the test, and that of 7 in a file of the pinned UVM. Of the 67 unsupported tests, 61 have `:uvm_dpi: yes` and were not run. The other 6 are in `tests/uF`: the first error is `the '%u' conversion is not yet supported` for 4 and `a '$sscanf' output argument other than an integral variable, a string variable or an unpacked array of bytes is not yet supported` for 2. The causes of the failures were not investigated.
+
+Of the 100 tests that expect a compile rejection, 99 matched, the same 99 as for the kirimasim 0.5.0 release. The other one, [`uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction`](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv), was accepted, as by kirimasim 0.5.0.
+
+The verdicts by kind of test, split as for iverilog-uvm:
+
+| Kind of test | Tests | Match | Failures | Unsupported |
+| --- | ---: | ---: | ---: | ---: |
+| Tagged runtime tests | 2,250 | 2,242 | 6 | 2 |
+| Tagged compile rejections | 95 | 95 | 0 | 0 |
+| Spec-only runtime tests | 476 | 18 | 393 | 65 |
+| Spec-only compile rejections | 5 | 4 | 1 | 0 |
+
+For the 393 spec-only runtime tests that fail, the [cause records](known-differences.md#causes-of-the-known-differences) name the library for 326, the interpretation for 61 and the simulator for 6. The 18 that match are 7 of the 8 four-state tests and 11 tests whose cause is the simulator. No cause record and no expectation was changed. The 8 tagged runtime tests that do not match:
+
+- [`u16/test_table_rows_0_93`](../tests/u16/test_table_rows_0_93.sv) and [`u16/test_table_rows_1_93`](../tests/u16/test_table_rows_1_93.sv) fail to compile with `cannot mix strings and integers in a concatenation (use a cast if this is desired) [-Wstring-int-concat]` at line 31 of [`helpers93_table/table_fixture93.svh`](../tests/u16/helpers93_table/table_fixture93.svh).
+- [`uF/test_radix_numeric_0_93`](../tests/uF/test_radix_numeric_0_93.sv) and [`uF/test_radix_numeric_1_93`](../tests/uF/test_radix_numeric_1_93.sv) are unsupported with `the '%u' conversion is not yet supported`.
+- [`uB/test_size_version_packer_minimum_capacity_64_83`](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv), [`uB/test_size_version_packer_minimum_capacity_8_83`](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv) and [`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) differ in observed lines. The recorded first difference is the same as for the kirimasim 0.5.0 release and for iverilog-uvm on both seeds.
+- [`uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write`](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) differs in observed lines, with the same recorded first difference as iverilog-uvm on both seeds. The kirimasim 0.5.0 release matches it.
+
+**README figure.** Over the 2,822 inputs of the other rows, iverilog-uvm has 2,243 runtime matches, 2 expected compiler rejections, 516 failures and 61 unsupported; Icarus Verilog master has 2,822 unsupported; 13.0 has 2,761 failures and 61 unsupported; Lyra has 2,259 runtime matches, 97 expected compiler rejections, 399 failures and 67 unsupported.
+
+**Method.** The full runs were taken in parts, 150 tests each for Icarus Verilog and 48 for Lyra, and merged into one record. Before a merge, the runner fingerprint, the build fingerprint and the configuration were checked to be the same in every part, the inputs to be unchanged during the run, and all 2,826 inputs to appear exactly once. The Icarus Verilog full runs used 4 tests at once and 900 seconds per input. The Lyra full run used 16 tests at once, 3,600 seconds per input and a limit of 16 GB on the address space of each process, and took 4 hours 40 minutes. Stage 0 and the 31 representatives of iverilog-uvm and of Lyra were measured with the same runner before the full run, and all 31 matched, for iverilog-uvm on both seeds.
 
 ## Interpretation
 

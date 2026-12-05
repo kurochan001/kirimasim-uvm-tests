@@ -2,10 +2,16 @@
 
 [English](#english)
 
+## 2026-12-05 Lyraの全件測定
+
+- Lyra `3bdf49ae` の全2,826入力を、`bazel build -c opt //:lyra` でビルドした実行ファイルで測りました。既定シードの1回で、実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件です。16並列で4時間40分でした。READMEの比較図と表、results、testing、historyを日英で更新しました。 [結果](docs/results.ja.md#icarus-verilogとlyraの比較測定)
+- LyraのREADMEの `bazel build //:lyra` はBazelの既定のモード `fastbuild` でビルドし、段階0のビルドが同じ負荷の下で510秒でした（`-c opt` は95秒）。その実行ファイルで始めた測定は912件で止めました。912件の判定と理由は `-c opt` と同じです。記録は `out/issue1/lyra-opt-full.json`（ローカル）、止めた測定の記録は `out/issue1/lyra-full/`（ローカル）です。
+- 残っているのは、Lyraの結果のIssue #1へのコメントです。コメントはユーザーに確認してから行います。
+
 ## 2026-12-05 kirimasim 0.5.0の全件測定
 
 - リリース版0.5.0のcommit `f4013f2c`（GitHubの `main` にある「Release kirimasim 0.5.0」）を `release` presetでビルドし、`761b6441` の全2,826入力を `56bf484f` と同じ条件で測りました。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件です。8並列で18分でした。 [0.5.0の全件測定](docs/kirimasim-stages.ja.md#kirimasim-050リリース版の全件測定)
-- READMEの比較図では、`56bf484f` の行を0.5.0に置き換えました。Lyraの全件の後に図を作り直す `out/issue1/figure.py`（ローカル）も、同じ置き換えをします。
+- READMEの比較図では、`56bf484f` の行を0.5.0に置き換えました。図を描き直す `out/issue1/figure.py`（ローカル）も、同じ置き換えをします。
 
 ## 2026-12-05 Issue #1 のWSL2での測定
 
@@ -16,13 +22,13 @@
 | iverilog-uvm `ab8fcba08ac9`（Z3 4.8.12） | 通過 | シード1・73とも31件通過 | 両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
 | Icarus Verilog master `df626f7be8b8` | 未対応 | 31件すべて未対応 | 未対応2,826件 |
 | Icarus Verilog 13.0（タグ `v13_0`） | 失敗 | 31件すべて失敗 | 失敗2,765件、未対応61件 |
-| Lyra `3bdf49ae8016` | 通過 | 31件通過 | 測り終えていない |
+| Lyra `3bdf49ae8016`（`-c opt`） | 通過 | 31件通過 | 既定シードで実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件 |
 
 - Macの暫定結果と、段階0と代表31件の判定は同じでした。フォークのシード指定と、読み込むファイルが固定版UVMとテストだけであることも、このビルドで確かめ直しました。
 - `tools/run_lyra.py` を実物で確かめて直しました。`--cxx` をリンクの先の名前で起動してリンクに失敗する誤りがあり、この版のLyraに `--version` はなく、失敗の終了コードはどれも1でした。確かめた内容は [testing](docs/testing.ja.md#lyra) にあります。
-- Lyraの全件は、1件のビルドに1コアで約6.5分かかります。`out/issue1/lyra-full/` に48件ずつの記録を置く形で測っており、`out/issue1/launch_lyra.sh` を再実行すると、済んだ区分を飛ばして続きから測ります。`out/issue1/` のスクリプトはこのホストだけにあるローカルのもので、リポジトリには入っていません。測り終えたら `out/issue1/merge.py lyra-full` で合算し、`tally.py` と `figure.py` でREADMEの図と表を更新します。記録は `tools/run_lyra.py` の指紋に結び付くので、測定が終わるまでこのファイルを変えません。
+- Lyraの全件は、`out/issue1/launch_lyra_opt.sh` で48件ずつの記録を `out/issue1/lyra-opt-full/` に置いて測り、`out/issue1/merge.py lyra-opt-full` で合算し、`tally.py` と `figure.py` でREADMEの図と表を作りました。`out/issue1/` のスクリプトはこのホストだけにあるローカルのもので、リポジトリには入っていません。
 - この種の測定では、ホストを守る設定を先に入れます。`out/issue1/guard.sh` が、core dumpの無効化、プロセスごとのアドレス空間の上限、メモリ上の一時ディレクトリを設定し、効いていなければ起動しません。上限なしでは、iverilog-uvmの `vvp` が3件のテストでメモリを70 GB以上使いました。WSL2では、異常終了したプロセスのdumpがWindows側のドライブに書かれます。
-- iverilog-uvmの全件の結果は、12月5日にフォークのメンテナーのコメントへの返信として[Issueに書きました](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1#issuecomment-7431736177)。CIへの追加（Issueの手順4）は、手動のworkflowである[Compare](.github/workflows/compare.yml)として12月5日に入れました。iverilog-uvmの代表31件を両シードで実行し、[最初の実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698)は成功しました。残っているのは、Lyraの全件の反映と、その結果のIssueへのコメントです。コメントはユーザーに確認してから行います。
+- iverilog-uvmの全件の結果は、12月5日にフォークのメンテナーのコメントへの返信として[Issueに書きました](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1#issuecomment-7431736177)。CIへの追加（Issueの手順4）は、手動のworkflowである[Compare](.github/workflows/compare.yml)として12月5日に入れました。iverilog-uvmの代表31件を両シードで実行し、[最初の実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698)は成功しました。残っているのは、Lyraの結果のIssueへのコメントです。コメントはユーザーに確認してから行います。
 
 ## 2026-12-05 Issue #1 の引き継ぎ（WSL2）
 
@@ -163,16 +169,18 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**kirimasim 0.5.0 release (December 5).** The release commit `f4013f2c` ("Release kirimasim 0.5.0" on `main`) was built with the `release` preset and ran all 2,826 inputs of `761b6441` under the conditions of the `56bf484f` run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, in 18 minutes with 8 at a time. Its row replaces that of `56bf484f` in the README figure, and `out/issue1/figure.py` (local), which redraws the figure after the full Lyra run, does the same. [0.5.0 full run](docs/kirimasim-stages.md#kirimasim-050-release-full-run)
+**Lyra over every input (December 5).** Lyra `3bdf49ae` ran all 2,826 inputs with an executable built by `bazel build -c opt //:lyra`, once with the default seed: 2,260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported, in 4 hours 40 minutes with 16 at a time. The README figure and table, results, testing and history are updated in both languages. The `bazel build //:lyra` of Lyra's README builds in Bazel's default mode `fastbuild`; under the same load its build of the stage 0 test took 510 seconds, against 95 for `-c opt`. A run with that executable was stopped after 912 tests, whose verdicts and reasons are the same as with `-c opt`. The record is `out/issue1/lyra-opt-full.json` (local), and that of the stopped run is `out/issue1/lyra-full/` (local). What remains: a comment on Issue #1 about the Lyra results, after asking the user. [Results](docs/results.md#icarus-verilog-and-lyra-comparison)
+
+**kirimasim 0.5.0 release (December 5).** The release commit `f4013f2c` ("Release kirimasim 0.5.0" on `main`) was built with the `release` preset and ran all 2,826 inputs of `761b6441` under the conditions of the `56bf484f` run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, in 18 minutes with 8 at a time. Its row replaces that of `56bf484f` in the README figure, and `out/issue1/figure.py` (local), which redraws the figure, does the same. [0.5.0 full run](docs/kirimasim-stages.md#kirimasim-050-release-full-run)
 
 **Issue #1 measurements on WSL2 (December 5).** Steps 1 to 6 of the handoff below ran on x86-64 Ubuntu 24.04 at suite `761b6441`, whose test inputs are those of `89f9db97`. [Results and conditions](docs/results.md#icarus-verilog-and-lyra-comparison)
 
 - iverilog-uvm `ab8fcba08ac9` (Z3 4.8.12) passed stage 0 and all 31 representatives on seeds 1 and 73. Over all 2,826 inputs it has, on both seeds, 2,244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported.
 - Icarus Verilog master `df626f7be8b8` is unsupported on all 2,826 inputs, and 13.0 (tag `v13_0`) has 2,765 failures and 61 unsupported. Both stop in the pinned UVM package.
-- Lyra `3bdf49ae8016` passed stage 0 and all 31 representatives. Its full run is not finished: a build of one test takes about 6.5 minutes on one core. The run keeps records of 48 tests each in `out/issue1/lyra-full/`, and running `out/issue1/launch_lyra.sh` again continues after the finished parts. The scripts in `out/issue1/` are local to that host and are not in the repository. Then merge with `out/issue1/merge.py lyra-full` and update the README figure and the tables with `tally.py` and `figure.py`. The records are tied to the fingerprint of `tools/run_lyra.py`, so leave that file unchanged until the run ends.
+- Lyra `3bdf49ae8016` passed stage 0 and all 31 representatives. Its full run, with the `-c opt` executable, kept records of 48 tests each in `out/issue1/lyra-opt-full/` (started by `out/issue1/launch_lyra_opt.sh`), was merged with `out/issue1/merge.py lyra-opt-full`, and gave the README figure and tables through `tally.py` and `figure.py`. The scripts in `out/issue1/` are local to that host and are not in the repository.
 - `tools/run_lyra.py` was checked against the build and fixed: it ran `--cxx` under the name of the link's target, which made every link fail; this Lyra has no `--version`; and every failure ended with exit code 1. [What was checked](docs/testing.md#lyra)
 - Protect the host before such a measurement. `out/issue1/guard.sh` disables core dumps, limits the address space of each process and puts temporary files in memory, and does not start unless all three are in place. Without a limit, `vvp` of iverilog-uvm used over 70 GB in three tests. On WSL2 the dump of a process that ends abnormally is written to a Windows drive.
-- The full results of iverilog-uvm were [posted on the Issue](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1#issuecomment-7431736177) on December 5, in reply to a comment by the maintainer of the fork. The addition to CI (step 4 of the Issue) is the manual workflow [Compare](.github/workflows/compare.yml), added on December 5. It runs the 31 representatives of iverilog-uvm on both seeds, and its [first run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698) succeeded. What remains: the full Lyra results and a comment on the Issue about them. Ask the user before the comment.
+- The full results of iverilog-uvm were [posted on the Issue](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1#issuecomment-7431736177) on December 5, in reply to a comment by the maintainer of the fork. The addition to CI (step 4 of the Issue) is the manual workflow [Compare](.github/workflows/compare.yml), added on December 5. It runs the 31 representatives of iverilog-uvm on both seeds, and its [first run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698) succeeded. What remains: a comment on the Issue about the Lyra results. Ask the user before the comment.
 
 **Issue #1 handoff to WSL2 (December 5).** [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) proposes Lyra, iverilog-uvm and the official Icarus Verilog as comparison targets. Work continues on an x86-64 WSL2 machine with Ubuntu 24.04; the Mac's `out/` does not carry over, so the [Japanese section](#2026-12-05-issue-1-の引き継ぎwsl2) records the facts and steps. On the Mac, at suite `89f9db97` with pinned UVM 2020.3.1, `UVM_NO_DPI` and `1ns/1ps`:
 
