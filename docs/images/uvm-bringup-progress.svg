@@ -13,7 +13,7 @@
     .build { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
     .phase { font-size: 15px; font-weight: 700; }
     .simulator { font-size: 16px; font-weight: 700; }
-    .summary { font-size: 14px; font-weight: 600; }
+    .summary { font-size: 12.5px; font-weight: 600; }
     .legend { font-size: 14px; fill: #40566e; }
     .match { fill: #197566; }
     .reject { fill: #3d6292; }
