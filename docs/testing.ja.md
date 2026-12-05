@@ -615,7 +615,7 @@ Verilatorの4つのrunnerは、すべてのモデルを`--timescale 1ns/1ps`でb
 
 `coverage/uvm_reports.json`は、既定のreport serverが`UVM_ERROR `または`UVM_FATAL `の行を出してよいテストを、severityごとの有無だけで宣言します。既定はどちらも不可です。宣言は引用した条項を`basis`に持ち、`tools/uvm_reports.py check`が、その条項がテストの`:lrm:`にあることを検査します。件数とreport IDは宣言しません。
 
-Verilatorの4つのrunner、kirimasim、Icarus Verilogのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
+Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyraのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
 
 runtimeの不一致は、選択したテストのヘッダーにある`:expected_stdout:`のパスを辿り、[結果の読み方](reading-guide.ja.md#結果を読む)に沿って`UT: `行を比較すると調べられます。
 
@@ -779,7 +779,7 @@ python3 tools/slang_elaborate.py summary
 
 `check --json out/slang-errors.json` は選択したテストごとに最初のエラーを保存します。位置情報のないエラーも対象です。slangの実行がタイムアウトした場合は、対象テストを表示して終了し、結果ファイルは書き出しません。
 
-合法なテストはerrorなしでelaborateでき、不正designは`:expected_stderr_regex:`に一致するerror行で拒否される必要があります。記録は例外91件を、理由、最初のerror、日英の注記とともに持ちます。`library` 76件（固定版libraryが規格と違う箇所で規格に従うテスト。うち1件はVerilatorがbuildし、slangが拒否します）、`warning-as-error` 10件と`suspected-limit` 3件（1800-2023の引用条項が許すcode）、`single-unit` 1件（全fileを1つのcompilation unitにする必要があり、`tools/run_kirimasim.py`がこの1件に`--single-unit`を渡します）、`accepted-illegal` 1件です。記録にないテストにerrorが出たとき、記録にあるテストのerrorが消えるか変わったとき、記録が原因の記録と合わないときに、検査は失敗します。`suspected-limit`はユーザーの判断なしにupstreamへ報告しません。kirimasimが固定するslangのcommitで同じ結果になるかは未確認です。
+合法なテストはerrorなしでelaborateでき、不正designは`:expected_stderr_regex:`に一致するerror行で拒否される必要があります。記録は例外91件を、理由、最初のerror、日英の注記とともに持ちます。`library` 76件（固定版libraryが規格と違う箇所で規格に従うテスト。うち1件はVerilatorがbuildし、slangが拒否します）、`warning-as-error` 10件と`suspected-limit` 3件（1800-2023の引用条項が許すcode）、`single-unit` 1件（全fileを1つのcompilation unitにする必要があり、`tools/run_kirimasim.py`と`tools/run_lyra.py`がこの1件に`--single-unit`を渡します）、`accepted-illegal` 1件です。記録にないテストにerrorが出たとき、記録にあるテストのerrorが消えるか変わったとき、記録が原因の記録と合わないときに、検査は失敗します。`suspected-limit`はユーザーの判断なしにupstreamへ報告しません。kirimasimが固定するslangのcommitで同じ結果になるかは未確認です。
 
 ## テストの追加・修正
 

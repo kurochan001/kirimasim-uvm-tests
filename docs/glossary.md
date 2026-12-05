@@ -508,7 +508,7 @@ matched / a check failed, or the test could not build or run. One failing test
 is not necessarily one distinct simulator bug.
 
 **`known` / `unsupported`** — In this Verilator runner, an untagged test fails
-validation, including a build failure / kirimasim reports an unsupported feature or the runner skips a fixture requiring DPI.
+validation, including a build failure / kirimasim, Icarus Verilog or Lyra reports an unsupported feature, or the runner skips a fixture requiring DPI.
 Neither is a pass. Ghost uses `pass`/`fail`; it does not relabel bundled-library
 differences as `known`. [FAQ Q6](faq.md#q6-why-can-verilator-exit-successfully-with-known-results) explains why Verilator may exit successfully with known differences.
 

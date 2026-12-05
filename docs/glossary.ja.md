@@ -391,7 +391,7 @@ frontdoorでのwriteとbackdoorでのreadを比較し、次に経路を逆にし
 条件に合わない、またはビルド・実行できなかった結果です。不一致1件がシミュレータの不具合1個とは限りません。
 
 **`known`／`unsupported`** — このVerilatorランナーでoracleタグのないテストが判定に合わない結果（ビルド失敗も含む）／
-kirimasimが未対応機能を報告した場合、またはDPIを要求するテストをrunnerが実行せずに記録した場合です。どちらも成功には数えません。
+kirimasim、Icarus Verilog、Lyraが未対応機能を報告した場合、またはDPIを要求するテストをrunnerが実行せずに記録した場合です。どちらも成功には数えません。
 Ghostは`pass`・`fail`で記録し、同梱ライブラリの差を`known`へ変更しません。
 Verilatorがknown差分だけでは失敗終了しない理由は[FAQ Q6](faq.ja.md#q6-knownがあるのにverilatorコマンドが成功するのはなぜですか)で説明しています。
 

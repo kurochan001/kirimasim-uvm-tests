@@ -100,12 +100,12 @@ kirimasim、Ghost、Icarus Verilog、Lyraのランナーは既定で全件を選
 | ステータス | 意味 | 記録するランナー |
 | --- | --- | --- |
 | `pass` | 期待出力と、必須の終了・診断の条件が一致 | すべてのrunner |
-| `fail` | 出力などの条件が合わない、またはビルド・実行に失敗 | kirimasim、Ghost、VerilatorのHDL runner。Verilatorの通常・command-line・regex runnerではその条件のタグ付きテスト |
+| `fail` | 出力などの条件が合わない、またはビルド・実行に失敗 | kirimasim、Ghost、Icarus Verilog、Lyra、VerilatorのHDL runner。Verilatorの通常・command-line・regex runnerではその条件のタグ付きテスト |
 | `known` | その実行条件のタグがないテストでの不一致、またはビルド・実行失敗 | Verilatorの通常・command-line・regex runner |
-| `unsupported` | 最初のコンパイルエラーが未対応機能を示した（終了コード2、UT出力なし）、またはDPI指定のためrunnerが実行を見送った | kirimasimのみ |
+| `unsupported` | 最初のコンパイルエラーが未対応機能を示した（kirimasimは終了コード2・UT出力なしの`unsupported:`、Icarus Verilogは`sorry:`、Lyraは`is not yet supported`）、またはDPI指定のためrunnerが実行を見送った | kirimasim、Icarus Verilog（iverilog-uvmを含む）、Lyra |
 
 Ghostの不一致は、同梱ライブラリの差も含めて`fail`として記録します。
-kirimasimでも、それ以外のコンパイル失敗は`fail`になる場合があります。
+kirimasim、Icarus Verilog、Lyraでも、それ以外のコンパイル失敗は`fail`になる場合があります。
 失敗したテスト数を、そのまま異なる不具合の個数と解釈しないでください。
 
 ### Q6. KNOWNがあるのにVerilatorコマンドが成功するのはなぜですか
@@ -115,7 +115,7 @@ kirimasimでも、それ以外のコンパイル失敗は`fail`になる場合�
 通常Verilator runnerの終了コードは、固定版oracleタグ付きのテストの回帰を検出するためのものです。
 タグのないテストの不一致はJSONに`known`として記録し、コマンドを失敗させません。
 タグがなくても一致すればJSONでは`pass`ですが、端末のoracle付きテストの分母には含めず、
-タグも自動では追加しません。kirimasimは`fail`・`unsupported`、Ghostは`fail`があれば失敗終了します。
+タグも自動では追加しません。kirimasim・Icarus Verilog・Lyraは`fail`・`unsupported`、Ghostは`fail`があれば失敗終了します。
 終了コードだけでなく、JSONの分類も確認してください。
 
 ### Q7. なぜUVMの全メッセージを比較せずUT行だけを比べるのですか
@@ -126,7 +126,7 @@ UVMの既定の表示形式・パス・行番号・時刻の形式は変わり�
 [何を観測するか](testing.ja.md#何を観測するか)を参照してください。
 
 必須のUVMエラーを起こす操作を意図的に行い、その件数を確認するテストもあります。
-Verilatorとkirimasimのrunnerでは、既定のreport serverが出す `UVM_ERROR` や `UVM_FATAL` は、テストごとにそのseverityを `coverage/uvm_reports.json` に宣言する必要があります。未宣言のreportは、UT行と終了コードが一致していても検査失敗になります。
+Verilator、kirimasim、Icarus Verilog、Lyraのrunnerでは、既定のreport serverが出す `UVM_ERROR` や `UVM_FATAL` は、テストごとにそのseverityを `coverage/uvm_reports.json` に宣言する必要があります。未宣言のreportは、UT行と終了コードが一致していても検査失敗になります。
 
 ### Q8. specのみの期待値をライブラリの出力に合わせないのはなぜですか
 
