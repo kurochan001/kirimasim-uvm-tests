@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="607"
-     viewBox="0 0 860 607" role="img" aria-labelledby="title desc" xml:lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="843"
+     viewBox="0 0 860 843" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim UVM bring-up and simulator comparison</title>
-  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 0.4.0 release 97 expected rejections  ·  76 failures  ·  2,649 unsupported. kirimasim 56bf484f 2,157 runtime matches  ·  97 expected rejections  ·  384 failures  ·  184 unsupported.</desc>
+  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 0.4.0 release 97 expected rejections  ·  76 failures  ·  2,649 unsupported. kirimasim 56bf484f 2,157 runtime matches  ·  97 expected rejections  ·  384 failures  ·  184 unsupported. Rows added on December 5 for the same inputs: iverilog-uvm 2,243 runtime matches  ·  2 expected rejections  ·  516 failures  ·  61 unsupported. Icarus Verilog master df626f7b 2,822 unsupported. Icarus Verilog 13.0 2,761 failures  ·  61 unsupported. Lyra 3bdf49ae 31 runtime matches  ·  2,791 unmeasured.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -21,7 +21,7 @@
     .unsupported { fill: #5967a2; }
     .unmeasured { fill: #bac4d3; }
   </style>
-  <rect x="1" y="1" width="858" height="605" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <rect x="1" y="1" width="858" height="841" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
   <text x="28" y="39" class="heading">kirimasim UVM bring-up</text>
   <text x="28" y="65" class="subtitle">The same stage-0 package-import test at each checkpoint</text>
   <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
@@ -60,7 +60,7 @@
   <text x="692" y="177" class="phase">Runtime match</text>
   <text x="692" y="200" class="detail">uvm_pkg import</text>
   <text x="692" y="222" class="detail">124 source trials</text>
-  <rect x="28" y="256" width="804" height="326" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
+  <rect x="28" y="256" width="804" height="562" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
   <text x="48" y="291" class="heading">Suite-wide comparison</text>
   <text x="48" y="315" class="subtitle">Pinned UVM 2020.3.1 · 2,822 inputs per row</text>
   <defs>
@@ -68,6 +68,10 @@
     <clipPath id="bar1"><rect x="48" y="400" width="764" height="14" rx="5"/></clipPath>
     <clipPath id="bar2"><rect x="48" y="448" width="764" height="14" rx="5"/></clipPath>
     <clipPath id="bar3"><rect x="48" y="496" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar4"><rect x="48" y="544" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar5"><rect x="48" y="592" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar6"><rect x="48" y="640" width="764" height="14" rx="5"/></clipPath>
+    <clipPath id="bar7"><rect x="48" y="688" width="764" height="14" rx="5"/></clipPath>
   </defs>
   <text x="48" y="344" class="simulator">Verilator 5.054</text>
   <text x="812" y="344" class="summary" text-anchor="end">2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured</text>
@@ -99,15 +103,42 @@
     <rect class="diff" x="658.225" y="496" width="103.960" height="14"/>
     <rect class="unsupported" x="762.186" y="496" width="49.814" height="14"/>
   </g>
-  <rect class="match" x="48" y="530" width="13" height="13" rx="3"/>
-  <text x="67" y="541" class="legend">Runtime match</text>
-  <rect class="reject" x="190" y="530" width="13" height="13" rx="3"/>
-  <text x="209" y="541" class="legend">Expected rejection</text>
-  <rect class="diff" x="363" y="530" width="13" height="13" rx="3"/>
-  <text x="382" y="541" class="legend">Known or failed</text>
-  <rect class="unsupported" x="525" y="530" width="13" height="13" rx="3"/>
-  <text x="544" y="541" class="legend">Unsupported</text>
-  <rect class="unmeasured" x="682" y="530" width="13" height="13" rx="3"/>
-  <text x="701" y="541" class="legend">Unmeasured</text>
-  <text x="48" y="566" class="note">Both kirimasim runs disabled DPI. Ghost uses the Dec 4 results per seed.</text>
+  <text x="48" y="536" class="simulator">iverilog-uvm</text>
+  <text x="812" y="536" class="summary" text-anchor="end">2,243 runtime matches  ·  2 expected rejections  ·  516 failures  ·  61 unsupported</text>
+  <g clip-path="url(#bar4)">
+    <rect class="match" x="48.000" y="544" width="607.247" height="14"/>
+    <rect class="reject" x="655.247" y="544" width="0.541" height="14"/>
+    <rect class="diff" x="655.789" y="544" width="139.697" height="14"/>
+    <rect class="unsupported" x="795.485" y="544" width="16.515" height="14"/>
+  </g>
+  <text x="48" y="584" class="simulator">Icarus Verilog master df626f7b</text>
+  <text x="812" y="584" class="summary" text-anchor="end">2,822 unsupported</text>
+  <g clip-path="url(#bar5)">
+    <rect class="unsupported" x="48.000" y="592" width="764.000" height="14"/>
+  </g>
+  <text x="48" y="632" class="simulator">Icarus Verilog 13.0</text>
+  <text x="812" y="632" class="summary" text-anchor="end">2,761 failures  ·  61 unsupported</text>
+  <g clip-path="url(#bar6)">
+    <rect class="diff" x="48.000" y="640" width="747.485" height="14"/>
+    <rect class="unsupported" x="795.485" y="640" width="16.515" height="14"/>
+  </g>
+  <text x="48" y="680" class="simulator">Lyra 3bdf49ae</text>
+  <text x="812" y="680" class="summary" text-anchor="end">31 runtime matches  ·  2,791 unmeasured</text>
+  <g clip-path="url(#bar7)">
+    <rect class="match" x="48.000" y="688" width="8.393" height="14"/>
+    <rect class="unmeasured" x="56.393" y="688" width="755.607" height="14"/>
+  </g>
+  <rect class="match" x="48" y="722" width="13" height="13" rx="3"/>
+  <text x="67" y="733" class="legend">Runtime match</text>
+  <rect class="reject" x="190" y="722" width="13" height="13" rx="3"/>
+  <text x="209" y="733" class="legend">Expected rejection</text>
+  <rect class="diff" x="363" y="722" width="13" height="13" rx="3"/>
+  <text x="382" y="733" class="legend">Known or failed</text>
+  <rect class="unsupported" x="525" y="722" width="13" height="13" rx="3"/>
+  <text x="544" y="733" class="legend">Unsupported</text>
+  <rect class="unmeasured" x="682" y="722" width="13" height="13" rx="3"/>
+  <text x="701" y="733" class="legend">Unmeasured</text>
+  <text x="48" y="758" class="note">Both kirimasim runs disabled DPI. Ghost uses the Dec 4 results per seed.</text>
+  <text x="48" y="780" class="note">iverilog-uvm is build ab8fcba0 and counts a match only when seeds 1 and 73 both match.</text>
+  <text x="48" y="802" class="note">Icarus Verilog and Lyra ran once with the default seed. Lyra covers the 31 representatives only.</text>
 </svg>

@@ -37,6 +37,10 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 | kirimasim 0.4.1 development build `56bf484f`, pinned UVM | 2158 runtime matches, 99 expected compiler rejections, 384 failures, 185 unsupported | December 4 source run on all 2826 inputs at `e8b18aee`, default seed, DPI disabled and 900 seconds per input |
 | kirimasim 0.4.1 development build `10d5be86`, pinned UVM | 2157 runtime matches, 99 expected compiler rejections, 384 failures, 186 unsupported | December 4 source run on all 2826 inputs at `e3b168b0`, default seed, DPI disabled and 900 seconds per input |
 | kirimasim development build `f4010fe9`, pinned UVM | 2156 runtime matches, 99 expected compiler rejections, 385 failures, 186 unsupported | December 4 source run on all 2826 inputs at `6c078ee7`, default seed, DPI disabled and 900 seconds per input |
+| iverilog-uvm `ab8fcba0`, pinned UVM | 2244 runtime matches; 2 expected compiler rejections; 519 failures; 61 unsupported | December 5 run of the 2826 inputs at `761b6441` on seeds 1 and 73; a test counts as a match only when both seeds match. DPI disabled; 900 seconds per input |
+| Icarus Verilog master `df626f7b`, pinned UVM | 2826 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at an unsupported construct |
+| Icarus Verilog 13.0 (`v13_0`), pinned UVM | 2765 failures; 61 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at a syntax error |
+| Lyra `3bdf49ae`, pinned UVM | Stage 0 and the 31 representatives match; the rest is unmeasured | December 5, once with the default seed. DPI disabled; 3600 seconds per input |
 | Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1747 inputs unmeasured |
 | Ghost, pinned UVM | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for 2826 current inputs at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 
@@ -47,7 +51,54 @@ The pinned library is Accellera UVM 2020.3.1, commit `78c06547a2a0`, with
 run uses the supplied library rather than that lock's package. Private
 simulator identity, version, paths, profile contents and diagnostics are
 not published. [Ghost setup](testing.md#ghost) describes the public interface.
-The official Icarus Verilog and the UVM fork iverilog-uvm have a comparison runner, but no full results are published yet. [Icarus Verilog](testing.md#icarus-verilog) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
+The next section holds the results of the official Icarus Verilog, the UVM fork iverilog-uvm and Lyra.
+
+### Icarus Verilog and Lyra comparison
+
+On December 5, the three Icarus Verilog builds ran all 2,826 inputs of suite `761b6441`. The test inputs are those of `e8b18aee`, which the `56bf484f` run used. The conditions were pinned UVM 2020.3.1, `UVM_NO_DPI`, the time scale `1ns/1ps` and the language generation `-g2012`. Every build was made from source on Ubuntu 24.04 (x86-64), and no implementation source was read. Lyra was measured up to stage 0 and the 31 representatives. [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilog runner](testing.md#icarus-verilog) · [Lyra runner](testing.md#lyra)
+
+| Build | Origin | Reported version | Result over all 2,826 inputs |
+| --- | --- | --- | --- |
+| iverilog-uvm | dsellerbrock/iverilog-uvm `ab8fcba08ac9`; `./configure --enable-libveriuser`; Z3 4.8.12 | `Icarus Verilog version 13.0 (devel) (ab8fcba08)` | On both seeds: 2,244 runtime matches, 2 expected compiler rejections, 519 failures, 61 unsupported |
+| Icarus Verilog master | steveicarus/iverilog `df626f7be8b8`; `./configure` without arguments | `Icarus Verilog version 14.0 (devel) (s20260301-1375-gdf626f7be)` | 2,826 unsupported |
+| Icarus Verilog 13.0 | steveicarus/iverilog tag `v13_0` (`dfeee909ed9f`); `./configure` without arguments | `Icarus Verilog version 13.0 (stable) (v13_0)` | 2,765 failures, 61 unsupported |
+| Lyra | hankhsu1996/lyra `3bdf49ae8016`; `bazel build //:lyra` | None; the executable's SHA-256 begins `bafca73a61ed` | Stage 0 and the 31 representatives match; the other 2,795 inputs are unmeasured |
+
+Each `./configure` also got a `--prefix` for the install directory. For 13.0, `autoconf.sh` regenerates the tracked `configure`, and a build of that tree reports `v13_0-dirty`. The measured build restored the tracked `configure` after running it and before `make`, and reports `v13_0`.
+
+**iverilog-uvm.** Seed 1 gave 2,247 `pass` and seed 73 gave 2,246, each with 61 unsupported. The verdict changed with the seed for one test, which matches on seed 1 and prints a different observed line on seed 73. Three other tests fail on both seeds and differ only in which line differs. The 61 unsupported tests have `:uvm_dpi: yes`; the runner passes no DPI back end and does not run them. No test timed out. In this build too, the fork's `+ntb_random_seed` changed the values of `$urandom` and `randomize()` between seeds 1 and 73 and repeated them for the same seed. The stage 0 compilation read 165 files of the pinned UVM, the test and the time-scale file, and none of the UVM that the fork bundles. [The test whose verdict changes with the seed](../tests/u18/test_mam_thrifty_reuses_released_space_after_reconfiguration.sv) · [Seed 1 record (local)](../out/issue1/iverilog-uvm-full-seed-1.json) · [Seed 73 record (local)](../out/issue1/iverilog-uvm-full-seed-73.json)
+
+| Stage | Tests | Runtime matches | Expected rejections | Failures | Unsupported |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 (uvm_pkg only) | 1 | 1 | 0 | 0 | 0 |
+| 1 (minimal run_test) | 1,036 | 829 | 0 | 189 | 18 |
+| 2 (factory) | 102 | 88 | 0 | 13 | 1 |
+| 3 (config_db) | 114 | 61 | 0 | 50 | 3 |
+| 4 (sequence) | 340 | 272 | 2 | 65 | 1 |
+| 5 (TLM) | 252 | 225 | 0 | 27 | 0 |
+| 6 (register layer) | 981 | 768 | 0 | 175 | 38 |
+
+The 518 failures of seed 1 are 324 differences in observed lines, 98 tests that expect a compile rejection, 90 failed compilations, 4 abnormal ends and 2 undeclared `UVM_ERROR` or `UVM_FATAL` reports. Their causes were not investigated. This measurement does not tell whether a difference comes from the standard, the pinned UVM or the simulator.
+
+Of the 100 tests that expect a compile rejection, the runner counts 2 as matches. The saved diagnostics sort the other 98 as follows. No expectation was changed.
+
+| Tests | Result of the compilation |
+| ---: | --- |
+| 2 | Rejected with an error at the place `:expected_stderr_regex:` names (a match) |
+| 80 | An error in the test file with the words the regular expression asks for, but the diagnostic has the form `file:line:` without a column. It matches once the column is dropped from the `file:line:column:` of the regular expression |
+| 14 | An error in the test file that does not match even without the column: the wording or the quoting of the diagnostic is not what the regular expression asks for |
+| 1 | Rejected, but no error line names the test file |
+| 3 | The design was accepted |
+
+The 4 abnormal ends are the same on both seeds. In three u14 tests `vvp` keeps allocating memory. Without a limit it passed 70 GB and the kernel ended it, so the full runs limited the address space of each process to 8 GB, and these three tests ended abnormally at the limit. Against the records taken without a limit before they were stopped, 900 tests on seed 1 and 750 on seed 73, the only difference in verdict or reason was how these three ended. One u18 test ends with signal 11, also with the limit raised to 64 GB. [One of the three tests that keep allocating](../tests/u14/test_sequence_finish_item_null_input_reports_error_before_mid_do.sv) · [The test that ends with signal 11](../tests/u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree.sv)
+
+**Official Icarus Verilog.** For master, all 2,765 tests other than the 61 with `:uvm_dpi: yes` are unsupported with the first diagnostic `sorry: Unpacked structs not supported.`. The runner counts a diagnostic of that form as unsupported. For the stage 0 test and the 100 tests that expect a compile rejection, whose diagnostics were saved with their place, it was at `uvm_object_globals.svh:707` of the pinned UVM. The stage 0 test gave the same result with `-g2017` and `-g2023`. For 13.0, the same 2,765 tests all stopped at a syntax error at `dpi/uvm_svcmd_dpi.svh:81` of the pinned UVM. Both stop in the pinned UVM package before any code of a test is reached, so these results do not measure what the individual tests check. The official build documents no seed option, so it ran once with the default seed. [master record (local)](../out/issue1/icarus-master-full.json) · [13.0 record (local)](../out/issue1/icarus-v13_0-full.json)
+
+**Lyra.** The stage 0 test and the 31 representatives of stages 0 to 6 all matched in one run with the default seed. A build of one test takes about 6.5 minutes on one core, so the full run is not finished. The figure and the tables count an input that was not run as unmeasured. [Stage 0 record (local)](../out/issue1/lyra-stage0.json) · [Record of the 31 representatives (local)](../out/issue1/lyra-short.json)
+
+**README figure.** Over the 2,822 inputs of the other rows, iverilog-uvm has 2,243 runtime matches, 2 expected compiler rejections, 516 failures and 61 unsupported; Icarus Verilog master has 2,822 unsupported; 13.0 has 2,761 failures and 61 unsupported; Lyra has 31 runtime matches and 2,791 unmeasured.
+
+**Method.** The full runs were taken in parts of 150 tests and merged into one record. Before a merge, the runner fingerprint, the build fingerprint and the configuration were checked to be the same in every part, the inputs to be unchanged during the run, and all 2,826 inputs to appear exactly once. The full runs used 4 tests at once and 900 seconds per input. Stage 0 and the 31 representatives of iverilog-uvm were measured with the same runner before the full run, and all 31 matched on both seeds.
 
 ## Interpretation
 
