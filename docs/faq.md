@@ -147,7 +147,7 @@ response controls and USER arbitration. The child-task termination test from cla
 library and the tagged Verilator oracles whose inputs changed;
 [Regression](../.github/workflows/regression.yml) runs every tagged oracle.
 Neither runs kirimasim or Ghost, and Check
-does not require spec-only cases to match. Of the 2778 kirimasim records, 98 are expected compiler rejections. The simulator reported the unsupported wrapper type in 2543 cases, and 76 failed to compile with the pinned library. The runner skipped the 61 DPI cases. No simulation reached its runtime checks. [Current results](results.md#current-snapshot)
+does not require spec-only cases to match. kirimasim results come from separate local runs. On December 6, development build `5fc42115` ran all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, 61 of them DPI cases that the runner skips. [Current results](results.md#current-snapshot)
 
 ### Q10. Where is Nightly or the public results dashboard?
 
@@ -182,7 +182,7 @@ See [Ghost setup](testing.md#ghost).
 
 It removes `UVM_NO_DPI` from the default macro list. It does not supply or link
 UVM's C/C++ implementation. The current Verilator runner does not add those
-sources. There are 2717 `UVM_NO_DPI` cases and thirty-eight explicit HDL-DPI cases.
+sources. There are 2765 `UVM_NO_DPI` cases and thirty-eight explicit HDL-DPI cases.
 Twenty-three more fixtures enable command-line/regex DPI with HDL disabled. The separate runner selects 20 by default and all 23 with `--all`.
 The [command-line runner](testing.md#verilator-command-line-subset) links that separate backend.
 The [separate VPI runner](testing.md#verilator-vpi-hdl-subset) links the original
@@ -229,7 +229,7 @@ Execution success and requirement review are separate records, so use [Read cove
 
 ### Q16. Are M1, M2 or M3 complete, and what does the test count cover?
 
-M1 and M2 still have open clause targets. M3 now has 944
+M1 and M2 still have open clause targets. M3 now has 970
 register-layer cases, including testbench frontdoor paths; it is also incomplete. Starting a stage does not complete
 the preceding stages.
 The [plan](../README.md#plan) identifies current scope and remaining work.
@@ -1255,9 +1255,9 @@ not a direct test of the requirement.
 
 ### Q77. Why is there no coverage percentage after starting M4?
 
-The 4182 AI drafts cover only a partial decomposition: 4182 requirements link
-directly to 2722 tests; all drafts have direct tests, and fifty-six separate tests have only control links.
-All 2778 tests have requirement links. The 2,507 clause identifiers are not normative requirement units.
+The 4217 AI drafts cover only a partial decomposition: 4217 requirements link
+directly to 2770 tests; all drafts have direct tests, and fifty-six separate tests have only control links.
+All 2826 tests have requirement links. The 2,507 clause identifiers are not normative requirement units.
 The scope is proposed, the inventory incomplete and the denominator unapproved;
 starting M4 approves none of those. Known differences and HDL/DPI limitations
 do not silently exclude obligations. See the [approval path](requirements.md#remaining-m4-work-and-approval).
@@ -3156,11 +3156,11 @@ links and identifying those changes explicitly.
 
 ### Q201. Did all 2778 tests run at two seeds?
 
-No. There are 2679 simulation and 99 elaboration fixtures. Ordinary evidence
-has 2218 two-seed runtime matches, 94 expected compiler rejections, 454 known
+No. At the 2778-test checkpoint there were 2679 simulation and 99 elaboration fixtures. Ordinary evidence
+had 2218 two-seed runtime matches, 94 expected compiler rejections, 454 known
 simulation differences and five known illegal compile acceptances; the seven
-four-state fixtures are not run by the two-state oracle. None of the
-99 illegal designs executes a runtime seed, even when compilation accepts it.
+four-state fixtures were not run by the two-state oracle. None of the
+99 illegal designs executed a runtime seed, even when compilation accepted it. The suite now has 2726 simulation and 100 elaboration fixtures, with 2250 two-seed runtime matches, 95 expected compiler rejections, 468 known simulation differences, five known illegal acceptances and eight four-state fixtures; [the current snapshot](results.md#current-snapshot) keeps these counts.
 
 The requested `seeds` in `configuration` record settings rather than proof that every case reached both runs, so [the JSON-reading guide](reading-guide.md#open-the-result-json) explains how to interpret them alongside the individual results.
 
@@ -3617,7 +3617,7 @@ The derived accessors are fixture helpers, not new UVM APIs. See [testing](testi
 
 ### Q248. Does zero unassessed in annex E complete register test sequences?
 
-No. It has 74 partial and 20 assessed identifiers, with 114 AI drafts. Physical
+No. It has 74 partial and 20 assessed identifiers, with 116 AI drafts. Physical
 reset/access, historical walking-ones interpretation and further skip/error/
 abort/concurrency conditions remain. Overall 0 identifiers remain unassessed;
 all original M1–M4 targets remain open. See [requirements](requirements.md).
@@ -3680,7 +3680,7 @@ No. Named/anonymous scope sets, literal names, four config aliases and selected
 virtual-interface values match under their measured conditions. Regex alternation
 and base virtual dispatch retain runtime differences. The original override
 probe certifies no builtin collection algorithm. Annex C is 71 partial,
-13 assessed and zero unassessed with 98 drafts; overall 0 identifiers remain unassessed. Broader types, queue/error/lifecycle conditions, automatic component
+13 assessed and zero unassessed with 105 drafts; overall 0 identifiers remain unassessed. Broader types, queue/error/lifecycle conditions, automatic component
 configuration and original milestone targets remain open.
 
 ## Memory-map diagnostics and FIFO initialization controls
@@ -3711,7 +3711,7 @@ independent defect count. The original normal-register control matches.
 
 No. The new memory/indirect/FIFO duties remain partial; [the current root totals](requirements.md#review-work-queue-and-root-totals)
 track chapter 18's remaining review. Overall 0 identifiers remain unassessed.
-The suite has 2722 directly linked tests and fifty-six
+The suite has 2770 directly linked tests and fifty-six
 control-only tests. Coverage of failures, concurrency, backdoor applicability,
 field/virtual-register contracts and the original M1–M4 targets remains open.
 
@@ -3827,13 +3827,13 @@ A shard is one partition of the workflow's selected tests; [the CI guide](result
 
 No. Check now runs only the tagged checks whose inputs changed, plus a canary,
 and falls back to the canary with a warning when it cannot cover a change; it
-never stands in for the full selection. Regression runs all 2312 tagged checks
+never stands in for the full selection. Regression runs all 2345 tagged checks
 in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
 separate jobs. The earlier 8-shard Check never finished: its one uninterrupted
 run reached the 150-minute limit on every shard. Runtime seeds 1/73 and
-94 expected compiler rejections keep their original judgment. Partition
+95 expected compiler rejections keep their original judgment. Partition
 validation proves neither hosted CI success nor conformance; use the workflow
-pages for the current results. The 460 known cases remain outside the ordinary default CI selection.
+pages for the current results. The 473 known cases remain outside the ordinary default CI selection.
 
 ## Recording and scalar-macro conditions
 
@@ -4230,8 +4230,8 @@ rounding are not inferred.
 
 An already partial clause can gain duties and conditions while the unassessed
 queue stays unchanged. First decomposition or a reasoned classification changes
-that queue; additional tests alone need not. Current 4182 duties link directly
-to 2722 tests, with 2062 partial and 0 unassessed identifiers. [The inventory guide](requirements.md#review-work-queue-and-root-totals)
+that queue; additional tests alone need not. Current 4217 duties link directly
+to 2770 tests, with 2062 partial and 0 unassessed identifiers. [The inventory guide](requirements.md#review-work-queue-and-root-totals)
 explains these separate progress measures.
 
 ## Register HDL paths and observation premises
@@ -5121,7 +5121,7 @@ A queue count describes recorded review work, and [the progress guide](reading-g
 No. All 2507 identifiers now have either a partial requirement decomposition
 or an individual assessment: 2062 partial and 445 assessed. B.4's register/execute
 operation has a partial duty, while its ancestry wording remains unresolved.
-The 4182 duties all have direct tests and all 2778 tests have links, but those
+The 4217 duties all have direct tests and all 2826 tests have links, but those
 three empty queues do not audit every remaining obligation or applicability
 condition. Original M1–M4 targets, human review and scope/denominator approval
 remain open; [the remaining-work guide](requirements.md#remaining-m4-work-and-approval)
@@ -5861,7 +5861,7 @@ rather than tested.
 
 ### Q437. Why are the four-state profiles unmeasured?
 
-The ordinary Verilator runner automatically selects only two-state fixtures. In an explicit diagnostic build, Verilator rejected most of the tristate constructs and the one model that built could not hold X. kirimasim 0.1.3 reported the unsupported `uvm_object_wrapper` type for all seven before simulation. Ghost has no record for them. Their X/Z behavior has yet to be observed at runtime. [Current results](results.md#current-snapshot)
+The ordinary Verilator runner automatically selects only two-state fixtures. In an explicit diagnostic build, Verilator rejected most of the tristate constructs and the one model that built could not hold X, so Verilator has no record for the eight four-state fixtures. When the profiles were added, kirimasim 0.1.3 reported the unsupported `uvm_object_wrapper` type for all seven of that time before simulation, and Ghost had no record for them. Since then, Ghost library mode (December 4, both seeds), kirimasim (0.5.0 and `5fc42115`), iverilog-uvm and Lyra have each matched seven of the eight. The cause record keeps the remaining empty-queue warning from its expectation on any simulator. [Current results](results.md#current-snapshot)
 
 At the time of this expansion, nine new duties brought the ledger to 4127 AI duties with all 4118 old objects
 and 445 assessments unchanged. Totals are 2747 tests (2648 simulation/99
@@ -6049,9 +6049,10 @@ library: 0 uvm_pkg only, 1 minimal run_test, 2 factory, 3 config_db, 4
 sequence, 5 TLM and 6 register layer. `coverage/kirimasim_stages.json` gives
 every test the highest stage whose markers match its own sources, and a short
 set of tagged representatives for each stage, which `tools/kirimasim_stages.py
-short` prints for the kirimasim runner. The current kirimasim records stop at
-the same `uvm_object_wrapper` construct in every stage, so the first stage to
-pass is the next sign of progress. The stages are not the M1 to M4 milestones
+short` prints for the kirimasim runner. kirimasim now passes stage 0: on December 4
+all 31 representatives matched in 124 source trials, and the December 6 full run of
+`5fc42115` had 2171 runtime matches. Every stage from 1 to 6 still has failures;
+[the current records](kirimasim-stages.md#current-kirimasim-records-by-stage) count them by stage. The stages are not the M1 to M4 milestones
 and change no expectation; [the stage guide](kirimasim-stages.md) explains the
 rules and maps the language features of each stage to kirimasim-tests.
 
