@@ -80,6 +80,61 @@ READMEの比較図では、`56bf484f` と他の測定の入力指紋が一致す
 
 異常終了の4件は両シードで同じです。u14の3件では `vvp` がメモリを使い続けます。上限なしでは70 GBを超えてkernelに終了させられたため、全件の測定では各プロセスのアドレス空間を8 GBに制限し、この3件は上限に達して異常終了しました。上限なしで途中まで測った記録と比べると、シード1の900件とシード73の750件で、判定と理由が違ったのはこの3件の終了のしかただけでした。u18の1件はsignal 11で終わり、上限を64 GBに広げても同じでした。 [メモリを使い続ける3件の1つ](../tests/u14/test_sequence_finish_item_null_input_reports_error_before_mid_do.sv) · [signal 11で終わるテスト](../tests/u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree.sv)
 
+**テストの種類ごとの結果。** 両シードの判定を、tag付きのテスト（Verilator 5.054と固定版UVMで期待値を再現したと記録しているもの）とspecのみのテストに分けました。一致の列は、実行時テストでは両シードの実行時一致、コンパイル拒否では期待した拒否です。
+
+| テストの種類 | テスト | 一致 | 失敗 | 未対応 |
+| --- | ---: | ---: | ---: | ---: |
+| tag付きの実行時テスト | 2,250 | 2,213 | 37 | 0 |
+| tag付きのコンパイル拒否 | 95 | 2 | 93 | 0 |
+| specのみの実行時テスト | 476 | 31 | 384 | 61 |
+| specのみのコンパイル拒否 | 5 | 0 | 5 | 0 |
+
+specのみの実行時テストで失敗した384件は、[原因の記録](known-differences.ja.md#既知差分の原因)では、library 321件、interpretation 59件、simulator 4件です。一致した31件は、4値のテスト8件のうちの7件、原因がsimulatorの13件、libraryの7件、interpretationの4件です。原因がlibraryやinterpretationのテストが、同じ固定版UVMで一致した理由は調べていません。コンパイル拒否の表で設計を受理した3件は、tag付きのテスト2件と、原因がlibraryのspecのみのテスト1件です。
+
+tag付きの実行時テストで一致しなかった37件は、観測行の不一致23件、コンパイルの失敗13件、異常終了1件で、記録した理由は両シードで同じです。異常終了は上のu18の1件です。コンパイルの失敗13件が記録した診断は、テストのファイルの `syntax error` が7件、テストのファイルの代入の型についてのエラーが5件（`the type of the variable … doesn't match the context type` 4件、`class value is not assignment-compatible with the context type` 1件）、固定版UVMのファイルを指す `Enumeration name UVM_CVR_ALL has a negative value` が1件です。観測行の不一致23件のうち12件は `tests/u10` にあります。
+
+コンパイルの失敗13件と、記録した診断の位置：
+
+- [`u11/test_pool_constructor_names_and_default_type_keep_local_instances_independent`](../tests/u11/test_pool_constructor_names_and_default_type_keep_local_instances_independent.sv)（48行）
+- [`u12/test_request_response_channel_defaults_preserve_component_constructor_identity`](../tests/u12/test_request_response_channel_defaults_preserve_component_constructor_identity.sv)（64行）
+- [`u12/test_tlm2_interface_default_and_request_only_types_preserve_virtual_blocking_dispatch`](../tests/u12/test_tlm2_interface_default_and_request_only_types_preserve_virtual_blocking_dispatch.sv)（72行）
+- [`u12/test_tlm_interface_base_defaults_and_distinct_type_parameters_dispatch_virtual_transport`](../tests/u12/test_tlm_interface_base_defaults_and_distinct_type_parameters_dispatch_virtual_transport.sv)（68行）
+- [`u15/test_pull_port_custom_transaction_events_gate_address_and_data_completion`](../tests/u15/test_pull_port_custom_transaction_events_gate_address_and_data_completion.sv)（62行）
+- [`u15/test_pull_port_manual_recording_end_event_gates_pipelined_completion`](../tests/u15/test_pull_port_manual_recording_end_event_gates_pipelined_completion.sv)（63行）
+- [`u17/test_register_global_configured_widths_match_public_type_declarations`](../tests/u17/test_register_global_configured_widths_match_public_type_declarations.sv)（固定版UVMの `reg/uvm_reg_model.svh:295`）
+- [`uB/test_component_abstract_utils_create_the_overriding_concrete_components`](../tests/uB/test_component_abstract_utils_create_the_overriding_concrete_components.sv)（124行）
+- [`uB/test_object_abstract_utils_create_the_overriding_concrete_types_with_fields`](../tests/uB/test_object_abstract_utils_create_the_overriding_concrete_types_with_fields.sv)（126行）
+- [`uB/test_object_param_utils_register_each_specialization_with_its_own_proxy`](../tests/uB/test_object_param_utils_register_each_specialization_with_its_own_proxy.sv)（94行）
+- [`uC/test_resource_db_default_and_explicit_rsrc_aliases_represent_the_required_container_types`](../tests/uC/test_resource_db_default_and_explicit_rsrc_aliases_represent_the_required_container_types.sv)（39行）
+- [`uC/test_resource_db_named_default_and_anonymous_entries_retain_typed_values_and_lookup_identity`](../tests/uC/test_resource_db_named_default_and_anonymous_entries_retain_typed_values_and_lookup_identity.sv)（55行）
+- [`uC/test_rtl_parameterized_agents_get_their_own_virtual_interface_136`](../tests/uC/test_rtl_parameterized_agents_get_their_own_virtual_interface_136.sv)（127行）
+
+観測行の不一致23件：
+
+- [`u01/test_random_stability_enum_0_97`](../tests/u01/test_random_stability_enum_0_97.sv)
+- [`u10/test_event_cancel_reuse_off_111`](../tests/u10/test_event_cancel_reuse_off_111.sv)
+- [`u10/test_event_cancel_reuse_on_111`](../tests/u10/test_event_cancel_reuse_on_111.sv)
+- [`u10/test_event_on_off_waits_follow_reset_and_a_second_trigger`](../tests/u10/test_event_on_off_waits_follow_reset_and_a_second_trigger.sv)
+- [`u10/test_event_persistent_trigger_data_is_immediate_only_in_the_triggering_time_slice`](../tests/u10/test_event_persistent_trigger_data_is_immediate_only_in_the_triggering_time_slice.sv)
+- [`u10/test_event_raw_persistent_wait_is_immediate_in_slice_but_waits_in_a_later_slice`](../tests/u10/test_event_raw_persistent_wait_is_immediate_in_slice_but_waits_in_a_later_slice.sv)
+- [`u10/test_event_wait_off_delta_omitted_110`](../tests/u10/test_event_wait_off_delta_omitted_110.sv)
+- [`u10/test_event_wait_off_delta_one_110`](../tests/u10/test_event_wait_off_delta_one_110.sv)
+- [`u10/test_event_wait_off_delta_zero_110`](../tests/u10/test_event_wait_off_delta_zero_110.sv)
+- [`u10/test_event_wait_on_delta_omitted_110`](../tests/u10/test_event_wait_on_delta_omitted_110.sv)
+- [`u10/test_event_wait_on_delta_one_110`](../tests/u10/test_event_wait_on_delta_one_110.sv)
+- [`u10/test_event_wait_on_delta_zero_110`](../tests/u10/test_event_wait_on_delta_zero_110.sv)
+- [`u10/test_pool_global_event_returned_handle_shares_real_synchronization`](../tests/u10/test_pool_global_event_returned_handle_shares_real_synchronization.sv)
+- [`u18/test_mam_description_states_0_90`](../tests/u18/test_mam_description_states_0_90.sv)
+- [`u18/test_mam_description_states_1_90`](../tests/u18/test_mam_description_states_1_90.sv)
+- [`u18/test_vreg_allocate_exposes_the_selected_array_element_external_address`](../tests/u18/test_vreg_allocate_exposes_the_selected_array_element_external_address.sv)
+- [`u18/test_vreg_allocate_relocation_releases_its_previous_region`](../tests/u18/test_vreg_allocate_relocation_releases_its_previous_region.sv)
+- [`uB/test_callback_macro_unregistered_add_typewide_82`](../tests/uB/test_callback_macro_unregistered_add_typewide_82.sv)
+- [`uB/test_size_version_packer_minimum_capacity_64_83`](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)
+- [`uB/test_size_version_packer_minimum_capacity_8_83`](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)
+- [`uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write`](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)
+- [`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv)
+- [`uC/test_typed_resource_scalar_string_queue_values_preserve_copy_semantics_accessor_invariance`](../tests/uC/test_typed_resource_scalar_string_queue_values_preserve_copy_semantics_accessor_invariance.sv)
+
 **公式のIcarus Verilog。** masterは、`:uvm_dpi: yes` の61件を除く2,765件すべてが、最初の診断 `sorry: Unpacked structs not supported.` で未対応になりました。runnerはこの形の診断を未対応と数えます。診断の位置まで保存した段階0のテストと、コンパイル拒否を期待する100件では、固定版UVMの `uvm_object_globals.svh:707` でした。段階0のテストは `-g2017` と `-g2023` でも同じでした。13.0は、同じ2,765件すべてが固定版UVMの `dpi/uvm_svcmd_dpi.svh:81` の構文エラーで止まりました。どちらもテストのコードに達する前に固定版UVMのパッケージで止まるので、この結果は個々のテストの内容を測ったものではありません。公式版にはシードを指定するoptionの記載がないため、既定のシードで1回だけ測りました。 [masterの記録（ローカル）](../out/issue1/icarus-master-full.json) · [13.0の記録（ローカル）](../out/issue1/icarus-v13_0-full.json)
 
 **Lyra。** 段階0のテストと、段階0から6の代表31件が、既定シードの1回の実行で31件とも一致しました。1件のビルドに1コアで約6.5分かかるため、全件はまだ測り終えていません。図と表では、測っていない入力を未測定と数えます。 [段階0の記録（ローカル）](../out/issue1/lyra-stage0.json) · [代表31件の記録（ローカル）](../out/issue1/lyra-short.json)
