@@ -3,29 +3,29 @@
 its expected output.
 
 Usage:
-    python3 tools/run_lyra.py [--lyra PATH] [--cxx PATH] [-j N] [--timeout SECONDS]
-                              [--json FILE] [TEST ...]
+    python3 tools/run_lyra.py [--lyra PATH] [--cxx PATH] [--revision COMMIT]
+                              [-j N] [--timeout SECONDS] [--json FILE] [TEST ...]
 
-This runner has not yet run against a Lyra build. Its commands, messages and
-exit codes come from Lyra's documentation and command-line source at commit
-3bdf49ae (Apache-2.0 WITH LLVM-exception); check them with one test before a
-measurement (HANDOFF.md, "Issue #1").
+Its commands, messages and exit codes come from Lyra's documentation and
+command-line source at commit 3bdf49ae (Apache-2.0 WITH LLVM-exception), and
+were checked against a build of that commit on 2026-12-05 (docs/testing.md,
+"Lyra").
 
 With no TEST arguments, runs every test. Lyra builds a design into a native
 program with a host C++ compiler and runs it on x86-64 Linux. Each test is
 built in its own temporary directory as `lyra build --cxx <cxx> --cache-dir
-<tmp>/cache -o <tmp>/sim --timescale 1ns/1ps -I<uvm>/src -D<macro>...
-[--top <top>] <uvm>/src/uvm_pkg.sv <sources> <test>.sv`, with the pinned UVM
-library and its macros (see tools/uvm_common.py), and the program is run as
-`<tmp>/sim <args>`. The C++ compiler is named with --cxx, so that the one the
-record names is the one that built the program, and the cache directory is
-the test's own, so that no program of an earlier run is reused. The default
-time scale is the one that tools/run_verilator.py passes: the library's
-package declares no time unit, and 1800-2023 3.14.2.3 makes it an error when
-only some design elements specify one. Only the lines that begin with "UT: "
-are compared (docs/testing.md, "What is observed"), with the generic
-:expected_stdout: of the test: a field written for another simulator is never
-a substitute.
+<tmp>/cache -o <tmp>/sim --timescale 1ns/1ps -I<uvm>/src -D<macro>... [--top
+<top>] <uvm>/src/uvm_pkg.sv <sources> <test>.sv`, with the pinned UVM library
+and its macros (see tools/uvm_common.py), and the program is run as `<tmp>/sim
+<args>`. The C++ compiler is named with --cxx, so that the one the record
+names is the one that built the program; it is run under the name given,
+without following a link. The cache directory is the test's own, so that no
+program of an earlier run is reused. The default time scale is the one that
+tools/run_verilator.py passes: the library's package declares no time unit,
+and 1800-2023 3.14.2.3 makes it an error when only some design elements
+specify one. Only the lines that begin with "UT: " are compared
+(docs/testing.md, "What is observed"), with the generic :expected_stdout: of
+the test: a field written for another simulator is never a substitute.
 
 Lyra reads the sources through slang. A test that coverage/slang_frontend.json
 lists with the reason single-unit also gets `--single-unit`, as in
@@ -35,31 +35,45 @@ A test with `:uvm_dpi: yes` is not run and is reported as unsupported: it
 needs the library's DPI-C and VPI code, and this runner passes no DPI back
 end. Lyra reports a construct it does not carry out yet as "error: ... is not
 yet supported"; a test whose first error has that form, before the design
-printed observed lines, is reported as unsupported. Lyra ends a build with
-exit code 2 when the compiler itself failed, which fails the test. A test
-with `:should_fail_because:` matches when the build rejects it with an error
-at the place `:expected_stderr_regex:` names. The exit code and standard error
-of a run are checked against `:expected_exit:` and `:expected_stderr_regex:`
-(see tools/suite_results.py); without `:expected_exit:`, the run must end with
-exit code 0. A default-server line that begins with `UVM_ERROR ` or
-`UVM_FATAL ` fails the test unless coverage/uvm_reports.json declares that
-severity for it.
+printed observed lines, is reported as unsupported. A failure of the compiler
+itself fails the test: Lyra's command-line source ends such a build with exit
+code 2, and its documentation opens the message of one with "internal error:".
+The checked build ended every refused build with exit code 1, a rejected
+design, an unsupported construct and an unusable command line alike, and no
+failure of the compiler itself was seen, so the runner takes either sign. Lyra
+names a file relative to the directory it runs in; a reason drops that prefix
+with the path of the checkout. A test with `:should_fail_because:` matches
+when the build rejects it with an error at the place `:expected_stderr_regex:`
+names. The exit code and standard error of a run are checked against
+`:expected_exit:` and `:expected_stderr_regex:` (see tools/suite_results.py);
+without `:expected_exit:`, the run must end with exit code 0. A default-server
+line that begins with `UVM_ERROR ` or `UVM_FATAL ` fails the test unless
+coverage/uvm_reports.json declares that severity for it.
 
 Lyra documents no option that sets the root random seed of a run, so this
 runner has no --seed and every run uses Lyra's own.
 
-With --json, the result of every test is also written to FILE in the form
-that tools/suite_results.py describes. The record identifies Lyra and the C++
-compiler by SHA-256 and version, the machine, the locked UVM and the runner's
+With --json, the result of every test is also written to FILE in the form that
+tools/suite_results.py describes. The record identifies Lyra and the C++
+compiler by SHA-256, the machine, the locked UVM and the runner's
 configuration, including the per-test timeout, which covers the build and the
-run together. A change to them during the run yields exit code 2 and no new
-record. Exits with 1 if a test does not match or is unsupported.
+run together. A change to any of these during the run yields exit code 2 and
+no new record. The build at commit 3bdf49ae has no version option, so the
+record names Lyra by the start of the executable's SHA-256, or by the first
+line of `lyra --version` where a build has that option. --revision records the
+commit the executable was built from, as the person who built it gives it: the
+runner cannot check it.
+
+A build of the smallest UVM test took about six and a half minutes on one core
+of the host of that check, which is why the default timeout is 30 minutes.
+Exits with 1 if a test does not match or is unsupported.
 """
 
 import argparse
 import concurrent.futures
 import hashlib
 import json
+import os
 import platform
 import re
 import shutil
@@ -74,11 +88,13 @@ import suite_results
 import uvm_common
 
 TIMESCALE = "1ns/1ps"
-DEFAULT_TIMEOUT = 600
+DEFAULT_TIMEOUT = 1800
 COMPILER_FAILURE = 2
 NO_DPI = "this runner passes no DPI back end"
 UNSUPPORTED = re.compile(r"\berror: (.* is not yet supported)")
 ANY_ERROR = re.compile(r"\berror: ")
+INTERNAL = re.compile(r"\binternal error:")
+REVISION = re.compile(r"[0-9a-f]{7,40}")
 FRONTEND = suite_results.ROOT / "coverage" / "slang_frontend.json"
 DECLARATIONS = suite_results.ROOT / "coverage" / "uvm_reports.json"
 REPORT = re.compile(r"^(UVM_ERROR|UVM_FATAL)(?! :) ")
@@ -147,8 +163,29 @@ def first_error(messages: str) -> str:
 
 
 def short(line: str) -> str:
-    """A diagnostic without the absolute path of the checkout."""
-    return line.replace(str(suite_results.ROOT) + "/", "")
+    """A diagnostic without the path of the checkout, absolute or, as Lyra
+    writes it, relative to the test's temporary directory."""
+    return re.sub(r"(?:\.\./)*(?:\.\.)?" + re.escape(str(suite_results.ROOT) + "/"), "", line)
+
+
+def located(program: str) -> Path | None:
+    """The absolute path of a program under the name it was given, since the
+    tests run in other directories, or None. A link is not followed: a
+    compiler driver takes its language from the name it is run under, and
+    clang++ is commonly a link to clang, which links no C++ library."""
+    path = shutil.which(program)
+    return Path(os.path.abspath(path)) if path else None
+
+
+def lyra_version(lyra: Path, binary_sha256: str) -> str:
+    """What a record calls the build: the first line of `lyra --version`
+    where the build has that option, and the start of its SHA-256 otherwise."""
+    try:
+        r = subprocess.run([str(lyra), "--version"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return f"build {binary_sha256[:12]}"
+    lines = r.stdout.strip().splitlines() if r.returncode == 0 else []
+    return lines[0].strip() if lines else f"build {binary_sha256[:12]}"
 
 
 def run(test: Path, lyra: str, cxx: str, declarations: dict | None = None,
@@ -183,8 +220,10 @@ def run(test: Path, lyra: str, cxx: str, declarations: dict | None = None,
         first = first_error(messages)
         if b.returncode < 0:
             return "fail", f"compiler crashed (signal {-b.returncode})"
-        if b.returncode == COMPILER_FAILURE:
-            return "fail", "compiler failed" + (f": {short(first)}" if first else "")
+        internal = next((l.strip() for l in messages.splitlines() if INTERNAL.search(l)), "")
+        if b.returncode == COMPILER_FAILURE or (b.returncode != 0 and internal):
+            return "fail", "compiler failed" + (
+                f": {short(internal or first)}" if internal or first else "")
         if b.returncode != 0 or not program.is_file():
             unsupported = UNSUPPORTED.search(first)
             if unsupported:
@@ -233,6 +272,9 @@ def main() -> int:
     ap.add_argument("--lyra", default="lyra", help="Lyra executable")
     ap.add_argument("--cxx", default="clang++",
                     help="host C++ compiler Lyra builds programs with (default: clang++)")
+    ap.add_argument("--revision", default=None, metavar="COMMIT",
+                    help=("commit the Lyra executable was built from, recorded as given: "
+                          "the executable does not name it"))
     ap.add_argument("-j", "--jobs", type=int, default=1, help="number of tests run at once")
     ap.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
                     help=("wall-clock limit in seconds per test, build and run together "
@@ -242,13 +284,14 @@ def main() -> int:
     args = ap.parse_args()
     if args.timeout < 1:
         ap.error("--timeout must be a positive number of seconds")
+    if args.revision is not None and not REVISION.fullmatch(args.revision):
+        ap.error("--revision must be a commit hash of 7 to 40 lowercase hexadecimal digits")
 
     found = {}
     for name, given in (("lyra", args.lyra), ("cxx", args.cxx)):
-        path = shutil.which(given)
-        if path is None:
+        found[name] = located(given)
+        if found[name] is None:
             ap.error(f"cannot find {given}")
-        found[name] = Path(path).resolve()   # the tests run in other directories
     exe, cxx = found["lyra"], found["cxx"]
 
     tests = args.tests or suite_results.find_tests()
@@ -257,7 +300,7 @@ def main() -> int:
             configuration = evidence_configuration(exe, cxx)
         except (OSError, ValueError) as problem:
             ap.error(f"cannot verify result configuration: {problem}")
-        version = suite_results.tool_version([str(exe), "--version"])
+        version = lyra_version(exe, configuration["binary_sha256"])
     declarations = load_declarations()
     one_unit = single_unit_tests()
     inputs = suite_results.fingerprints(tests) if args.json else None
@@ -289,6 +332,8 @@ def main() -> int:
                   "No result record was written.", file=sys.stderr)
             return 2
         configuration["timeout_seconds"] = args.timeout
+        if args.revision:
+            configuration["revision"] = args.revision
         suite_results.write(args.json, "lyra", "lyra", version, statuses,
                             inputs=inputs, runner_sha256=runner_hash, configuration=configuration)
     return 1 if failed or unsupported else 0
