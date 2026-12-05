@@ -1031,8 +1031,8 @@ expectations, implementation decisions and Issue reports, including private,
 third-party or anonymized material. Use the
 [posting policy](faq.md#commercial-simulator-and-issue-reporting-policy) and
 [Issue form](../.github/ISSUE_TEMPLATE/report.yml); do not run commercial products
-for a report. Only the project's publication-ready guest results may use the
-Ghost alias.
+for a report. Execution evidence in a report is limited to Verilator, kirimasim
+and Icarus Verilog results; Ghost results are not used in reports.
 
 Derive observations from the cited standard before running the simulator.
 Keep each test independent, print only prescribed results on `UT: ` lines,
