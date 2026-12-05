@@ -204,6 +204,17 @@ Verilator 5.054で記録済みの実行時テスト2,250件では、2,151件が�
 
 READMEの比較図の2,822入力では、0.5.0は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件です。`56bf484f` の全件の集計と比べると、実行時一致は2,158件から2,171件に、失敗は384件から386件に増え、未対応は185件から170件に減りました。`56bf484f` の記録はこの測定のマシンにないため、判定が変わったテストは挙げていません。 [READMEの比較図](../README.ja.md#uvm対応の進捗)
 
+### kirimasim 5fc42115のソースからの全件測定
+
+12月6日にスイート `e80f62d1` の全2,826入力の測定が完了しました。テストの入力、runner、固定版ライブラリは、`56bf484f` と0.5.0の測定に使った `e8b18aee` と同じです。実行ファイルは、kirimasimの `main` の先頭 `5fc42115` を新しく複製し、Mac上で `release` presetでビルドしました。依存ライブラリはビルドがすべて自分で取得し、`56bf484f` のビルドと同じcommitで、DPI用のlibffi 3.8.2が加わっています。表示は `kirimasim 0.5.0 (commit 5fc42115ccff), built with AppleClang 21.0.0.21000401` です。`v0.5.0` のタグは `f4013f2c` ではなく、ブランチ `release/0.5.0-counts` の `ec31382c` を指しています。`f4013f2c` より後のタグのソースの変更は、同じパッチとして `main` にあり、`5fc42115` に含まれます。固定版UVM 2020.3.1・既定シード・DPI無効・1入力900秒の条件で、4並列で16分でした。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、タイムアウトと異常終了はありませんでした。段階ごとの件数は、上の0.5.0の表とすべて同じです。0.5.0の記録はx86-64のマシンにあるため、テストごとの照合はしていません。 [全件記録（ローカル）](../out/kirimasim-targeted-5fc42115/result.json) · [ビルドの由来（ローカル）](../out/kirimasim-main-5fc42115/binary.json)
+
+同じMacで測った `56bf484f` と比べると、15件の判定が変わりました。15件とも、virtual interface型のクラスのプロパティが未実装のため未対応だったテストです。13件が一致に、2件が失敗に変わりました。
+
+- [`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) は、`mask 2` を期待する箇所で `mask 3` を出力します。
+- [`uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134`](../tests/uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134.sv) は、`first reads 4 writes 0 by_address 1 1 1 1` を期待する箇所で `first reads 3 writes 0 by_address 1 1 0 1` を出力します。
+
+ほかの2,811入力は、判定と観測行が変わりませんでした。READMEの比較図の2,822入力では、`5fc42115` は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件で、この行が0.5.0の行を置き換えます。15件の変化のうち、図の入力に含まれないのは上の1件目だけです。 [`56bf484f` との照合（ローカル）](../out/kirimasim-targeted-5fc42115/comparison.json) · [図の入力（ローカル）](../out/kirimasim-targeted-5fc42115/shared-input-comparison.json) · [READMEの比較図](../README.ja.md#uvm対応の進捗)
+
 ### リリース版0.4.0の全体測定
 
 以下はkirimasim 0.4.0（simulatorのcommit `4133d0dffc11`、release build）の現行記録です。12月2日の固定スナップショット2,818件と、同じビルドで個別測定した7件を段階別に集計しました。個別測定には変更したFIFOテスト1件の差し替えを含みます。固定スナップショットの2,818件では、同じ入力指紋を持つ0.2.1の判定・診断とすべて一致しました。 [全件記録（ローカル）](../out/predictor-failed-beat/kirimasim-current.json)

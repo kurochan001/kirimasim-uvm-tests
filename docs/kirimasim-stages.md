@@ -204,6 +204,17 @@ Of the 2,250 runtime tests recorded with Verilator 5.054, 2,151 match, 93 are un
 
 On the 2,822 inputs of the README figure, 0.5.0 has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported. Compared with the counts of `56bf484f` over all inputs, runtime matches rose from 2,158 to 2,171 and failures from 384 to 386, and unsupported results fell from 185 to 170. The `56bf484f` record is not on the machine of this run, so the tests whose verdict changed are not listed. [README figure](../README.md#uvm-progress)
 
+### kirimasim 5fc42115 full source run
+
+The December 6 run completed all 2,826 inputs of suite revision `e80f62d1`. Its test inputs, runner and pinned library are those of `e8b18aee`, which the `56bf484f` and 0.5.0 runs used. The executable was built on the Mac from `5fc42115`, the head of kirimasim `main`, in a fresh clone with the `release` preset. The build fetched every dependency itself, at the commits of the `56bf484f` build, plus libffi 3.8.2 for DPI. It reports `kirimasim 0.5.0 (commit 5fc42115ccff), built with AppleClang 21.0.0.21000401`. The `v0.5.0` tag points to `ec31382c` on the branch `release/0.5.0-counts`, not to `f4013f2c`. The source changes of the tag after `f4013f2c` are on `main` as the same patches, so `5fc42115` contains them. The run used pinned UVM 2020.3.1, the default seed, DPI disabled and 900 seconds per input, and took 16 minutes with 4 at a time. There were 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported inputs, with no timeouts or crashes. Every stage has the counts of the 0.5.0 run in the table above. The 0.5.0 record is on the x86-64 machine, so the two runs were not compared test by test. [Full result (local)](../out/kirimasim-targeted-5fc42115/result.json) · [Build provenance (local)](../out/kirimasim-main-5fc42115/binary.json)
+
+Compared with `56bf484f`, which ran on the same Mac, 15 tests changed verdict. All 15 had been unsupported because a class property of virtual interface type was not implemented. 13 now match and 2 fail:
+
+- [`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) prints `mask 3` where `mask 2` is expected.
+- [`uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134`](../tests/uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134.sv) prints `first reads 3 writes 0 by_address 1 1 0 1` where `first reads 4 writes 0 by_address 1 1 1 1` is expected.
+
+The other 2,811 inputs kept their verdicts and observation lines. On the 2,822 inputs of the README figure, `5fc42115` has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported, and its row replaces that of 0.5.0. Of the 15 changes, only the first failure above is outside those inputs. [Comparison with 56bf484f (local)](../out/kirimasim-targeted-5fc42115/comparison.json) · [Figure inputs (local)](../out/kirimasim-targeted-5fc42115/shared-input-comparison.json) · [README figure](../README.md#uvm-progress)
+
 ### Full suite on the 0.4.0 release
 
 The December 2 run combines the frozen 2,818-input suite with seven targeted measurements on the same release build (simulator commit `4133d0dffc11`). The targeted measurements include a replacement for the revised FIFO fixture. In the frozen snapshot, all 2,818 inputs with matching fingerprints had the same verdict and diagnostic as in 0.2.1. [Full record (local)](../out/predictor-failed-beat/kirimasim-current.json)
