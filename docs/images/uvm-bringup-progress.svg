@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="699"
      viewBox="0 0 860 699" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">kirimasim UVM bring-up and simulator comparison</title>
-  <desc id="desc">The stage-0 package import moves from unsupported class types through array constraints and SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 0.5.0 2,170 runtime matches  ·  97 expected rejections  ·  385 failures  ·  170 unsupported. Rows added on December 5 for the same inputs: iverilog-uvm 2,243 runtime matches  ·  2 expected rejections  ·  516 failures  ·  61 unsupported. Lyra 3bdf49ae 2,259 runtime matches  ·  97 expected rejections  ·  399 failures  ·  67 unsupported.</desc>
+  <desc id="desc">The stage-0 package import moves from unsupported array constraints through SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives. The bars compare the same 2,822 pinned UVM inputs. Verilator 5.054 2,249 runtime matches  ·  93 expected rejections  ·  472 known  ·  8 unmeasured. Ghost library mode 2,282 runtime matches  ·  49 expected rejections  ·  491 failures. kirimasim 0.5.0 2,170 runtime matches  ·  97 expected rejections  ·  385 failures  ·  170 unsupported. Rows added on December 5 for the same inputs: iverilog-uvm 2,243 runtime matches  ·  2 expected rejections  ·  516 failures  ·  61 unsupported. Lyra 3bdf49ae 2,259 runtime matches  ·  97 expected rejections  ·  399 failures  ·  67 unsupported.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -26,40 +26,33 @@
   <text x="28" y="65" class="subtitle">The same stage-0 package-import test at each checkpoint</text>
   <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
   <circle cx="48" cy="88" r="5" fill="#3d6292"/>
-  <rect x="28" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="40" y="126" class="date">2026-12-02</text>
-  <text x="40" y="149" class="build">0.4.0 release</text>
-  <text x="40" y="177" class="phase">Class type</text>
-  <text x="40" y="200" class="detail">uvm_object_wrapper</text>
-  <text x="40" y="222" class="detail">Unsupported</text>
-  <circle cx="211" cy="88" r="5" fill="#3d6292"/>
-  <rect x="191" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="203" y="126" class="date">2026-12-03</text>
-  <text x="203" y="149" class="build">e51adae4</text>
-  <text x="203" y="177" class="phase">Array constraints</text>
-  <text x="203" y="200" class="detail">rand arrays, foreach</text>
-  <text x="203" y="222" class="detail">5 unsupported sites</text>
-  <circle cx="374" cy="88" r="5" fill="#3d6292"/>
-  <rect x="354" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="366" y="126" class="date">2026-12-03</text>
-  <text x="366" y="149" class="build">e8812898</text>
-  <text x="366" y="177" class="phase">SIR verification</text>
-  <text x="366" y="200" class="detail">Constraints lowered</text>
-  <text x="366" y="222" class="detail">23 internal errors</text>
-  <circle cx="537" cy="88" r="5" fill="#3d6292"/>
-  <rect x="517" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="529" y="126" class="date">2026-12-03</text>
-  <text x="529" y="149" class="build">0084490e</text>
-  <text x="529" y="177" class="phase">SIR verification</text>
-  <text x="529" y="200" class="detail">Task waits fixed</text>
-  <text x="529" y="222" class="detail">22 internal errors</text>
-  <circle cx="700" cy="88" r="5" fill="#197566"/>
-  <rect x="680" y="105" width="152" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
-  <text x="692" y="126" class="date">2026-12-04</text>
-  <text x="692" y="149" class="build">0.4.1 · 56bf484f</text>
-  <text x="692" y="177" class="phase">Runtime match</text>
-  <text x="692" y="200" class="detail">uvm_pkg import</text>
-  <text x="692" y="222" class="detail">124 source trials</text>
+  <rect x="28" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="40" y="126" class="date">2026-12-03</text>
+  <text x="40" y="149" class="build">e51adae4</text>
+  <text x="40" y="177" class="phase">Array constraints</text>
+  <text x="40" y="200" class="detail">rand arrays, foreach</text>
+  <text x="40" y="222" class="detail">5 unsupported sites</text>
+  <circle cx="252" cy="88" r="5" fill="#3d6292"/>
+  <rect x="232" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="244" y="126" class="date">2026-12-03</text>
+  <text x="244" y="149" class="build">e8812898</text>
+  <text x="244" y="177" class="phase">SIR verification</text>
+  <text x="244" y="200" class="detail">Constraints lowered</text>
+  <text x="244" y="222" class="detail">23 internal errors</text>
+  <circle cx="456" cy="88" r="5" fill="#3d6292"/>
+  <rect x="436" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="448" y="126" class="date">2026-12-03</text>
+  <text x="448" y="149" class="build">0084490e</text>
+  <text x="448" y="177" class="phase">SIR verification</text>
+  <text x="448" y="200" class="detail">Task waits fixed</text>
+  <text x="448" y="222" class="detail">22 internal errors</text>
+  <circle cx="660" cy="88" r="5" fill="#197566"/>
+  <rect x="640" y="105" width="192" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
+  <text x="652" y="126" class="date">2026-12-04</text>
+  <text x="652" y="149" class="build">0.4.1 · 56bf484f</text>
+  <text x="652" y="177" class="phase">Runtime match</text>
+  <text x="652" y="200" class="detail">uvm_pkg import</text>
+  <text x="652" y="222" class="detail">124 source trials</text>
   <rect x="28" y="256" width="804" height="418" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
   <text x="48" y="291" class="heading">Suite-wide comparison</text>
   <text x="48" y="315" class="subtitle">Pinned UVM 2020.3.1 · 2,822 inputs per row</text>

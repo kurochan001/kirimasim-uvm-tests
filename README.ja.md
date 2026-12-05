@@ -27,7 +27,7 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 ![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasim、iverilog-uvm、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
 
-上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日の開発版 `56bf484f`（0.4.1）では、代表31件がシード1・73と `vm`・`native` の全設定で通過しました。全124試行を固定版UVM・DPI無効でソースから実行し、前の `10d5be86` と観測行が一致しました。 [段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
+上段は同じ段階0のテストを使った2026年12月3〜4日の推移です。12月4日の開発版 `56bf484f`（0.4.1）では、代表31件がシード1・73と `vm`・`native` の全設定で通過しました。全124試行を固定版UVM・DPI無効でソースから実行し、前の `10d5be86` と観測行が一致しました。 [段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
 下段は固定版UVM 2020.3.1で、入力指紋が一致する2,822件の比較です。kirimasimのリリース版0.5.0（commit `f4013f2c`）では、リリース版0.4.0と同数の97件がコンパイル時に期待どおり拒否され、実行時観測2,170件が一致し、385件が失敗し、170件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。この行は、12月4日の開発版 `56bf484f` の行を置き換えたものです。`56bf484f` は同じ入力で実行時一致2,157件、失敗384件、未対応184件でした。0.5.0の測定は全2,826入力です。kirimasimの2ビルドはDPI無効です。 [結果と測定方法](docs/results.ja.md#現在のスナップショット) · [0.5.0の全件測定](docs/kirimasim-stages.ja.md#kirimasim-050リリース版の全件測定)
 
