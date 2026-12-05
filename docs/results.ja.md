@@ -27,6 +27,10 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 | kirimasim 0.4.1 開発ビルド `56bf484f`・固定版UVM | 実行時一致2158件、期待したコンパイル拒否99件、失敗384件、未対応185件 | 12月4日に `e8b18aee` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
 | kirimasim 0.4.1 開発ビルド `10d5be86`・固定版UVM | 実行時一致2157件、期待したコンパイル拒否99件、失敗384件、未対応186件 | 12月4日に `e3b168b0` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
 | kirimasim 開発ビルド `f4010fe9`・固定版UVM | 実行時一致2156件、期待したコンパイル拒否99件、失敗385件、未対応186件 | 12月4日に `6c078ee7` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
+| iverilog-uvm `ab8fcba0`・固定版UVM | 実行時一致2244件、期待したコンパイル拒否2件、失敗519件、未対応61件 | 12月5日に `761b6441` の2826入力をシード1・73で測定し、両シードで一致したものだけを一致に数えた。DPI無効・1入力900秒 |
+| Icarus Verilog master `df626f7b`・固定版UVM | 未対応2826件 | 12月5日に同じ2826入力を既定シードで1回測定。固定版UVMのパッケージが未対応の構文で止まる |
+| Icarus Verilog 13.0（`v13_0`）・固定版UVM | 失敗2765件、未対応61件 | 12月5日に同じ2826入力を既定シードで1回測定。固定版UVMのパッケージが構文エラーで止まる |
+| Lyra `3bdf49ae`・固定版UVM | 段階0と代表31件が一致。残りは未測定 | 12月5日に既定シードで1回測定。DPI無効・1入力3600秒 |
 | Ghost・同梱UVMの過去の記録 | `pass`が205件、`fail`が872件 | 各seedで未変更1077入力。失敗集合は同じ。1747入力は未測定 |
 | Ghost・固定版UVM | 各シードで `pass` 2334件、`fail` 492件 | 12月4日の全件測定に、定数フィールドの診断を更新した1件の個別測定を反映。現行2826入力をシード1・73で照合。 [ライブラリ方式の結果](ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
 
@@ -35,7 +39,54 @@ READMEの比較図では、`56bf484f` と他の測定の入力指紋が一致す
 固定ライブラリはAccellera UVM 2020.3.1、コミット`78c06547a2a0`で、326ファイルを
 [lock](../third_party/uvm.lock)と照合します。Ghostの同梱実行は、lockのパッケージではなく供給されたライブラリを使います。
 非公開シミュレータの識別情報、版、パス、profileの内容、診断は公開しません。
-公開interfaceは[Ghostの設定](testing.ja.md#ghost)で説明します。公式のIcarus VerilogとUVM対応フォークiverilog-uvmには比較用のrunnerがありますが、全件の結果はまだ公開していません。 [Icarus Verilog](testing.ja.md#icarus-verilog) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
+公開interfaceは[Ghostの設定](testing.ja.md#ghost)で説明します。公式のIcarus Verilog、UVM対応フォークiverilog-uvm、Lyraの結果は、次の節にまとめています。
+
+### Icarus VerilogとLyraの比較測定
+
+12月5日に、スイート `761b6441` の全2,826入力を、Icarus Verilog系の3つのビルドで測定しました。テストの入力は `56bf484f` の測定に使った `e8b18aee` と同じです。条件は固定版UVM 2020.3.1・`UVM_NO_DPI`・時間単位 `1ns/1ps`・言語の世代 `-g2012` です。どのビルドもUbuntu 24.04（x86-64）でソースからビルドし、実装のソースは読んでいません。Lyraは段階0と代表31件までを測りました。 [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilogのrunner](testing.ja.md#icarus-verilog) · [Lyraのrunner](testing.ja.md#lyra)
+
+| ビルド | 由来 | 版の表示 | 全2,826入力の結果 |
+| --- | --- | --- | --- |
+| iverilog-uvm | dsellerbrock/iverilog-uvm `ab8fcba08ac9`。`./configure --enable-libveriuser`、Z3 4.8.12 | `Icarus Verilog version 13.0 (devel) (ab8fcba08)` | 両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
+| Icarus Verilog master | steveicarus/iverilog `df626f7be8b8`。`./configure` に引数なし | `Icarus Verilog version 14.0 (devel) (s20260301-1375-gdf626f7be)` | 未対応2,826件 |
+| Icarus Verilog 13.0 | steveicarus/iverilog のタグ `v13_0`（`dfeee909ed9f`）。`./configure` に引数なし | `Icarus Verilog version 13.0 (stable) (v13_0)` | 失敗2,765件、未対応61件 |
+| Lyra | hankhsu1996/lyra `3bdf49ae8016`。`bazel build //:lyra` | なし。実行ファイルのSHA-256の先頭は `bafca73a61ed` | 段階0と代表31件が一致。残り2,795件は未測定 |
+
+各ビルドの `./configure` には、導入先を指す `--prefix` も渡しました。13.0は、`autoconf.sh` が追跡対象の `configure` を作り直すため、そのままでは版の表示が `v13_0-dirty` になります。`configure` の実行後に追跡対象の内容へ戻してからビルドし、`v13_0` と表示するものを測りました。
+
+**iverilog-uvm。** シード1は `pass` 2,247件、シード73は `pass` 2,246件で、どちらも未対応は61件です。判定がシードで変わったのは1件だけで、シード1では一致し、シード73では観測行が一致しませんでした。別の3件は両シードとも失敗で、一致しない行だけが異なります。未対応の61件は `:uvm_dpi: yes` のテストで、runnerがDPIのバックエンドを渡さないため実行していません。時間切れは0件です。フォークの `+ntb_random_seed` は、このビルドでもシード1と73で `$urandom` と `randomize()` の値を変え、同じシードでは同じ値を返しました。段階0のコンパイルが読んだファイルは、固定版UVMの165件、テスト1件、時間単位のファイル1件だけで、フォークが同梱するUVMは読んでいません。 [シードで判定が変わったテスト](../tests/u18/test_mam_thrifty_reuses_released_space_after_reconfiguration.sv) · [シード1の記録（ローカル）](../out/issue1/iverilog-uvm-full-seed-1.json) · [シード73の記録（ローカル）](../out/issue1/iverilog-uvm-full-seed-73.json)
+
+| 段階 | テスト | 実行時一致 | 期待した拒否 | 失敗 | 未対応 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0（uvm_pkgだけ） | 1 | 1 | 0 | 0 | 0 |
+| 1（最小のrun_test） | 1,036 | 829 | 0 | 189 | 18 |
+| 2（factory） | 102 | 88 | 0 | 13 | 1 |
+| 3（config_db） | 114 | 61 | 0 | 50 | 3 |
+| 4（sequence） | 340 | 272 | 2 | 65 | 1 |
+| 5（TLM） | 252 | 225 | 0 | 27 | 0 |
+| 6（register層） | 981 | 768 | 0 | 175 | 38 |
+
+シード1の失敗518件の内訳は、観測行の不一致324件、コンパイル拒否を期待するテスト98件、コンパイルの失敗90件、異常終了4件、宣言のない `UVM_ERROR`／`UVM_FATAL` 2件です。これらの差分の原因は調べていません。規格、固定版UVM、シミュレータのどれによるものかは、この測定からは分かりません。
+
+コンパイル拒否を期待する100件のうち、runnerの判定で一致したのは2件です。残りの98件を、保存した診断で分けました。期待値は変えていません。
+
+| 件数 | コンパイルの結果 |
+| ---: | --- |
+| 2 | `:expected_stderr_regex:` が指す位置のエラーで拒否した（一致） |
+| 80 | テストのファイルの中で、正規表現が求める語を含むエラーを出したが、診断が `ファイル:行:` の形で列を持たない。正規表現の `ファイル:行:列:` から列を外せば一致する |
+| 14 | テストのファイルの中でエラーを出したが、列を外しても正規表現に一致しない。診断の文言や引用符が、正規表現の求める形と異なる |
+| 1 | 拒否したが、テストのファイルを指すエラーの行がない |
+| 3 | 設計を受理した |
+
+異常終了の4件は両シードで同じです。u14の3件では `vvp` がメモリを使い続けます。上限なしでは70 GBを超えてkernelに終了させられたため、全件の測定では各プロセスのアドレス空間を8 GBに制限し、この3件は上限に達して異常終了しました。上限なしで途中まで測った記録と比べると、シード1の900件とシード73の750件で、判定と理由が違ったのはこの3件の終了のしかただけでした。u18の1件はsignal 11で終わり、上限を64 GBに広げても同じでした。 [メモリを使い続ける3件の1つ](../tests/u14/test_sequence_finish_item_null_input_reports_error_before_mid_do.sv) · [signal 11で終わるテスト](../tests/u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree.sv)
+
+**公式のIcarus Verilog。** masterは、`:uvm_dpi: yes` の61件を除く2,765件すべてが、最初の診断 `sorry: Unpacked structs not supported.` で未対応になりました。runnerはこの形の診断を未対応と数えます。診断の位置まで保存した段階0のテストと、コンパイル拒否を期待する100件では、固定版UVMの `uvm_object_globals.svh:707` でした。段階0のテストは `-g2017` と `-g2023` でも同じでした。13.0は、同じ2,765件すべてが固定版UVMの `dpi/uvm_svcmd_dpi.svh:81` の構文エラーで止まりました。どちらもテストのコードに達する前に固定版UVMのパッケージで止まるので、この結果は個々のテストの内容を測ったものではありません。公式版にはシードを指定するoptionの記載がないため、既定のシードで1回だけ測りました。 [masterの記録（ローカル）](../out/issue1/icarus-master-full.json) · [13.0の記録（ローカル）](../out/issue1/icarus-v13_0-full.json)
+
+**Lyra。** 段階0のテストと、段階0から6の代表31件が、既定シードの1回の実行で31件とも一致しました。1件のビルドに1コアで約6.5分かかるため、全件はまだ測り終えていません。図と表では、測っていない入力を未測定と数えます。 [段階0の記録（ローカル）](../out/issue1/lyra-stage0.json) · [代表31件の記録（ローカル）](../out/issue1/lyra-short.json)
+
+**READMEの比較図。** ほかの行と同じ2,822入力では、iverilog-uvmが実行時一致2,243件・期待したコンパイル拒否2件・失敗516件・未対応61件、Icarus Verilog masterが未対応2,822件、13.0が失敗2,761件・未対応61件、Lyraが実行時一致31件・未測定2,791件です。
+
+**測定の方法。** 全件は150件ずつに分けて測り、1つの記録に合算しました。合算の前に、runnerの指紋、ビルドの指紋、設定がすべての区分で同じこと、実行中に入力が変わっていないこと、全2,826入力が1回ずつ現れることを検査しました。全件の測定は、同時に4テスト、1入力900秒で行いました。iverilog-uvmの段階0と代表31件は、全件の前に同じrunnerで測り、両シードとも31件が一致しました。
 
 ## 結果の解釈
 
