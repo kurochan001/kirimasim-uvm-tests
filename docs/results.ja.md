@@ -31,7 +31,7 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 | iverilog-uvm `ab8fcba0`・固定版UVM | 実行時一致2244件、期待したコンパイル拒否2件、失敗519件、未対応61件 | 12月5日に `761b6441` の2826入力をシード1・73で測定し、両シードで一致したものだけを一致に数えた。DPI無効・1入力900秒 |
 | Icarus Verilog master `df626f7b`・固定版UVM | 未対応2826件 | 12月5日に同じ2826入力を既定シードで1回測定。固定版UVMのパッケージが未対応の構文で止まる |
 | Icarus Verilog 13.0（`v13_0`）・固定版UVM | 失敗2765件、未対応61件 | 12月5日に同じ2826入力を既定シードで1回測定。固定版UVMのパッケージが構文エラーで止まる |
-| Lyra `3bdf49ae`・固定版UVM | 段階0と代表31件が一致。残りは未測定 | 12月5日に既定シードで1回測定。DPI無効・1入力3600秒 |
+| Lyra `3bdf49ae`・固定版UVM | 実行時一致2260件、期待したコンパイル拒否99件、失敗400件、未対応67件 | 12月5日に同じ2826入力を、`bazel build -c opt //:lyra` で作ったビルドにより既定シードで1回測定。DPI無効・1入力3600秒 |
 | Ghost・同梱UVMの過去の記録 | `pass`が205件、`fail`が872件 | 各seedで未変更1077入力。失敗集合は同じ。1747入力は未測定 |
 | Ghost・固定版UVM | 各シードで `pass` 2334件、`fail` 492件 | 12月4日の全件測定に、定数フィールドの診断を更新した1件の個別測定を反映。現行2826入力をシード1・73で照合。 [ライブラリ方式の結果](ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
 
@@ -46,14 +46,14 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 
 ### Icarus VerilogとLyraの比較測定
 
-12月5日に、スイート `761b6441` の全2,826入力を、Icarus Verilog系の3つのビルドで測定しました。テストの入力は `56bf484f` の測定に使った `e8b18aee` と同じです。条件は固定版UVM 2020.3.1・`UVM_NO_DPI`・時間単位 `1ns/1ps`・言語の世代 `-g2012` です。どのビルドもUbuntu 24.04（x86-64）でソースからビルドし、実装のソースは読んでいません。Lyraは段階0と代表31件までを測りました。 [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilogのrunner](testing.ja.md#icarus-verilog) · [Lyraのrunner](testing.ja.md#lyra)
+12月5日に、スイート `761b6441` の全2,826入力を、Icarus Verilog系の3つのビルドとLyraで測定しました。テストの入力は `56bf484f` の測定に使った `e8b18aee` と同じです。条件は固定版UVM 2020.3.1・`UVM_NO_DPI`・時間単位 `1ns/1ps` で、Icarus Verilog系には言語の世代 `-g2012` も指定しました。どのビルドもUbuntu 24.04（x86-64）でソースからビルドし、Icarus Verilog系の実装のソースは読んでいません。 [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilogのrunner](testing.ja.md#icarus-verilog) · [Lyraのrunner](testing.ja.md#lyra)
 
 | ビルド | 由来 | 版の表示 | 全2,826入力の結果 |
 | --- | --- | --- | --- |
 | iverilog-uvm | dsellerbrock/iverilog-uvm `ab8fcba08ac9`。`./configure --enable-libveriuser`、Z3 4.8.12 | `Icarus Verilog version 13.0 (devel) (ab8fcba08)` | 両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
 | Icarus Verilog master | steveicarus/iverilog `df626f7be8b8`。`./configure` に引数なし | `Icarus Verilog version 14.0 (devel) (s20260301-1375-gdf626f7be)` | 未対応2,826件 |
 | Icarus Verilog 13.0 | steveicarus/iverilog のタグ `v13_0`（`dfeee909ed9f`）。`./configure` に引数なし | `Icarus Verilog version 13.0 (stable) (v13_0)` | 失敗2,765件、未対応61件 |
-| Lyra | hankhsu1996/lyra `3bdf49ae8016`。`bazel build //:lyra` | なし。実行ファイルのSHA-256の先頭は `bafca73a61ed` | 段階0と代表31件が一致。残り2,795件は未測定 |
+| Lyra | hankhsu1996/lyra `3bdf49ae8016`。`bazel build -c opt //:lyra` | なし。実行ファイルのSHA-256の先頭は `118168e2a235` | 既定シードの1回で実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件 |
 
 各ビルドの `./configure` には、導入先を指す `--prefix` も渡しました。13.0は、`autoconf.sh` が追跡対象の `configure` を作り直すため、そのままでは版の表示が `v13_0-dirty` になります。`configure` の実行後に追跡対象の内容へ戻してからビルドし、`v13_0` と表示するものを測りました。
 
@@ -140,11 +140,41 @@ tag付きの実行時テストで一致しなかった37件は、観測行の不
 
 **公式のIcarus Verilog。** masterは、`:uvm_dpi: yes` の61件を除く2,765件すべてが、最初の診断 `sorry: Unpacked structs not supported.` で未対応になりました。runnerはこの形の診断を未対応と数えます。診断の位置まで保存した段階0のテストと、コンパイル拒否を期待する100件では、固定版UVMの `uvm_object_globals.svh:707` でした。段階0のテストは `-g2017` と `-g2023` でも同じでした。13.0は、同じ2,765件すべてが固定版UVMの `dpi/uvm_svcmd_dpi.svh:81` の構文エラーで止まりました。どちらもテストのコードに達する前に固定版UVMのパッケージで止まるので、この結果は個々のテストの内容を測ったものではありません。公式版にはシードを指定するoptionの記載がないため、既定のシードで1回だけ測りました。 [masterの記録（ローカル）](../out/issue1/icarus-master-full.json) · [13.0の記録（ローカル）](../out/issue1/icarus-v13_0-full.json)
 
-**Lyra。** 段階0のテストと、段階0から6の代表31件が、既定シードの1回の実行で31件とも一致しました。1件のビルドに1コアで約6.5分かかるため、全件はまだ測り終えていません。図と表では、測っていない入力を未測定と数えます。 [段階0の記録（ローカル）](../out/issue1/lyra-stage0.json) · [代表31件の記録（ローカル）](../out/issue1/lyra-short.json)
+**Lyra。** 測った実行ファイルは `bazel build -c opt //:lyra` でビルドしたものです。LyraのREADMEにあるビルドの手順は `bazel build //:lyra` で、Bazelの既定のコンパイルモード `fastbuild` になります。同じ負荷の下で続けて測ると、段階0のテストのビルドは、`fastbuild` の実行ファイルで510秒、`-c opt` の実行ファイルで95秒でした。`-c opt` の実行ファイルは、`lyra.runfiles` ディレクトリと `lyra.repo_mapping` とともにBazelの出力ディレクトリから写し、runnerはその写しを実行しました。`fastbuild` の実行ファイルで始めた全件の測定は912件で止めました。その912件では、判定も記録した理由も `-c opt` の実行ファイルと同じです。`-c opt` の測定は `pass` 2,359件、`fail` 400件、未対応67件で、時間切れは0件です。Lyraにはシードを指定するoptionの記載がないため、どのテストも既定のシードで1回だけ実行しました。 [段階0の記録（ローカル）](../out/issue1/lyra-opt-stage0.json) · [代表31件の記録（ローカル）](../out/issue1/lyra-opt-short.json) · [全件の記録（ローカル）](../out/issue1/lyra-opt-full.json)
 
-**READMEの比較図。** ほかの行と同じ2,822入力では、iverilog-uvmが実行時一致2,243件・期待したコンパイル拒否2件・失敗516件・未対応61件、Icarus Verilog masterが未対応2,822件、13.0が失敗2,761件・未対応61件、Lyraが実行時一致31件・未測定2,791件です。
+| 段階 | テスト | 実行時一致 | 期待した拒否 | 失敗 | 未対応 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0（uvm_pkgだけ） | 1 | 1 | 0 | 0 | 0 |
+| 1（最小のrun_test） | 1,036 | 842 | 48 | 122 | 24 |
+| 2（factory） | 102 | 90 | 3 | 8 | 1 |
+| 3（config_db） | 114 | 64 | 31 | 16 | 3 |
+| 4（sequence） | 340 | 274 | 4 | 61 | 1 |
+| 5（TLM） | 252 | 225 | 3 | 24 | 0 |
+| 6（register層） | 981 | 764 | 10 | 169 | 38 |
 
-**測定の方法。** 全件は150件ずつに分けて測り、1つの記録に合算しました。合算の前に、runnerの指紋、ビルドの指紋、設定がすべての区分で同じこと、実行中に入力が変わっていないこと、全2,826入力が1回ずつ現れることを検査しました。全件の測定は、同時に4テスト、1入力900秒で行いました。iverilog-uvmの段階0と代表31件は、全件の前に同じrunnerで測り、両シードとも31件が一致しました。
+失敗400件は、観測行の不一致319件、コンパイルの失敗78件、宣言していない `UVM_ERROR` の報告2件、設計の受理1件です。観測行の不一致のうち26件ではプログラムが終了コード1で終わり、そのうち7件で記録した理由は、固定版UVMの行を指す実行時のエラー `a member reached through a null object handle` です。コンパイルの失敗の最初のエラーは、71件がテストのファイル、7件が固定版UVMのファイルにあります。未対応67件のうち61件は `:uvm_dpi: yes` のテストで、実行していません。残る6件は `tests/uF` にあり、最初のエラーは、4件が `the '%u' conversion is not yet supported`、2件が `a '$sscanf' output argument other than an integral variable, a string variable or an unpacked array of bytes is not yet supported` です。失敗の原因は調べていません。
+
+コンパイル拒否を期待する100件のうち99件が一致し、リリース版kirimasim 0.5.0で一致した99件と同じテストでした。残る1件の [`uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction`](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv) は、kirimasim 0.5.0と同じく設計が受理されました。
+
+テストの種類ごとの判定を、iverilog-uvmと同じ分け方で示します。
+
+| テストの種類 | テスト | 一致 | 失敗 | 未対応 |
+| --- | ---: | ---: | ---: | ---: |
+| tag付きの実行時テスト | 2,250 | 2,242 | 6 | 2 |
+| tag付きのコンパイル拒否 | 95 | 95 | 0 | 0 |
+| specのみの実行時テスト | 476 | 18 | 393 | 65 |
+| specのみのコンパイル拒否 | 5 | 4 | 1 | 0 |
+
+specのみの実行時テストで失敗した393件は、[原因の記録](known-differences.ja.md#既知差分の原因)では、library 326件、interpretation 61件、simulator 6件です。一致した18件は、4値のテスト8件のうちの7件と、原因がsimulatorの11件です。原因の記録も期待値も変えていません。tag付きの実行時テストで一致しなかった8件は次のとおりです。
+
+- [`u16/test_table_rows_0_93`](../tests/u16/test_table_rows_0_93.sv) と [`u16/test_table_rows_1_93`](../tests/u16/test_table_rows_1_93.sv) は、[`helpers93_table/table_fixture93.svh`](../tests/u16/helpers93_table/table_fixture93.svh) の31行目の `cannot mix strings and integers in a concatenation (use a cast if this is desired) [-Wstring-int-concat]` でコンパイルに失敗します。
+- [`uF/test_radix_numeric_0_93`](../tests/uF/test_radix_numeric_0_93.sv) と [`uF/test_radix_numeric_1_93`](../tests/uF/test_radix_numeric_1_93.sv) は、`the '%u' conversion is not yet supported` で未対応です。
+- [`uB/test_size_version_packer_minimum_capacity_64_83`](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)、[`uB/test_size_version_packer_minimum_capacity_8_83`](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)、[`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) は、観測行が一致しません。記録した最初の不一致は、リリース版kirimasim 0.5.0とも、両シードのiverilog-uvmとも同じです。
+- [`uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write`](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) は観測行が一致せず、記録した最初の不一致は両シードのiverilog-uvmと同じです。リリース版kirimasim 0.5.0では一致します。
+
+**READMEの比較図。** ほかの行と同じ2,822入力では、iverilog-uvmが実行時一致2,243件・期待したコンパイル拒否2件・失敗516件・未対応61件、Icarus Verilog masterが未対応2,822件、13.0が失敗2,761件・未対応61件、Lyraが実行時一致2,259件・期待したコンパイル拒否97件・失敗399件・未対応67件です。
+
+**測定の方法。** 全件は、Icarus Verilog系では150件ずつ、Lyraでは48件ずつに分けて測り、1つの記録に合算しました。合算の前に、runnerの指紋、ビルドの指紋、設定がすべての区分で同じこと、実行中に入力が変わっていないこと、全2,826入力が1回ずつ現れることを検査しました。Icarus Verilog系の全件は、同時に4テスト、1入力900秒で測りました。Lyraの全件は、同時に16テスト、1入力3,600秒、プロセスごとのアドレス空間の上限16 GBで測り、4時間40分かかりました。iverilog-uvmとLyraの段階0と代表31件は、全件の前に同じrunnerで測り、どちらも31件が一致しました。iverilog-uvmは両シードで一致しました。
 
 ## 結果の解釈
 

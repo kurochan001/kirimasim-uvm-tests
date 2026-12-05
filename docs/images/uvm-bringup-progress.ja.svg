@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="843"
      viewBox="0 0 860 843" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">kirimasimのUVM対応の推移とシミュレータ比較</title>
-  <desc id="desc">段階0のパッケージ読み込みはクラス型、配列制約、SIR検証の各段階を経て実行結果が一致しました。12月4日の開発版56bf484fでは代表31件のソース124試行がすべて通過しました。下段は固定版UVMの同じ2,822入力の比較です。Verilator 5.054 実行時一致2,249件  ·  期待した拒否93件  ·  既知差分472件  ·  未測定8件。Ghost ライブラリ方式 実行時一致2,282件  ·  期待した拒否49件  ·  失敗491件。kirimasim 0.4.0 リリース版 期待した拒否97件  ·  失敗76件  ·  未対応2,649件。kirimasim 0.5.0 リリース版 実行時一致2,170件  ·  期待した拒否97件  ·  失敗385件  ·  未対応170件。 12月5日に同じ入力で加えた行：iverilog-uvm 実行時一致2,243件  ·  期待した拒否2件  ·  失敗516件  ·  未対応61件。Icarus Verilog master df626f7b 未対応2,822件。Icarus Verilog 13.0 失敗2,761件  ·  未対応61件。Lyra 3bdf49ae 実行時一致31件  ·  未測定2,791件。</desc>
+  <desc id="desc">段階0のパッケージ読み込みはクラス型、配列制約、SIR検証の各段階を経て実行結果が一致しました。12月4日の開発版56bf484fでは代表31件のソース124試行がすべて通過しました。下段は固定版UVMの同じ2,822入力の比較です。Verilator 5.054 実行時一致2,249件  ·  期待した拒否93件  ·  既知差分472件  ·  未測定8件。Ghost ライブラリ方式 実行時一致2,282件  ·  期待した拒否49件  ·  失敗491件。kirimasim 0.4.0 リリース版 期待した拒否97件  ·  失敗76件  ·  未対応2,649件。kirimasim 0.5.0 リリース版 実行時一致2,170件  ·  期待した拒否97件  ·  失敗385件  ·  未対応170件。 12月5日に同じ入力で加えた行：iverilog-uvm 実行時一致2,243件  ·  期待した拒否2件  ·  失敗516件  ·  未対応61件。Icarus Verilog master df626f7b 未対応2,822件。Icarus Verilog 13.0 失敗2,761件  ·  未対応61件。Lyra 3bdf49ae 実行時一致2,259件  ·  期待した拒否97件  ·  失敗399件  ·  未対応67件。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -123,10 +123,12 @@
     <rect class="unsupported" x="795.485" y="640" width="16.515" height="14"/>
   </g>
   <text x="48" y="680" class="simulator">Lyra 3bdf49ae</text>
-  <text x="812" y="680" class="summary" text-anchor="end">実行時一致31件  ·  未測定2,791件</text>
+  <text x="812" y="680" class="summary" text-anchor="end">実行時一致2,259件  ·  期待した拒否97件  ·  失敗399件  ·  未対応67件</text>
   <g clip-path="url(#bar7)">
-    <rect class="match" x="48.000" y="688" width="8.393" height="14"/>
-    <rect class="unmeasured" x="56.393" y="688" width="755.607" height="14"/>
+    <rect class="match" x="48.000" y="688" width="611.579" height="14"/>
+    <rect class="reject" x="659.579" y="688" width="26.261" height="14"/>
+    <rect class="diff" x="685.840" y="688" width="108.021" height="14"/>
+    <rect class="unsupported" x="793.861" y="688" width="18.139" height="14"/>
   </g>
   <rect class="match" x="48" y="722" width="13" height="13" rx="3"/>
   <text x="67" y="733" class="legend">実行時一致</text>
@@ -140,5 +142,5 @@
   <text x="701" y="733" class="legend">未測定</text>
   <text x="48" y="758" class="note">kirimasimの2ビルドはDPI無効で実行しました。Ghostは12月4日のシード別結果です。</text>
   <text x="48" y="780" class="note">iverilog-uvmはビルドab8fcba0で、シード1・73の両方で一致した場合だけ一致に数えています。</text>
-  <text x="48" y="802" class="note">公式のIcarus VerilogとLyraは既定シードで1回の実行です。Lyraは代表31件だけを測りました。</text>
+  <text x="48" y="802" class="note">公式のIcarus VerilogとLyraは既定シードで1回の実行です。</text>
 </svg>
