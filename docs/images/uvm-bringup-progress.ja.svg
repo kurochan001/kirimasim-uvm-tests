@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="699"
      viewBox="0 0 860 699" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">kirimasimのUVM対応の推移とシミュレータ比較</title>
-  <desc id="desc">段階0のパッケージ読み込みはクラス型、配列制約、SIR検証の各段階を経て実行結果が一致しました。12月4日の開発版56bf484fでは代表31件のソース124試行がすべて通過しました。下段は固定版UVMの同じ2,822入力の比較です。Verilator 5.054 実行時一致2,249件  ·  期待した拒否93件  ·  既知差分472件  ·  未測定8件。Ghost ライブラリ方式 実行時一致2,282件  ·  期待した拒否49件  ·  失敗491件。kirimasim 0.5.0 リリース版 実行時一致2,170件  ·  期待した拒否97件  ·  失敗385件  ·  未対応170件。 12月5日に同じ入力で加えた行：iverilog-uvm 実行時一致2,243件  ·  期待した拒否2件  ·  失敗516件  ·  未対応61件。Lyra 3bdf49ae 実行時一致2,259件  ·  期待した拒否97件  ·  失敗399件  ·  未対応67件。</desc>
+  <desc id="desc">段階0のパッケージ読み込みは配列制約、SIR検証の各段階を経て実行結果が一致しました。12月4日の開発版56bf484fでは代表31件のソース124試行がすべて通過しました。下段は固定版UVMの同じ2,822入力の比較です。Verilator 5.054 実行時一致2,249件  ·  期待した拒否93件  ·  既知差分472件  ·  未測定8件。Ghost ライブラリ方式 実行時一致2,282件  ·  期待した拒否49件  ·  失敗491件。kirimasim 0.5.0 リリース版 実行時一致2,170件  ·  期待した拒否97件  ·  失敗385件  ·  未対応170件。 12月5日に同じ入力で加えた行：iverilog-uvm 実行時一致2,243件  ·  期待した拒否2件  ·  失敗516件  ·  未対応61件。Lyra 3bdf49ae 実行時一致2,259件  ·  期待した拒否97件  ·  失敗399件  ·  未対応67件。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -26,40 +26,33 @@
   <text x="28" y="65" class="subtitle">同じ段階0のパッケージ読み込みテストによる比較</text>
   <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
   <circle cx="48" cy="88" r="5" fill="#3d6292"/>
-  <rect x="28" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="40" y="126" class="date">2026-12-02</text>
-  <text x="40" y="149" class="build">0.4.0 リリース版</text>
-  <text x="40" y="177" class="phase">クラス型</text>
-  <text x="40" y="200" class="detail">uvm_object_wrapper</text>
-  <text x="40" y="222" class="detail">未対応</text>
-  <circle cx="211" cy="88" r="5" fill="#3d6292"/>
-  <rect x="191" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="203" y="126" class="date">2026-12-03</text>
-  <text x="203" y="149" class="build">e51adae4</text>
-  <text x="203" y="177" class="phase">配列の制約</text>
-  <text x="203" y="200" class="detail">rand配列・foreach</text>
-  <text x="203" y="222" class="detail">未対応5か所</text>
-  <circle cx="374" cy="88" r="5" fill="#3d6292"/>
-  <rect x="354" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="366" y="126" class="date">2026-12-03</text>
-  <text x="366" y="149" class="build">e8812898</text>
-  <text x="366" y="177" class="phase">SIR検証</text>
-  <text x="366" y="200" class="detail">配列の制約を変換</text>
-  <text x="366" y="222" class="detail">内部エラー23件</text>
-  <circle cx="537" cy="88" r="5" fill="#3d6292"/>
-  <rect x="517" y="105" width="152" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="529" y="126" class="date">2026-12-03</text>
-  <text x="529" y="149" class="build">0084490e</text>
-  <text x="529" y="177" class="phase">SIR検証</text>
-  <text x="529" y="200" class="detail">タスク内の待機を修正</text>
-  <text x="529" y="222" class="detail">内部エラー22件</text>
-  <circle cx="700" cy="88" r="5" fill="#197566"/>
-  <rect x="680" y="105" width="152" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
-  <text x="692" y="126" class="date">2026-12-04</text>
-  <text x="692" y="149" class="build">0.4.1 · 56bf484f</text>
-  <text x="692" y="177" class="phase">実行結果が一致</text>
-  <text x="692" y="200" class="detail">uvm_pkgの読み込み</text>
-  <text x="692" y="222" class="detail">ソース124試行通過</text>
+  <rect x="28" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="40" y="126" class="date">2026-12-03</text>
+  <text x="40" y="149" class="build">e51adae4</text>
+  <text x="40" y="177" class="phase">配列の制約</text>
+  <text x="40" y="200" class="detail">rand配列・foreach</text>
+  <text x="40" y="222" class="detail">未対応5か所</text>
+  <circle cx="252" cy="88" r="5" fill="#3d6292"/>
+  <rect x="232" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="244" y="126" class="date">2026-12-03</text>
+  <text x="244" y="149" class="build">e8812898</text>
+  <text x="244" y="177" class="phase">SIR検証</text>
+  <text x="244" y="200" class="detail">配列の制約を変換</text>
+  <text x="244" y="222" class="detail">内部エラー23件</text>
+  <circle cx="456" cy="88" r="5" fill="#3d6292"/>
+  <rect x="436" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="448" y="126" class="date">2026-12-03</text>
+  <text x="448" y="149" class="build">0084490e</text>
+  <text x="448" y="177" class="phase">SIR検証</text>
+  <text x="448" y="200" class="detail">タスク内の待機を修正</text>
+  <text x="448" y="222" class="detail">内部エラー22件</text>
+  <circle cx="660" cy="88" r="5" fill="#197566"/>
+  <rect x="640" y="105" width="192" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
+  <text x="652" y="126" class="date">2026-12-04</text>
+  <text x="652" y="149" class="build">0.4.1 · 56bf484f</text>
+  <text x="652" y="177" class="phase">実行結果が一致</text>
+  <text x="652" y="200" class="detail">uvm_pkgの読み込み</text>
+  <text x="652" y="222" class="detail">ソース124試行通過</text>
   <rect x="28" y="256" width="804" height="418" rx="11" fill="#ffffff" stroke="#ccd8e7"/>
   <text x="48" y="291" class="heading">シミュレータ別の全体結果</text>
   <text x="48" y="315" class="subtitle">固定版UVM 2020.3.1 · 各行2,822入力</text>
