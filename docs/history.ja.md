@@ -4795,3 +4795,11 @@ UVMを使わない対照で、2要素を確保した動的配列を `output` の
 固定版UVM 2020.3.1では個別アクセス可能と判定されましたが、データを8ビットずらした際に下位バイトもマスクに含まれました。シード1・73ともVerilator 5.054とGhostの通常・strictでマスク `3`、読み戻し値 `0x4300` を確認しました。UVMの隔離コピーでずらした下位バイトを選択しないようにすると、Ghostは両モードと両シードの全4試行で期待値に一致しました。固定版UVMの差分として原因台帳に記録しました。 [再現と対照実験（ローカル）](../out/rtl-field-mask-isolation/summary.json) · [原因台帳](../coverage/known_causes.json)
 
 kirimasim開発版 `d9d77154` は、このRTL検査をドライバの仮想インターフェースのクラスプロパティで未対応と判定しました。同じビルドで本体の単独検査 `property` も同じ診断になりました。 [kirimasimの判定（ローカル）](../out/rtl-field-mask-isolation/kirimasim.json) · [本体の単独検査](https://github.com/kurochan001/kirimasim/blob/d9d771544d5579a976824dc7eb6d4f119ba50a24/tests/cli/run_virtual_interface_tests.py#L36)
+
+## 2026-12-05 Icarus Verilog、iverilog-uvm、Lyraの比較測定
+
+Issue #1の提案に沿って、UVM対応フォークのiverilog-uvm、公式のIcarus Verilogのmasterと13.0、Lyraを、x86-64のUbuntu 24.04でソースからビルドして測りました。条件は固定版UVM 2020.3.1・`UVM_NO_DPI`・時間単位 `1ns/1ps` で、期待値は変えていません。 [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [結果と測定方法](results.ja.md#icarus-verilogとlyraの比較測定)
+
+iverilog-uvm `ab8fcba0` は段階0と代表31件を両シードで通過し、全2,826入力ではシード1・73の両方で実行時観測2,244件が一致し、期待したコンパイル拒否は2件でした。公式版は、master `df626f7b` が固定版UVMの構造体を未対応と報告し、13.0が固定版UVMの構文エラーで止まり、どちらも段階0を通りません。Lyra `3bdf49ae` は段階0と代表31件が一致し、全件は測り終えていません。
+
+測定の途中で分かったことを3点記録します。Lyraのrunnerは実物で動かしていない下書きでした。`clang++` をリンクの先の名前で起動してリンクに失敗する誤りを直し、版を表示しないビルドを実行ファイルのSHA-256で識別するようにしました。iverilog-uvmの3件は `vvp` がメモリを使い続けるため、各プロセスのアドレス空間を8 GBに制限して全件を測りました。コンパイル拒否を期待するテストのうち80件は、Icarus Verilogの診断に列番号がないことだけが不一致の理由でした。 [Lyraのrunner](testing.ja.md#lyra) · [Icarus Verilogのrunner](testing.ja.md#icarus-verilog)
