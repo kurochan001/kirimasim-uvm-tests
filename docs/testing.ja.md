@@ -649,6 +649,8 @@ python3 tools/run_iverilog.py --variant icarus \
 
 runnerはメモリを制限しません。12月5日のiverilog-uvmの測定では、3件のテストで `vvp` がメモリを使い続けたため、プロセスごとのアドレス空間の上限（`ulimit -v`）の下でrunnerを実行しました。 [測定の記録](results.ja.md#icarus-verilogとlyraの比較測定)
 
+手動のworkflowである[Compare](../.github/workflows/compare.yml)は、このrunnerをGitHub Actionsで実行します。フォークをcommit `ab8fcba08ac9` で、フォークのREADMEにあるpackageと手順（`./configure --enable-libveriuser`）でビルドします。続いて代表31件（`tools/kirimasim_stages.py short --upto 6`）を、`ulimit -v 4194304` の下で `--seed 1` と `--seed 73` で実行し、代表ごとに両シードの状態を出力します。31件すべてが両シードで一致しなければjobは失敗します。シミュレータのビルドしたfileは残さず、記録も変えません。CheckとRegressionには含まれません。全件の実行はCIにありません。
+
 ### Lyra
 
 Lyraのrunnerも比較のための測定に使います。期待値の再現（oracleのタグ）には使いません。利用者がソースからビルドした実行ファイルを指定し、このリポジトリはソースもバイナリも同梱しません。

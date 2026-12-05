@@ -863,6 +863,8 @@ A test with `:uvm_dpi: yes` is reported as unsupported without running, and only
 
 The runner sets no memory limit. In the December 5 measurement of iverilog-uvm, `vvp` kept allocating memory in three tests, so the runner ran under a limit on the address space of each process (`ulimit -v`). [Measurement record](results.md#icarus-verilog-and-lyra-comparison)
 
+The manual workflow [Compare](../.github/workflows/compare.yml) runs this runner on GitHub Actions. It builds the fork at commit `ab8fcba08ac9` with the packages and steps of the fork's README (`./configure --enable-libveriuser`). It then runs the 31 representatives (`tools/kirimasim_stages.py short --upto 6`) with `--seed 1` and with `--seed 73`, under `ulimit -v 4194304`, and prints the statuses of each representative on both seeds. The job fails unless all 31 match on both seeds. It keeps no built file of the simulator, changes no record, and is not part of Check or Regression. The full run is not in CI.
+
 ### Lyra
 
 The Lyra runner also measures for comparison. It is not used to reproduce expected outputs (oracle tags). It runs an executable that the user built from source; this repository includes neither Lyra's source nor a binary.
