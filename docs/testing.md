@@ -861,6 +861,34 @@ A compilation whose first diagnostic is `sorry:`, the form in which Icarus Veril
 
 A test with `:uvm_dpi: yes` is reported as unsupported without running, and only the generic `:expected_stdout:` is compared. `--timeout` limits one test, compilation and run together, and defaults to 300 seconds. With `--json`, the record holds a SHA-256 over `iverilog`, `vvp` and every file in `lib/ivl`, the build name, the language generation, the time scale, any given seed, the UVM lock and the report declarations. If any of these change during the run, the runner exits with code 2 and writes no record.
 
+The runner sets no memory limit. In the December 5 measurement of iverilog-uvm, `vvp` kept allocating memory in three tests, so the runner ran under a limit on the address space of each process (`ulimit -v`). [Measurement record](results.md#icarus-verilog-and-lyra-comparison)
+
+### Lyra
+
+The Lyra runner also measures for comparison. It is not used to reproduce expected outputs (oracle tags). It runs an executable that the user built from source; this repository includes neither Lyra's source nor a binary.
+
+```sh
+python3 tools/run_lyra.py --lyra /path/to/lyra/bazel-bin/lyra --cxx clang++ \
+  --revision 3bdf49ae8016 -j 4 --json out/lyra.json
+```
+
+`run_lyra.py` runs `lyra build` in a temporary directory for each test, passes the pinned UVM's `uvm_pkg.sv` with `-DUVM_NO_DPI` before the test, and runs the program that the build writes. There is no `lyra.toml`, and only the files on the command line are compiled, so the port of UVM that Lyra ships is not read. A build of the stage 0 test opened 165 SystemVerilog files of the pinned UVM and the one test, and no other. The default time scale is passed as `--timescale 1ns/1ps`. The cache is in the test's temporary directory, so no program of an earlier run is reused. Only the tests that `coverage/slang_frontend.json` lists as `single-unit` get `--single-unit`.
+
+`--cxx` is the host C++ compiler that Lyra compiles and links a program with. The runner does not follow a link and runs the compiler under the name it was given. Where `clang++` is a link to `clang`, running it under the name of its target links no C++ library, and every build fails.
+
+Lyra documents no option that sets the random seed of a run, so the runner has no `--seed` and runs once with the default seed. Such a result is not called a two-seed result.
+
+A build whose first error is `… is not yet supported`, the form in which Lyra reports a construct it does not carry out yet, is unsupported. Other build errors fail. A test that expects a compile rejection passes only when the error is at the place `:expected_stderr_regex:` names. A build that ends with a line that holds `internal error:`, or with exit code 2, is a failure of the compiler itself and fails. A test with `:uvm_dpi: yes` is reported as unsupported without running, and only the generic `:expected_stdout:` is compared.
+
+The runner's commands, messages and exit codes were checked on 2026-12-05 against a build of commit `3bdf49ae`.
+
+- This build has no `--version`. A record names Lyra by the first 12 digits of the executable's SHA-256, and also holds the commit given with `--revision`, as a statement of the person who built it. The runner cannot verify that commit.
+- A rejected design, an unsupported construct and an unusable command line all ended with exit code 1. No failure of the compiler itself occurred, and exit code 2 was not observed.
+- Diagnostics go to standard error as `file:line:column: error: …`. A file is named relative to the working directory, so the runner removes the path to the checkout from a reason.
+- A build of the stage 0 test took about 6.5 minutes on one core and about 1.8 GB of memory. One trial that built another test with the same cache still took about 6 minutes.
+
+`--timeout` limits one test, build and run together, and defaults to 1800 seconds. With `--json`, the record holds the SHA-256 of the Lyra executable and of the C++ compiler, the compiler's version, the time scale, the UVM lock, the report declarations and the `--single-unit` list. If any of these change during the run, the runner exits with code 2 and writes no record.
+
 ### Ghost
 
 Ghost is the public alias for an authorized private simulator, and [Q11](faq.md#q11-what-does-the-ghost-result-cover-and-why-an-alias) explains the library modes used by its results.
