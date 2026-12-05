@@ -140,7 +140,7 @@ Verilator、kirimasim、Icarus Verilog、Lyraのrunnerでは、既定のreport s
 
 [Check](../.github/workflows/check.yml)はメタデータ・ツール・固定版ライブラリと、入力が変わったVerilatorのoracleを検査し、[Regression](../.github/workflows/regression.yml)は全タグ付きoracleを実行します。
 どちらもkirimasim・Ghostは実行せず、Checkはspecのみの一致も成功条件にはしていません。
-kirimasimの2778件のうち、98件は不正設計が期待どおりにコンパイル時に拒否されました。2543件はwrapper型が未対応で停止し、76件は固定版ライブラリでコンパイルに失敗しました。DPIを要する61件はrunnerが実行を見送りました。実行時の観測に到達したsimulationテストは0件です。[現在の結果](results.ja.md#現在のスナップショット)
+kirimasimの結果は別のローカル実行によるものです。12月6日の開発版`5fc42115`は全2826件で、実行時一致2171件、期待どおりのコンパイル拒否99件、失敗386件、未対応170件でした。未対応のうち61件は、DPIを要するためrunnerが実行を見送ったものです。[現在の結果](results.ja.md#現在のスナップショット)
 
 ### Q10. Nightlyや公開の結果ダッシュボードはどこにありますか
 
@@ -169,7 +169,7 @@ Ghostは公開前のシミュレータの仮名です。実行ファイルの識
 ### Q12. uvm_dpi: yesだけでDPIを使うビルドが完成しますか
 
 既定のマクロ一覧から`UVM_NO_DPI`を外す指定です。UVMのC/C++実装の供給・リンクは行いません。
-通常のVerilator runnerは、そのsourceを追加しません。`UVM_NO_DPI`が2717件、HDL DPIの明示選択が38件です。
+通常のVerilator runnerは、そのsourceを追加しません。`UVM_NO_DPI`が2765件、HDL DPIの明示選択が38件です。
 ほかの23件はHDLを無効にし、command-line／regex DPIを有効にします。[command-line runner](testing.ja.md#verilatorのcommand-line部分集合)はそのbackendをリンクし、既定で20件、`--all`で23件を選びます。
 [別のVPI runner](testing.ja.md#verilatorのvpi-hdl部分集合)は独自の限定backendをlinkし、結果は宣言した実行条件だけに適用します。
 DPIなしのglobによる照合も、完全な正規表現への対応とは異なります。
@@ -209,7 +209,7 @@ Ghostはさらに実行ファイル・profile・供給されたライブラリ�
 
 ### Q16. M1・M2・M3は完了していますか。件数は何の網羅を示しますか
 
-M1・M2には条項ごとの目標に未達があります。M3はbusモデルのfrontdoor経路を含め944件まで追加した段階で、未完です。
+M1・M2には条項ごとの目標に未達があります。M3はbusモデルのfrontdoor経路を含め970件まで追加した段階で、未完です。
 次の段階の開始によって、それまでの段階が完了したとは扱いません。
 範囲と残りの作業は[進め方](../README.ja.md#進め方)にあります。
 件数はテストの本数で、規格の全要求や組み合わせの棚卸しではありません。
@@ -1033,8 +1033,8 @@ controlの対応は、その要求の直接の検査ではありません。
 
 ### Q77. M4を始めたのに、カバレッジ率がないのはなぜですか
 
-AIによる4182要求案は部分的な分解で、4182要求を2722テストへ直接対応付け、直接未対応は0要求、別の56テストはcontrol専用です。
-全2778テストに要求の対応付けがあります。2,507の条項番号は規範的要求の単位ではありません。
+AIによる4217要求案は部分的な分解で、4217要求を2770テストへ直接対応付け、直接未対応は0要求、別の56テストはcontrol専用です。
+全2826テストに要求の対応付けがあります。2,507の条項番号は規範的要求の単位ではありません。
 範囲は提案、棚卸しは未完、分母は未承認で、M4の開始はどれの承認にもなりません。
 既知差分やHDL／DPIの制約によって義務を暗黙に除外しません。[承認までの手順](requirements.ja.md#m4の残作業と承認)を参照してください。
 
@@ -2471,8 +2471,8 @@ schema 1も引き続き読め、混在／未知fieldや古いpatternは拒否し
 
 ### Q201. 全2778テストを2 seedで実行しましたか？
 
-いいえ。simulation 2679件とelaboration 99件があります。通常記録はruntime両seed一致2218件、期待compiler拒否94件、既知simulation差分454件、不正compile受理の既知差分5件で、4値の7件は2値のoracleでは実行しません。
-不正design 99件は、compileを受理された場合もruntime seedを実行しません。
+いいえ。2778件の時点では、simulation 2679件とelaboration 99件がありました。通常記録はruntime両seed一致2218件、期待compiler拒否94件、既知simulation差分454件、不正compile受理の既知差分5件で、4値の7件は2値のoracleでは実行しませんでした。
+不正design 99件は、compileを受理された場合もruntime seedを実行しませんでした。現在のスイートはsimulation 2726件とelaboration 100件で、runtime両seed一致2250件、期待compiler拒否95件、既知simulation差分468件、不正compile受理5件、4値8件です。現在の件数は[現在のスナップショット](results.ja.md#現在のスナップショット)にあります。
 
 `configuration`の`seeds`は要求した設定であり、全ケースが両方の実行に達した証拠ではないため、個別の結果と併せた読み方は[JSONのガイド](reading-guide.ja.md#結果jsonを開く)で確認できます。
 
@@ -2788,7 +2788,7 @@ wrapperの実行childが宣言protected slotであり、選択対象を受け取
 
 ### Q248. 付録Eの未評価0はregister test sequenceの完了ですか？
 
-いいえ。部分74・分類20番号でAI案114件があり、物理reset／access、歴史的walking-ones解釈、追加skip／error／中止／並行条件は残ります。
+いいえ。部分74・分類20番号でAI案116件があり、物理reset／access、歴史的walking-ones解釈、追加skip／error／中止／並行条件は残ります。
 全体の未評価は0番号で、元のM1〜M4目標は全て未完了です。[要求](requirements.ja.md)を参照してください。
 
 ## 基底class・recording・canonical time
@@ -2833,7 +2833,7 @@ untyped helperや独自の検査系filterでは異なるinterfaceの検査とな
 
 いいえ。名前付き／匿名scope集合、literal名、config alias 4種、選択virtual-interface値は測定条件で一致します。
 regex alternationとbase virtual委譲はruntime差分を保持し、独自override probeはbuiltin収集algorithmを認定しません。
-付録Cは案98件、部分71／分類13／未評価0で、全体は未評価0番号です。
+付録Cは案105件、部分71／分類13／未評価0で、全体は未評価0番号です。
 広い型、queue／error／lifecycle条件、component自動configuration、元のmilestone目標は未完です。
 
 ## memory-map診断とFIFO初期化control
@@ -2855,7 +2855,7 @@ preloadと反復updateは余分なentry／転送を保持します。公開queue
 ### Q257. 18.6〜18.8の未評価0でgoalは完了しますか？
 
 いいえ。新しいmemory／indirect／FIFO義務は部分的に残り、第18章の残るレビューは[現在のroot別集計](requirements.ja.md#レビュー用の未整理項目とroot別集計)で確認できます。全体は未評価0番号です。
-スイートは直接対応2722テストとcontrol専用56テストです。失敗、並行性、backdoor適用条件、field／virtual-register契約、元のM1〜M4目標は未完です。
+スイートは直接対応2770テストとcontrol専用56テストです。失敗、並行性、backdoor適用条件、field／virtual-register契約、元のM1〜M4目標は未完です。
 
 ## core-service宣言とglobalな作用
 
@@ -2940,9 +2940,9 @@ shardはworkflowが選んだテストを分割した1区画で、CheckとRegress
 ### Q268. Checkをshardへ分割すると必要なテスト範囲は減りますか？
 
 いいえ。現在のCheckは入力が変わったタグ付き検査とcanaryだけを実行し、変更を網羅できない場合は警告を出してcanaryだけに戻るため、全選択の代わりにはなりません。
-Regressionは全タグ付き2312検査を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
-runtime seed 1／73と期待compiler拒否94件は元の判定を保ちます。
-分割の検証でhosted CI成功や適合性は立証しません。現在の結果は各workflowのページで確認してください。既知差分460件は通常の既定CI選択に含めません。
+Regressionは全タグ付き2345検査を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
+runtime seed 1／73と期待compiler拒否95件は元の判定を保ちます。
+分割の検証でhosted CI成功や適合性は立証しません。現在の結果は各workflowのページで確認してください。既知差分473件は通常の既定CI選択に含めません。
 
 ## recordingとscalar macroの条件
 
@@ -3245,7 +3245,7 @@ zero-timeの委譲やprimitive release/readと、この実HDL 8入力の違い�
 
 既に部分分解した条項へ義務や条件を足しても、未評価queueは変わらない場合があります。
 初回の分解や根拠のある分類でそのqueueが変わり、テスト追加だけでは減らない場合があります。
-現在の4182義務は2722テストへ直接対応し、部分2062・未評価0番号が残ります。
+現在の4217義務は2770テストへ直接対応し、部分2062・未評価0番号が残ります。
 別々の進捗指標は[棚卸しのガイド](requirements.ja.md#レビュー用の未整理項目とroot別集計)で説明しています。
 
 ## Register HDL pathと観測の前提
@@ -3867,7 +3867,7 @@ queueの件数は記録したレビュー作業を表し、完全性や実行成
 
 いいえ。全2507識別子が部分的な要求分解または個別評価を持ち、部分2062・分類445です。
 B.4のregister／execute動作に部分義務を置き、継承の記述は未解決で保持します。
-全4182義務に直接テスト、全2778テストに対応がありますが、この3つの空queueで残る全義務や適用条件を監査したことにはなりません。
+全4217義務に直接テスト、全2826テストに対応がありますが、この3つの空queueで残る全義務や適用条件を監査したことにはなりません。
 元のM1〜M4目標、人の照合、範囲／分母承認は未完であり、完了条件は[残作業の案内](requirements.ja.md#m4の残作業と承認)にあります。
 coverage割合やgoal完了は主張しません。
 
@@ -4395,7 +4395,7 @@ XとZのbitの比較、表示、packのように結果が定められていな�
 
 ### Q437. 4値のprofileが未測定なのはなぜですか？
 
-通常のVerilator runnerが自動選択するのは2値のテストです。明示指定した診断用ビルドでは、多くのtristate構文が拒否され、ビルドできた1件もXを保持できませんでした。kirimasim 0.1.3では7件すべてが型 `uvm_object_wrapper` の未対応でsimulation開始前に停止し、Ghostには記録がありません。X/Zの実行時の振る舞いは未測定です。[現在の結果](results.ja.md#現在のスナップショット)
+通常のVerilator runnerが自動選択するのは2値のテストです。明示指定した診断用ビルドでは、多くのtristate構文が拒否され、ビルドできた1件もXを保持できなかったため、4値の8件にはVerilatorの記録がありません。profileを加えた時点では、kirimasim 0.1.3は当時の7件すべてで型 `uvm_object_wrapper` の未対応によりsimulation開始前に停止し、Ghostには記録がありませんでした。その後、Ghostのライブラリ方式（12月4日、両シード）、kirimasim（0.5.0と`5fc42115`）、iverilog-uvm、Lyraは、いずれも8件のうち7件で一致しました。残る空のキューでの警告の1件は、原因の記録で、どのシミュレータでも固定版ライブラリのために期待値に届かないとしています。[現在の結果](results.ja.md#現在のスナップショット)
 
 この拡充時点では、新しい義務9件で台帳はAI義務4127件となり、旧要求4118件と分類445件はすべて同一です。全体は2747テスト（simulation 2648／elaboration 99）、直接対応2691テスト、通常一致2282件です。
 specのみはこの7件を含めて465件です。guestは互換1081／未測定1666入力で、測定にはkirimasimのような4値のsimulatorが必要です。部分2062番号、元の目標、人の照合、範囲／分母承認は未完です。
@@ -4487,7 +4487,7 @@ classのmemberのeventの2つの形では起動が失われます。同じproces
 
 simulatorがlibraryを動かせるようになるまでに出会うUVMの部分を順に並べたもので、0 uvm_pkgだけ、1 最小のrun_test、2 factory、3 config_db、4 sequence、5 TLM、6 register層です。
 `coverage/kirimasim_stages.json`は、各テストに、テスト自身のsourceでmarkerが一致する最も高い段階を与え、段階ごとにtag付きの代表の短いセットを持ちます。`tools/kirimasim_stages.py short`は、それをkirimasimのrunnerに渡せる形で出力します。
-kirimasimの現在の記録はどの段階でも同じ`uvm_object_wrapper`で止まっているため、最初に通る段階が次の進み具合の目印になります。段階はmilestone M1〜M4とは別のもので、期待値を変えません。規則と、各段階の言語機能とkirimasim-testsの対応は[段階のガイド](kirimasim-stages.ja.md)で説明しています。
+kirimasimは段階0を通過しています。12月4日には代表31件がソースからの124試行ですべて一致し、12月6日の`5fc42115`の全件測定では実行時観測2171件が一致しました。段階1〜6にはどれも失敗が残っています。段階ごとの件数は[現在の記録](kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)にあります。段階はmilestone M1〜M4とは別のもので、期待値を変えません。規則と、各段階の言語機能とkirimasim-testsの対応は[段階のガイド](kirimasim-stages.ja.md)で説明しています。
 
 ### Q449. 段階0のテストが1件だけなのはなぜですか？
 
