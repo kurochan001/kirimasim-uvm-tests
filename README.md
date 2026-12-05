@@ -26,11 +26,13 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 ## UVM progress
 
-![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost and kirimasim on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
+![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost, kirimasim, iverilog-uvm, Icarus Verilog and Lyra on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
 
 The timeline follows the same stage-0 fixture across the December 2–4, 2026 checkpoints. On December 4, kirimasim development build `56bf484f` (0.4.1) passed all 31 representative tests at seeds 1 and 73 with both `vm` and `native` tier settings. All 124 trials ran from source with pinned UVM and DPI disabled and matched the previous `10d5be86` observations. [Stage-0 fixture](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [Short-set evidence](docs/kirimasim-stages.md#december-4-development-short-sets)
 
 The bars compare 2,822 matching input fingerprints with pinned UVM 2020.3.1. On those inputs, kirimasim development build `56bf484f` kept the 97 expected compiler rejections recorded by the 0.4.0 release and added 2,157 runtime matches. The only change from the previous `10d5be86` is one `randc` fixture that moved from unsupported to a match. The latest source run covers all 2,826 inputs, including two additions and two revised diagnostic tests. Both kirimasim runs disabled DPI. [Results and methodology](docs/results.md#current-snapshot)
+
+On December 5, rows for the Icarus Verilog builds and Lyra were added over the same 2,822 inputs. The UVM fork iverilog-uvm `ab8fcba0` matched 2,243 runtime observations on both seeds 1 and 73, with 2 expected compiler rejections. Of the other tests that expect a rejection, 80 report an error in the test file with the expected words, but the diagnostic has no column and does not match the expected form. The official Icarus Verilog stops in the pinned UVM package, master `df626f7b` at a construct it reports as unsupported and 13.0 at a syntax error, so neither reaches the code of a test. Lyra `3bdf49ae` matched stage 0 and the 31 representatives; the rest is unmeasured. [Comparison details](docs/results.md#icarus-verilog-and-lyra-comparison) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
 
 The local executable reporting `d9d77154` completed all 2,824 source inputs, with 2,156 runtime matches and 99 expected compiler rejections. Its only verdict difference from the later `f4010fe9` is one test that passed with the executable's work-in-progress `randc` support. [Build provenance and the full comparison](docs/kirimasim-stages.md#december-4-source-runs)
 
@@ -119,7 +121,9 @@ python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim -j 8 \
 
 To follow kirimasim stage by stage, pass a short set instead, such as `$(python3 tools/kirimasim_stages.py short --upto 1)`; [the short sets](docs/kirimasim-stages.md#short-sets) list the representatives of each stage.
 
-kirimasim and Ghost select all cases by default. See the
+For comparison, `tools/run_iverilog.py` runs the Icarus Verilog builds (the UVM fork iverilog-uvm and the official ones) and `tools/run_lyra.py` runs Lyra. [Icarus Verilog](docs/testing.md#icarus-verilog) and [Lyra](docs/testing.md#lyra) describe how a build is named, the seeds and the judgment.
+
+The kirimasim, Ghost, Icarus Verilog and Lyra runners select all cases by default. See the
 [testing guide](docs/testing.md#running-the-suite) for library/DPI settings,
 Ghost profiles, test metadata, judgment rules and checks. `out/` is ignored
 by Git; results are not automatically published.
@@ -142,8 +146,14 @@ The RTL field-write test exposed a pinned-library mask difference in both simula
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
 | kirimasim 0.4.1 development build `56bf484f`, pinned UVM, full source run | 2,158 runtime matches, 99 expected compiler rejections, 384 failures and 185 unsupported across 2,826 inputs at suite revision `e8b18aee` |
 | kirimasim 0.4.0 release, pinned UVM, full suite | 99 expected compiler rejections, 2649 unsupported and 76 failures across 2824 inputs, assembled from local runs |
+| iverilog-uvm `ab8fcba0`, pinned UVM, full run | On both seeds 1 and 73: 2,244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported across 2,826 inputs at suite revision `761b6441`. [Comparison](docs/results.md#icarus-verilog-and-lyra-comparison) |
+| Icarus Verilog master `df626f7b`, pinned UVM, full run | 2,826 unsupported across the same 2,826 inputs; the pinned UVM package stops at an unsupported construct |
+| Icarus Verilog 13.0 (`v13_0`), pinned UVM, full run | 2,765 failures and 61 unsupported across the same 2,826 inputs; the pinned UVM package stops at a syntax error |
+| Lyra `3bdf49ae`, pinned UVM | Stage 0 and the 31 representatives match; the other 2,795 inputs are unmeasured |
 | Ghost, bundled UVM archive | 205 match and 872 fail at each seed in 1077 cases; 1747 unmeasured |
 | Ghost, pinned UVM | 2,334 pass and 492 fail at each seed on the current 2,826 inputs, with one revised diagnostic fixture remeasured separately. [Library-mode results](docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
+
+The 61 unsupported in the iverilog-uvm and 13.0 rows are the tests with `:uvm_dpi: yes`, which are also among the 2,826 of master. `run_iverilog.py` does not run them and reports them as unsupported.
 
 The ordinary evidence includes 326 runtime differences (325 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
 and five accepted illegal designs without runtime; [the detailed breakdown](docs/results.md#interpretation) explains API/declaration, macro and DPI categories and qualified premises.
@@ -159,7 +169,7 @@ Check also elaborates every test with the pinned `pyslang` release. The 91 excep
 
 Every test begins with a comment that says what it checks and how its expected output follows from the cited clauses, and helpers hold one statement on each line, except `tests/uB/helpers81/report_macros81.svh`, which uses `` `__LINE__ `` and keeps its line layout. [Readability edits](docs/testing.md#readability-edits) explains how such an edit is shown to keep the code.
 
-`known` and `unsupported` are not passes. Ghost bundled results do not establish
+`known` and `unsupported` are not passes. An unmeasured input counts neither as a failure nor as a match. Ghost bundled results do not establish
 results for the pinned library.
 
 [Results and methodology](docs/results.md) gives the full execution conditions
@@ -169,7 +179,7 @@ runs tool, metadata, library, ledger, cause-record, report-declaration and bring
 the tagged ordinary Verilator checks whose inputs changed plus one canary.
 [Regression](.github/workflows/regression.yml) runs all 2345 tagged ordinary
 checks in 20 shards, the twenty explicit command-line checks and the twenty-six
-regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. kirimasim, Ghost and the HDL runner are measured locally.
+regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. kirimasim, Ghost, the HDL runner, the Icarus Verilog builds and Lyra are measured locally.
 
 ## Documentation
 
