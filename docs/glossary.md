@@ -363,14 +363,15 @@ Before interpreting a returned number as a byte address, use [Q46](faq.md#q46-ar
 direct access to the design's storage / model updates derived from observed
 transactions. M3 now exercises frontdoor paths with a testbench bus model and passive
 prediction from supplied observations, plus user-defined storage backdoors.
+The RTL integration cases also reach an original RTL register file through an adapter.
 The separate [VPI HDL subset](testing.md#verilator-vpi-hdl-subset) accesses actual public HDL storage; its results apply to that backend condition. See the
 [register-model FAQ](faq.md#register-model-basics).
 
 **Memory / location / location index** — A model of contiguous storage /
 one stored word / the word selected within that memory. `uvm_mem` records
 geometry without mirroring every location. Local offsets and external
-addresses incorporate location stride. Frontdoor cases transfer data through
-a testbench driver; that storage belongs to the fixture.
+addresses incorporate location stride. Most frontdoor cases transfer data through
+a testbench driver whose storage belongs to the fixture; the RTL integration cases reach an original RTL register file.
 
 **READ / WRITE prediction** — Updating model state from a supplied observation
 and its access-policy effects. RC/RS apply read effects; W1C/W1S/W1T and
@@ -447,7 +448,7 @@ storage without HDL DPI, with required pre/post helper dispatch. Physical-style
 
 **Annex E built-in test sequence** — A standardized register/memory test
 such as `uvm_reg_hw_reset_seq`. The current fixtures cover reset, bit bash,
-register access and memory walk through testbench storage. See the
+register access and memory walk through testbench storage, and one reset case reads an RTL register file through an adapter. See the
 [sequence FAQ](faq.md#annex-e-built-in-test-sequences).
 
 **Exclusion resource / REG namespace** — A `uvm_resource_db#(bit)` entry in

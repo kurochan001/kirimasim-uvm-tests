@@ -282,12 +282,12 @@ blockのresetは子blockへ再帰しますが、物理的なハードウェア�
 返された数値をbyteアドレスと解釈する前に、[Q46](faq.ja.md#q46-mapのアドレスはbyte単位ですか配列が逆順になるのはなぜですか)で設定したアドレス単位と返却wordの並び順を確認できます。
 
 **Frontdoor／backdoor／predictor** — モデル化したbus経路のアクセス／designの記憶域への直接のアクセス／
-観測したtransactionに基づくモデルの更新です。M3ではbusモデルのfrontdoorと観測packetによるpassive predictionを追加しました。ユーザー定義の記憶域backdoorも追加しました。別の[VPI HDL部分集合](testing.ja.md#verilatorのvpi-hdl部分集合)は実際の公開HDL記憶域へアクセスし、結果はそのbackend条件に適用します。
+観測したtransactionに基づくモデルの更新です。M3ではbusモデルのfrontdoorと観測packetによるpassive predictionを追加しました。ユーザー定義の記憶域backdoorも追加しました。RTL統合のケースは、adapterを通して独自のRTL register fileにも達します。別の[VPI HDL部分集合](testing.ja.md#verilatorのvpi-hdl部分集合)は実際の公開HDL記憶域へアクセスし、結果はそのbackend条件に適用します。
 [レジスタモデルのFAQ](faq.ja.md#レジスタモデルの基本)を参照してください。
 
 **Memory／location／location番号** — 連続した記憶域のモデル／その中の1 word／選択するwordの番号です。
 `uvm_mem`は配置を保持し、全locationのmirror値は持ちません。local offsetと外部アドレスにはlocationの間隔を反映し、
-現在はテストベンチdriverを通るfrontdoorのデータ転送も検査します。driverの記憶域は検査系の状態です。
+現在はテストベンチdriverを通るfrontdoorのデータ転送も検査します。多くはdriverの記憶域を検査系の状態とし、RTL統合のケースは独自のRTL register fileに達します。
 
 **READ／WRITE prediction** — 渡された観測値とaccess policyの効果でモデルを更新する操作です。
 RC／RSはreadの効果、W1C／W1S／W1TとW0C／W0Sは選んだbitへのwriteの効果を適用します。
@@ -342,7 +342,7 @@ virtual配列は`implement`／`release_region`で実装先の予約を管理し�
 物理アクセスを模擬する`read`／`write`はregisterのaccess policyを適用します。
 
 **付録Eの組み込みテストsequence** — `uvm_reg_hw_reset_seq`など、規格が定めるregister／memoryのテストです。
-現在の検査系はテストベンチの記憶域でreset・bit bash・register access・memory walkを扱います。
+現在の検査系はテストベンチの記憶域でreset・bit bash・register access・memory walkを扱い、resetの1件はadapterを通してRTLのregister fileを読みます。
 [sequenceのFAQ](faq.ja.md#付録eの組み込みテストsequence)も参照してください。
 
 **除外resource／REG名前空間** — `REG::`に置く`uvm_resource_db#(bit)`のentryで、
