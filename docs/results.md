@@ -92,6 +92,61 @@ Of the 100 tests that expect a compile rejection, the runner counts 2 as matches
 
 The 4 abnormal ends are the same on both seeds. In three u14 tests `vvp` keeps allocating memory. Without a limit it passed 70 GB and the kernel ended it, so the full runs limited the address space of each process to 8 GB, and these three tests ended abnormally at the limit. Against the records taken without a limit before they were stopped, 900 tests on seed 1 and 750 on seed 73, the only difference in verdict or reason was how these three ended. One u18 test ends with signal 11, also with the limit raised to 64 GB. [One of the three tests that keep allocating](../tests/u14/test_sequence_finish_item_null_input_reports_error_before_mid_do.sv) · [The test that ends with signal 11](../tests/u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree.sv)
 
+**Results by kind of test.** The verdicts over both seeds, split into the tagged tests (those recorded as reproducing their expectation with Verilator 5.054 and the pinned UVM) and the spec-only tests. The match column is a runtime match on both seeds for a runtime test and the expected rejection for a compile rejection.
+
+| Kind of test | Tests | Match | Failures | Unsupported |
+| --- | ---: | ---: | ---: | ---: |
+| Tagged runtime tests | 2,250 | 2,213 | 37 | 0 |
+| Tagged compile rejections | 95 | 2 | 93 | 0 |
+| Spec-only runtime tests | 476 | 31 | 384 | 61 |
+| Spec-only compile rejections | 5 | 0 | 5 | 0 |
+
+For the 384 spec-only runtime tests that fail, the [cause records](known-differences.md#causes-of-the-known-differences) name the library for 321, the interpretation for 59 and the simulator for 4. The 31 that match are 7 of the 8 four-state tests, 13 tests whose cause is the simulator, 7 whose cause is the library and 4 whose cause is the interpretation. Why tests whose cause is the library or the interpretation match with the same pinned UVM was not investigated. The 3 accepted designs in the table of compile rejections are 2 tagged tests and 1 spec-only test whose cause is the library.
+
+The 37 tagged runtime tests that do not match are 23 differences in observed lines, 13 failed compilations and 1 abnormal end, with the same recorded reason on both seeds. The abnormal end is the u18 test above. The recorded diagnostics of the 13 failed compilations are a `syntax error` in the test file for 7, an error about the type of an assignment in the test file for 5 (`the type of the variable … doesn't match the context type` for 4 and `class value is not assignment-compatible with the context type` for 1) and `Enumeration name UVM_CVR_ALL has a negative value` in a file of the pinned UVM for 1. Of the 23 differences in observed lines, 12 are in `tests/u10`.
+
+The 13 failed compilations, with the place of the recorded diagnostic:
+
+- [`u11/test_pool_constructor_names_and_default_type_keep_local_instances_independent`](../tests/u11/test_pool_constructor_names_and_default_type_keep_local_instances_independent.sv) (line 48)
+- [`u12/test_request_response_channel_defaults_preserve_component_constructor_identity`](../tests/u12/test_request_response_channel_defaults_preserve_component_constructor_identity.sv) (line 64)
+- [`u12/test_tlm2_interface_default_and_request_only_types_preserve_virtual_blocking_dispatch`](../tests/u12/test_tlm2_interface_default_and_request_only_types_preserve_virtual_blocking_dispatch.sv) (line 72)
+- [`u12/test_tlm_interface_base_defaults_and_distinct_type_parameters_dispatch_virtual_transport`](../tests/u12/test_tlm_interface_base_defaults_and_distinct_type_parameters_dispatch_virtual_transport.sv) (line 68)
+- [`u15/test_pull_port_custom_transaction_events_gate_address_and_data_completion`](../tests/u15/test_pull_port_custom_transaction_events_gate_address_and_data_completion.sv) (line 62)
+- [`u15/test_pull_port_manual_recording_end_event_gates_pipelined_completion`](../tests/u15/test_pull_port_manual_recording_end_event_gates_pipelined_completion.sv) (line 63)
+- [`u17/test_register_global_configured_widths_match_public_type_declarations`](../tests/u17/test_register_global_configured_widths_match_public_type_declarations.sv) (at `reg/uvm_reg_model.svh:295` of the pinned UVM)
+- [`uB/test_component_abstract_utils_create_the_overriding_concrete_components`](../tests/uB/test_component_abstract_utils_create_the_overriding_concrete_components.sv) (line 124)
+- [`uB/test_object_abstract_utils_create_the_overriding_concrete_types_with_fields`](../tests/uB/test_object_abstract_utils_create_the_overriding_concrete_types_with_fields.sv) (line 126)
+- [`uB/test_object_param_utils_register_each_specialization_with_its_own_proxy`](../tests/uB/test_object_param_utils_register_each_specialization_with_its_own_proxy.sv) (line 94)
+- [`uC/test_resource_db_default_and_explicit_rsrc_aliases_represent_the_required_container_types`](../tests/uC/test_resource_db_default_and_explicit_rsrc_aliases_represent_the_required_container_types.sv) (line 39)
+- [`uC/test_resource_db_named_default_and_anonymous_entries_retain_typed_values_and_lookup_identity`](../tests/uC/test_resource_db_named_default_and_anonymous_entries_retain_typed_values_and_lookup_identity.sv) (line 55)
+- [`uC/test_rtl_parameterized_agents_get_their_own_virtual_interface_136`](../tests/uC/test_rtl_parameterized_agents_get_their_own_virtual_interface_136.sv) (line 127)
+
+The 23 differences in observed lines:
+
+- [`u01/test_random_stability_enum_0_97`](../tests/u01/test_random_stability_enum_0_97.sv)
+- [`u10/test_event_cancel_reuse_off_111`](../tests/u10/test_event_cancel_reuse_off_111.sv)
+- [`u10/test_event_cancel_reuse_on_111`](../tests/u10/test_event_cancel_reuse_on_111.sv)
+- [`u10/test_event_on_off_waits_follow_reset_and_a_second_trigger`](../tests/u10/test_event_on_off_waits_follow_reset_and_a_second_trigger.sv)
+- [`u10/test_event_persistent_trigger_data_is_immediate_only_in_the_triggering_time_slice`](../tests/u10/test_event_persistent_trigger_data_is_immediate_only_in_the_triggering_time_slice.sv)
+- [`u10/test_event_raw_persistent_wait_is_immediate_in_slice_but_waits_in_a_later_slice`](../tests/u10/test_event_raw_persistent_wait_is_immediate_in_slice_but_waits_in_a_later_slice.sv)
+- [`u10/test_event_wait_off_delta_omitted_110`](../tests/u10/test_event_wait_off_delta_omitted_110.sv)
+- [`u10/test_event_wait_off_delta_one_110`](../tests/u10/test_event_wait_off_delta_one_110.sv)
+- [`u10/test_event_wait_off_delta_zero_110`](../tests/u10/test_event_wait_off_delta_zero_110.sv)
+- [`u10/test_event_wait_on_delta_omitted_110`](../tests/u10/test_event_wait_on_delta_omitted_110.sv)
+- [`u10/test_event_wait_on_delta_one_110`](../tests/u10/test_event_wait_on_delta_one_110.sv)
+- [`u10/test_event_wait_on_delta_zero_110`](../tests/u10/test_event_wait_on_delta_zero_110.sv)
+- [`u10/test_pool_global_event_returned_handle_shares_real_synchronization`](../tests/u10/test_pool_global_event_returned_handle_shares_real_synchronization.sv)
+- [`u18/test_mam_description_states_0_90`](../tests/u18/test_mam_description_states_0_90.sv)
+- [`u18/test_mam_description_states_1_90`](../tests/u18/test_mam_description_states_1_90.sv)
+- [`u18/test_vreg_allocate_exposes_the_selected_array_element_external_address`](../tests/u18/test_vreg_allocate_exposes_the_selected_array_element_external_address.sv)
+- [`u18/test_vreg_allocate_relocation_releases_its_previous_region`](../tests/u18/test_vreg_allocate_relocation_releases_its_previous_region.sv)
+- [`uB/test_callback_macro_unregistered_add_typewide_82`](../tests/uB/test_callback_macro_unregistered_add_typewide_82.sv)
+- [`uB/test_size_version_packer_minimum_capacity_64_83`](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)
+- [`uB/test_size_version_packer_minimum_capacity_8_83`](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)
+- [`uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write`](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)
+- [`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv)
+- [`uC/test_typed_resource_scalar_string_queue_values_preserve_copy_semantics_accessor_invariance`](../tests/uC/test_typed_resource_scalar_string_queue_values_preserve_copy_semantics_accessor_invariance.sv)
+
 **Official Icarus Verilog.** For master, all 2,765 tests other than the 61 with `:uvm_dpi: yes` are unsupported with the first diagnostic `sorry: Unpacked structs not supported.`. The runner counts a diagnostic of that form as unsupported. For the stage 0 test and the 100 tests that expect a compile rejection, whose diagnostics were saved with their place, it was at `uvm_object_globals.svh:707` of the pinned UVM. The stage 0 test gave the same result with `-g2017` and `-g2023`. For 13.0, the same 2,765 tests all stopped at a syntax error at `dpi/uvm_svcmd_dpi.svh:81` of the pinned UVM. Both stop in the pinned UVM package before any code of a test is reached, so these results do not measure what the individual tests check. The official build documents no seed option, so it ran once with the default seed. [master record (local)](../out/issue1/icarus-master-full.json) · [13.0 record (local)](../out/issue1/icarus-v13_0-full.json)
 
 **Lyra.** The stage 0 test and the 31 representatives of stages 0 to 6 all matched in one run with the default seed. A build of one test takes about 6.5 minutes on one core, so the full run is not finished. The figure and the tables count an input that was not run as unmeasured. [Stage 0 record (local)](../out/issue1/lyra-stage0.json) · [Record of the 31 representatives (local)](../out/issue1/lyra-short.json)
