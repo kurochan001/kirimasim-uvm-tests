@@ -2,6 +2,11 @@
 
 [English](#english)
 
+## 2026-12-05 kirimasim 0.5.0の全件測定
+
+- リリース版0.5.0のcommit `f4013f2c`（GitHubの `main` にある「Release kirimasim 0.5.0」）を `release` presetでビルドし、`761b6441` の全2,826入力を `56bf484f` と同じ条件で測りました。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件です。8並列で18分でした。 [0.5.0の全件測定](docs/kirimasim-stages.ja.md#kirimasim-050リリース版の全件測定)
+- READMEの比較図では、`56bf484f` の行を0.5.0に置き換えました。Lyraの全件の後に図を作り直す `out/issue1/figure.py`（ローカル）も、同じ置き換えをします。
+
 ## 2026-12-05 Issue #1 のWSL2での測定
 
 下の「引き継ぎ（WSL2）」の手順1〜6を、x86-64のUbuntu 24.04で実行しました。スイートは `761b6441` で、テストの入力は `89f9db97` と同じです。結果と条件は [results](docs/results.ja.md#icarus-verilogとlyraの比較測定) にまとめました。
@@ -157,6 +162,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+**kirimasim 0.5.0 release (December 5).** The release commit `f4013f2c` ("Release kirimasim 0.5.0" on `main`) was built with the `release` preset and ran all 2,826 inputs of `761b6441` under the conditions of the `56bf484f` run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, in 18 minutes with 8 at a time. Its row replaces that of `56bf484f` in the README figure, and `out/issue1/figure.py` (local), which redraws the figure after the full Lyra run, does the same. [0.5.0 full run](docs/kirimasim-stages.md#kirimasim-050-release-full-run)
 
 **Issue #1 measurements on WSL2 (December 5).** Steps 1 to 6 of the handoff below ran on x86-64 Ubuntu 24.04 at suite `761b6441`, whose test inputs are those of `89f9db97`. [Results and conditions](docs/results.md#icarus-verilog-and-lyra-comparison)
 

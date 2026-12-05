@@ -4805,3 +4805,7 @@ iverilog-uvm `ab8fcba0` は段階0と代表31件を両シードで通過し、�
 測定の途中で分かったことを3点記録します。Lyraのrunnerは実物で動かしていない下書きでした。`clang++` をリンクの先の名前で起動してリンクに失敗する誤りを直し、版を表示しないビルドを実行ファイルのSHA-256で識別するようにしました。iverilog-uvmの3件は `vvp` がメモリを使い続けるため、各プロセスのアドレス空間を8 GBに制限して全件を測りました。コンパイル拒否を期待するテストのうち80件は、Icarus Verilogの診断に列番号がないことだけが不一致の理由でした。 [Lyraのrunner](testing.ja.md#lyra) · [Icarus Verilogのrunner](testing.ja.md#icarus-verilog)
 
 Issueの手順4として、手動のworkflowである[Compare](../.github/workflows/compare.yml)を加えました。GitHub Actionsでiverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。CheckとRegressionとは別のworkflowで、記録は変えません。最初の実行である[run 47492798698](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698)では、31件すべてが両シードで一致しました。公式のIcarus Verilogは `uvm_pkg` で止まり、Lyraは全件を測り終えていないため、どちらのjobもありません。 [テスト手順のCompare](testing.ja.md#icarus-verilog)
+
+## 2026-12-05 kirimasim 0.5.0リリース版の全件測定
+
+kirimasimのリリース版0.5.0のcommit `f4013f2c` を `release` presetでビルドし、`761b6441` の全2,826入力を `56bf484f` と同じ条件で測りました。条件は固定版UVM 2020.3.1・既定シード・DPI無効・1入力900秒です。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、タイムアウトと異常終了はありませんでした。READMEの比較図では、この行が `56bf484f` の行を置き換えます。図の2,822入力では、実行時一致2,170件、期待した拒否97件、失敗385件、未対応170件です。上段の `56bf484f` のカードは日付つきの節目なので残しました。英語の図では行の名前を `kirimasim 0.5.0` としました。releaseを付けると、幅の広いフォントで集計の文字と重なるためです。 [0.5.0の全件測定](kirimasim-stages.ja.md#kirimasim-050リリース版の全件測定)
