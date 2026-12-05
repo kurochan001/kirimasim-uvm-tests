@@ -724,7 +724,8 @@ A note marked qualified records an interpretation that still needs review; [Q18]
 The release's three notes are not an exhaustive list of this suite's differences; [the measured breakdown](results.md#interpretation) includes other build blockers and runtime mismatches under the recorded conditions.
 
 The library's own `DEVIATIONS.md` lists three differences at 18.2.3.4,
-18.4.3.6 and 13.1.5.1. Current register queries use explicit map arguments.
+18.4.3.6 and 13.1.5.1. Register queries use explicit map arguments, except the null-map
+`get_local_map` input, which meets the second of them (18.4.3.6).
 A simple memory registered on two sibling-interface maps matches 18.2.3.4 in
 the pinned release. The release's multiple-map note and broader hierarchy
 semantics still require review. Annex E additionally checks selected two/three-map
@@ -1457,7 +1458,7 @@ Spec-only cases retain standard-derived expectations even without a fixed-releas
 
 A control exercises a separate premise to help interpret a difference, and [the requirement-link guide](requirements.md#citations-requirements-and-execution-evidence) explains how its result relates to the original case.
 
-The explanatory notes and grouped list below link the 473 two-state spec-only cases. Several cases exercise the same limitation.
+The explanatory notes and grouped list below link 461 of the 473 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 473. Several cases exercise the same limitation.
 
 
 
