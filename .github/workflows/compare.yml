@@ -1,0 +1,90 @@
+name: Compare
+
+# Builds the UVM fork iverilog-uvm from source at a fixed commit and runs the
+# 31 representatives of the bring-up stages (tools/kirimasim_stages.py short)
+# with it, once with seed 1 and once with seed 73. This is the hosted form of
+# the comparison of Issue #1 for the one added simulator that runs the pinned
+# UVM library; the full comparison over every input is measured locally
+# (docs/results.md).
+#
+# Manual only, and separate from Check and Regression: a difference here is
+# not a failure of the suite's own checks, and no expected output comes from
+# this simulator. The job fails when a representative does not match on both
+# seeds. It changes no record and publishes nothing but its log; in
+# particular, no built file of the simulator is kept or uploaded.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: compare-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  iverilog-uvm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      # The commit of the December 5 measurement (docs/results.md).
+      IVERILOG_UVM_COMMIT: ab8fcba08ac9ce61a58017507b28df0e449a423a
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build iverilog-uvm
+        run: |
+          # The packages and the steps are those of the fork's README.
+          sudo apt-get update || echo "::warning::apt-get update failed for some sources"
+          sudo apt-get install -y make g++ autoconf gperf bison flex libz3-dev libffi-dev libreadline-dev
+          git init -q "$RUNNER_TEMP/iverilog-uvm"
+          cd "$RUNNER_TEMP/iverilog-uvm"
+          git remote add origin https://github.com/dsellerbrock/iverilog-uvm.git
+          git fetch -q --depth 1 origin "$IVERILOG_UVM_COMMIT"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$IVERILOG_UVM_COMMIT"
+          # The README initializes this submodule so that the compiler records
+          # its version. The runner does not read the UVM that the fork ships.
+          git submodule update --init uvm-core
+          sh autoconf.sh
+          ./configure -q --prefix="$HOME/iverilog-uvm" --enable-libveriuser
+          make -s -j"$(nproc)"
+          make -s install
+          "$HOME/iverilog-uvm/bin/iverilog" -V | head -n 1
+          g++ --version | head -n 1
+          dpkg-query -W libz3-dev libffi-dev
+
+      - name: Fetch the UVM library
+        run: python3 tools/fetch_uvm.py
+
+      - name: Representatives (seeds 1 and 73)
+        run: |
+          # A limit on the address space of each process. In the December 5
+          # measurement, vvp kept allocating memory in three tests; none of
+          # them is a representative, and the limit keeps such a run short.
+          ulimit -v 4194304
+          mapfile -t cases < <(python3 tools/kirimasim_stages.py short --upto 6)
+          test "${#cases[@]}" -eq 31
+          status=0
+          for seed in 1 73; do
+            python3 tools/run_iverilog.py --variant iverilog-uvm \
+              --iverilog "$HOME/iverilog-uvm/bin/iverilog" --seed "$seed" \
+              -j "$(nproc)" --json "out/compare-iverilog-uvm-seed-$seed.json" "${cases[@]}" || status=$?
+          done
+          python3 - <<'PY'
+          import json
+          runs = {seed: json.load(open(f"out/compare-iverilog-uvm-seed-{seed}.json")) for seed in (1, 73)}
+          first = runs[1]
+          print(first["version"])
+          print("build", first["configuration"]["build_sha256"])
+          both = 0
+          for name in first["tests"]:
+              entries = [runs[seed]["tests"][name] for seed in (1, 73)]
+              statuses = [entry["status"] for entry in entries]
+              both += statuses == ["pass", "pass"]
+              reasons = "; ".join(entry["reason"] for entry in entries if entry.get("reason"))
+              print(f"{'/'.join(statuses)}: {name}" + (f": {reasons}" if reasons else ""))
+          print(f"{both}/{len(first['tests'])} representatives match on both seeds")
+          PY
+          exit "$status"
