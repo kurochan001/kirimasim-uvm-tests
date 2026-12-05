@@ -25,13 +25,13 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 ## UVM対応の進捗
 
-![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasim、iverilog-uvm、Icarus Verilog、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
+![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasim、iverilog-uvm、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
 
 上段は同じ段階0のテストを使った2026年12月2〜4日の推移です。12月4日の開発版 `56bf484f`（0.4.1）では、代表31件がシード1・73と `vm`・`native` の全設定で通過しました。全124試行を固定版UVM・DPI無効でソースから実行し、前の `10d5be86` と観測行が一致しました。 [段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
 下段は固定版UVM 2020.3.1で、入力指紋が一致する2,822件の比較です。kirimasimのリリース版0.5.0（commit `f4013f2c`）では、リリース版0.4.0と同数の97件がコンパイル時に期待どおり拒否され、実行時観測2,170件が一致し、385件が失敗し、170件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。この行は、12月4日の開発版 `56bf484f` の行を置き換えたものです。`56bf484f` は同じ入力で実行時一致2,157件、失敗384件、未対応184件でした。0.5.0の測定は全2,826入力です。kirimasimの2ビルドはDPI無効です。 [結果と測定方法](docs/results.ja.md#現在のスナップショット) · [0.5.0の全件測定](docs/kirimasim-stages.ja.md#kirimasim-050リリース版の全件測定)
 
-12月5日に、同じ2,822件でIcarus Verilog系とLyraの行を加えました。UVM対応フォークのiverilog-uvm `ab8fcba0` は、シード1・73の両方で実行時観測2,243件が一致し、期待したコンパイル拒否は2件でした。拒否を期待するほかのテストのうち80件は、テストのファイルの中で期待した語を含むエラーを出しましたが、診断に列番号がないため期待の書式に一致しません。公式のIcarus Verilogは、master `df626f7b` が固定版UVMのパッケージを未対応の構文として、13.0が構文エラーとして止め、どちらもテストのコードに達しません。`bazel build -c opt //:lyra` でビルドしたLyra `3bdf49ae` は、既定シードの1回の実行で実行時観測2,259件が一致し、kirimasim 0.5.0と同じ97件をコンパイル時に期待どおり拒否し、399件が失敗し、67件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。 [比較測定の詳細](docs/results.ja.md#icarus-verilogとlyraの比較測定) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
+12月5日に、同じ2,822件でiverilog-uvmとLyraの行を加えました。UVM対応フォークのiverilog-uvm `ab8fcba0` は、シード1・73の両方で実行時観測2,243件が一致し、期待したコンパイル拒否は2件でした。拒否を期待するほかのテストのうち80件は、テストのファイルの中で期待した語を含むエラーを出しましたが、診断に列番号がないため期待の書式に一致しません。公式のIcarus Verilogは、master `df626f7b` が固定版UVMのパッケージを未対応の構文として、13.0が構文エラーとして止め、どちらもテストのコードに達しないため、図には載せていません。`bazel build -c opt //:lyra` でビルドしたLyra `3bdf49ae` は、既定シードの1回の実行で実行時観測2,259件が一致し、kirimasim 0.5.0と同じ97件をコンパイル時に期待どおり拒否し、399件が失敗し、67件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。 [比較測定の詳細](docs/results.ja.md#icarus-verilogとlyraの比較測定) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
 
 `d9d77154` を表示するローカルビルドでは、全2,824入力のソース測定が完了し、実行時の一致2,156件と期待したコンパイル拒否99件でした。後続の `f4010fe9` と判定が異なったのは、このビルドに含まれる開発中の `randc` 対応で通過した1件だけです。 [ビルドの由来と全件の比較](docs/kirimasim-stages.ja.md#12月4日のソース測定)
 

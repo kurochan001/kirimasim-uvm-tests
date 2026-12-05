@@ -172,7 +172,7 @@ specのみの実行時テストで失敗した393件は、[原因の記録](know
 - [`uB/test_size_version_packer_minimum_capacity_64_83`](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)、[`uB/test_size_version_packer_minimum_capacity_8_83`](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)、[`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) は、観測行が一致しません。記録した最初の不一致は、リリース版kirimasim 0.5.0とも、両シードのiverilog-uvmとも同じです。
 - [`uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write`](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) は観測行が一致せず、記録した最初の不一致は両シードのiverilog-uvmと同じです。リリース版kirimasim 0.5.0では一致します。
 
-**READMEの比較図。** ほかの行と同じ2,822入力では、iverilog-uvmが実行時一致2,243件・期待したコンパイル拒否2件・失敗516件・未対応61件、Icarus Verilog masterが未対応2,822件、13.0が失敗2,761件・未対応61件、Lyraが実行時一致2,259件・期待したコンパイル拒否97件・失敗399件・未対応67件です。
+**READMEの比較図。** ほかの行と同じ2,822入力では、iverilog-uvmが実行時一致2,243件・期待したコンパイル拒否2件・失敗516件・未対応61件、Lyraが実行時一致2,259件・期待したコンパイル拒否97件・失敗399件・未対応67件です。公式のIcarus Verilogは同じ入力で、masterが未対応2,822件、13.0が失敗2,761件・未対応61件です。どちらも固定版UVMのパッケージで止まるため、図には載せていません。
 
 **測定の方法。** 全件は、Icarus Verilog系では150件ずつ、Lyraでは48件ずつに分けて測り、1つの記録に合算しました。合算の前に、runnerの指紋、ビルドの指紋、設定がすべての区分で同じこと、実行中に入力が変わっていないこと、全2,826入力が1回ずつ現れることを検査しました。Icarus Verilog系の全件は、同時に4テスト、1入力900秒で測りました。Lyraの全件は、同時に16テスト、1入力3,600秒、プロセスごとのアドレス空間の上限16 GBで測り、4時間40分かかりました。iverilog-uvmとLyraの段階0と代表31件は、全件の前に同じrunnerで測り、どちらも31件が一致しました。iverilog-uvmは両シードで一致しました。
 
