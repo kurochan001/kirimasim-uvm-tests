@@ -1004,7 +1004,7 @@ vary by product, contract and jurisdiction.
 
 Expectations come from IEEE 1800.2-2020 clauses and independently written
 models. The `verilator@5.054` oracle records fixed-release reproduction;
-kirimasim and Icarus Verilog results describe only their recorded
+kirimasim and Icarus Verilog results, including those of the fork iverilog-uvm, describe only their recorded
 conditions. Commercial executability and agreement
 are not established by this suite.
 
@@ -1024,7 +1024,8 @@ simulator and does not reuse prohibited material as evidence.
 
 Use IEEE 1800.2-2020 clause numbers, your own explanation and an independently
 written minimal reproducer. Permitted execution evidence is limited to
-Verilator, kirimasim and Icarus Verilog results; include the tool version and
+Verilator, kirimasim and Icarus Verilog results, including those of the fork
+iverilog-uvm; include the tool version and
 suite commit. Ghost results are not used as evidence in a report. Do not copy
 standard text or include personal data.
 

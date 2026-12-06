@@ -836,7 +836,7 @@ policyの受け渡しと予約の検査であり、統計的な割り当て、GR
 条件は製品・契約・法域によって異なります。
 
 期待値はIEEE 1800.2-2020の条項と独立に書いたモデルから導きます。`verilator@5.054`は固定版での再現を記録し、
-kirimasimとIcarus Verilogの結果も、記録した条件での結果に限ります。
+kirimasimとIcarus Verilog（フォークのiverilog-uvmを含む）の結果も、記録した条件での結果に限ります。
 このスイートは商用製品での実行可否や結果の一致を示しません。
 
 [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests)の投稿方針を、このスイートのUVM規格と確認対象のランナーへ合わせて踏襲します。
@@ -849,7 +849,7 @@ kirimasimとIcarus Verilogの結果も、記録した条件での結果に限り
 報告のために商用シミュレータの実行を求めず、対象外の資料を実行証拠として利用しません。
 
 IEEE 1800.2-2020の条項番号、自分の言葉による説明、独立に書いた最小再現コードを使います。
-実行証拠はVerilator・kirimasim・Icarus Verilogの結果に限定します。
+実行証拠はVerilator・kirimasim・Icarus Verilog（フォークのiverilog-uvmを含む）の結果に限定します。
 ツールの版とスイートのコミットを添えてください。Ghostの結果は報告の証拠に使いません。規格本文や個人情報も含めません。
 
 日英の[Issueフォーム](../.github/ISSUE_TEMPLATE/report.yml)には、案内、必須の確認欄、内容・スイートの版・自作の再現例の入力欄があります。
