@@ -2,6 +2,8 @@
 
 [English](#english)
 
+2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
+
 ## 2026-12-06 kirimasim 5fc42115の全件測定
 
 - kirimasimの `main` の先頭 `5fc42115` をMac上で `release` presetでビルドし、`e80f62d1` の全2,826入力を0.5.0と同じ条件で測りました。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、段階ごとの件数まで0.5.0と同じです。4並列で16分でした。 [全件測定](docs/kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
