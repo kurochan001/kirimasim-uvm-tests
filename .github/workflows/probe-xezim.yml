@@ -24,6 +24,14 @@ jobs:
           repository: aionhw/xezim
           path: xezim
 
+      # Xezim's .cargo/config.toml builds with clang, llvm-ar and llvm-ranlib, which
+      # its own CI installs from Ubuntu's archive (.github/actions/setup-llvm).
+      - name: Install clang and the LLVM tools
+        run: |
+          sudo apt-get update || echo "::warning::apt-get update failed for some sources"
+          sudo apt-get install -y --no-install-recommends clang llvm lld
+          clang --version; llvm-ar --version | head -2
+
       - name: Build Xezim
         working-directory: xezim
         run: |
