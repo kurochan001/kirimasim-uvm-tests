@@ -12,12 +12,12 @@ Latest run: 2026-12-11 14:20 UTC, suite commit [`43d790d`](https://github.com/ku
 
 Each row uses that simulator's most recent recorded run. Dates, suite commits and test counts can differ; older results keep their own dates.
 
-A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/43d790dfab6e1e6986fcd8f37f21ad3c036defbf/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/43d790dfab6e1e6986fcd8f37f21ad3c036defbf/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts the constructs the simulator reported as not supported, and the tests that need DPI, which the runners do not pass (in parentheses).
+A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/43d790dfab6e1e6986fcd8f37f21ad3c036defbf/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/43d790dfab6e1e6986fcd8f37f21ad3c036defbf/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts the constructs the simulator reported as not supported, and the tests that need DPI, which the runners do not pass (in parentheses). A difference caused by the pinned library (in parentheses after the differences) is one whose test has the cause library or interpretation in [the cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/43d790dfab6e1e6986fcd8f37f21ad3c036defbf/docs/known-differences.md#causes-of-the-known-differences): the pinned UVM 2020.3.1 itself keeps it from its expectation on any simulator, so it does not measure the simulator. The other differences do.
 
-| Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Differ | Unsupported (needs DPI) |
+| Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Differ (pinned library) | Unsupported (needs DPI) |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.6.1 (commit da750929b696), built with GNU 13.3.0, [`da750929b`](https://github.com/kurochan001/kirimasim/commit/da750929b696fadc2efc2c881c9a90a81b7f64bb) | 2026-12-11 14:20 | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | default | 2270 (80.3%) | 2171 / 99 | 386 | 170 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-11 14:20 | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | 1, 73 | 2246 (79.5%) | 2244 / 2 | 519 | 61 (61) |
+| kirimasim | kirimasim 0.6.1 (commit da750929b696), built with GNU 13.3.0, [`da750929b`](https://github.com/kurochan001/kirimasim/commit/da750929b696fadc2efc2c881c9a90a81b7f64bb) | 2026-12-11 14:20 | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | default | 2270 (80.3%) | 2171 / 99 | 386 (380) | 170 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-11 14:20 | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | 1, 73 | 2246 (79.5%) | 2244 / 2 | 519 (381) | 61 (61) |
 
 iverilog-uvm is a separate fork of Icarus Verilog that adds UVM support. A test matches only when it matches on both seeds 1 and 73.
 
@@ -61,31 +61,18 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 | Differ: reason | Tests |
 | --- | ---: |
-| `output differs (exit 2): error: null class handle access [uvm_pkg @ 0ps]` | 14 |
-| `output differs: line 2 is 'UT: wide_first transfer 0 count 2', expected 'UT: wide_first transfer 4 count 2'` | 12 |
-| `output differs (exit 2): error: null class handle access [uvm_pkg @ 2000ps]` | 10 |
-| `output differs (exit 2): error: no member named 'get_slices' in 'uvm_hdl_path_concat'` | 9 |
-| `output differs (exit 2): error: no member named 'set_selection_mode' in 'library92'` | 8 |
-| `output differs (exit 2): error: too many arguments provided to function-like macro` | 6 |
-| `output differs: line 2 is 'UT: recorder_link_error present 0', expected 'UT: recorder_link_error present 1'` | 6 |
-| `output differs (exit 2): error: value of type 'T' (aka 'uvm_sequence_item') cannot be assigned to type 'BUSTYPE' (aka 'packet88')` | 4 |
-| `output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'` | 4 |
-| `output differs: line 1 is 'UT: p75_peer name 1 type 0 size 0', expected 'UT: p75_peer name 1 type 1 size 1'` | 4 |
+| `output differs (exit 2): error: null class handle access [uvm_pkg @ 0ps]` | 3 |
 
 ### iverilog-uvm
 
 | Differ: reason | Tests |
 | --- | ---: |
-| `output differs: line 2 is 'UT: wide_first transfer 0 count 2', expected 'UT: wide_first transfer 4 count 2'` | 12 |
-| `compilation failed: tests/u18/helpers79/hdl_views79.svh:12: error: Can't find task get_slices in class uvm_hdl_path_concat` | 8 |
-| `compilation failed: tests/uF/helpers92_library/library_fixture92.svh:104: error: Can't find task set_selection_mode in class library92` | 8 |
-| `output differs: line 2 is 'UT: recorder_link_error present 0', expected 'UT: recorder_link_error present 1'` | 6 |
-| `compilation failed: third_party/uvm/2020.3.1/src/reg/uvm_reg_predictor.svh:141: error: class value is not assignment-compatible with the context type.` | 4 |
 | `output differs (exit 1): line 4 is 'UT: round 1 already child 0 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 0 same_time 1 desired 1 n` | 4 |
-| `output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'` | 4 |
-| `output differs: line 1 is 'UT: p75_peer name 1 type 0 size 0', expected 'UT: p75_peer name 1 type 1 size 1'` | 4 |
-| `output differs: line 1 is 'UT: recording_interval error 0', expected 'UT: recording_interval error 1'` | 4 |
-| `crashed (signal 6)` | 3 |
+| `compilation failed: tests/uB/helpers94_event/event_fixture94.svh:40: error: Class packet94 has no property active.` | 2 |
+| `output differs (exit 1): line 4 is 'UT: round 1 already child 1 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 1 same_time 1 desired 1 n` | 2 |
+| `output differs: line 6 is 'UT: round 1 released survivor 0 victims 1 waiters 0 peer 1', expected 'UT: round 1 released survivor 1 victims 1 waiters 0 peer 1'` | 2 |
+| `the design was accepted, but it is illegal` | 2 |
+| `undeclared UVM_ERROR: UVM_ERROR [RegModel] Unable to randomize policy` | 2 |
 
 ## Each simulator over time
 

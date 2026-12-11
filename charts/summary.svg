@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img">
 <title>Nightly results of the UVM suite: Latest run 2026-12-11 14:20 UTC · suite 43d790d · 2826 tests · pinned UVM 2020.3.1</title>
-<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-pass{stroke:#1a7f37;fill:#1a7f37}.c-fail{stroke:#cf222e;fill:#cf222e}.c-known{stroke:#8c959f;fill:#8c959f}.c-unsupported{stroke:#bf8700;fill:#bf8700}.c-rejection{stroke:#4ac26b;fill:#4ac26b}.c-dpi{stroke:#eac54f;fill:#eac54f}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-pass{stroke:#3fb950;fill:#3fb950}.c-fail{stroke:#f85149;fill:#f85149}.c-known{stroke:#6e7681;fill:#6e7681}.c-unsupported{stroke:#d29922;fill:#d29922}.c-rejection{stroke:#196c2e;fill:#196c2e}.c-dpi{stroke:#845306;fill:#845306}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-pass{stroke:#1a7f37;fill:#1a7f37}.c-fail{stroke:#cf222e;fill:#cf222e}.c-known{stroke:#8c959f;fill:#8c959f}.c-unsupported{stroke:#bf8700;fill:#bf8700}.c-rejection{stroke:#4ac26b;fill:#4ac26b}.c-library{stroke:#ffaba8;fill:#ffaba8}.c-dpi{stroke:#eac54f;fill:#eac54f}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-pass{stroke:#3fb950;fill:#3fb950}.c-fail{stroke:#f85149;fill:#f85149}.c-known{stroke:#6e7681;fill:#6e7681}.c-unsupported{stroke:#d29922;fill:#d29922}.c-rejection{stroke:#196c2e;fill:#196c2e}.c-library{stroke:#6e2a2c;fill:#6e2a2c}.c-dpi{stroke:#845306;fill:#845306}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
 <rect class="bg" width="880" height="220" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">Nightly results of the UVM suite</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Latest run 2026-12-11 14:20 UTC · suite 43d790d · 2826 tests · pinned UVM 2020.3.1</text>
@@ -10,29 +10,35 @@
 <text x="156.4" y="76.0" text-anchor="start">expected rejection</text>
 <rect class="c-fail" x="290.79999999999995" y="66" width="12" height="12" rx="2"/>
 <text x="308.8" y="76.0" text-anchor="start">differ</text>
-<rect class="c-unsupported" x="361.59999999999997" y="66" width="12" height="12" rx="2"/>
-<text x="379.6" y="76.0" text-anchor="start">unsupported</text>
-<rect class="c-dpi" x="466.4" y="66" width="12" height="12" rx="2"/>
-<text x="484.4" y="76.0" text-anchor="start">unsupported: needs DPI</text>
+<rect class="c-library" x="361.59999999999997" y="66" width="12" height="12" rx="2"/>
+<text x="379.6" y="76.0" text-anchor="start">differ: pinned library</text>
+<rect class="c-unsupported" x="541.1999999999999" y="66" width="12" height="12" rx="2"/>
+<text x="559.2" y="76.0" text-anchor="start">unsupported</text>
+<rect class="c-dpi" x="645.9999999999999" y="66" width="12" height="12" rx="2"/>
+<text x="664.0" y="76.0" text-anchor="start">unsupported: needs DPI</text>
 <text x="20.0" y="112.0" class="strong" text-anchor="start">kirimasim</text>
 <text x="20.0" y="128.0" class="muted small" text-anchor="start">da750929b</text>
 <rect class="track" x="230" y="100" width="410" height="20" rx="3"/>
 <rect class="c-pass" x="230.0" y="100" width="315.0" height="20"/>
 <rect class="c-rejection" x="545.0" y="100" width="14.4" height="20"/>
-<rect class="c-fail" x="559.3" y="100" width="56.0" height="20"/>
+<rect class="c-fail" x="559.3" y="100" width="0.9" height="20"/>
+<rect class="c-library" x="560.2" y="100" width="55.1" height="20"/>
 <rect class="c-unsupported" x="615.3" y="100" width="15.8" height="20"/>
 <rect class="c-dpi" x="631.2" y="100" width="8.8" height="20"/>
 <text x="654.0" y="115.0" class="strong" text-anchor="start">2270 match (80.3%)</text>
-<text x="654.0" y="131.0" class="muted small" text-anchor="start">386 differ · 170 unsupported</text>
+<text x="654.0" y="130.0" class="muted small" text-anchor="start">386 differ (380 by the pinned library)</text>
+<text x="654.0" y="144.0" class="muted small" text-anchor="start">170 unsupported</text>
 <text x="230.0" y="136.0" class="muted small" text-anchor="start">2171 runtime + 99 rejections · first run</text>
 <text x="20.0" y="170.0" class="strong" text-anchor="start">iverilog-uvm</text>
 <text x="20.0" y="186.0" class="muted small" text-anchor="start">a5c63134f · seeds 1, 73</text>
 <rect class="track" x="230" y="158" width="410" height="20" rx="3"/>
 <rect class="c-pass" x="230.0" y="158" width="325.6" height="20"/>
 <rect class="c-rejection" x="555.6" y="158" width="0.3" height="20"/>
-<rect class="c-fail" x="555.9" y="158" width="75.3" height="20"/>
+<rect class="c-fail" x="555.9" y="158" width="20.0" height="20"/>
+<rect class="c-library" x="575.9" y="158" width="55.3" height="20"/>
 <rect class="c-dpi" x="631.2" y="158" width="8.8" height="20"/>
 <text x="654.0" y="173.0" class="strong" text-anchor="start">2246 match (79.5%)</text>
-<text x="654.0" y="189.0" class="muted small" text-anchor="start">519 differ · 61 unsupported</text>
+<text x="654.0" y="188.0" class="muted small" text-anchor="start">519 differ (381 by the pinned library)</text>
+<text x="654.0" y="202.0" class="muted small" text-anchor="start">61 unsupported</text>
 <text x="230.0" y="194.0" class="muted small" text-anchor="start">2244 runtime + 2 rejections · first run</text>
 </svg>
