@@ -137,7 +137,7 @@ kirimasim、Ghost、Icarus Verilog、Lyraのrunnerは既定で全件を選びま
 
 simulation一致とcompiler拒否は別の検査なので、以下のラベルと件数は[結果の読み方](docs/reading-guide.ja.md#結果を読む)を参照してください。
 
-2026年12月3日のGitHub Actionsの全体Regressionは24ジョブすべて成功しました。Verilator 5.054でタグ付きの通常検査2,344件、コマンドラインDPI 20件、regex-DPI変種26件を確認しました。実行時のシードは1・73です。4値の8件はspecのみで、Ghostのライブラリ方式で測定しています。[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [記録の合算](docs/results.ja.md#記録の合算)
+2026年12月5日（UTC）に始まった毎週の全体Regression（`2454c4c2`）は24ジョブすべて成功しました。Verilator 5.054でタグ付きの通常検査2,345件、コマンドラインDPI 20件、regex-DPI変種26件を確認しました。実行時のシードは1・73です。4値の8件はspecのみで、Ghostのライブラリ方式で測定しています。[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47581926426) · [記録の合算](docs/results.ja.md#記録の合算)
 
 追加した48ビットレジスタ予測器の検査は、Verilator 5.054とGhostのライブラリ方式でシード1・73とも通過しました。 [3ワード読み出しの検証](docs/history.ja.md#2026-12-04-到着順を変えた3ワードのレジスタ読み出し)
 
@@ -149,10 +149,12 @@ RTLのフィールド書き込みでは、両シミュレータで固定版UVM�
 | Verilator 5.054・独自VPI HDL backend | 別条件の部分集合38件で、37件が両seed一致、1件が差分 |
 | Verilator 5.054・VPI command-line bridge・固定regex DPI | 別条件の23件で20件が両seed一致、3件は既知差分 |
 | Verilator 5.054・regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の26件ですべて両seed一致 |
+| kirimasim 開発ビルド `da750929`（0.6.1以降）・固定版UVM・[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253)（12月11日、ubuntu-24.04） | スイート `43d790df` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
 | kirimasim 開発ビルド `5fc42115`（0.5.0以降）・固定版UVM・ソースからの全件測定 | スイート `e80f62d1` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
-| kirimasim リリース版0.5.0 `f4013f2c`・固定版UVM・ソースからの全件測定 | スイート `761b6441` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
+| kirimasim リリース版0.5.0 `f4013f2c`（コミット「Release kirimasim 0.5.0」。タグ `v0.5.0` はその子孫の `ec31382c` を指す）・固定版UVM・ソースからの全件測定 | スイート `761b6441` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
 | kirimasim 0.4.1 開発ビルド `56bf484f`・固定版UVM・ソースからの全件測定 | スイート `e8b18aee` の2,826入力で、実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件 |
 | kirimasim リリース版0.4.0・固定版UVM・全体測定 | 全2824件の合算記録で、期待したコンパイル拒否99件、`unsupported` 2649件、`fail` 76件 |
+| iverilog-uvm `a5c63134`・固定版UVM・[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253)（12月11日、ubuntu-24.04） | スイート `43d790df` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
 | iverilog-uvm `ab8fcba0`・固定版UVM・全件測定 | スイート `761b6441` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
 | Icarus Verilog master `df626f7b`・固定版UVM・全件測定 | 同じ2,826入力で、未対応2,826件。固定版UVMのパッケージが未対応の構文で止まる |
 | Icarus Verilog 13.0（`v13_0`）・固定版UVM・全件測定 | 同じ2,826入力で、失敗2,765件、未対応61件。固定版UVMのパッケージが構文エラーで止まる |
@@ -167,7 +169,7 @@ API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](doc
 
 既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 332件、interpretation 63件、simulator 21件、DPIの実行条件57件です。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、52件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2430入力が規格の期待値でsimulatorを測る入力で、396入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
 
-各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が981件です。リリース版0.4.0では、すべての段階で`uvm_object_wrapper`が未対応でした。この全体測定で実行に達したsimulationテストは0件でした。
+各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が981件です。リリース版0.4.0の全体測定では、すべての段階で`uvm_object_wrapper`が未対応で、実行に達したsimulationテストは0件でした。現在の段階別の結果は[段階別の内訳](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)と、毎晩の[Nightlyのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirimasimの立ち上げ段階別)にあります。
 
 段階0のパッケージ読み込みとreport serverの件数検査の2件で、kirimasim `d9d77154` とVerilator 5.054の全出力が正規化後に一致しました。報告元ファイルの絶対パスと相対パスも同じ表記に揃えています。[全出力の比較](docs/results.ja.md#全出力の比較)
 
@@ -227,6 +229,7 @@ IEEE 1800.2-2020の条項と独立した再現例で期待する動作を説明�
 ## kirimasim シリーズ
 
 このリポジトリは kirimasim シリーズの一つです。リポジトリどうしの関係は [kirimasim の README](https://github.com/kurochan001/kirimasim/blob/main/README.ja.md#関連リポジトリ)に、互いにどの版で動かしたかは[一緒に動かした版](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.ja.md)にあります。
+シリーズのリポジトリのリビジョン、ビルド、横断レビューは[kirima-meta](https://github.com/kurochan001/kirima-meta)が管理し、このリポジトリもその対象です（[管理対象一覧](https://github.com/kurochan001/kirima-meta/blob/main/SPEC.md#21-管理対象一覧)）。組み合わせの基準は[lock](https://github.com/kurochan001/kirima-meta/blob/main/manifest.lock.json)に記録されています。
 
 | リポジトリ | 内容 |
 | --- | --- |
@@ -240,6 +243,7 @@ IEEE 1800.2-2020の条項と独立した再現例で期待する動作を説明�
 | [kirimasim-fmi](https://github.com/kurochan001/kirimasim-fmi) | FMI 3 の連成シミュレーションのマスター |
 | [lsi-verification-handbook](https://github.com/kurochan001/lsi-verification-handbook) | 実行できる例で kirimasim も確かめる LSI 検証のハンドブック |
 | [kurochan001/slang](https://github.com/kurochan001/slang) | kirimasim がフロントエンドに使う slang のフォーク |
+| [kirima-meta](https://github.com/kurochan001/kirima-meta) | シリーズのリビジョン、ビルド、横断レビューを管理するメタリポジトリ |
 
 ## ライセンス
 

@@ -143,7 +143,7 @@ by Git; local results are not published automatically, while
 
 Simulation matches and compiler rejections are different checks; [the result guide](docs/reading-guide.md#read-a-result) explains the labels and counts below.
 
-The December 3, 2026 hosted Regression passed all 24 jobs. It covered 2,344 tagged ordinary checks, 20 command-line DPI checks and 26 regex-DPI variants with Verilator 5.054, using seeds 1 and 73 for runtime tests. The eight four-state cases are spec-only and were measured with pinned UVM in Ghost library mode. [Hosted Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/46984515147) · [Evidence assembly](docs/results.md#evidence-assembly)
+The weekly hosted Regression that started on December 5, 2026 (UTC) at `2454c4c2` passed all 24 jobs. It covered 2,345 tagged ordinary checks, 20 command-line DPI checks and 26 regex-DPI variants with Verilator 5.054, using seeds 1 and 73 for runtime tests. The eight four-state cases are spec-only and were measured with pinned UVM in Ghost library mode. [Hosted Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47581926426) · [Evidence assembly](docs/results.md#evidence-assembly)
 
 The new 48-bit register predictor test matched at seeds 1 and 73 in separate Verilator 5.054 and Ghost library-mode runs. [Three-word read verification](docs/history.md#2026-12-04-three-word-register-reads-in-different-arrival-orders)
 
@@ -155,10 +155,12 @@ The RTL field-write test exposed a pinned-library mask difference in both simula
 | Verilator 5.054, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
 | Verilator 5.054, VPI command-line bridge and pinned regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
+| kirimasim development build `da750929` (after 0.6.1), pinned UVM, [Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) (December 11, ubuntu-24.04) | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `43d790df` |
 | kirimasim development build `5fc42115` (after 0.5.0), pinned UVM, full source run | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `e80f62d1` |
-| kirimasim 0.5.0 release `f4013f2c`, pinned UVM, full source run | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `761b6441` |
+| kirimasim 0.5.0 release `f4013f2c` (the commit "Release kirimasim 0.5.0"; the tag `v0.5.0` points to its descendant `ec31382c`), pinned UVM, full source run | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `761b6441` |
 | kirimasim 0.4.1 development build `56bf484f`, pinned UVM, full source run | 2,158 runtime matches, 99 expected compiler rejections, 384 failures and 185 unsupported across 2,826 inputs at suite revision `e8b18aee` |
 | kirimasim 0.4.0 release, pinned UVM, full suite | 99 expected compiler rejections, 2649 unsupported and 76 failures across 2824 inputs, assembled from local runs |
+| iverilog-uvm `a5c63134`, pinned UVM, [Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) (December 11, ubuntu-24.04) | On both seeds 1 and 73: 2,244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported across 2,826 inputs at suite revision `43d790df` |
 | iverilog-uvm `ab8fcba0`, pinned UVM, full run | On both seeds 1 and 73: 2,244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported across 2,826 inputs at suite revision `761b6441`. [Comparison](docs/results.md#icarus-verilog-and-lyra-comparison) |
 | Icarus Verilog master `df626f7b`, pinned UVM, full run | 2,826 unsupported across the same 2,826 inputs; the pinned UVM package stops at an unsupported construct |
 | Icarus Verilog 13.0 (`v13_0`), pinned UVM, full run | 2,765 failures and 61 unsupported across the same 2,826 inputs; the pinned UVM package stops at a syntax error |
@@ -174,7 +176,7 @@ The VPI rows measure cases already included in the ordinary row under different 
 
 Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 332 library, 63 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 52 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2430 inputs measure a simulator against the standard and 396 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
 
-Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 981 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage. No simulation fixture reached runtime in that release measurement.
+Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 981 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage, and no simulation fixture reached runtime in that release measurement. The current results by stage are in the [stage breakdown](docs/kirimasim-stages.md#current-kirimasim-records-by-stage) and, each night, in the [Nightly report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#by-kirimasim-bring-up-stage).
 
 The stage-0 package-import and report-server count fixtures produced identical normalized full output with kirimasim `d9d77154` and Verilator 5.054. The comparison includes normalization of both absolute and relative report paths. [Whole-output comparison](docs/results.md#whole-output-comparison)
 
@@ -241,7 +243,7 @@ behavior using IEEE 1800.2-2020 clauses and an independent reproducer.
 
 ## The kirimasim series
 
-This repository is part of the kirimasim series. [kirimasim's README](https://github.com/kurochan001/kirimasim#related-repositories) shows how the repositories relate, and [Revisions run together](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.md) lists the revisions that have been run with each other.
+This repository is part of the kirimasim series. [kirimasim's README](https://github.com/kurochan001/kirimasim#related-repositories) shows how the repositories relate, and [Revisions run together](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.md) lists the revisions that have been run with each other. [kirima-meta](https://github.com/kurochan001/kirima-meta) manages the revisions, builds and cross-repository reviews of the series' repositories, this one included ([managed repositories](https://github.com/kurochan001/kirima-meta/blob/main/SPEC.en.md#21-managed-repositories)); its [lock](https://github.com/kurochan001/kirima-meta/blob/main/manifest.lock.json) records the baseline combination.
 
 | Repository | What it is |
 | --- | --- |
@@ -255,6 +257,7 @@ This repository is part of the kirimasim series. [kirimasim's README](https://gi
 | [kirimasim-fmi](https://github.com/kurochan001/kirimasim-fmi) | An FMI 3 co-simulation master |
 | [lsi-verification-handbook](https://github.com/kurochan001/lsi-verification-handbook) | A handbook of LSI verification whose runnable examples also check kirimasim |
 | [kurochan001/slang](https://github.com/kurochan001/slang) | The fork of slang that kirimasim builds its front end from |
+| [kirima-meta](https://github.com/kurochan001/kirima-meta) | The meta repository that manages the revisions, builds and cross-repository reviews of the series |
 
 ## License
 
