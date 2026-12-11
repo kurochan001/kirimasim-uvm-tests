@@ -11,14 +11,17 @@ and simulates a design in one command. Its options, messages and exit codes
 come from its README, user guide and UVM guide.
 
 With no TEST arguments, runs every test. Each test is run in its own
-temporary directory as `xezim --no-cache --module-timescale 1ns/1ps -I <dir>...
--D <macro>... [-s <top>] <uvm>/src/uvm_pkg.sv <sources> <test>.sv [+seed=N]
-<args>`, with the pinned UVM library and its macros (see tools/uvm_common.py),
+temporary directory as `xezim --no-cache --timescale 1ns/1ps --max-time 1000000000s
+-I <dir>... -D <macro>... [-s <top>] <uvm>/src/uvm_pkg.sv <sources> <test>.sv
+[+seed=N] <args>`, with the pinned UVM library and its macros (see tools/uvm_common.py),
 UVM_NO_DPI among them. Xezim's own -uvm option, which supplies a library of its
 choice, is not used, so that the library is the pinned one. --no-cache keeps
-each run from reusing a design that an earlier run stored. The global
---module-timescale gives the definitions without a time scale of their own the
-default that tools/run_verilator.py passes. Only the lines that begin with
+each run from reusing a design that an earlier run stored. --timescale gives
+the design elements without a time scale of their own the default that
+tools/run_verilator.py passes. Xezim stops a simulation at 100 ms unless
+--max-time names another limit; the limit of 10^9 seconds lets a run end with
+its own $finish, as it does with the other simulators, and the per-test
+timeout still bounds the wall-clock time. Only the lines that begin with
 "UT: " are compared (docs/testing.md, "What is observed"), with the generic
 :expected_stdout: of the test: a field written for another simulator is never
 a substitute.
@@ -38,11 +41,11 @@ code 0. A default-server line that begins with `UVM_ERROR ` or `UVM_FATAL `
 fails the test unless coverage/uvm_reports.json declares that severity for it.
 
 --seed passes `+seed=N`, the plusarg that Xezim documents for the seed of a
-run. Without it, a run uses Xezim's default seed.
+run. Without it, a run uses Xezim's default seed, which its help gives as 1.
 
 With --json, the result of every test is also written to FILE in the form that
 tools/suite_results.py describes. The record identifies Xezim by the SHA-256 of
-its executable and by the first line of `xezim --version`, together with the
+its executable and by the first line of `xezim -V`, together with the
 machine, the locked UVM and the runner's configuration, including the seed and
 the per-test timeout. A change to any of these during the run yields exit code
 2 and no new record. --revision records the commit the executable was built
@@ -68,6 +71,7 @@ import suite_results
 import uvm_common
 
 TIMESCALE = "1ns/1ps"
+MAX_TIME = "1000000000s"
 DEFAULT_TIMEOUT = 900
 NO_DPI = "this runner passes no DPI back end"
 SIMULATED = re.compile(r"^Simulation finished at time ", re.MULTILINE)
@@ -101,6 +105,7 @@ def evidence_configuration(xezim: Path) -> dict:
         "binary_sha256": digest_of(xezim),
         "machine": f"{platform.system()} {platform.machine()}",
         "timescale": TIMESCALE,
+        "max_time": MAX_TIME,
         "uvm": lock["version"],
         "uvm_commit": lock["commit"],
         "uvm_content_sha256": library_sha256,
@@ -140,10 +145,10 @@ def first_error(messages: str) -> str:
 
 
 def xezim_version(xezim: Path, binary_sha256: str) -> str:
-    """What a record calls the build: the first line of `xezim --version`,
-    or the start of its SHA-256 when the build prints none."""
+    """What a record calls the build: the first line of `xezim -V`, or the
+    start of its SHA-256 when the build prints none."""
     try:
-        r = subprocess.run([str(xezim), "--version"], capture_output=True, text=True, timeout=60)
+        r = subprocess.run([str(xezim), "-V"], capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired):
         return f"build {binary_sha256[:12]}"
     lines = (r.stdout or r.stderr).strip().splitlines() if r.returncode == 0 else []
@@ -153,7 +158,7 @@ def xezim_version(xezim: Path, binary_sha256: str) -> str:
 def command(test: Path, xezim: str, seed: int | None) -> list[str]:
     sources, include_dirs = suite_results.files(test)
     top = suite_results.top_module(test)
-    return [xezim, "--no-cache", "--module-timescale", TIMESCALE,
+    return [xezim, "--no-cache", "--timescale", TIMESCALE, "--max-time", MAX_TIME,
             *(a for d in [*uvm_common.include_dirs(), *include_dirs] for a in ("-I", str(d))),
             *(a for d in [*uvm_common.defines(test), *suite_results.defines(test)]
               for a in ("-D", d)),

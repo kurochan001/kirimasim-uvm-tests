@@ -44,7 +44,7 @@ jobs:
           mkdir -p ../results && cp Cargo.lock ../results/xezim-Cargo.lock
           echo "build seconds: $(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
           ls -la target/release/xezim
-          ./target/release/xezim --version || echo "--version exit $?"
+          ./target/release/xezim -V || echo "-V exit $?"
           ./target/release/xezim --help || echo "--help exit $?"
 
       - name: Fetch the UVM library

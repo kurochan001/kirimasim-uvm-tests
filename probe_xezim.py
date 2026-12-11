@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0, "tools")
 import run_xezim, suite_results
 
-xezim = sys.argv[1]
+xezim = str(Path(sys.argv[1]).resolve())
 for name in sys.argv[2:]:
     test = Path(name).resolve()
     cmd = run_xezim.command(test, xezim, 1)
