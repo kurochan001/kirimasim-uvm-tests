@@ -373,6 +373,22 @@ JSON出力は選択した実行のローカル記録であり、公開されるC
 `out/`はGitの対象外で、Checkはこのローカル記録を公開しません。
 入力、ランナー、実行ファイル、profile、ライブラリが異なる結果は、別の実行条件です。
 
+## 夜間実行
+
+[Nightly](../.github/workflows/nightly.yml)は毎晩16:47 UTC（日本時間1:47）と手動の実行で、`main`に対して動きます。kirimasim-testsのNightlyにならい、kirimasimとUVM対応フォークiverilog-uvmの最新の`main`を、その実行で決めたcommitでソースからビルドし、全テストを固定版UVM 2020.3.1ライブラリ・DPI無効で実行して、結果を`results`ブランチの履歴に加えます。条件は上のローカルの全件測定と同じで、テストごとの制限時間は900秒、kirimasimは既定のシード、iverilog-uvmはシード1と73の2つのjobで実行します。2つのシードの結果は[`tools/merge_seeds.py`](../tools/merge_seeds.py)がまとめ、両方で一致したテストだけを一致とします。公式のIcarus Verilogは固定版UVMのパッケージで止まり、Lyraはビルドと実行に何時間もかかり、Ghostは非公開のため、Nightlyでは実行しません。固定リリースVerilator 5.054の検査はCheckとRegressionで行います。
+
+[`tools/results_history.py`](../tools/results_history.py)が履歴を保ち、`results`ブランチに[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）と図を書きます。`main`のREADMEはその要約図`charts/summary.ja.svg`を表示するので、`main`にcommitしなくても最新の夜の結果がREADMEに出ます。レポートには、各シミュレータの最新結果について次の内容があります。
+
+- 一致（実行して一致した件数と、期待どおりのコンパイル拒否の件数に分けて表示）、不一致、未対応。未対応の括弧内はDPIが必要なテストの件数です。runnerはDPIのback-endを渡さないため、`:uvm_dpi: yes`の61件は常に未対応になります。
+- 前の夜から新たに一致したテストと、一致しなくなったテスト
+- [kirimasimの立ち上げ段階](kirimasim-stages.ja.md)別と、テストのディレクトリ（IEEE 1800.2-2020の章または附属書）別の結果
+- 2件以上のテストに共通する理由（多い順）
+- 毎晩の件数の図と表
+
+kirimasimのjobは、前の夜に一致したテストが一致しなくなったり未対応になったりすると失敗します（[`tools/results_ratchet.py`](../tools/results_ratchet.py)、kirimasim-testsからの複製）。その場合も結果は公開します。一致しないテストがあるだけではjobは失敗しないため、Nightlyが緑でも全テストが一致したとは限りません。結果を出さずに終わったシミュレータはその夜の記録から外れ、レポートは以前の結果をその日付のまま残します。全テストのステータスはブランチの`latest/<simulator>.json`に、全理由はワークフロー実行のジョブログにあります。
+
+夜間実行の結果は、[現在のスナップショット](#現在のスナップショット)のローカル測定と同じく、記録に書かれたcommitについての証拠です。このページの表とREADMEの進捗図は、更新するまでローカル測定の記録にもとづきます。
+
 ## 継続的インテグレーション
 
 ![Checkはpush・PR・手動、Regressionは週次・手動、Measureは指定テストの手動実行を担当し、それぞれの検査範囲を示す。](images/ci-workflows.ja.svg)
@@ -404,5 +420,5 @@ command-line jobは成功し、3 shardは342検査のうち334件が一致しま
 
 その後の2回のRegressionは、それぞれのcommitのtag付き検査をすべて対象にしました。読みやすさの編集の後に起動したa3956ceでの[run 43216444797](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43216444797)と、73a73adでの毎週の[run 43643757165](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43643757165)で、どちらも24 jobすべてが成功しました。runnerが時間単位を渡し、reportの宣言を検査するようになった後にe37fb89で起動した[run 44729525874](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44729525874)は、2026-11-21に24 jobすべてが成功しました。これで、現在のrunnerと、そのcommitでtag付きだった検査すべてを、Verilator 5.052のRegressionが対象にしています。e37fb89の後に足した15件のうち、tag付きの14件は、公開したpushのCheckがVerilator 5.052で実行しました。143回目で変更した6件は、[Measureのrun 44848496017](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44848496017)がVerilator 5.052のseed 1／73で実行しました。tag付きの5件は一致し、specのみの1件は記録のとおりに違います。これらの実行は5.052期のsuiteを覆うものです。146回目の移行の[run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)は、tag付き2312件、command-line 20件とregex-DPI変種26件を5.054で実行し、2026-11-22に24 jobすべてが成功しました（shardは89〜151分、run全体は約11時間半）。結果は[履歴](history.ja.md)に記録しています。
 
-CheckとRegressionの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。kirimasim、Ghost、HDLの測定値はローカル実行によるものです。手動のworkflowである[Measure](../.github/workflows/measure.yml)は、名前を挙げたテストを、tagの有無にかかわらず固定版のVerilator 5.054で実行し、状態を出力します。記録は変えません。もう1つの手動のworkflowである[Compare](../.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、立ち上げ段階の代表31件をシード1・73で実行します。代表のどれかが両シードで一致しなければjobは失敗し、記録は変えません。最初の実行である`ad8ad0bf`での[run 47492798698](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698)では、31件すべてが両シードで一致しました。ビルドはrunnerのimageのg++ 13.3で約5分、代表の実行は約1分でした。全件の比較はローカルで測定します。READMEのバッジは現在のCheckの状態で、このローカル測定とは別です。
-CheckやRegressionが成功しても、UVMの完全な適合性や全シミュレータの成功を示しません。結果の自動公開はありません。
+CheckとRegressionの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。Ghost、HDLの測定値はローカル実行によるもので、kirimasimの測定値はローカル実行と[Nightly](#夜間実行)によるものです。手動のworkflowである[Measure](../.github/workflows/measure.yml)は、名前を挙げたテストを、tagの有無にかかわらず固定版のVerilator 5.054で実行し、状態を出力します。記録は変えません。もう1つの手動のworkflowである[Compare](../.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、立ち上げ段階の代表31件をシード1・73で実行します。代表のどれかが両シードで一致しなければjobは失敗し、記録は変えません。最初の実行である`ad8ad0bf`での[run 47492798698](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698)では、31件すべてが両シードで一致しました。ビルドはrunnerのimageのg++ 13.3で約5分、代表の実行は約1分でした。全件の比較はローカルで測定します。READMEのバッジは現在のCheckの状態で、このローカル測定とは別です。
+CheckやRegressionが成功しても、UVMの完全な適合性や全シミュレータの成功を示しません。結果を自動で公開するのは[Nightly](#夜間実行)だけで、公開先は`results`ブランチです。

@@ -126,7 +126,7 @@ result; newer commits may supersede that run. Local checks are not proof
 of a successful full CI run. Check runs tool,
 metadata, ledger, library, cause-record, report-declaration and stage checks, the slang elaboration and the API census, and the tagged ordinary Verilator checks
 whose inputs changed, plus a canary; Regression runs all tagged ordinary checks
-and twenty command-line checks and twenty-six regex-DPI variants, manually and weekly. Their ordinary Verilator jobs select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, kirimasim, the HDL runner and the full Icarus Verilog and Lyra comparisons are measured locally. The manual [Measure](../.github/workflows/measure.yml) workflow runs named tests with Verilator 5.054, and the manual [Compare](../.github/workflows/compare.yml) workflow builds iverilog-uvm `ab8fcba0` and runs the 31 stage representatives at seeds 1 and 73; neither changes a record. There is no automatic result publication.
+and twenty command-line checks and twenty-six regex-DPI variants, manually and weekly. Their ordinary Verilator jobs select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, kirimasim, the HDL runner and the full Icarus Verilog and Lyra comparisons are measured locally. The manual [Measure](../.github/workflows/measure.yml) workflow runs named tests with Verilator 5.054, and the manual [Compare](../.github/workflows/compare.yml) workflow builds iverilog-uvm `ab8fcba0` and runs the 31 stage representatives at seeds 1 and 73; neither changes a record. [Nightly](results.md#nightly) runs kirimasim and iverilog-uvm on every test each night and is the only automatic publication of results, on the `results` branch.
 
 ## Evidence and latest differences
 

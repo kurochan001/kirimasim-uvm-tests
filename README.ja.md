@@ -3,9 +3,10 @@
 [English](README.md) · [検証の引き継ぎ](HANDOFF.md)
 
 [![Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml)
+[![Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml)
 [![License: Apache-2.0 WITH LLVM-exception](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-blue)](LICENSE)
 
-Checkは自動検査の実行状態を示すバッジで、検査する対象は[CIの範囲](docs/results.ja.md#継続的インテグレーション)で確認できます。
+Checkは自動検査の実行状態を示すバッジで、検査する対象は[CIの範囲](docs/results.ja.md#継続的インテグレーション)で確認できます。Nightlyは毎晩、最新のkirimasimとiverilog-uvmで全テストを実行します。[その結果](#夜間実行の結果)は下にあります。
 
 IEEE 1800.2-2020のUniversal Verification Methodology（UVM）を対象にした、シミュレータ向け適合性テストです。
 [kirimasim](https://github.com/kurochan001/kirimasim)を対象とし、IEEE 1800-2023のSystemVerilog言語を検査する
@@ -23,6 +24,14 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 > 未対応テスト0件、直接テストのない要求案0件で、[memory-walkの歴史的解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)は照合が必要です。
 > 未評価0番号・部分2062番号・AI分類445番号で、[未評価0は完了を意味せず](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)、範囲と分母は未承認です。
 
+## 夜間実行の結果
+
+[Nightlyワークフロー](.github/workflows/nightly.yml)は毎晩、[kirimasim](https://github.com/kurochan001/kirimasim)とUVM対応フォーク[iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm)の最新の`main`をソースからビルドし、`main`の全テストを固定版UVM 2020.3.1ライブラリ・DPI無効で実行します。kirimasimは既定のシードで、iverilog-uvmはシード1と73で実行し、iverilog-uvmは両方で一致したテストだけを一致と数えます。下の図は実行のたびに描き直すので、常に最新の夜の結果を示します。
+
+[![最新の夜間実行の結果：各シミュレータの一致・不一致・未対応のテスト数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
+
+[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
+
 ## UVM対応の進捗
 
 ![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasim、iverilog-uvm、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
@@ -39,6 +48,7 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 `unassessed`は条項の評価が未記録の件数、`known`は実測した差分を表し、2種類の残作業の意味は[進捗のガイド](docs/reading-guide.ja.md#対応状況と進捗を読む)と[結果の定義](docs/faq.ja.md#q5-passfailknownunsupportedはどう違いますか)で確認できます。
 
+- [夜間実行の結果](#夜間実行の結果)
 - [現在の対象範囲](#現在の対象範囲)
 - [スイートの実行](#スイートの実行)
 - [現在の実行結果](#現在の実行結果)
@@ -121,7 +131,7 @@ kirimasimの進み具合を段階ごとに追うときは、代わりに`$(pytho
 
 kirimasim、Ghost、Icarus Verilog、Lyraのrunnerは既定で全件を選びます。ライブラリ／DPI設定、Ghostのprofile、テストのmetadata、判定規則、検査は
 [テストと開発のガイド](docs/testing.ja.md#スイートの実行)を参照してください。
-`out/`はGitの対象外で、結果は自動公開しません。
+`out/`はGitの対象外で、ローカルの結果は自動公開しません。[Nightly](#夜間実行の結果)は自分の実行結果を`results`ブランチに公開します。
 
 ## 現在の実行結果
 
@@ -171,7 +181,7 @@ Checkは固定した `pyslang` リリースで全テストをelaborateします�
 [既知差分](docs/known-differences.ja.md)にあります。[Check](.github/workflows/check.yml)はツール・metadata・ライブラリ・台帳・原因の記録・reportの宣言・立ち上げ段階の検査と、slangでのelaborationとAPIの集計を行い、
 pushとpull requestごとに入力が変わった通常oracle付きVerilator検査と固定canary 1件を実行します。
 [Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2345件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
-両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。kirimasim、Ghost、HDL、Icarus Verilog、Lyraのrunnerはローカルで測定します。CheckやRegressionとは別の手動のworkflowである[Compare](.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。
+両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。Ghost、HDL、公式のIcarus Verilog、Lyraのrunnerはローカルで測定します。kirimasimとiverilog-uvmはローカルでも測定し、毎晩[Nightly](.github/workflows/nightly.yml)でも実行して、結果を`results`ブランチに公開します。CheckやRegressionとは別の手動のworkflowである[Compare](.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。
 
 ## ドキュメント
 

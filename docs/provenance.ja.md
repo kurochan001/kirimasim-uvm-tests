@@ -19,6 +19,7 @@
 | 固定版のoracle | [このリポジトリが参照した上流の版](https://github.com/kurochan001/kirimasim-tests/blob/19034b575e1b715c356660ac1422b45f25c15ab3/README.ja.md)ではIcarus Verilog 13.0とVerilator 5.052 | 再現できる範囲でVerilator 5.054 |
 | 共通の判定・結果JSON | 元になる実装 | `suite_results.py`を固定コミットから写す。ランナーはこのスイート独自（[`tools/UPSTREAM`](../tools/UPSTREAM)） |
 | CI | 独自 | 独自（テストごとにUVMをコンパイルするため重い） |
+| 夜間実行の結果 | 元になる実装（`results`ブランチの履歴・図・レポート） | 同じ形。`results_history.py`を改変し、`results_ratchet.py`を複製（[下記](#夜間実行の履歴とラチェット)） |
 
 UVMのテストが言語機能（クラス、パラメータ化クラス、制約、プロセス制御など）の不具合で失敗したら、
 その最小例をkirimasim-testsに言語のテストとして追加します。UVMのスイートは、
@@ -39,6 +40,28 @@ UVMのテストが言語機能（クラス、パラメータ化クラス、制�
 - moduleのdocstringに取得元を記載します。
 
 upstreamのコミットはコードを取り込んだ時点の正確な内容を識別し、そのコードを変更する際の規則は[権利と出典](testing.ja.md#権利と出典)で確認できます。
+
+### 夜間実行の履歴とラチェット
+
+[夜間実行](results.ja.md#夜間実行)のツールは、所有者とライセンスが同じkirimasim-testsの
+[875355f57f2628651ff519d5206acc60fce98ff9](https://github.com/kurochan001/kirimasim-tests/tree/875355f57f2628651ff519d5206acc60fce98ff9)
+から取り込んでいます。
+
+- `tools/results_ratchet.py`とその回帰テストは、
+  [results_ratchet.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/results_ratchet.py)と
+  [test_results_ratchet.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/test_results_ratchet.py)の複製です。
+  moduleのdocstringに、取得元とworkflowを示す段落を1つ加えただけです。
+- `tools/results_history.py`は
+  [results_history.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/results_history.py)を改変したものです。
+  履歴の形式、各シミュレータの前回の実行との比較、再実行と過去の実行の扱い、SVGの部品はそのままです。
+  変更点：テスト数は`suite_stats.py`ではなくこのスイートのcheckoutから数え、章はテストのディレクトリ
+  （`u05`は第5章、`uB`は附属書B）とします。program VPIの範囲、規格適合の表、Ghostの注記は除きます。
+  2つのIcarus Verilogのビルドはvariant（`iverilog-uvm`と`icarus`）で分けて保ちます。
+  結果ごとに、期待どおりのコンパイル拒否、DPIが必要なテスト、kirimasimの立ち上げ段階別の結果、seed、
+  多い理由、`--build`で渡したビルドのソースのcommitも記録します。`main`のREADME用の要約図
+  （`charts/summary.svg`）と段階別の図を加え、レポートの文はこのスイートの説明にしています。
+  回帰テスト（`tools/test_results_history.py`）は独自です。
+- seedごとの記録をまとめる`tools/merge_seeds.py`とその回帰テストは、このスイート独自のコードです。
 
 ## このスイート独自のツール
 

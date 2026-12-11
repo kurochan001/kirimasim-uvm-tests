@@ -1,0 +1,333 @@
+name: Nightly
+
+# Runs every test of main once a day with the latest main of kirimasim and the
+# latest main of the UVM fork iverilog-uvm, each built from source at a commit
+# resolved for the run, and adds the results to the history on the results
+# branch, which tools/results_history.py draws as charts and a report
+# (README.md and README.ja.md of that branch). The README of main shows the
+# summary chart of that branch (charts/summary.svg). This follows the Nightly
+# of kirimasim-tests.
+#
+# All tests run with the pinned UVM 2020.3.1 library and DPI disabled, as in
+# the full local runs of docs/results.md: kirimasim with its default seed and
+# 900 seconds per test, iverilog-uvm with seeds 1 and 73 in two jobs, merged by
+# tools/merge_seeds.py so that a test matches only when it matches on both.
+# The fixed-release Verilator 5.054 checks stay in Check and Regression, and
+# Lyra and Ghost are measured locally, so they are not run here.
+#
+# A test that does not match is not an error of a simulator's job: its runner
+# then ends with status 1 and has written its results. A runner that ends with
+# a higher status (wrong arguments, a changed build) or without its JSON file
+# fails the job, after which the log is still uploaded; publish leaves that
+# simulator out of the night's entry. The kirimasim job also fails when a test
+# that matched in the previous night's results no longer does
+# (tools/results_ratchet.py); publish runs all the same.
+#
+# A failed apt-get update only warns: it can fail for a source that the runner
+# image adds, while the packages installed here come from Ubuntu's archive.
+
+on:
+  schedule:
+    - cron: "47 16 * * *"  # once a day (16:47 UTC, 01:47 JST)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  # The latest main of kirimasim, built as the Nightly of kirimasim-tests
+  # builds it.
+  kirimasim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: kurochan001/kirimasim
+          path: kirimasim
+
+      - name: Cache FetchContent downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            kirimasim/build/release/_deps/*-src
+            kirimasim/build/release/_deps/*-subbuild
+            kirimasim/build/release/_deps/*-tmp
+            kirimasim/build/release/CMakeFiles/fc-stamp
+          key: >-
+            kirimasim-fetchcontent-ubuntu-24.04-release-${{
+            hashFiles('kirimasim/cmake/Dependencies.cmake') }}
+
+      # kirimasim builds libfst for its FST support, which needs the zlib and
+      # bzip2 development files (the FST build preparation of its README).
+      - name: Install the libraries of the FST build
+        run: |
+          sudo apt-get update || echo "::warning::apt-get update failed for some sources"
+          sudo apt-get install -y --no-install-recommends zlib1g-dev libbz2-dev
+
+      - name: Build kirimasim
+        working-directory: kirimasim
+        run: |
+          set -euo pipefail
+          git fetch -q --depth 1 origin main
+          build_commit=$(git rev-parse FETCH_HEAD)
+          git checkout -q --detach "$build_commit"
+          cmake --preset release
+          cmake --build --preset release
+          mkdir -p ../results/builds
+          echo "$build_commit" > ../results/builds/kirimasim
+          printf 'kirimasim main commit: [%s](https://github.com/kurochan001/kirimasim/commit/%s)\n' \
+            "${build_commit::12}" "$build_commit" >> "$GITHUB_STEP_SUMMARY"
+          build/release/src/driver/kirimasim --version
+
+      - name: Fetch the UVM library
+        run: python3 tools/fetch_uvm.py
+
+      # The step stops 15 minutes before the job's limit, so that the partial
+      # log is still uploaded.
+      - name: Run the suite
+        timeout-minutes: 210
+        run: |
+          status=0
+          python3 tools/run_kirimasim.py --kirimasim kirimasim/build/release/src/driver/kirimasim \
+            --timeout 900 -j "$(nproc)" --json results/kirimasim.json > results/kirimasim.log || status=$?
+          cat results/kirimasim.log
+          tail -n 1 results/kirimasim.log >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -gt 1 ] || [ ! -f results/kirimasim.json ]; then
+            echo "::error::The runner of kirimasim ended with status $status and no valid results."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: results-kirimasim
+          path: results/
+          if-no-files-found: warn
+
+      # The ratchet: the job fails when a test that matched in the previous
+      # results on the results branch now differs or is unsupported. New tests
+      # and a first night without previous results do not fail it. The publish
+      # job of this run needs this job, so the results branch still holds the
+      # previous night here; publish runs even when this job fails.
+      - name: Compare with the previous night
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -f results/kirimasim.json ]; then
+            echo "No results of kirimasim: the comparison is skipped."
+          elif ! git fetch -q --depth 1 origin results 2>/dev/null; then
+            echo "No results branch yet: kirimasim was not compared with a previous night."
+          elif git show FETCH_HEAD:latest/kirimasim.json > previous-kirimasim.json 2>/dev/null; then
+            # A rerun: an earlier attempt of this run has already published,
+            # so the run before it is in latest/previous/.
+            this_run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            if python3 -c 'import json, sys; sys.exit(json.load(open(sys.argv[1])).get("run_url") != sys.argv[2])' \
+                 previous-kirimasim.json "$this_run" &&
+               ! git show FETCH_HEAD:latest/previous/kirimasim.json > previous-kirimasim.json 2>/dev/null; then
+              echo "No results of kirimasim before this run: the comparison is skipped."
+              exit 0
+            fi
+            python3 tools/results_ratchet.py previous-kirimasim.json results/kirimasim.json \
+              | tee ratchet.log
+            status=${PIPESTATUS[0]}
+            tail -n 1 ratchet.log >> "$GITHUB_STEP_SUMMARY"
+            exit "$status"
+          else
+            echo "No previous results of kirimasim: the comparison is skipped."
+          fi
+
+  # The latest main of iverilog-uvm, built once for each commit and kept in
+  # the cache by it. The seed jobs use the commit that this job resolved, so a
+  # rerun of a seed job runs the same build.
+  iverilog-uvm-build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      sha: ${{ steps.head.outputs.sha }}
+    steps:
+      - name: Find the latest commit of iverilog-uvm
+        id: head
+        run: |
+          set -euo pipefail
+          sha=$(git ls-remote --exit-code https://github.com/dsellerbrock/iverilog-uvm.git refs/heads/main |
+            cut -f1)
+          if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::Could not resolve the latest iverilog-uvm main commit."
+            exit 1
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          printf 'iverilog-uvm main commit: [%s](https://github.com/dsellerbrock/iverilog-uvm/commit/%s)\n' \
+            "${sha::12}" "$sha" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Restore iverilog-uvm
+        id: cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/iverilog-uvm
+          key: iverilog-uvm-${{ steps.head.outputs.sha }}-ubuntu-24.04
+
+      # The packages and the steps are those of the fork's README, as in the
+      # Compare workflow (compare.yml).
+      - name: Build iverilog-uvm
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          SHA: ${{ steps.head.outputs.sha }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update || echo "::warning::apt-get update failed for some sources"
+          sudo apt-get install -y make g++ autoconf gperf bison flex libz3-dev libffi-dev libreadline-dev
+          git init -q "$RUNNER_TEMP/iverilog-uvm"
+          cd "$RUNNER_TEMP/iverilog-uvm"
+          git remote add origin https://github.com/dsellerbrock/iverilog-uvm.git
+          git fetch -q --depth 1 origin "$SHA"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$SHA"
+          # The README initializes this submodule so that the compiler records
+          # its version. The runner does not read the UVM that the fork ships.
+          git submodule update --init uvm-core
+          sh autoconf.sh
+          ./configure -q --prefix="$HOME/iverilog-uvm" --enable-libveriuser
+          make -s -j"$(nproc)"
+          make -s install
+
+      - name: Save iverilog-uvm
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/iverilog-uvm
+          key: iverilog-uvm-${{ steps.head.outputs.sha }}-ubuntu-24.04
+
+  # One job for each seed. The address space of each process is limited: in
+  # the December 5 measurement, vvp kept allocating memory in three tests.
+  iverilog-uvm:
+    needs: iverilog-uvm-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 73]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Restore iverilog-uvm
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/iverilog-uvm
+          key: iverilog-uvm-${{ needs.iverilog-uvm-build.outputs.sha }}-ubuntu-24.04
+          fail-on-cache-miss: true
+
+      - name: Install the libraries of the build
+        run: |
+          sudo apt-get update || echo "::warning::apt-get update failed for some sources"
+          sudo apt-get install -y libz3-dev libffi-dev libreadline-dev
+          "$HOME/iverilog-uvm/bin/iverilog" -V | head -n 1
+
+      - name: Fetch the UVM library
+        run: python3 tools/fetch_uvm.py
+
+      - name: Run the suite
+        timeout-minutes: 285
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          mkdir -p seeds
+          ulimit -v 4194304
+          status=0
+          python3 tools/run_iverilog.py --variant iverilog-uvm \
+            --iverilog "$HOME/iverilog-uvm/bin/iverilog" --seed "$SEED" --timeout 900 \
+            -j "$(nproc)" --json "seeds/iverilog-uvm-seed-$SEED.json" \
+            > "seeds/iverilog-uvm-seed-$SEED.log" || status=$?
+          cat "seeds/iverilog-uvm-seed-$SEED.log"
+          echo "Seed $SEED: $(tail -n 1 "seeds/iverilog-uvm-seed-$SEED.log")" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -gt 1 ] || [ ! -f "seeds/iverilog-uvm-seed-$SEED.json" ]; then
+            echo "::error::The runner of iverilog-uvm ended with status $status and no valid results."
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: seed-iverilog-uvm-${{ matrix.seed }}
+          path: seeds/
+          if-no-files-found: warn
+
+  publish:
+    needs: [kirimasim, iverilog-uvm-build, iverilog-uvm]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: results-*
+          path: results
+          merge-multiple: true
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: seed-iverilog-uvm-*
+          path: seeds
+          merge-multiple: true
+
+      # A test of iverilog-uvm matches only when it matches on both seeds, so
+      # the night has a result of iverilog-uvm only when both seeds have one.
+      - name: Merge the seeds of iverilog-uvm
+        run: |
+          if [ -f seeds/iverilog-uvm-seed-1.json ] && [ -f seeds/iverilog-uvm-seed-73.json ]; then
+            python3 tools/merge_seeds.py --output results/iverilog-uvm.json \
+              seeds/iverilog-uvm-seed-1.json seeds/iverilog-uvm-seed-73.json
+          else
+            echo "::warning::A seed of iverilog-uvm has no results, so iverilog-uvm is left out of this night."
+          fi
+
+      - name: Check out the results branch
+        run: |
+          if git fetch -q --depth 1 origin results; then
+            git worktree add -q -B results history FETCH_HEAD
+          else
+            git worktree add -q --orphan -b results history
+          fi
+
+      - name: Update the history
+        env:
+          IVERILOG_UVM_SHA: ${{ needs.iverilog-uvm-build.outputs.sha }}
+        run: |
+          shopt -s nullglob
+          files=(results/*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No simulator produced results."
+            exit 1
+          fi
+          builds=()
+          if [ -f results/kirimasim.json ] && [ -f results/builds/kirimasim ]; then
+            builds+=(--build "kirimasim=$(cat results/builds/kirimasim)")
+          fi
+          if [ -f results/iverilog-uvm.json ] && [ -n "$IVERILOG_UVM_SHA" ]; then
+            builds+=(--build "iverilog-uvm=$IVERILOG_UVM_SHA")
+          fi
+          python3 tools/results_history.py update --history history \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            "${builds[@]}" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
+          printf '\nReport / レポート: [English](%s/%s/tree/results#readme) / [日本語](%s/%s/blob/results/README.ja.md)\n' \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push the results branch
+        working-directory: history
+        run: |
+          git add -A
+          git -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Nightly results of $(date -u +%Y-%m-%d) for ${GITHUB_SHA::7}"
+          git push -q origin results

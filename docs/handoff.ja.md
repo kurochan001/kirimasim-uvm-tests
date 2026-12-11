@@ -106,7 +106,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
 最新のworkflow結果はREADMEのbadgeで確認してください。後のcommitによって、このrunが置き換わる場合があります。
 local検証だけでCI全体の成功とは扱いません。
 Checkはtool、metadata、台帳、library、原因の記録、reportの宣言、段階の検査と、slangでのelaborationとAPIの集計を行い、入力が変わった通常oracle付きVerilator検査およびcanaryを実行します。Regressionは手動と毎週、全タグ付き通常検査、明示command-line 20件、regex-DPI変種26件を実行します。
-両workflowの通常Verilator jobはタグ付きテストを選び、Checkのslang jobはspecのみのテストもelaborateします。Ghost、kirimasim、HDLのrunnerと、Icarus Verilog・Lyraの全件比較はローカルで測定します。手動の[Measure](../.github/workflows/measure.yml)は名前を挙げたテストをVerilator 5.054で実行し、手動の[Compare](../.github/workflows/compare.yml)はiverilog-uvm `ab8fcba0`をビルドして段階の代表31件をシード1・73で実行します。どちらも記録を変えません。結果の自動公開はありません。
+両workflowの通常Verilator jobはタグ付きテストを選び、Checkのslang jobはspecのみのテストもelaborateします。Ghost、kirimasim、HDLのrunnerと、Icarus Verilog・Lyraの全件比較はローカルで測定します。手動の[Measure](../.github/workflows/measure.yml)は名前を挙げたテストをVerilator 5.054で実行し、手動の[Compare](../.github/workflows/compare.yml)はiverilog-uvm `ab8fcba0`をビルドして段階の代表31件をシード1・73で実行します。どちらも記録を変えません。[Nightly](results.ja.md#夜間実行)は毎晩kirimasimとiverilog-uvmで全テストを実行し、結果を自動で公開する唯一のworkflowで、公開先は`results`ブランチです。
 
 ## 実測記録と直近の差分
 

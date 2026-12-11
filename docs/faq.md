@@ -147,16 +147,19 @@ response controls and USER arbitration. The child-task termination test from cla
 library and the tagged Verilator oracles whose inputs changed;
 [Regression](../.github/workflows/regression.yml) runs every tagged oracle.
 Neither runs kirimasim or Ghost, and Check
-does not require spec-only cases to match. kirimasim results come from separate local runs. On December 6, development build `5fc42115` ran all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, 61 of them DPI cases that the runner skips. [Current results](results.md#current-snapshot)
+does not require spec-only cases to match. kirimasim results come from separate local runs and from [Nightly](results.md#nightly), which reports matches but does not require them. On December 6, development build `5fc42115` ran all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, 61 of them DPI cases that the runner skips. [Current results](results.md#current-snapshot)
 
 ### Q10. Where is Nightly or the public results dashboard?
 
-This repository currently has no Nightly workflow or automatic results
-publication. The weekly [Regression](../.github/workflows/regression.yml)
+Since 2026-12-11, [Nightly](../.github/workflows/nightly.yml) runs every test
+each night with the latest kirimasim and iverilog-uvm and publishes the results
+on the `results` branch: [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) has the history, the changes and
+the charts, and the README shows its summary chart. [The Nightly guide](results.md#nightly)
+explains the conditions. The weekly [Regression](../.github/workflows/regression.yml)
 reruns the tagged Verilator checks, but its JSON stays inside its jobs and is
-not published. Its badges link to Check and the license. kirimasim-tests has its
-own Nightly, which does not report this UVM suite. Runner JSON under `out/`
-stays local unless deliberately shared; pushing tests does not publish it.
+not published. The badges link to Check, Nightly and the license. Runner JSON
+under `out/` stays local unless deliberately shared; pushing tests does not
+publish it.
 
 ## Execution conditions
 

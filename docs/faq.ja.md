@@ -140,12 +140,12 @@ Verilator、kirimasim、Icarus Verilog、Lyraのrunnerでは、既定のreport s
 
 [Check](../.github/workflows/check.yml)はメタデータ・ツール・固定版ライブラリと、入力が変わったVerilatorのoracleを検査し、[Regression](../.github/workflows/regression.yml)は全タグ付きoracleを実行します。
 どちらもkirimasim・Ghostは実行せず、Checkはspecのみの一致も成功条件にはしていません。
-kirimasimの結果は別のローカル実行によるものです。12月6日の開発版`5fc42115`は全2826件で、実行時一致2171件、期待どおりのコンパイル拒否99件、失敗386件、未対応170件でした。未対応のうち61件は、DPIを要するためrunnerが実行を見送ったものです。[現在の結果](results.ja.md#現在のスナップショット)
+kirimasimの結果は別のローカル実行と[Nightly](results.ja.md#夜間実行)によるものです。Nightlyは一致数を報告しますが、一致を成功条件にはしていません。12月6日の開発版`5fc42115`は全2826件で、実行時一致2171件、期待どおりのコンパイル拒否99件、失敗386件、未対応170件でした。未対応のうち61件は、DPIを要するためrunnerが実行を見送ったものです。[現在の結果](results.ja.md#現在のスナップショット)
 
 ### Q10. Nightlyや公開の結果ダッシュボードはどこにありますか
 
-このリポジトリには、現在Nightlyや結果の自動公開はありません。毎週の[Regression](../.github/workflows/regression.yml)はタグ付きVerilator検査を再実行しますが、そのJSONはjob内に留まり公開しません。バッジはCheckとライセンスへリンクします。
-kirimasim-testsには独自のNightlyがありますが、こちらのUVMスイートの結果ではありません。
+2026年12月11日から、[Nightly](../.github/workflows/nightly.yml)が毎晩、最新のkirimasimとiverilog-uvmで全テストを実行し、結果を`results`ブランチに公開します。[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)に履歴・変化・図があり、READMEはその要約図を表示します。条件は[夜間実行のガイド](results.ja.md#夜間実行)で説明しています。
+毎週の[Regression](../.github/workflows/regression.yml)はタグ付きVerilator検査を再実行しますが、そのJSONはjob内に留まり公開しません。バッジはCheck、Nightly、ライセンスへリンクします。
 `out/`のJSONは明示的に共有するまではローカルのもので、テストをpushしても自動では公開しません。
 
 ## 実行条件
