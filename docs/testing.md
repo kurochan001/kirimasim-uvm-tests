@@ -63,6 +63,7 @@ tools/run_verilator_cmdline.py  Verilator runner for the command-line subset, wi
 tools/run_verilator_regex.py Verilator runner that reruns listed fixtures with the regex DPI
 tools/run_iverilog.py        comparison runner for Icarus Verilog and iverilog-uvm
 tools/run_lyra.py            comparison runner for Lyra
+tools/run_xezim.py           comparison runner for Xezim
 tools/suite_results.py       judgment and result JSON, copied from kirimasim-tests
 tools/lint_metadata.py       checks of the metadata and the form of the tests
 tools/requirements.py        validates and inventories the draft requirement ledger
@@ -835,7 +836,7 @@ All four Verilator runners build every model with `--timescale 1ns/1ps`. This su
 
 `coverage/uvm_reports.json` declares, per test, only whether the default report server may print a line beginning `UVM_ERROR ` or `UVM_FATAL `. Neither is allowed by default. Each declaration names the clauses that require the report in `basis`; `tools/uvm_reports.py check` requires them to be among the test's `:lrm:` clauses. Counts and report IDs are not declared.
 
-The four Verilator runners and the kirimasim, Icarus Verilog and Lyra runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost uses the fixture’s output, exit and diagnostic conditions.
+The four Verilator runners and the kirimasim, Icarus Verilog, Lyra and Xezim runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost uses the fixture’s output, exit and diagnostic conditions.
 
 For a runtime mismatch, follow the selected test header's `:expected_stdout:` path and compare its `UT: ` lines using [the result-reading guide](reading-guide.md#read-a-result).
 
@@ -898,6 +899,28 @@ The runner's commands, messages and exit codes were checked on 2026-12-05 agains
 - A copy of the executable alone could not find its runfiles. The full run used a copy with its `lyra.runfiles` directory and `lyra.repo_mapping`.
 
 `--timeout` limits one test, build and run together, and defaults to 1800 seconds. With `--json`, the record holds the SHA-256 of the Lyra executable and of the C++ compiler, the compiler's version, the time scale, the UVM lock, the report declarations and the `--single-unit` list. If any of these change during the run, the runner exits with code 2 and writes no record.
+
+### Xezim
+
+The Xezim runner also measures for comparison. It is not used to reproduce expected outputs (oracle tags). [Xezim](https://github.com/aionhw/xezim) is an open-source SystemVerilog simulator written in Rust (Apache-2.0). [Nightly](results.md#nightly) builds its latest `main` and runs every test with seeds 1 and 73; this repository includes neither Xezim's source nor a binary.
+
+```sh
+python3 tools/run_xezim.py --xezim /path/to/xezim/target/release/xezim \
+  --revision d79a26a4fd0f --seed 1 -j 4 --json out/xezim-seed-1.json
+```
+
+`run_xezim.py` runs Xezim once for each test, in a temporary directory: Xezim parses, elaborates and simulates in one command. The pinned UVM's `uvm_pkg.sv` comes before the test, with `-D UVM_NO_DPI`; Xezim's own `-uvm` option, which adds the library that the environment variable `XEZIM_UVM_DIR` names, is not used. Xezim's design cache is off by default, and `--no-cache` keeps it off even where `XEZIM_ENABLE_CACHE` is set, so that no run reuses a design that an earlier run stored. `--timescale 1ns/1ps` gives the default time scale that the Verilator runner passes. Xezim stops a simulation after 100 ms of simulated time unless `--max-time` names another limit; the runner passes `--max-time 1000000000s`, so that a run ends with its own `$finish` as with the other simulators, and the per-test timeout still bounds the wall-clock time. `--seed N` passes `+seed=N`; without it, Xezim uses its default seed, which its help gives as 1.
+
+Xezim documents no form for a construct it does not support yet, and the checked build printed none, so every error before the simulation fails the test. Only the tests with `:uvm_dpi: yes` are reported as unsupported, without running. A test that expects a compile rejection passes only when Xezim stops before the simulation with an error at the place `:expected_stderr_regex:` names, and only the generic `:expected_stdout:` is compared.
+
+The runner's commands, messages and exit codes were checked on 2026-12-11 against a build of commit `d79a26a4` (0.11.7) on `ubuntu-24.04`, in a temporary workflow that also ran the whole suite once with seed 1.
+
+- The build needs clang, `llvm-ar` and `llvm-ranlib`, which Xezim's `.cargo/config.toml` names; Xezim's own CI installs them with `apt-get install clang llvm`. The repository commits no `Cargo.lock`, and its front end comes from the Git repository `aionhw/xezim-core` (the build of `d79a26a4` used its commit `20470226`). `cargo build --release` took about 10 minutes on four cores.
+- `xezim -V` prints `xezim version 0.11.7` and a line `git d79a26a (…)`, and a record names the build by both. `--version` is not an option of this build.
+- A run that Xezim could not parse or elaborate ended with exit code 1 and without the closing line `Simulation finished at time N`. Parse errors had the form `file:line:column: error: …`, and elaboration errors began with `Simulation error:`, some with a place and some without. A run that simulated ended with that closing line.
+- The whole suite took 11 minutes with four tests at a time.
+
+`--timeout` is the limit for one test, 900 seconds by default. The `--json` record holds the SHA-256 of the executable, the time scale, the time limit, the pinned UVM lock, the report declarations, the seed and `--revision`, which the runner records as given and cannot verify. A change to the executable, the library or the configuration during the run yields exit code 2 and no record.
 
 ### Ghost
 

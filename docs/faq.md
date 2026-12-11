@@ -89,7 +89,7 @@ python3 tools/run_verilator.py --all --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator-all.json
 ```
 
-The kirimasim, Ghost, Icarus Verilog and Lyra runners select all tests by default. `--all` belongs to the
+The kirimasim, Ghost, Icarus Verilog, Lyra and Xezim runners select all tests by default. `--all` belongs to the
 Verilator runner; it is not a shared option for the other runners.
 
 ## Understanding a result
@@ -103,12 +103,13 @@ For an illegal-design case, a match means rejection with the required diagnostic
 | Status | Meaning | Recorded by |
 | --- | --- | --- |
 | `pass` | Expected output and required exit/diagnostic conditions match | All runners |
-| `fail` | Output or another condition differs, or building/running failed | kirimasim, Ghost, Icarus Verilog, Lyra and the Verilator HDL runner. The ordinary, command-line and regex Verilator runners use it for tagged cases. |
+| `fail` | Output or another condition differs, or building/running failed | kirimasim, Ghost, Icarus Verilog, Lyra, Xezim and the Verilator HDL runner. The ordinary, command-line and regex Verilator runners use it for tagged cases. |
 | `known` | A case without a tag for this execution condition differs or fails to build or run | Ordinary, command-line and regex Verilator runners |
-| `unsupported` | The first compiler error reports an unsupported feature (kirimasim `unsupported:` with exit 2 and no UT output, Icarus Verilog `sorry:`, Lyra `is not yet supported`), or the fixture requests DPI and the runner skips it | kirimasim, Icarus Verilog (including iverilog-uvm) and Lyra |
+| `unsupported` | The first compiler error reports an unsupported feature (kirimasim `unsupported:` with exit 2 and no UT output, Icarus Verilog `sorry:`, Lyra `is not yet supported`), or the fixture requests DPI and the runner skips it | kirimasim, Icarus Verilog (including iverilog-uvm) and Lyra; Xezim only for the fixtures that request DPI |
 
 Ghost records mismatches as `fail`, including bundled-library differences.
 Other compilation failures of kirimasim, Icarus Verilog and Lyra can still be `fail`.
+Xezim has no documented form for an unsupported feature, so each of its compilation failures is `fail`.
 Do not interpret the number of failed tests as the number of distinct bugs.
 
 ### Q6. Why can Verilator exit successfully with KNOWN results?
@@ -119,7 +120,7 @@ The ordinary Verilator runner's exit status tracks regressions in tagged fixed-r
 mismatch is recorded as `known` in JSON and does not make the command fail.
 An untagged match is recorded as `pass`, but remains outside the terminal's
 tagged-oracle denominator and does not automatically receive an oracle tag.
-kirimasim, Icarus Verilog and Lyra exit unsuccessfully for either `fail` or `unsupported` results;
+kirimasim, Icarus Verilog, Lyra and Xezim exit unsuccessfully for either `fail` or `unsupported` results;
 Ghost does so for `fail` results. Read JSON statuses as well as the command exit code.
 
 ### Q7. Why compare UT lines rather than all UVM messages?
@@ -131,7 +132,7 @@ lines, including report counts. They may also specify exit/diagnostic checks.
 See [what is observed](testing.md#what-is-observed).
 
 Some tests intentionally request an operation that must report a UVM error,
-then check the resulting count. For the Verilator, kirimasim, Icarus Verilog and Lyra runners, a default-server `UVM_ERROR` or `UVM_FATAL` must also be declared for that fixture and severity in `coverage/uvm_reports.json`. An undeclared report fails the check even when the UT lines and exit code match.
+then check the resulting count. For the Verilator, kirimasim, Icarus Verilog, Lyra and Xezim runners, a default-server `UVM_ERROR` or `UVM_FATAL` must also be declared for that fixture and severity in `coverage/uvm_reports.json`. An undeclared report fails the check even when the UT lines and exit code match.
 
 ### Q8. Why keep spec-only tests instead of copying the library's output?
 

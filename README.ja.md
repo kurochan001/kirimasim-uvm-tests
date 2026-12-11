@@ -127,9 +127,9 @@ python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim -j 8 \
 
 kirimasimの進み具合を段階ごとに追うときは、代わりに`$(python3 tools/kirimasim_stages.py short --upto 1)`のように短いセットを渡します。各段階の代表は[短いセット](docs/kirimasim-stages.ja.md#短いセット)に一覧しています。
 
-比較用に、Icarus Verilog系（UVM対応フォークのiverilog-uvmと公式版）には`tools/run_iverilog.py`、Lyraには`tools/run_lyra.py`があります。ビルドの指定、シード、判定は[Icarus Verilog](docs/testing.ja.md#icarus-verilog)と[Lyra](docs/testing.ja.md#lyra)で説明しています。
+比較用に、Icarus Verilog系（UVM対応フォークのiverilog-uvmと公式版）には`tools/run_iverilog.py`、Lyraには`tools/run_lyra.py`、Xezimには`tools/run_xezim.py`があります。ビルドの指定、シード、判定は[Icarus Verilog](docs/testing.ja.md#icarus-verilog)と[Lyra](docs/testing.ja.md#lyra)で説明しています。
 
-kirimasim、Ghost、Icarus Verilog、Lyraのrunnerは既定で全件を選びます。ライブラリ／DPI設定、Ghostのprofile、テストのmetadata、判定規則、検査は
+kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を選びます。ライブラリ／DPI設定、Ghostのprofile、テストのmetadata、判定規則、検査は
 [テストと開発のガイド](docs/testing.ja.md#スイートの実行)を参照してください。
 `out/`はGitの対象外で、ローカルの結果は自動公開しません。[Nightly](#夜間実行の結果)は自分の実行結果を`results`ブランチに公開します。
 
