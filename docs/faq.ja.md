@@ -145,7 +145,7 @@ kirimasimの結果は別のローカル実行と[Nightly](results.ja.md#夜間�
 
 ### Q10. Nightlyや公開の結果ダッシュボードはどこにありますか
 
-2026年12月11日から、[Nightly](../.github/workflows/nightly.yml)が毎晩、最新のkirimasimとiverilog-uvmで全テストを実行し、結果を`results`ブランチに公開します。[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)に履歴・変化・図があり、READMEはその要約図を表示します。条件は[夜間実行のガイド](results.ja.md#夜間実行)で説明しています。
+2026年12月11日から、[Nightly](../.github/workflows/nightly.yml)が毎晩、最新のkirimasimとiverilog-uvmで、12月12日からは最新のXezimでも全テストを実行し、結果を`results`ブランチに公開します。[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)に履歴・変化・図があり、READMEはその要約図を表示します。条件は[夜間実行のガイド](results.ja.md#夜間実行)で説明しています。
 毎週の[Regression](../.github/workflows/regression.yml)はタグ付きVerilator検査を再実行しますが、そのJSONはjob内に留まり公開しません。バッジはCheck、Nightly、ライセンスへリンクします。
 `out/`のJSONは明示的に共有するまではローカルのもので、テストをpushしても自動では公開しません。
 

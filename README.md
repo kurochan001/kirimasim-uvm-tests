@@ -6,7 +6,7 @@
 [![Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml)
 [![License: Apache-2.0 WITH LLVM-exception](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-blue)](LICENSE)
 
-Check reports an automated workflow run; [the CI scope](docs/results.md#continuous-integration) explains which checks its badge represents. Nightly runs the whole suite with the latest kirimasim and iverilog-uvm every night; [its results](#nightly-results) are below.
+Check reports an automated workflow run; [the CI scope](docs/results.md#continuous-integration) explains which checks its badge represents. Nightly runs the whole suite with the latest kirimasim, iverilog-uvm and Xezim every night; [its results](#nightly-results) are below.
 
 A simulator conformance test suite for IEEE 1800.2-2020, the Universal Verification Methodology (UVM). It targets
 [kirimasim](https://github.com/kurochan001/kirimasim) and complements
@@ -27,7 +27,7 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 
 ## Nightly results
 
-Every night, the [Nightly workflow](.github/workflows/nightly.yml) builds the latest `main` of [kirimasim](https://github.com/kurochan001/kirimasim) and of the UVM fork [iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm) from source and runs all tests on `main` with the pinned UVM 2020.3.1 library and DPI disabled. kirimasim runs with its default seed; iverilog-uvm runs with seeds 1 and 73, and a test counts as a match only when it matches on both. The chart below is redrawn by each run, so it always shows the latest night.
+Every night, the [Nightly workflow](.github/workflows/nightly.yml) builds the latest `main` of [kirimasim](https://github.com/kurochan001/kirimasim), of the UVM fork [iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm) and of [Xezim](https://github.com/aionhw/xezim) from source and runs all tests on `main` with the pinned UVM 2020.3.1 library and DPI disabled. kirimasim runs with its default seed; iverilog-uvm and Xezim run with seeds 1 and 73, and a test of theirs counts as a match only when it matches on both. Xezim joined on December 12. The chart below is redrawn by each run, so it always shows the latest night.
 
 [![Latest Nightly results: matches, differences and unsupported tests of each simulator](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
 
@@ -194,7 +194,7 @@ runs tool, metadata, library, ledger, cause-record, report-declaration and bring
 the tagged ordinary Verilator checks whose inputs changed plus one canary.
 [Regression](.github/workflows/regression.yml) runs all 2345 tagged ordinary
 checks in 20 shards, the twenty explicit command-line checks and the twenty-six
-regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, the HDL runner, the official Icarus Verilog builds and Lyra are measured locally; kirimasim and iverilog-uvm are measured locally and every night by [Nightly](.github/workflows/nightly.yml), which publishes its results on the `results` branch. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
+regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, the HDL runner, the official Icarus Verilog builds and Lyra are measured locally; kirimasim and iverilog-uvm are measured locally and every night by [Nightly](.github/workflows/nightly.yml), which also runs Xezim and publishes its results on the `results` branch. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
 
 ## Documentation
 

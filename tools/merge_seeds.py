@@ -22,8 +22,9 @@ of the arguments, in the place of "seed"; runner_changed is true when it is
 true in any record, and generated_at is the latest one.
 
 The Nightly workflow (.github/workflows/nightly.yml) runs iverilog-uvm with
-seeds 1 and 73 in two jobs and merges them with this script, as the full
-comparison of docs/results.md counts a match on both seeds.
+seeds 1 and 73 in two jobs, and Xezim with the same seeds in one job, and
+merges each pair with this script, as the full comparison of
+docs/results.md counts a match on both seeds.
 """
 
 import argparse

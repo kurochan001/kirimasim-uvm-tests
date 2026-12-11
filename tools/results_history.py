@@ -99,6 +99,7 @@ SIMULATORS = {
     "kirimasim@2020.3.2": ("#4ac26b", "#7ee787"),
     "iverilog-uvm": ("#0969da", "#4493f8"),
     "iverilog-uvm@2020.3.2": ("#54aeff", "#a5d6ff"),
+    "xezim": ("#7d4e00", "#d4a72c"),
     "verilator": ("#8250df", "#ab7df8"),
     "lyra": ("#bf3989", "#db61a2"),
     "ghost": ("#bc4c00", "#f0883e"),
@@ -114,6 +115,7 @@ SOURCES = {
     "icarus": "https://github.com/steveicarus/iverilog",
     "verilator": "https://github.com/verilator/verilator",
     "lyra": "https://github.com/hankhsu1996/lyra",
+    "xezim": "https://github.com/aionhw/xezim",
 }
 # Simulators the Nightly ran before and no longer does, whose results stay in
 # the history. None yet.
@@ -121,7 +123,7 @@ RETIRED: tuple[str, ...] = ()
 # The shape of each simulator's markers in the line charts. They are drawn as
 # outlines, so that markers of equal or close values stay visible together.
 MARKERS = {"kirimasim": "diamond", "iverilog-uvm": "circle", "verilator": "square",
-           "lyra": "triangle-down", "ghost": "triangle"}
+           "lyra": "triangle-down", "ghost": "triangle", "xezim": "triangle"}
 OTHER_MARKERS = ["square", "circle", "triangle", "diamond"]
 STATUSES = ("pass", "fail", "known", "unsupported")
 STATUS_COLORS = {
@@ -164,10 +166,12 @@ PART_LABELS = {
 NOTES = {
     "iverilog-uvm": "iverilog-uvm is a separate fork of Icarus Verilog that adds UVM "
                     "support. A test matches only when it matches on both seeds 1 and 73.",
+    "xezim": "A test of Xezim matches only when it matches on both seeds 1 and 73.",
 }
 NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
                     "seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
+    "xezim": "Xezim も、seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
 }
 
 
@@ -1329,12 +1333,12 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
         "[English](README.md) / [日本語](README.ja.md)",
         "",
         tr(f"The [Nightly workflow]({workflow}) of [kirimasim-uvm-tests]({SERVER}/{REPOSITORY}) "
-           "writes this branch. Each night it builds the latest kirimasim and the latest "
-           "iverilog-uvm from source, runs every test on `main` with the pinned UVM 2020.3.1 "
+           "writes this branch. Each night it builds the latest kirimasim, the latest "
+           "iverilog-uvm and the latest Xezim from source, runs every test on `main` with the pinned UVM 2020.3.1 "
            "library and DPI disabled, adds the results to `history.json` and draws the charts "
            "below. Local runs can also be imported and are marked `local`.",
            f"[kirimasim-uvm-tests]({SERVER}/{REPOSITORY}) の[夜間ワークフロー]({workflow})が"
-           "このブランチを更新します。毎晩、最新の kirimasim と最新の iverilog-uvm をソースからビルドし、"
+           "このブランチを更新します。毎晩、最新の kirimasim、iverilog-uvm、Xezim をソースからビルドし、"
            "`main` の全テストを固定版の UVM 2020.3.1 ライブラリで、DPI を使わずに実行して、"
            "結果を `history.json` に追加し、以下の図を描きます。"
            "ローカル実行の結果も取り込むことができ、`local` と表示します。"),

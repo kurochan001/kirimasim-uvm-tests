@@ -153,8 +153,8 @@ does not require spec-only cases to match. kirimasim results come from separate 
 ### Q10. Where is Nightly or the public results dashboard?
 
 Since 2026-12-11, [Nightly](../.github/workflows/nightly.yml) runs every test
-each night with the latest kirimasim and iverilog-uvm and publishes the results
-on the `results` branch: [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) has the history, the changes and
+each night with the latest kirimasim and iverilog-uvm, and since 2026-12-12
+also with the latest Xezim, and publishes the results on the `results` branch: [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) has the history, the changes and
 the charts, and the README shows its summary chart. [The Nightly guide](results.md#nightly)
 explains the conditions. The weekly [Regression](../.github/workflows/regression.yml)
 reruns the tagged Verilator checks, but its JSON stays inside its jobs and is

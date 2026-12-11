@@ -1,21 +1,22 @@
 name: Nightly
 
-# Runs every test of main once a day with the latest main of kirimasim and the
-# latest main of the UVM fork iverilog-uvm, each built from source at a commit
-# resolved for the run, and adds the results to the history on the results
-# branch, which tools/results_history.py draws as charts and a report
-# (README.md and README.ja.md of that branch). The README of main shows the
+# Runs every test of main once a day with the latest main of kirimasim, the
+# latest main of the UVM fork iverilog-uvm and the latest main of Xezim, each
+# built from source at a commit resolved for the run, and adds the results to
+# the history on the results branch, which tools/results_history.py draws as
+# charts and a report (README.md and README.ja.md of that branch). The README of main shows the
 # summary chart of that branch (charts/summary.svg). This follows the Nightly
 # of kirimasim-tests.
 #
 # All tests run with the pinned UVM 2020.3.1 library and DPI disabled, as in
 # the full local runs of docs/results.md: kirimasim with its default seed and
-# 900 seconds per test, iverilog-uvm with seeds 1 and 73 in two jobs, merged by
-# tools/merge_seeds.py so that a test matches only when it matches on both.
+# 900 seconds per test, iverilog-uvm with seeds 1 and 73 in two jobs and Xezim
+# with the same seeds in one job, each pair merged by tools/merge_seeds.py so
+# that a test matches only when it matches on both.
 # The fixed-release Verilator 5.054 checks stay in Check and Regression, and
 # Lyra and Ghost are measured locally, so they are not run here.
 #
-# Both simulators also run every test with UVM 2020.3.2, the newer Accellera
+# kirimasim and iverilog-uvm also run every test with UVM 2020.3.2, the newer Accellera
 # release (third_party/uvm-2020.3.2.lock, fetched from accellera.org once and
 # then kept in the Actions cache by .github/actions/fetch-uvm-release), through
 # tools/run_with_uvm.py, under the same conditions. Their records name the
@@ -310,8 +311,81 @@ jobs:
           path: seeds/
           if-no-files-found: warn
 
+  # The latest main of Xezim (https://github.com/aionhw/xezim), built as its
+  # own CI builds it: its .cargo/config.toml names clang, llvm-ar and
+  # llvm-ranlib, which come from Ubuntu's archive. Xezim commits no Cargo.lock,
+  # so the job uploads the lock file of the night's build with its seed
+  # records, which name the crates that the build used. Both seeds
+  # run in this one job, one after the other (a full run took 11 minutes on
+  # December 11); publish merges them so that a test matches only on both.
+  xezim:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aionhw/xezim
+          path: xezim
+
+      - name: Install clang and the LLVM tools
+        run: |
+          sudo apt-get update || echo "::warning::apt-get update failed for some sources"
+          sudo apt-get install -y --no-install-recommends clang llvm lld
+
+      - name: Build Xezim
+        working-directory: xezim
+        run: |
+          set -euo pipefail
+          git fetch -q --depth 1 origin main
+          build_commit=$(git rev-parse FETCH_HEAD)
+          git checkout -q --detach "$build_commit"
+          cargo build --release
+          mkdir -p ../results/builds ../seeds
+          echo "$build_commit" > ../results/builds/xezim
+          cp Cargo.lock ../seeds/xezim-Cargo.lock
+          printf 'Xezim main commit: [%s](https://github.com/aionhw/xezim/commit/%s)\n' \
+            "${build_commit::12}" "$build_commit" >> "$GITHUB_STEP_SUMMARY"
+          target/release/xezim -V
+
+      - name: Fetch the UVM library
+        run: python3 tools/fetch_uvm.py
+
+      - name: Run the suite
+        timeout-minutes: 90
+        run: |
+          for seed in 1 73; do
+            out="seeds/xezim-seed-$seed"
+            status=0
+            python3 tools/run_xezim.py --xezim xezim/target/release/xezim \
+              --revision "$(cat results/builds/xezim)" --seed "$seed" --timeout 900 \
+              -j "$(nproc)" --json "$out.json" > "$out.log" || status=$?
+            cat "$out.log"
+            echo "Seed $seed: $(tail -n 1 "$out.log")" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$status" -gt 1 ] || [ ! -f "$out.json" ]; then
+              rm -f "$out.json"
+              echo "::error::The runner of Xezim (seed $seed) ended with status $status and no valid results."
+              exit 1
+            fi
+          done
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: results-xezim
+          path: results/
+          if-no-files-found: warn
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: seed-xezim
+          path: seeds/
+          if-no-files-found: warn
+
   publish:
-    needs: [kirimasim, iverilog-uvm-build, iverilog-uvm]
+    needs: [kirimasim, iverilog-uvm-build, iverilog-uvm, xezim]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -332,6 +406,12 @@ jobs:
           path: seeds
           merge-multiple: true
 
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: seed-xezim
+          path: seeds
+          merge-multiple: true
+
       # A test of iverilog-uvm matches only when it matches on both seeds, so
       # the night has a result of iverilog-uvm for a release only when both
       # seeds have one.
@@ -348,6 +428,16 @@ jobs:
               echo "::warning::A seed of iverilog-uvm (UVM $uvm) has no results, so it is left out of this night."
             fi
           done
+
+      # The same for the two seeds of Xezim.
+      - name: Merge the seeds of Xezim
+        run: |
+          if [ -f seeds/xezim-seed-1.json ] && [ -f seeds/xezim-seed-73.json ]; then
+            python3 tools/merge_seeds.py --output results/xezim.json \
+              seeds/xezim-seed-1.json seeds/xezim-seed-73.json
+          else
+            echo "::warning::A seed of Xezim has no results, so it is left out of this night."
+          fi
 
       - name: Check out the results branch
         run: |
@@ -377,6 +467,7 @@ jobs:
           add_build kirimasim@2020.3.2 results/kirimasim-uvm-2020.3.2.json "$kirimasim_sha"
           add_build iverilog-uvm results/iverilog-uvm.json "$IVERILOG_UVM_SHA"
           add_build iverilog-uvm@2020.3.2 results/iverilog-uvm-uvm-2020.3.2.json "$IVERILOG_UVM_SHA"
+          add_build xezim results/xezim.json "$(cat results/builds/xezim 2>/dev/null || true)"
           python3 tools/results_history.py update --history history \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             "${builds[@]}" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
