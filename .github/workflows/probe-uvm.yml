@@ -1,0 +1,33 @@
+name: Probe UVM 2020.3.2
+# Temporary: inspects the Accellera 2020.3.2 archive for a lock. Deleted with its branch.
+on:
+  push:
+    branches: [probe/uvm-2020.3.2]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Download and inspect
+        run: |
+          set -euo pipefail
+          url='https://www.accellera.org/images/downloads/standards/uvm/1800.2-2020.3.2%20Release.gz'
+          curl -fsSL -o rel.gz "$url"
+          ls -l rel.gz; sha256sum rel.gz; file rel.gz
+          mkdir x && tar -xzf rel.gz -C x
+          find x -maxdepth 2 | head -20
+          top=$(find x -mindepth 1 -maxdepth 1 -type d | head -1)
+          echo "TOP=$top"; find "$top" -type f | wc -l
+          python3 tools/fetch_uvm.py --digest "$top"
+          ls "$top"; ls "$top/src" | head -40
+          grep -rn "UVM_VERSION" "$top/src/macros/uvm_version_defines.svh" | head -10 || true
+          sed -n 1,60p "$top/DEVIATIONS.md" | cut -c1-200 || true
+          python3 tools/fetch_uvm.py
+          echo "== diff against 2020.3.1"
+          diff -rq third_party/uvm/2020.3.1 "$top" | sed "s#$top#NEW#" | head -300 || true
+          diff -rq third_party/uvm/2020.3.1 "$top" | wc -l || true
+          echo "== evidence texts of known causes"
+          python3 probe_uvm.py "$top"
