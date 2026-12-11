@@ -17,7 +17,7 @@ jobs:
           python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock
           python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock --check
           d=third_party/uvm/2020.3.2
-          echo "== README"; grep -n -i "commit\|release\|2020.3" "$d/README.md" | head -30
+          echo "== README"; sed -n 1,84p "$d/README.md"
           echo "== LICENSE"; head -5 "$d/LICENSE.txt"
           echo "== NOTICE"; head -20 "$d/NOTICE.txt"
           echo "== uvm_reg_bus_op"; grep -rn "uvm_reg_data_t *data" "$d/src/reg/uvm_reg_item.svh" | head -3
