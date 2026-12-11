@@ -131,9 +131,9 @@ python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim -j 8 \
 
 To follow kirimasim stage by stage, pass a short set instead, such as `$(python3 tools/kirimasim_stages.py short --upto 1)`; [the short sets](docs/kirimasim-stages.md#short-sets) list the representatives of each stage.
 
-For comparison, `tools/run_iverilog.py` runs the Icarus Verilog builds (the UVM fork iverilog-uvm and the official ones) and `tools/run_lyra.py` runs Lyra. [Icarus Verilog](docs/testing.md#icarus-verilog) and [Lyra](docs/testing.md#lyra) describe how a build is named, the seeds and the judgment.
+For comparison, `tools/run_iverilog.py` runs the Icarus Verilog builds (the UVM fork iverilog-uvm and the official ones), `tools/run_lyra.py` runs Lyra and `tools/run_xezim.py` runs Xezim. [Icarus Verilog](docs/testing.md#icarus-verilog) and [Lyra](docs/testing.md#lyra) describe how a build is named, the seeds and the judgment.
 
-The kirimasim, Ghost, Icarus Verilog and Lyra runners select all cases by default. See the
+The kirimasim, Ghost, Icarus Verilog, Lyra and Xezim runners select all cases by default. See the
 [testing guide](docs/testing.md#running-the-suite) for library/DPI settings,
 Ghost profiles, test metadata, judgment rules and checks. `out/` is ignored
 by Git; local results are not published automatically, while

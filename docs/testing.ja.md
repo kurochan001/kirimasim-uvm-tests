@@ -57,6 +57,7 @@ tools/run_verilator_cmdline.py  command-lineの部分集合を測るVerilatorの
 tools/run_verilator_regex.py 一覧のテストをregex DPIで再実行するVerilatorのランナー
 tools/run_iverilog.py        Icarus Verilogとiverilog-uvmの比較用のランナー
 tools/run_lyra.py            Lyraの比較用のランナー
+tools/run_xezim.py           Xezimの比較用のランナー
 tools/suite_results.py       判定と結果JSON（kirimasim-testsから写したもの）
 tools/lint_metadata.py       メタデータとテストの形式の検査
 tools/requirements.py        要求台帳の案の検査と棚卸し
@@ -622,7 +623,7 @@ Verilatorの4つのrunnerは、すべてのモデルを`--timescale 1ns/1ps`でb
 
 `coverage/uvm_reports.json`は、既定のreport serverが`UVM_ERROR `または`UVM_FATAL `の行を出してよいテストを、severityごとの有無だけで宣言します。既定はどちらも不可です。宣言は引用した条項を`basis`に持ち、`tools/uvm_reports.py check`が、その条項がテストの`:lrm:`にあることを検査します。件数とreport IDは宣言しません。
 
-Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyraのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
+Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
 
 runtimeの不一致は、選択したテストのヘッダーにある`:expected_stdout:`のパスを辿り、[結果の読み方](reading-guide.ja.md#結果を読む)に沿って`UT: `行を比較すると調べられます。
 
@@ -684,6 +685,28 @@ runnerのコマンド、メッセージ、終了コードは、2026-12-05にコ�
 - 実行ファイルだけを写したものは、runfilesを見つけられませんでした。全件の測定では、`lyra.runfiles` ディレクトリと `lyra.repo_mapping` もあわせて写したものを使いました。
 
 `--timeout`はビルドと実行を合わせた1テストの上限で、既定は1800秒です。`--json`の結果には、Lyraの実行ファイルとC++コンパイラのSHA-256、C++コンパイラの版、時間単位、固定版UVMのlock、reportの宣言、`--single-unit`の一覧を記録します。実行前後でこれらが変わった場合は、終了コード2を返して結果を書きません。
+
+### Xezim
+
+Xezimのrunnerも比較のための測定に使います。期待値の再現（oracleのタグ）には使いません。[Xezim](https://github.com/aionhw/xezim)はRustで書かれたオープンソースのSystemVerilogシミュレータです（Apache-2.0）。[Nightly](results.ja.md#夜間実行)が最新の`main`をビルドし、全テストをシード1と73で実行します。このリポジトリはXezimのソースもバイナリも同梱しません。
+
+```sh
+python3 tools/run_xezim.py --xezim /path/to/xezim/target/release/xezim \
+  --revision d79a26a4fd0f --seed 1 -j 4 --json out/xezim-seed-1.json
+```
+
+`run_xezim.py`は、テストごとの一時ディレクトリでXezimを1回実行します。Xezimは1つのコマンドで解析、elaboration、シミュレーションを行います。固定版UVMの`uvm_pkg.sv`をテストより先に`-D UVM_NO_DPI`で渡し、環境変数`XEZIM_UVM_DIR`が指すUVMを加えるXezimの`-uvm`は使いません。Xezimの設計のキャッシュは既定で無効で、`--no-cache`は`XEZIM_ENABLE_CACHE`が設定されていても無効のままにするので、以前の実行が保存した設計を再利用しません。`--timescale 1ns/1ps`でVerilatorのrunnerと同じ既定の時間単位を与えます。Xezimは`--max-time`で別の上限を指定しない限り、シミュレーション時間100 msで止めます。runnerは`--max-time 1000000000s`を渡すので、ほかのシミュレータと同じく、実行はテスト自身の`$finish`で終わります。実時間はテストごとの制限時間で抑えます。`--seed N`は`+seed=N`を渡します。指定しない場合はXezimの既定のシードで、ヘルプによれば1です。
+
+Xezimは未対応の構文を報告する形を文書化しておらず、確かめたビルドもそうした形を出さなかったため、シミュレーションより前のエラーはどれもfailとします。unsupportedになるのは、実行せずに報告する`:uvm_dpi: yes`のテストだけです。コンパイル拒否を期待するテストは、Xezimがシミュレーションより前に`:expected_stderr_regex:`が指す位置のエラーで止まった場合だけ通過します。比較するのは汎用の`:expected_stdout:`だけです。
+
+runnerのコマンド、メッセージ、終了コードは、2026-12-11に`ubuntu-24.04`上のコミット`d79a26a4`（0.11.7）のビルドで確かめました。確かめた一時的なworkflowでは、全テストをシード1で1回実行しました。
+
+- ビルドには、Xezimの`.cargo/config.toml`が指定するclang、`llvm-ar`、`llvm-ranlib`が要ります。Xezim自身のCIは`apt-get install clang llvm`で入れています。リポジトリは`Cargo.lock`をcommitしておらず、フロントエンドはGitリポジトリ`aionhw/xezim-core`から取り込みます（`d79a26a4`のビルドはそのコミット`20470226`を使いました）。`cargo build --release`は4コアで約10分でした。
+- `xezim -V`は`xezim version 0.11.7`と`git d79a26a (…)`の行を出し、記録は両方でビルドを名乗ります。この版に`--version`はありません。
+- 解析またはelaborationができなかった実行は、終了コード1で、最後の行`Simulation finished at time N`なしで終わりました。解析のエラーは`file:line:column: error: …`の形で、elaborationのエラーは`Simulation error:`で始まり、位置を含むものと含まないものがありました。シミュレーションした実行は、その最後の行で終わりました。
+- 全テストの実行は、4件ずつ並行して11分でした。
+
+`--timeout`は1テストの上限で、既定は900秒です。`--json`の結果には、実行ファイルのSHA-256、時間単位、時間の上限、固定版UVMのlock、reportの宣言、シード、`--revision`を記録します。`--revision`はrunnerが検証できないため、渡されたとおりに記録します。実行前後で実行ファイル、ライブラリ、設定が変わった場合は、終了コード2を返して結果を書きません。
 
 ### Ghost
 
