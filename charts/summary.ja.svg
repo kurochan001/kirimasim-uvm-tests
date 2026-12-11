@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="220" viewBox="0 0 880 220" role="img">
+<title>UVMスイートの夜間実行結果: 最新の実行 2026-12-11 14:20 UTC・スイート 43d790d・テスト2826件・固定版UVM 2020.3.1</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-pass{stroke:#1a7f37;fill:#1a7f37}.c-fail{stroke:#cf222e;fill:#cf222e}.c-known{stroke:#8c959f;fill:#8c959f}.c-unsupported{stroke:#bf8700;fill:#bf8700}.c-rejection{stroke:#4ac26b;fill:#4ac26b}.c-dpi{stroke:#eac54f;fill:#eac54f}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-pass{stroke:#3fb950;fill:#3fb950}.c-fail{stroke:#f85149;fill:#f85149}.c-known{stroke:#6e7681;fill:#6e7681}.c-unsupported{stroke:#d29922;fill:#d29922}.c-rejection{stroke:#196c2e;fill:#196c2e}.c-dpi{stroke:#845306;fill:#845306}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
+<rect class="bg" width="880" height="220" rx="6"/>
+<text x="20.0" y="28.0" class="title" text-anchor="start">UVMスイートの夜間実行結果</text>
+<text x="20.0" y="48.0" class="muted" text-anchor="start">最新の実行 2026-12-11 14:20 UTC・スイート 43d790d・テスト2826件・固定版UVM 2020.3.1</text>
+<rect class="c-pass" x="20" y="66" width="12" height="12" rx="2"/>
+<text x="38.0" y="76.0" text-anchor="start">実行して一致</text>
+<rect class="c-rejection" x="131.6" y="66" width="12" height="12" rx="2"/>
+<text x="149.6" y="76.0" text-anchor="start">期待どおりの拒否</text>
+<rect class="c-fail" x="270.4" y="66" width="12" height="12" rx="2"/>
+<text x="288.4" y="76.0" text-anchor="start">不一致</text>
+<rect class="c-unsupported" x="341.2" y="66" width="12" height="12" rx="2"/>
+<text x="359.2" y="76.0" text-anchor="start">未対応</text>
+<rect class="c-dpi" x="412.0" y="66" width="12" height="12" rx="2"/>
+<text x="430.0" y="76.0" text-anchor="start">未対応（DPIが必要）</text>
+<text x="20.0" y="112.0" class="strong" text-anchor="start">kirimasim</text>
+<text x="20.0" y="128.0" class="muted small" text-anchor="start">da750929b</text>
+<rect class="track" x="230" y="100" width="410" height="20" rx="3"/>
+<rect class="c-pass" x="230.0" y="100" width="315.0" height="20"/>
+<rect class="c-rejection" x="545.0" y="100" width="14.4" height="20"/>
+<rect class="c-fail" x="559.3" y="100" width="56.0" height="20"/>
+<rect class="c-unsupported" x="615.3" y="100" width="15.8" height="20"/>
+<rect class="c-dpi" x="631.2" y="100" width="8.8" height="20"/>
+<text x="654.0" y="115.0" class="strong" text-anchor="start">一致 2270件（80.3%）</text>
+<text x="654.0" y="131.0" class="muted small" text-anchor="start">不一致 386・未対応 170</text>
+<text x="230.0" y="136.0" class="muted small" text-anchor="start">実行 2171 + 拒否 99・初回の実行</text>
+<text x="20.0" y="170.0" class="strong" text-anchor="start">iverilog-uvm</text>
+<text x="20.0" y="186.0" class="muted small" text-anchor="start">a5c63134f・seed 1, 73</text>
+<rect class="track" x="230" y="158" width="410" height="20" rx="3"/>
+<rect class="c-pass" x="230.0" y="158" width="325.6" height="20"/>
+<rect class="c-rejection" x="555.6" y="158" width="0.3" height="20"/>
+<rect class="c-fail" x="555.9" y="158" width="75.3" height="20"/>
+<rect class="c-dpi" x="631.2" y="158" width="8.8" height="20"/>
+<text x="654.0" y="173.0" class="strong" text-anchor="start">一致 2246件（79.5%）</text>
+<text x="654.0" y="189.0" class="muted small" text-anchor="start">不一致 519・未対応 61</text>
+<text x="230.0" y="194.0" class="muted small" text-anchor="start">実行 2244 + 拒否 2・初回の実行</text>
+</svg>

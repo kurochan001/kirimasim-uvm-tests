@@ -1,0 +1,435 @@
+{
+ "runs": [
+  {
+   "time": "2026-12-11T14:20:15Z",
+   "suite_commit": "43d790dfab6e1e6986fcd8f37f21ad3c036defbf",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253",
+   "tests": 2826,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 73,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 245,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 214,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1036,
+    "2": 102,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "kirimasim": {
+     "name": "kirimasim",
+     "version": "kirimasim 0.6.1 (commit da750929b696), built with GNU 13.3.0",
+     "counts": {
+      "pass": 2270,
+      "fail": 386,
+      "known": 0,
+      "unsupported": 170
+     },
+     "rejections": 99,
+     "unsupported_dpi": 61,
+     "chapters": {
+      "u01": [
+       31,
+       39
+      ],
+      "u05": [
+       78,
+       100
+      ],
+      "u06": [
+       67,
+       73
+      ],
+      "u07": [
+       32,
+       35
+      ],
+      "u08": [
+       63,
+       72
+      ],
+      "u09": [
+       60,
+       64
+      ],
+      "u10": [
+       135,
+       145
+      ],
+      "u11": [
+       19,
+       22
+      ],
+      "u12": [
+       192,
+       208
+      ],
+      "u13": [
+       52,
+       59
+      ],
+      "u14": [
+       101,
+       155
+      ],
+      "u15": [
+       100,
+       131
+      ],
+      "u16": [
+       160,
+       189
+      ],
+      "u17": [
+       5,
+       11
+      ],
+      "u18": [
+       506,
+       667
+      ],
+      "u19": [
+       134,
+       179
+      ],
+      "uB": [
+       196,
+       245
+      ],
+      "uC": [
+       66,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       75,
+       89
+      ],
+      "uF": [
+       171,
+       214
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       871,
+       1036
+      ],
+      "2": [
+       93,
+       102
+      ],
+      "3": [
+       96,
+       114
+      ],
+      "4": [
+       229,
+       340
+      ],
+      "5": [
+       230,
+       252
+      ],
+      "6": [
+       750,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "output differs (exit 2): error: null class handle access [uvm_pkg @ 0ps]",
+        14
+       ],
+       [
+        "output differs: line 2 is 'UT: wide_first transfer 0 count 2', expected 'UT: wide_first transfer 4 count 2'",
+        12
+       ],
+       [
+        "output differs (exit 2): error: null class handle access [uvm_pkg @ 2000ps]",
+        10
+       ],
+       [
+        "output differs (exit 2): error: no member named 'get_slices' in 'uvm_hdl_path_concat'",
+        9
+       ],
+       [
+        "output differs (exit 2): error: no member named 'set_selection_mode' in 'library92'",
+        8
+       ],
+       [
+        "output differs (exit 2): error: too many arguments provided to function-like macro",
+        6
+       ],
+       [
+        "output differs: line 2 is 'UT: recorder_link_error present 0', expected 'UT: recorder_link_error present 1'",
+        6
+       ],
+       [
+        "output differs (exit 2): error: value of type 'T' (aka 'uvm_sequence_item') cannot be assigned to type 'BUSTYPE' (aka 'packet88')",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: p75_peer name 1 type 0 size 0', expected 'UT: p75_peer name 1 type 1 size 1'",
+        4
+       ]
+      ],
+      "unsupported": [
+       [
+        "associative array assignment pattern or user-defined default (not implemented yet)",
+        42
+       ],
+       [
+        "class built-in method 'pre_randomize' (not implemented yet)",
+        28
+       ],
+       [
+        "comparison of these types (not implemented yet)",
+        18
+       ],
+       [
+        "dynamic container value of this expression kind (not implemented yet)",
+        9
+       ],
+       [
+        "assignment of this unpacked array value (not implemented yet)",
+        6
+       ],
+       [
+        "a class property as a ref argument of a task (not implemented yet)",
+        2
+       ],
+       [
+        "aggregate assignment target (not implemented yet)",
+        2
+       ]
+      ]
+     },
+     "changes": null,
+     "source_commit": "da750929b696fadc2efc2c881c9a90a81b7f64bb"
+    },
+    "iverilog-uvm": {
+     "name": "iverilog-uvm",
+     "version": "Icarus Verilog version 13.0 (devel) (a5c63134)",
+     "counts": {
+      "pass": 2246,
+      "fail": 519,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 2,
+     "unsupported_dpi": 61,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       30,
+       39
+      ],
+      "u05": [
+       73,
+       100
+      ],
+      "u06": [
+       64,
+       73
+      ],
+      "u07": [
+       21,
+       35
+      ],
+      "u08": [
+       62,
+       72
+      ],
+      "u09": [
+       57,
+       64
+      ],
+      "u10": [
+       123,
+       145
+      ],
+      "u11": [
+       18,
+       22
+      ],
+      "u12": [
+       188,
+       208
+      ],
+      "u13": [
+       45,
+       59
+      ],
+      "u14": [
+       124,
+       155
+      ],
+      "u15": [
+       114,
+       131
+      ],
+      "u16": [
+       151,
+       189
+      ],
+      "u17": [
+       6,
+       11
+      ],
+      "u18": [
+       528,
+       667
+      ],
+      "u19": [
+       129,
+       179
+      ],
+      "uB": [
+       209,
+       245
+      ],
+      "uC": [
+       56,
+       78
+      ],
+      "uD": [
+       24,
+       28
+      ],
+      "uE": [
+       75,
+       89
+      ],
+      "uF": [
+       147,
+       214
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       829,
+       1036
+      ],
+      "2": [
+       88,
+       102
+      ],
+      "3": [
+       61,
+       114
+      ],
+      "4": [
+       274,
+       340
+      ],
+      "5": [
+       225,
+       252
+      ],
+      "6": [
+       768,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "output differs: line 2 is 'UT: wide_first transfer 0 count 2', expected 'UT: wide_first transfer 4 count 2'",
+        12
+       ],
+       [
+        "compilation failed: tests/u18/helpers79/hdl_views79.svh:12: error: Can't find task get_slices in class uvm_hdl_path_concat",
+        8
+       ],
+       [
+        "compilation failed: tests/uF/helpers92_library/library_fixture92.svh:104: error: Can't find task set_selection_mode in class library92",
+        8
+       ],
+       [
+        "output differs: line 2 is 'UT: recorder_link_error present 0', expected 'UT: recorder_link_error present 1'",
+        6
+       ],
+       [
+        "compilation failed: third_party/uvm/2020.3.1/src/reg/uvm_reg_predictor.svh:141: error: class value is not assignment-compatible with the context type.",
+        4
+       ],
+       [
+        "output differs (exit 1): line 4 is 'UT: round 1 already child 0 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 0 same_time 1 desired 1 n",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: p75_peer name 1 type 0 size 0', expected 'UT: p75_peer name 1 type 1 size 1'",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: recording_interval error 0', expected 'UT: recording_interval error 1'",
+        4
+       ],
+       [
+        "crashed (signal 6)",
+        3
+       ]
+      ]
+     },
+     "changes": null,
+     "source_commit": "a5c63134f3101c1d8a5047322c424a7243c5f24c"
+    }
+   }
+  }
+ ]
+}
