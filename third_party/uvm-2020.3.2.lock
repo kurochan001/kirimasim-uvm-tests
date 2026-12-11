@@ -1,0 +1,12 @@
+{
+ "version": "2020.3.2",
+ "standard": "IEEE 1800.2-2020",
+ "repository": "https://www.accellera.org/downloads/standards/uvm",
+ "tag": "2020.3.2",
+ "commit": "",
+ "archive": "https://www.accellera.org/images/downloads/standards/uvm/1800.2-2020.3.2%20Release.gz",
+ "archive_sha256": "4664ac015f23c72106dd785906aa874d70932ea63f74b85de1e32fa5339c15eb",
+ "license": "Apache-2.0",
+ "content_sha256": "ffba52873952b4a6ecff5518d6cc1b84168d9f5b1ad3838c180dbc80ac1fc8ec",
+ "files": 339
+}
