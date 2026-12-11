@@ -1,0 +1,223 @@
+"""The Nightly history: runs are compared with each simulator's previous run,
+the two Icarus Verilog builds are kept apart, and the report and charts are
+drawn in English and Japanese."""
+
+import json
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from unittest import mock
+
+import results_history as history
+
+NO_DPI = history.NO_DPI
+FACTS = {
+    "tests": 4,
+    "chapters": {"u05": 2, "u18": 1, "uB": 1},
+    "stages": {"1": 2, "6": 1, "4": 1},
+    "stage_of": {"u05/test_a": 1, "u05/test_b": 1, "u18/test_c": 6, "uB/test_d": 4},
+    "illegal": {"uB/test_d"},
+}
+
+
+def result(simulator, name, tests, configuration=None):
+    tests = {t: (v if isinstance(v, dict) else {"status": v}) for t, v in tests.items()}
+    return {"simulator": simulator, "name": name, "version": f"{name} (commit 0123456789ab)",
+            "tests": tests, **({"configuration": configuration} if configuration else {})}
+
+
+class Helpers(unittest.TestCase):
+    def test_the_icarus_builds_are_kept_under_their_variants(self):
+        fork = result("iverilog", "iverilog-uvm", {}, {"variant": "iverilog-uvm"})
+        official = result("iverilog", "icarus", {}, {"variant": "icarus"})
+        self.assertEqual(history.track(fork), "iverilog-uvm")
+        self.assertEqual(history.track(official), "icarus")
+        self.assertEqual(history.track(result("kirimasim", "kirimasim", {})), "kirimasim")
+        self.assertTrue(history.has_runner("iverilog-uvm"))
+        self.assertTrue(history.has_runner("kirimasim"))
+        self.assertFalse(history.has_runner("other"))
+
+    def test_directories_are_clauses_then_annexes(self):
+        chapters = ["uB", "u18", "u05", "uG", "u01"]
+        self.assertEqual(sorted(chapters, key=history.chapter_order),
+                         ["u01", "u05", "u18", "uB", "uG"])
+        self.assertEqual(history.chapter_title("u05"), "Clause 5")
+        self.assertEqual(history.chapter_title("uB", "ja"), "附属書B")
+
+    def test_the_stage_names_come_from_the_record(self):
+        record = {"stages": [{"stage": 6, "name": {"en": "register layer", "ja": "register層"}}]}
+        self.assertEqual(history.stage_title("6", record), "Stage 6: register layer")
+        self.assertEqual(history.stage_title("6", record, "ja"), "段階 6: register層")
+        self.assertEqual(history.stage_title("3", record), "Stage 3")
+
+    def test_summary_separates_rejections_dpi_stages_and_reasons(self):
+        data = result("kirimasim", "kirimasim", {
+            "u05/test_a": "pass",
+            "u05/test_b": {"status": "unsupported", "reason": NO_DPI},
+            "u18/test_c": {"status": "unsupported", "reason": "randc"},
+            "uB/test_d": "pass",
+        })
+        info = history.summarize(data, None, FACTS["illegal"], FACTS["stage_of"])
+        self.assertEqual(info["counts"], {"pass": 2, "fail": 0, "known": 0, "unsupported": 2})
+        self.assertEqual(info["rejections"], 1)
+        self.assertEqual(info["unsupported_dpi"], 1)
+        self.assertEqual(info["chapters"], {"u05": [1, 2], "u18": [0, 1], "uB": [1, 1]})
+        self.assertEqual(info["stages"], {"1": [1, 2], "4": [1, 1], "6": [0, 1]})
+        self.assertEqual(history.parts(info), {"runtime": 1, "rejection": 1, "fail": 0,
+                                               "known": 0, "other": 1, "dpi": 1})
+        self.assertNotIn("reasons", info)   # no reason shared by two tests
+        self.assertIsNone(info["changes"])
+
+    def test_reasons_need_two_tests_and_leave_out_dpi(self):
+        tests = {f"u05/test_{i}": {"status": "unsupported", "reason": "randc"} for i in range(3)}
+        tests.update({f"u06/test_{i}": {"status": "unsupported", "reason": NO_DPI} for i in range(4)})
+        tests["u07/test_x"] = {"status": "unsupported", "reason": "only once"}
+        tests["u07/test_y"] = {"status": "fail", "reason": "output differs"}
+        tests["u07/test_z"] = {"status": "fail", "reason": "output differs"}
+        info = history.summarize(result("kirimasim", "kirimasim", tests), None)
+        self.assertEqual(info["reasons"], {"unsupported": [["randc", 3]],
+                                           "fail": [["output differs", 2]]})
+
+    def test_seeds_come_from_the_configuration(self):
+        merged = result("iverilog", "iverilog-uvm", {"u05/test_a": "pass"},
+                        {"variant": "iverilog-uvm", "seeds": [1, 73]})
+        single = result("kirimasim", "kirimasim", {"u05/test_a": "pass"}, {"seed": 5})
+        self.assertEqual(history.summarize(merged, None)["seeds"], [1, 73])
+        self.assertEqual(history.summarize(single, None)["seeds"], [5])
+        self.assertNotIn("seeds", history.summarize(result("kirimasim", "k", {}), None))
+
+    def test_short_versions(self):
+        self.assertEqual(history.short_version(
+            "kirimasim 0.6.1 (commit 2fc029a533d9), built with GNU 13.3.0"), "2fc029a53")
+        self.assertEqual(history.short_version(
+            "Verilator 5.055 devel rev v5.054-588-ga4fe5428"), "5.055 devel a4fe542")
+        self.assertEqual(history.build_label({"version": "x 1.0", "source_commit": "a" * 40}),
+                         "a" * 9)
+
+    def test_the_facts_of_the_checkout(self):
+        facts = history.suite_facts()
+        self.assertEqual(facts["tests"], len(history.suite_results.find_tests()))
+        self.assertEqual(sum(facts["chapters"].values()), facts["tests"])
+        self.assertEqual(sum(facts["stages"].values()), facts["tests"])
+        self.assertTrue(facts["illegal"])
+        self.assertTrue(all(chapter_id in facts["chapters"] for chapter_id in ("u05", "uB")))
+
+    def test_build_arguments_need_a_full_commit(self):
+        self.assertEqual(history.build_argument("kirimasim=" + "a" * 40), ("kirimasim", "a" * 40))
+        for bad in ("kirimasim=abc", "=" + "a" * 40, "kirimasim"):
+            with self.assertRaises(Exception):
+                history.build_argument(bad)
+
+
+class Update(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.directory = Path(temp.name) / "history"
+        self.sources = Path(temp.name) / "sources"
+        patch = mock.patch.object(history, "suite_facts", return_value=FACTS)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def add(self, time, url, *results, builds=None):
+        paths = []
+        for i, data in enumerate(results):
+            path = self.sources / f"{time}-{i}.json"
+            history.save_json(path, data)
+            paths.append(path)
+        return history.update(self.directory, paths, "c" * 40, url, time, builds=builds)
+
+    def kirimasim(self, statuses):
+        return result("kirimasim", "kirimasim", dict(zip(
+            ["u05/test_a", "u05/test_b", "u18/test_c", "uB/test_d"], statuses)))
+
+    def test_a_run_is_compared_with_the_previous_one(self):
+        first = self.add("2026-12-10T17:00:00Z", "https://example.test/runs/1",
+                         self.kirimasim(["pass", "fail", "pass", "unsupported"]),
+                         builds={"kirimasim": "d" * 40})
+        self.assertIsNone(first["simulators"]["kirimasim"]["changes"])
+        self.assertEqual(first["simulators"]["kirimasim"]["source_commit"], "d" * 40)
+        second = self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
+                          self.kirimasim(["pass", "pass", "fail", "pass"]))
+        changes = second["simulators"]["kirimasim"]["changes"]
+        self.assertEqual((changes["passing"], changes["failing"]), (2, 1))
+        self.assertEqual(changes["failing_tests"], [["u18/test_c", "fail", ""]])
+        latest = json.loads((self.directory / "latest/kirimasim.json").read_text(encoding="utf-8"))
+        self.assertEqual(latest["tests"]["u05/test_b"], "pass")
+        previous = json.loads((self.directory / "latest/previous/kirimasim.json")
+                              .read_text(encoding="utf-8"))
+        self.assertEqual(previous["tests"]["u05/test_b"], "fail")
+        self.assertEqual(previous["source_commit"], "d" * 40)
+
+    def test_a_rerun_replaces_its_record_and_keeps_the_same_base(self):
+        url = "https://example.test/runs/2"
+        self.add("2026-12-10T17:00:00Z", "https://example.test/runs/1",
+                 self.kirimasim(["fail", "fail", "fail", "fail"]))
+        fork = result("iverilog", "iverilog-uvm", {"u05/test_a": "pass"},
+                      {"variant": "iverilog-uvm", "seeds": [1, 73]})
+        self.add("2026-12-11T17:00:00Z", url, self.kirimasim(["pass", "fail", "fail", "fail"]),
+                 fork)
+        again = self.add("2026-12-11T18:00:00Z", url,
+                         self.kirimasim(["pass", "pass", "fail", "fail"]))
+        runs = history.load_history(self.directory)
+        self.assertEqual([r["run_url"] for r in runs], ["https://example.test/runs/1", url])
+        self.assertEqual(list(again["simulators"]), ["kirimasim", "iverilog-uvm"])
+        self.assertEqual(again["simulators"]["kirimasim"]["changes"]["passing"], 2)
+
+    def test_an_earlier_run_is_not_compared_and_keeps_latest(self):
+        self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
+                 self.kirimasim(["pass", "pass", "pass", "pass"]))
+        earlier = self.add("2026-12-09T17:00:00Z", "https://example.test/runs/0",
+                           self.kirimasim(["fail", "fail", "fail", "fail"]))
+        self.assertTrue(earlier["simulators"]["kirimasim"]["earlier_than_latest"])
+        latest = json.loads((self.directory / "latest/kirimasim.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(latest["tests"].values()), {"pass"})
+        runs = history.load_history(self.directory)
+        self.assertEqual(runs[0]["run_url"], "https://example.test/runs/0")
+
+    def test_a_simulator_without_a_runner_is_left_out(self):
+        run = self.add("2026-12-11T17:00:00Z", "", result("other", "Other", {"u05/test_a": "pass"}))
+        self.assertEqual(run["simulators"], {})
+        self.assertFalse((self.directory / "latest/other.json").exists())
+
+    def test_render_writes_both_languages(self):
+        self.add("2026-12-10T17:00:00Z", "https://example.test/runs/1",
+                 self.kirimasim(["pass", "fail", "pass", "unsupported"]),
+                 result("iverilog", "iverilog-uvm",
+                        {"u05/test_a": "pass", "u05/test_b": {"status": "unsupported",
+                                                              "reason": NO_DPI}},
+                        {"variant": "iverilog-uvm", "seeds": [1, 73]}),
+                 builds={"iverilog-uvm": "e" * 40})
+        self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
+                 self.kirimasim(["pass", "pass", "pass", "unsupported"]))
+        charts = self.directory / "charts"
+        for name in ("summary", "overview", "rate", "stages", "chapters",
+                     "status-kirimasim", "status-iverilog-uvm"):
+            for suffix in ("", ".ja"):
+                ET.parse(charts / f"{name}{suffix}.svg")   # well-formed
+        english = (self.directory / "README.md").read_text(encoding="utf-8")
+        japanese = (self.directory / "README.ja.md").read_text(encoding="utf-8")
+        self.assertIn("# Nightly results of kirimasim-uvm-tests", english)
+        self.assertIn("charts/summary.svg?v=20261211T170000", english)
+        self.assertIn("charts/summary.ja.svg?v=20261211T170000", japanese)
+        self.assertIn(f"https://github.com/dsellerbrock/iverilog-uvm/commit/{'e' * 40}", english)
+        # The iverilog-uvm row keeps its own, older date.
+        self.assertIn("| iverilog-uvm |", english)
+        self.assertIn("2026-12-10 17:00", english)
+        summary = (charts / "summary.svg").read_text(encoding="utf-8")
+        self.assertIn("recorded 2026-12-10", summary)
+        self.assertIn("since the previous run: +1 −0", summary)
+
+    def test_the_job_summary_lists_the_run(self):
+        run = self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
+                       self.kirimasim(["pass", "fail", "pass", "unsupported"]))
+        text = history.summary(run)
+        self.assertIn("## Nightly results", text)
+        self.assertIn("| kirimasim |", text)
+        self.assertIn("first run", text)
+        self.assertIn("## 夜間実行の結果", history.summary(run, "ja"))
+
+
+if __name__ == "__main__":
+    unittest.main()

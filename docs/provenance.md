@@ -20,6 +20,7 @@ The standard identifies the rule being checked, while a fixed-release oracle rec
 | Fixed-release oracles | Icarus Verilog 13.0 and Verilator 5.052 in the [upstream snapshot used here](https://github.com/kurochan001/kirimasim-tests/blob/19034b575e1b715c356660ac1422b45f25c15ab3/README.md) | Verilator 5.054 where it reproduces |
 | Shared judgment/result JSON | the original | `suite_results.py` copied from a fixed commit; runners are original suite code ([`tools/UPSTREAM`](../tools/UPSTREAM)) |
 | CI | its own | its own, as compiling UVM for every test is slow |
+| Nightly results | the original: a `results` branch with a history, charts and a report | the same form, with `results_history.py` adapted and `results_ratchet.py` copied ([below](#nightly-history-and-ratchet)) |
 
 When a UVM test fails because of a language feature (classes, parameterized
 classes, constraints, process control and so on), the minimal case goes to
@@ -42,6 +43,33 @@ with these changes:
 - The module docstring identifies the source.
 
 The upstream commit identifies the exact source snapshot used for copied code, and [Rights and sources](testing.md#rights-and-sources) explains the contribution rules when modifying that material.
+
+### Nightly history and ratchet
+
+The [Nightly](results.md#nightly) tools come from kirimasim-tests at
+[875355f57f2628651ff519d5206acc60fce98ff9](https://github.com/kurochan001/kirimasim-tests/tree/875355f57f2628651ff519d5206acc60fce98ff9),
+which has the same owner and license.
+
+- `tools/results_ratchet.py` and its regression tests are copies of
+  [results_ratchet.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/results_ratchet.py) and
+  [test_results_ratchet.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/test_results_ratchet.py). Only a paragraph
+  of the module docstring, which names the source and the workflow, is added.
+- `tools/results_history.py` is adapted from
+  [results_history.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/results_history.py). It keeps the history format,
+  the comparison with each simulator's previous run, the handling of reruns and
+  earlier runs, and the SVG helpers. The changes: the tests are counted from this
+  suite's checkout rather than with `suite_stats.py`, and the chapters are the
+  test directories (`u05` for clause 5, `uB` for annex B); the program-VPI scope,
+  the normative-scope table and the Ghost annotations are left out; the two
+  Icarus Verilog builds are kept apart under their variants (`iverilog-uvm` and
+  `icarus`); a result also records its expected compiler rejections, its tests
+  that need DPI, its results by kirimasim bring-up stage, its seeds, the most
+  frequent reasons and, with `--build`, the source commit of the build; a
+  summary chart (`charts/summary.svg`) for the README of `main` and a chart by
+  stage are added; the report text describes this suite. Its regression tests
+  (`tools/test_results_history.py`) are original.
+- `tools/merge_seeds.py`, which merges the seed records of one build, and its
+  regression tests are original suite code.
 
 ## Original suite tools
 

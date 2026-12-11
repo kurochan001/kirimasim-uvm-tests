@@ -3,9 +3,10 @@
 [日本語](README.ja.md) · [Verification handoff](HANDOFF.md#english)
 
 [![Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml)
+[![Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml)
 [![License: Apache-2.0 WITH LLVM-exception](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-blue)](LICENSE)
 
-Check reports an automated workflow run; [the CI scope](docs/results.md#continuous-integration) explains which checks its badge represents.
+Check reports an automated workflow run; [the CI scope](docs/results.md#continuous-integration) explains which checks its badge represents. Nightly runs the whole suite with the latest kirimasim and iverilog-uvm every night; [its results](#nightly-results) are below.
 
 A simulator conformance test suite for IEEE 1800.2-2020, the Universal Verification Methodology (UVM). It targets
 [kirimasim](https://github.com/kurochan001/kirimasim) and complements
@@ -24,6 +25,14 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 > [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted) requires review. 0 identifiers remain unassessed;
 > 2062 identifiers remain partial and 445 have AI classifications; [zero unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work) does not establish completion. Scope and denominator remain unapproved.
 
+## Nightly results
+
+Every night, the [Nightly workflow](.github/workflows/nightly.yml) builds the latest `main` of [kirimasim](https://github.com/kurochan001/kirimasim) and of the UVM fork [iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm) from source and runs all tests on `main` with the pinned UVM 2020.3.1 library and DPI disabled. kirimasim runs with its default seed; iverilog-uvm runs with seeds 1 and 73, and a test counts as a match only when it matches on both. The chart below is redrawn by each run, so it always shows the latest night.
+
+[![Latest Nightly results: matches, differences and unsupported tests of each simulator](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
+
+The [report on the `results` branch](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) ([日本語](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)) has the trend of every night, the tests whose result changed, the results by kirimasim bring-up stage and by clause, and the most frequent reasons; [the Nightly guide](docs/results.md#nightly) explains how to read them. A match is a check against the standard-derived expectation, not a proof of conformance, and Nightly results do not replace the fixed-release Verilator 5.054 checks of Check and Regression.
+
 ## UVM progress
 
 ![Timeline of the kirimasim package-import check and stacked bars comparing Verilator, Ghost, kirimasim, iverilog-uvm and Lyra on the pinned UVM suite](docs/images/uvm-bringup-progress.svg)
@@ -40,6 +49,7 @@ The local executable reporting `d9d77154` completed all 2,824 source inputs, wit
 
 The `unassessed` count records unfinished clause review, while `known` records a measured difference; [the progress guide](docs/reading-guide.md#read-coverage-and-progress) and [result definitions](docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) explain the two kinds of remaining work.
 
+- [Nightly results](#nightly-results)
 - [Current scope](#current-scope)
 - [Running the suite](#running-the-suite)
 - [Current results](#current-results)
@@ -126,7 +136,8 @@ For comparison, `tools/run_iverilog.py` runs the Icarus Verilog builds (the UVM 
 The kirimasim, Ghost, Icarus Verilog and Lyra runners select all cases by default. See the
 [testing guide](docs/testing.md#running-the-suite) for library/DPI settings,
 Ghost profiles, test metadata, judgment rules and checks. `out/` is ignored
-by Git; results are not automatically published.
+by Git; local results are not published automatically, while
+[Nightly](#nightly-results) publishes its own runs on the `results` branch.
 
 ## Current results
 
@@ -181,7 +192,7 @@ runs tool, metadata, library, ledger, cause-record, report-declaration and bring
 the tagged ordinary Verilator checks whose inputs changed plus one canary.
 [Regression](.github/workflows/regression.yml) runs all 2345 tagged ordinary
 checks in 20 shards, the twenty explicit command-line checks and the twenty-six
-regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. kirimasim, Ghost, the HDL runner, the Icarus Verilog builds and Lyra are measured locally. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
+regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, the HDL runner, the official Icarus Verilog builds and Lyra are measured locally; kirimasim and iverilog-uvm are measured locally and every night by [Nightly](.github/workflows/nightly.yml), which publishes its results on the `results` branch. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
 
 ## Documentation
 

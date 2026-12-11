@@ -4819,3 +4819,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 ## 2026-12-06 kirimasim 5fc42115の全件測定
 
 リリース版0.5.0の後の `main` の先頭 `5fc42115` を、Mac上で `release` presetでビルドし、`e80f62d1` の全2,826入力を0.5.0と同じ条件で測りました。条件は固定版UVM 2020.3.1・既定シード・DPI無効・1入力900秒です。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、タイムアウトと異常終了はなく、段階ごとの件数も0.5.0と同じでした。`56bf484f` と比べると、virtual interface型のクラスのプロパティのために未対応だった13件が一致し、2件が失敗に変わりました。READMEの比較図では、この行が0.5.0の行を置き換えます。図の2,822入力での件数は同じです。`v0.5.0` のタグは `release/0.5.0-counts` の `ec31382c` を指しており、`f4013f2c` より後のソースの変更は `main` にも入っています。 [5fc42115の全件測定](kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
+
+## 2026-12-11 resultsブランチの夜間実行結果
+
+所有者の依頼で、kirimasim-testsのNightlyと同じようにNightly（[`nightly.yml`](../.github/workflows/nightly.yml)）が毎晩スイートを実行し、READMEに最新の夜の結果を表示するようにしました。kirimasimとiverilog-uvmの最新の`main`をソースからビルドし、全テストを固定版UVM 2020.3.1・DPI無効・1テスト900秒で、kirimasimは既定のシード、iverilog-uvmはシード1と73で実行して、結果を`results`ブランチの履歴に加えます。kirimasim-testsから改変した[`results_history.py`](../tools/results_history.py)がそこにレポートと図を書き、`main`のREADMEはそのブランチの`charts/summary.ja.svg`を表示します。[`merge_seeds.py`](../tools/merge_seeds.py)はiverilog-uvmの2つのシードをまとめ、kirimasim-testsから複製した[`results_ratchet.py`](../tools/results_ratchet.py)は、前の夜に一致したテストが一致しなくなるとkirimasimのjobを失敗させます。runner、テスト、保存済みの記録は変えていません。[夜間実行](results.ja.md#夜間実行) · [出典](provenance.ja.md#夜間実行の履歴とラチェット)
