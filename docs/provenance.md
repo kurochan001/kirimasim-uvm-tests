@@ -70,8 +70,9 @@ which has the same owner and license.
   summary chart (`charts/summary.svg`) for the README of `main` and a chart by
   stage are added; the report text describes this suite. Its regression tests
   (`tools/test_results_history.py`) are original.
-- `tools/merge_seeds.py`, which merges the seed records of one build, and its
-  regression tests are original suite code.
+- `tools/merge_seeds.py`, which merges the seed records of one build, and
+  `tools/run_with_uvm.py`, which runs a runner with another locked UVM release,
+  and their regression tests are original suite code.
 
 ## Original suite tools
 
@@ -135,7 +136,12 @@ The dependency, standard and original suite code have distinct origins, and [Rig
 Use IEEE 1800.2 for UVM API behavior and IEEE 1800 for the SystemVerilog language rules it relies on; [the metadata guide](testing.md#metadata) shows how a test cites both standards.
 
 The external Accellera UVM library is fetched and checked using
-[uvm.lock](../third_party/uvm.lock), not committed. Its license is Apache-2.0;
+[uvm.lock](../third_party/uvm.lock), not committed. Nightly also runs the suite
+with UVM 2020.3.2, which Accellera publishes only as an archive on its
+[download page](https://www.accellera.org/downloads/standards/uvm) (August 2026);
+[uvm-2020.3.2.lock](../third_party/uvm-2020.3.2.lock) names that archive and
+the digest of its 339 files, and `tools/fetch_uvm.py --lock` checks it the same
+way. Both releases are licensed under Apache-2.0;
 its own `LICENSE.txt` and `NOTICE.txt` accompany it if the library is ever
 committed. The repository's original license text is [LICENSE](../LICENSE),
 with a complete [Japanese reference translation](../LICENSE.ja.md).

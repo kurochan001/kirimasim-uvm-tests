@@ -19,7 +19,12 @@ source commit of a simulator that was built for the run; the report links it.
 A result is kept under its simulator id, except that the two Icarus Verilog
 builds of tools/run_iverilog.py are kept apart under their variants,
 iverilog-uvm and icarus, so that the fork is never reported as the official
-build. The runs of DIR/history.json are kept in the order of their times, so
+build. A result made with another UVM release than the pinned one
+(tools/run_with_uvm.py; its configuration names the release) is kept under
+<simulator>@<release>, such as kirimasim@2020.3.2. Its differences are not
+split by cause, as the cause record is that of the pinned release; a run that
+has both releases of a simulator records which tests match on each
+("releases"), and the report compares them. The runs of DIR/history.json are kept in the order of their times, so
 the latest run, and each simulator's latest result, are the ones with the
 newest time. A run added with a --time before a simulator's latest recorded
 run goes to its place in the history; its results for that simulator are not
@@ -75,6 +80,7 @@ ROOT = Path(__file__).resolve().parent.parent
 REPOSITORY = os.environ.get("GITHUB_REPOSITORY", "kurochan001/kirimasim-uvm-tests")
 SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
 STAGE_RECORD = ROOT / "coverage" / "kirimasim_stages.json"
+PINNED_LOCK = ROOT / "third_party" / "uvm.lock"
 CAUSE_RECORD = ROOT / "coverage" / "known_causes.json"
 # The causes of coverage/known_causes.json that keep a test from its
 # expectation on any simulator running the pinned library.
@@ -90,7 +96,9 @@ NO_DPI = "this runner passes no DPI back end"
 # the dark color scheme. Others follow in the order of their ids.
 SIMULATORS = {
     "kirimasim": ("#1a7f37", "#3fb950"),
+    "kirimasim@2020.3.2": ("#4ac26b", "#7ee787"),
     "iverilog-uvm": ("#0969da", "#4493f8"),
+    "iverilog-uvm@2020.3.2": ("#54aeff", "#a5d6ff"),
     "verilator": ("#8250df", "#ab7df8"),
     "lyra": ("#bf3989", "#db61a2"),
     "ghost": ("#bc4c00", "#f0883e"),
@@ -163,6 +171,22 @@ NOTES_JA = {
 }
 
 
+def note(sim: str, language: str = "en") -> str:
+    """The note under the table of latest results for a simulator, or ""."""
+    if "@" in sim:
+        release = sim.split("@", 1)[1]
+        return localized(language,
+            f"The rows marked (UVM {release}) run the same tests with UVM {release} instead of the pinned "
+            f"{pinned_uvm()} (tools/run_with_uvm.py). The expectations and the cause record are those "
+            f"of the pinned release, so its differences are not split by cause; "
+            f"[the comparison below](#{'uvm-' + release.replace('.', '') + '-compared-with-the-pinned-release'}) "
+            f"shows which results the release changes.",
+            f"（UVM {release}）と付いた行は、同じテストを固定版の{pinned_uvm()}ではなくUVM {release}で実行した結果です"
+            f"（tools/run_with_uvm.py）。期待値と原因の記録は固定版のものなので、不一致を原因で分けていません。"
+            f"版による違いは[下の比較](#{'uvm-' + release.replace('.', '') + 'と固定版の比較'})にあります。")
+    return (NOTES_JA if language == "ja" else NOTES).get(base_of(sim), "") if sim in NOTES else ""
+
+
 def localized(language: str, english: str, japanese: str) -> str:
     if language not in ("en", "ja"):
         raise ValueError(f"unsupported report language: {language}")
@@ -172,17 +196,37 @@ def localized(language: str, english: str, japanese: str) -> str:
 # ---------------------------------------------------------------- the suite
 
 
+def pinned_uvm() -> str:
+    """The version of the pinned UVM release (third_party/uvm.lock)."""
+    return json.loads(PINNED_LOCK.read_text(encoding="utf-8"))["version"]
+
+
+def release_of(result: dict) -> str | None:
+    """The UVM release of a runner JSON when it is not the pinned one."""
+    uvm = result.get("configuration", {}).get("uvm")
+    return uvm if uvm and uvm != pinned_uvm() else None
+
+
 def track(result: dict) -> str:
     """The id a runner JSON is kept under in the history."""
     if result["simulator"] == "iverilog":
-        return result.get("configuration", {}).get("variant") or result["name"]
-    return result["simulator"]
+        base = result.get("configuration", {}).get("variant") or result["name"]
+    else:
+        base = result["simulator"]
+    release = release_of(result)
+    return f"{base}@{release}" if release else base
+
+
+def base_of(sim: str) -> str:
+    """"kirimasim" for kirimasim@2020.3.2."""
+    return sim.split("@", 1)[0]
 
 
 def has_runner(sim: str) -> bool:
     """Whether the suite has a runner for the simulator, tools/run_<sim>.py,
     or for iverilog-uvm and icarus tools/run_iverilog.py."""
-    return (ROOT / "tools" / f"run_{RUNNERS.get(sim, sim)}.py").is_file()
+    base = base_of(sim)
+    return (ROOT / "tools" / f"run_{RUNNERS.get(base, base)}.py").is_file()
 
 
 def kept(sim: str) -> bool:
@@ -358,9 +402,12 @@ def summarize(result: dict, before: dict[str, str] | None, illegal: set[str] = f
     # out: they are recorded with their causes in coverage/known_causes.json.
     reasons = {s: top_reasons(tests, s, library if s == "fail" else frozenset())
                for s in ("fail", "unsupported")}
+    release = release_of(result)
     return {
-        "name": result["name"],
+        "name": f"{result['name']} (UVM {release})" if release else result["name"],
         "version": result["version"],
+        **({"uvm": result["configuration"]["uvm"]}
+           if result.get("configuration", {}).get("uvm") else {}),
         "counts": counts,
         "rejections": rejections,
         "unsupported_dpi": dpi,
@@ -379,6 +426,32 @@ def suite_commit() -> str:
     return r.stdout.strip()
 
 
+def compare_releases(pinned: dict[str, str], other: dict[str, str],
+                     library: set[str] = frozenset()) -> dict:
+    """Which tests match with the pinned release and with another one, for one
+    simulator in one run; library is the set of tests whose differences the
+    pinned release causes. library_total counts those that differ with the
+    pinned release, and library_matched those of them that match with the
+    other one."""
+    common = sorted(set(pinned) & set(other))
+    on_pinned = {t for t in common if pinned[t] == "pass"}
+    on_other = {t for t in common if other[t] == "pass"}
+    blocked = [t for t in common if t in library and pinned[t] == "fail"]
+    only_other = sorted(on_other - on_pinned)
+    only_pinned = sorted(on_pinned - on_other)
+    return {
+        "tests": len(common),
+        "both": len(on_pinned & on_other),
+        "only_release": len(only_other),
+        "only_pinned": len(only_pinned),
+        "neither": len(common) - len(on_pinned | on_other),
+        "library_total": len(blocked),
+        "library_matched": sum(t in on_other for t in blocked),
+        "only_release_tests": only_other[:MAX_LISTED],
+        "only_pinned_tests": only_pinned[:MAX_LISTED],
+    }
+
+
 def update(directory: Path, results: list[Path], commit: str, run_url: str, time: str,
            source: str = "nightly", builds: dict[str, str] | None = None) -> dict:
     facts = suite_facts()
@@ -393,6 +466,7 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
         "simulators": {},
         **({"source": source} if source != "nightly" else {}),
     }
+    statuses: dict[str, dict[str, str]] = {}
     for path in results:
         result = json.loads(path.read_text(encoding="utf-8"))
         sim = track(result)
@@ -400,6 +474,9 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
             print(f"results_history: {path.name}: no runner for this simulator; left out",
                   file=sys.stderr)
             continue
+        statuses[sim] = {t: r["status"] for t, r in result["tests"].items()}
+        # The cause record is that of the pinned release.
+        library = frozenset() if release_of(result) else facts["library"]
         built = {"source_commit": builds[sim]} if sim in builds else {}
         latest = directory / "latest" / f"{sim}.json"
         previous = directory / "latest" / "previous" / f"{sim}.json"
@@ -419,12 +496,12 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
                   f"of {sim} ({newest['time']}); added in the order of time, not compared, "
                   f"and latest/{sim}.json is kept", file=sys.stderr)
             run["simulators"][sim] = {**summarize(result, None, facts["illegal"],
-                                                  facts["stage_of"], facts["library"]),
+                                                  facts["stage_of"], library),
                                       **built, "earlier_than_latest": True}
             continue
         run["simulators"][sim] = {**summarize(result, base["tests"] if base else None,
                                               facts["illegal"], facts["stage_of"],
-                                              facts["library"]), **built}
+                                              library), **built}
         if newest and not again:
             save_json(previous, newest)
         save_json(latest, {"name": result["name"], "version": result["version"], "time": time,
@@ -433,6 +510,10 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
                            **({"source": source} if source != "nightly" else {}),
                            **built,
                            "tests": {t: r["status"] for t, r in result["tests"].items()}})
+    releases = {sim: compare_releases(statuses[base_of(sim)], tests, facts["library"])
+                for sim, tests in statuses.items() if "@" in sim and base_of(sim) in statuses}
+    if releases:
+        run["releases"] = releases
     runs = prune(directory)
     earlier = [r for r in runs if run_url and r.get("run_url") == run_url]
     if earlier:
@@ -466,8 +547,8 @@ def sim_colors(sim: str, all_sims: list[str]) -> tuple[str, str]:
 
 
 def sim_marker(sim: str, all_sims: list[str]) -> str:
-    if sim in MARKERS:
-        return MARKERS[sim]
+    if base_of(sim) in MARKERS:
+        return MARKERS[base_of(sim)]
     others = [s for s in all_sims if s not in MARKERS]
     return OTHER_MARKERS[others.index(sim) % len(OTHER_MARKERS)]
 
@@ -818,11 +899,15 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
     used = [p for p in PARTS
             if any(parts(info)[p] for _, info in latest.values())] or ["runtime"]
     title = tr("Nightly results of the UVM suite", "UVMスイートの夜間実行結果")
+    others = sorted({sim.split("@", 1)[1] for sim in latest if "@" in sim})
+    releases = tr(f"pinned UVM {pinned_uvm()}", f"固定版UVM {pinned_uvm()}") + (tr(
+        f", UVM {', '.join(others)} where marked", f"（行に版のあるものはUVM {'、'.join(others)}）")
+        if others else "")
     subtitle = tr(
         f"Latest run {parse_time(newest['time']):%Y-%m-%d %H:%M} UTC · suite "
-        f"{newest['suite_commit'][:7]} · {newest['tests']} tests · pinned UVM 2020.3.1",
+        f"{newest['suite_commit'][:7]} · {newest['tests']} tests · {releases}",
         f"最新の実行 {parse_time(newest['time']):%Y-%m-%d %H:%M} UTC・スイート "
-        f"{newest['suite_commit'][:7]}・テスト{newest['tests']}件・固定版UVM 2020.3.1")
+        f"{newest['suite_commit'][:7]}・テスト{newest['tests']}件・{releases}")
     body = [text(20, 28, title, "title"), text(20, 48, subtitle, "muted")]
     rows, last = swatches([(PART_CLASSES[p], PART_LABELS[language][p]) for p in used],
                           20, 76, width - 20)
@@ -999,7 +1084,7 @@ def build_cell(sim: str, info: dict) -> str:
     commit = info.get("source_commit")
     if not commit:
         return info["version"]
-    source = SOURCES.get(sim)
+    source = SOURCES.get(base_of(sim))
     shown = f"[`{commit[:9]}`]({source}/commit/{commit})" if source else f"`{commit[:9]}`"
     return f"{info['version']}, {shown}"
 
@@ -1099,6 +1184,56 @@ def changes_section(run: dict, language: str = "en") -> str:
         return localized(language, "No test changed its result since the previous run.\n",
                          "前回の実行から結果が変わったテストはありません。\n")
     return "\n".join(out)
+
+
+def releases_section(runs: list[dict], language: str = "en") -> str:
+    """The comparison of each other UVM release with the pinned one, from the
+    latest run that has one, or "" when no run has one."""
+    run = next((r for r in reversed(runs) if r.get("releases")), None)
+    if run is None:
+        return ""
+    tr = lambda en, ja: localized(language, en, ja)
+    pinned = pinned_uvm()
+    out = []
+    by_release: dict[str, list[tuple[str, dict]]] = {}
+    for sim, cmp in sorted(run["releases"].items(), key=lambda kv: sim_order(kv[0])):
+        by_release.setdefault(sim.split("@", 1)[1], []).append((sim, cmp))
+    for release, rows in sorted(by_release.items()):
+        out += [tr(f"## UVM {release} compared with the pinned release",
+                   f"## UVM {release}と固定版の比較"), ""]
+        out += [tr(f"The same tests, run in the same night ({parse_time(run['time']):%Y-%m-%d}) with "
+                   f"the pinned UVM {pinned} and with UVM {release}. A test matches on a release when "
+                   f"its output matches the expectation, which comes from the standard and does not "
+                   f"depend on the release. The last column counts the differences that the pinned "
+                   f"release causes according to the cause record and that match with UVM {release}.",
+                   f"同じ夜（{parse_time(run['time']):%Y-%m-%d}）に、同じテストを固定版のUVM {pinned}と"
+                   f"UVM {release}で実行した結果の比較です。期待値は規格から導いたもので、版によりません。"
+                   f"最後の列は、原因の記録で固定版が原因とされる不一致のうち、UVM {release}では一致したテストの数です。"),
+                "",
+                tr(f"| Simulator | Tests | Match on both | Only on {release} | Only on {pinned} | "
+                   f"On neither | Pinned-release differences that match on {release} |",
+                   f"| シミュレータ | テスト数 | 両方で一致 | {release}だけで一致 | {pinned}だけで一致 | "
+                   f"どちらでも不一致 | 固定版が原因の不一致のうち{release}で一致 |"),
+                "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+        for sim, cmp in rows:
+            out.append(f"| {base_of(sim)} | {cmp['tests']} | {cmp['both']} | {cmp['only_release']} | "
+                       f"{cmp['only_pinned']} | {cmp['neither']} | "
+                       f"{cmp['library_matched']} / {cmp['library_total']} |")
+        out.append("")
+        for sim, cmp in rows:
+            for key, en, ja in (("only_release_tests", f"Only on {release}", f"{release}だけで一致"),
+                                ("only_pinned_tests", f"Only on {pinned}", f"{pinned}だけで一致")):
+                tests = cmp[key]
+                if not tests:
+                    continue
+                total = cmp["only_release" if key == "only_release_tests" else "only_pinned"]
+                listed = ", ".join(f"`{t}`" for t in tests[:30])
+                more = total - min(len(tests), 30)
+                out.append(tr(f"{base_of(sim)}, {en.lower()} ({total}): {listed}",
+                              f"{base_of(sim)}、{ja}（{total}件）: {listed}")
+                           + (tr(f" and {more} more", f"、ほか{more}件") if more > 0 else ""))
+                out.append("")
+    return "\n".join(out) + "\n"
 
 
 def reasons_section(runs: list[dict], language: str = "en") -> str:
@@ -1222,7 +1357,7 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
         "",
         latest_results_table(runs, language),
         "",
-        *[f"{(NOTES_JA if language == 'ja' else NOTES)[sim]}\n" for sim in sims if sim in NOTES],
+        *[f"{text_}\n" for text_ in dict.fromkeys(note(sim, language) for sim in sims) if text_],
         f"![{tr('Tests that match their expected results', '期待結果に一致するテスト数')}]({chart('overview')})",
         "",
         f"![{tr('Share of the tests that match', '一致したテストの割合')}]({chart('rate')})",
@@ -1236,6 +1371,7 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
            "一致しなくなったテストです。スイートに追加されたテストは「最近の実行」の表で数えます。"),
         "",
         changes_section(run, language),
+        releases_section(runs, language),
         tr("## By kirimasim bring-up stage", "## kirimasimの立ち上げ段階別"),
         "",
         tr(f"Every test has the [bring-up stage]({stages_doc}) of the parts of UVM it uses, from "
