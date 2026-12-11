@@ -1,50 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="619" height="308" viewBox="0 0 619 308" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="809" height="308" viewBox="0 0 809 308" role="img">
 <title>Matching tests by kirimasim bring-up stage</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
-<rect class="bg" width="619" height="308" rx="6"/>
+<rect class="bg" width="809" height="308" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">Matching tests by kirimasim bring-up stage</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Latest recorded result for each simulator; dates and suite commits can differ</text>
 <text x="314.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
-<text x="314.0" y="86.0" class="muted" text-anchor="middle">da750929b</text>
-<text x="314.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 14:20 UTC</text>
-<text x="314.0" y="118.0" class="muted" text-anchor="middle">Suite 43d790d / nightly</text>
+<text x="314.0" y="86.0" class="muted" text-anchor="middle">c52e6bc4a</text>
+<text x="314.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 22:48 UTC</text>
+<text x="314.0" y="118.0" class="muted" text-anchor="middle">Suite 14e47d7 / nightly</text>
 <text x="504.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
 <text x="504.0" y="86.0" class="muted" text-anchor="middle">a5c63134f</text>
-<text x="504.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 14:20 UTC</text>
-<text x="504.0" y="118.0" class="muted" text-anchor="middle">Suite 43d790d / nightly</text>
+<text x="504.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 22:48 UTC</text>
+<text x="504.0" y="118.0" class="muted" text-anchor="middle">Suite 14e47d7 / nightly</text>
+<text x="694.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm (UVM 2020.3.2)</text>
+<text x="694.0" y="86.0" class="muted" text-anchor="middle">a5c63134f</text>
+<text x="694.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 22:48 UTC</text>
+<text x="694.0" y="118.0" class="muted" text-anchor="middle">Suite 14e47d7 / nightly</text>
 <text x="20.0" y="149.0" text-anchor="start">Stage 0: uvm_pkg only</text>
 <rect x="221" y="136" width="186" height="18" rx="3" style="fill:hsl(120,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="149.0" text-anchor="middle">1/1  100%</text>
 <rect x="411" y="136" width="186" height="18" rx="3" style="fill:hsl(120,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="149.0" text-anchor="middle">1/1  100%</text>
+<rect x="601" y="136" width="186" height="18" rx="3" style="fill:hsl(120,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="149.0" text-anchor="middle">1/1  100%</text>
 <text x="20.0" y="171.0" text-anchor="start">Stage 1: minimal run_test</text>
 <rect x="221" y="158" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="171.0" text-anchor="middle">871/1036  84%</text>
 <rect x="411" y="158" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="171.0" text-anchor="middle">829/1036  80%</text>
+<rect x="601" y="158" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="171.0" text-anchor="middle">829/1036  80%</text>
 <text x="20.0" y="193.0" text-anchor="start">Stage 2: factory</text>
 <rect x="221" y="180" width="186" height="18" rx="3" style="fill:hsl(109,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="193.0" text-anchor="middle">93/102  91%</text>
 <rect x="411" y="180" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="193.0" text-anchor="middle">88/102  86%</text>
+<rect x="601" y="180" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="193.0" text-anchor="middle">88/102  86%</text>
 <text x="20.0" y="215.0" text-anchor="start">Stage 3: config_db</text>
 <rect x="221" y="202" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="215.0" text-anchor="middle">96/114  84%</text>
 <rect x="411" y="202" width="186" height="18" rx="3" style="fill:hsl(64,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="215.0" text-anchor="middle">61/114  54%</text>
+<rect x="601" y="202" width="186" height="18" rx="3" style="fill:hsl(63,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="215.0" text-anchor="middle">60/114  53%</text>
 <text x="20.0" y="237.0" text-anchor="start">Stage 4: sequence</text>
 <rect x="221" y="224" width="186" height="18" rx="3" style="fill:hsl(81,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="237.0" text-anchor="middle">229/340  67%</text>
 <rect x="411" y="224" width="186" height="18" rx="3" style="fill:hsl(97,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="237.0" text-anchor="middle">274/340  81%</text>
+<rect x="601" y="224" width="186" height="18" rx="3" style="fill:hsl(97,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="237.0" text-anchor="middle">274/340  81%</text>
 <text x="20.0" y="259.0" text-anchor="start">Stage 5: TLM</text>
 <rect x="221" y="246" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="259.0" text-anchor="middle">230/252  91%</text>
 <rect x="411" y="246" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="259.0" text-anchor="middle">225/252  89%</text>
+<rect x="601" y="246" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="259.0" text-anchor="middle">225/252  89%</text>
 <text x="20.0" y="281.0" text-anchor="start">Stage 6: register layer</text>
 <rect x="221" y="268" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="314.0" y="281.0" text-anchor="middle">750/981  76%</text>
 <rect x="411" y="268" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="281.0" text-anchor="middle">768/981  78%</text>
+<rect x="601" y="268" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="281.0" text-anchor="middle">772/981  79%</text>
 </svg>

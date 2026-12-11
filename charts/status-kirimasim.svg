@@ -23,11 +23,14 @@
 <line class="grid" x1="64" x2="856" y1="92.0" y2="92.0"/>
 <text x="56.0" y="96.0" class="muted" text-anchor="end">3000</text>
 <line class="axis" x1="64" x2="856" y1="300" y2="300"/>
-<line class="axis" x1="423.0" x2="423.0" y1="300" y2="304"/>
-<text x="423.0" y="318.0" class="muted" text-anchor="middle">12-11</text>
-<line class="axis" x1="803.0" x2="803.0" y1="300" y2="304"/>
-<text x="803.0" y="318.0" class="muted" text-anchor="middle">12-12</text>
-<rect class="c-pass" x="446.0" y="142.6" width="28.0" height="157.4"/>
-<rect class="c-fail" x="446.0" y="115.9" width="28.0" height="26.8"/>
-<rect class="c-unsupported" x="446.0" y="104.1" width="28.0" height="11.8"/>
+<line class="axis" x1="371.5" x2="371.5" y1="300" y2="304"/>
+<text x="371.5" y="318.0" class="muted" text-anchor="middle">12-11</text>
+<line class="axis" x1="694.5" x2="694.5" y1="300" y2="304"/>
+<text x="694.5" y="318.0" class="muted" text-anchor="middle">12-12</text>
+<rect class="c-pass" x="389.0" y="142.6" width="28.0" height="157.4"/>
+<rect class="c-fail" x="389.0" y="115.9" width="28.0" height="26.8"/>
+<rect class="c-unsupported" x="389.0" y="104.1" width="28.0" height="11.8"/>
+<rect class="c-pass" x="503.0" y="142.6" width="28.0" height="157.4"/>
+<rect class="c-fail" x="503.0" y="115.9" width="28.0" height="26.8"/>
+<rect class="c-unsupported" x="503.0" y="104.1" width="28.0" height="11.8"/>
 </svg>
