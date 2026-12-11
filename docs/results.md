@@ -469,9 +469,10 @@ inputs, a different runner, executable, profile or library is a separate conditi
 [`tools/results_history.py`](../tools/results_history.py) keeps the history and writes [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) ([日本語](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)) and its charts on the `results` branch. The README of `main` shows its summary chart, `charts/summary.svg`, so the README shows the latest night without a commit to `main`. The report has, for each simulator's latest result:
 
 - matches, split into runtime matches and expected compiler rejections, differences, and unsupported tests, with those that need DPI in parentheses: the runners pass no DPI back end, so the 61 tests with `:uvm_dpi: yes` are always unsupported;
+- the differences that the pinned library causes, in parentheses after the differences: those whose test has the cause `library` or `interpretation` in [the cause record](known-differences.md#causes-of-the-known-differences). The pinned library keeps these tests from their expectation on any simulator, so they stay differences (the requirement was not observed) but do not measure the simulator; the other differences do;
 - the tests that newly match and those that no longer match since its previous night;
 - the results by [kirimasim bring-up stage](kirimasim-stages.md) and by test directory (the clause or annex of IEEE 1800.2-2020);
-- the reasons that two or more tests share, most frequent first;
+- the reasons that two or more tests share, most frequent first, leaving out the differences that the pinned library causes, whose causes the cause record gives;
 - the counts of every night, as charts and as a table.
 
 The kirimasim job fails when a test that matched in the previous night no longer matches or becomes unsupported ([`tools/results_ratchet.py`](../tools/results_ratchet.py), copied from kirimasim-tests); the results are published all the same. A test that does not match does not fail a job by itself, so a green Nightly does not mean that every test matched. A simulator whose job ends without results is left out of that night, and the report keeps its older results with their own dates. `latest/<simulator>.json` on the branch holds the status of every test, and the job log of the workflow run holds every reason.

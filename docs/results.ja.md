@@ -380,9 +380,10 @@ JSON出力は選択した実行のローカル記録であり、公開されるC
 [`tools/results_history.py`](../tools/results_history.py)が履歴を保ち、`results`ブランチに[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）と図を書きます。`main`のREADMEはその要約図`charts/summary.ja.svg`を表示するので、`main`にcommitしなくても最新の夜の結果がREADMEに出ます。レポートには、各シミュレータの最新結果について次の内容があります。
 
 - 一致（実行して一致した件数と、期待どおりのコンパイル拒否の件数に分けて表示）、不一致、未対応。未対応の括弧内はDPIが必要なテストの件数です。runnerはDPIのback-endを渡さないため、`:uvm_dpi: yes`の61件は常に未対応になります。
+- 不一致のうち、固定版ライブラリが原因のもの（不一致の括弧内）。[原因の記録](known-differences.ja.md#既知差分の原因)で原因が`library`または`interpretation`のテストです。固定版ライブラリのため、どのシミュレータでも期待値に届きません。要件を観測できていないので不一致のままですが、シミュレータの測定にはなりません。残りの不一致がシミュレータを測ります。
 - 前の夜から新たに一致したテストと、一致しなくなったテスト
 - [kirimasimの立ち上げ段階](kirimasim-stages.ja.md)別と、テストのディレクトリ（IEEE 1800.2-2020の章または附属書）別の結果
-- 2件以上のテストに共通する理由（多い順）
+- 2件以上のテストに共通する理由（多い順）。固定版ライブラリが原因の不一致は、原因の記録に原因があるため除きます。
 - 毎晩の件数の図と表
 
 kirimasimのjobは、前の夜に一致したテストが一致しなくなったり未対応になったりすると失敗します（[`tools/results_ratchet.py`](../tools/results_ratchet.py)、kirimasim-testsからの複製）。その場合も結果は公開します。一致しないテストがあるだけではjobは失敗しないため、Nightlyが緑でも全テストが一致したとは限りません。結果を出さずに終わったシミュレータはその夜の記録から外れ、レポートは以前の結果をその日付のまま残します。全テストのステータスはブランチの`latest/<simulator>.json`に、全理由はワークフロー実行のジョブログにあります。
