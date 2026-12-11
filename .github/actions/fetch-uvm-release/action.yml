@@ -1,0 +1,66 @@
+name: Fetch a locked UVM release
+description: >
+  Fetches the UVM release that a lock other than third_party/uvm.lock names
+  (such as third_party/uvm-2020.3.2.lock) into third_party/uvm/<version>/ and
+  checks it. The checked tree is kept in the Actions cache by its content
+  digest, so the release host is asked once and not by every job; a failed
+  download is tried three times. Used by the Nightly workflow.
+
+inputs:
+  lock:
+    description: The lock of the release
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Read the lock
+      id: lock
+      shell: bash
+      env:
+        LOCK: ${{ inputs.lock }}
+      run: |
+        python3 - "$LOCK" >> "$GITHUB_OUTPUT" <<'PY'
+        import json, sys
+        lock = json.load(open(sys.argv[1], encoding="utf-8"))
+        print(f"version={lock['version']}")
+        print(f"key=uvm-{lock['version']}-{lock['content_sha256']}")
+        PY
+
+    - name: Restore the release
+      id: cache
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: third_party/uvm/${{ steps.lock.outputs.version }}
+        key: ${{ steps.lock.outputs.key }}
+
+    # A host can answer with a page instead of the archive for a while.
+    - name: Download the release
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        LOCK: ${{ inputs.lock }}
+      run: |
+        for attempt in 1 2 3; do
+          if python3 tools/fetch_uvm.py --lock "$LOCK"; then
+            exit 0
+          fi
+          echo "::warning::Fetching the release of $LOCK failed (attempt $attempt of 3)."
+          [ "$attempt" = 3 ] || sleep 60
+        done
+        exit 1
+
+    - name: Save the release
+      if: steps.cache.outputs.cache-hit != 'true'
+      continue-on-error: true
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: third_party/uvm/${{ steps.lock.outputs.version }}
+        key: ${{ steps.lock.outputs.key }}
+
+    # The digest of the restored or fetched tree against the lock.
+    - name: Check the release
+      shell: bash
+      env:
+        LOCK: ${{ inputs.lock }}
+      run: python3 tools/fetch_uvm.py --lock "$LOCK" --check

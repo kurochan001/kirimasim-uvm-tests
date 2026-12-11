@@ -16,7 +16,8 @@ name: Nightly
 # Lyra and Ghost are measured locally, so they are not run here.
 #
 # Both simulators also run every test with UVM 2020.3.2, the newer Accellera
-# release (third_party/uvm-2020.3.2.lock, fetched from accellera.org), through
+# release (third_party/uvm-2020.3.2.lock, fetched from accellera.org once and
+# then kept in the Actions cache by .github/actions/fetch-uvm-release), through
 # tools/run_with_uvm.py, under the same conditions. Their records name the
 # release, the history keeps them as kirimasim@2020.3.2 and
 # iverilog-uvm@2020.3.2, and the report compares them with the pinned release
@@ -115,7 +116,9 @@ jobs:
       - name: Fetch UVM 2020.3.2
         id: uvm2020_3_2
         continue-on-error: true
-        run: python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm-2020.3.2.lock
 
       - name: Run the suite with UVM 2020.3.2
         if: steps.uvm2020_3_2.outcome == 'success'
@@ -265,14 +268,14 @@ jobs:
           "$HOME/iverilog-uvm/bin/iverilog" -V | head -n 1
 
       - name: Fetch the UVM library
-        env:
-          UVM: ${{ matrix.uvm }}
-        run: |
-          if [ "$UVM" = pinned ]; then
-            python3 tools/fetch_uvm.py
-          else
-            python3 tools/fetch_uvm.py --lock "third_party/uvm-$UVM.lock"
-          fi
+        if: matrix.uvm == 'pinned'
+        run: python3 tools/fetch_uvm.py
+
+      - name: Fetch UVM ${{ matrix.uvm }}
+        if: matrix.uvm != 'pinned'
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm-${{ matrix.uvm }}.lock
 
       - name: Run the suite
         timeout-minutes: 285

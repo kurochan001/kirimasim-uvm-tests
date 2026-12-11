@@ -66,5 +66,30 @@ class UseLock(unittest.TestCase):
         self.assertTrue(lock["archive"].startswith("https://www.accellera.org/"))
 
 
+class Fetch(unittest.TestCase):
+    """tools/fetch_uvm.py reports a download that is not the archive."""
+
+    def test_a_page_instead_of_the_archive_is_refused(self):
+        import io
+        import fetch_uvm
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        lock = Path(temp.name) / "page.lock"
+        lock.write_text(json.dumps(dict(uvm_common.lock(), version="test-page-release",
+                                        archive="https://example.test/release.gz")),
+                        encoding="utf-8")
+        page = io.BytesIO(b"<!DOCTYPE html><html></html>")
+        page.__enter__ = lambda *_: page
+        page.__exit__ = lambda *_: None
+        stderr = io.StringIO()
+        with mock.patch.object(fetch_uvm.urllib.request, "urlopen", return_value=page), \
+                mock.patch.object(sys, "argv", ["fetch_uvm.py", "--lock", str(lock)]), \
+                mock.patch.object(sys, "stderr", stderr):
+            self.assertEqual(fetch_uvm.main(), 1)
+        self.assertIn("the download is not the archive", stderr.getvalue())
+        self.assertIn("<!DOCTYPE", stderr.getvalue())
+        self.assertFalse((uvm_common.ROOT / "third_party" / "uvm" / "test-page-release").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

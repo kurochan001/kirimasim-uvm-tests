@@ -87,10 +87,20 @@ def main() -> int:
     lock = json.loads(args.lock.read_text(encoding="utf-8"))
     target = ROOT / "third_party" / "uvm" / lock["version"]
     if not args.check and not target.is_dir():
-        with urllib.request.urlopen(lock["archive"], timeout=120) as response:
-            data = response.read()
+        try:
+            with urllib.request.urlopen(lock["archive"], timeout=120) as response:
+                data = response.read()
+        except OSError as problem:
+            print(f"cannot download {lock['archive']}: {problem}", file=sys.stderr)
+            return 1
         with tempfile.TemporaryDirectory() as tmp:
-            top = extract(data, Path(tmp))
+            try:
+                top = extract(data, Path(tmp))
+            except (tarfile.TarError, OSError, EOFError) as problem:
+                # A host can answer with a page instead of the archive.
+                print(f"the download is not the archive ({problem}; it begins with "
+                      f"{data[:16]!r})", file=sys.stderr)
+                return 1
             value, count = digest(top)
             if value != lock["content_sha256"] or count != lock["files"]:
                 print(f"the fetched archive differs from the lock ({count} files, {value})",
