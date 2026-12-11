@@ -31,7 +31,9 @@ jobs:
           git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
           rustc --version; cargo --version; nproc; free -g
           start=$(date +%s)
-          cargo build --release --locked
+          cargo build --release
+          grep -A2 'name = "xezim' Cargo.lock | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p ../results && cp Cargo.lock ../results/xezim-Cargo.lock
           echo "build seconds: $(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
           ls -la target/release/xezim
           ./target/release/xezim --version || echo "--version exit $?"
