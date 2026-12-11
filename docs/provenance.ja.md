@@ -61,7 +61,7 @@ upstreamのコミットはコードを取り込んだ時点の正確な内容を
   多い理由、`--build`で渡したビルドのソースのcommitも記録します。`main`のREADME用の要約図
   （`charts/summary.svg`）と段階別の図を加え、レポートの文はこのスイートの説明にしています。
   回帰テスト（`tools/test_results_history.py`）は独自です。
-- seedごとの記録をまとめる`tools/merge_seeds.py`とその回帰テストは、このスイート独自のコードです。
+- seedごとの記録をまとめる`tools/merge_seeds.py`、別のlockのUVMリリースでrunnerを動かす`tools/run_with_uvm.py`、およびそれらの回帰テストは、このスイート独自のコードです。
 
 ## このスイート独自のツール
 
@@ -112,7 +112,9 @@ memory-walkのoracleは、[公式UVM 1.2 class referenceの27.7](https://accelle
 UVM APIの動作はIEEE 1800.2、その前提となるSystemVerilog言語の規則はIEEE 1800で確認し、両規格をテストで引用する方法は[メタデータの案内](testing.ja.md#メタデータ)で説明しています。
 
 外部のAccellera UVMライブラリは[uvm.lock](../third_party/uvm.lock)で取得・検査し、コミットしません。
-ライセンスはApache-2.0で、コミットする場合はライブラリ自身の`LICENSE.txt`と`NOTICE.txt`を一緒に置きます。
+Nightlyはスイートを UVM 2020.3.2 でも実行します。このリリースは Accellera の[ダウンロードページ](https://www.accellera.org/downloads/standards/uvm)でアーカイブとしてだけ公開されています（2026年8月）。
+[uvm-2020.3.2.lock](../third_party/uvm-2020.3.2.lock)がそのアーカイブと339ファイルのダイジェストを指定し、`tools/fetch_uvm.py --lock`が同じ方法で検査します。
+どちらのリリースもライセンスはApache-2.0で、コミットする場合はライブラリ自身の`LICENSE.txt`と`NOTICE.txt`を一緒に置きます。
 リポジトリのライセンス原文は[LICENSE](../LICENSE)で、全文の[日本語参考訳](../LICENSE.ja.md)を用意します。
 
 IEEEの条項は番号を引用し、自分の言葉で説明します。規格の本文・図・サンプルコードはテストや資料へ転載しません。

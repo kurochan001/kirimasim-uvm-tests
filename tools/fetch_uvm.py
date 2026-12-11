@@ -5,6 +5,7 @@ Usage:
     python3 tools/fetch_uvm.py              fetch it if missing, then check it
     python3 tools/fetch_uvm.py --check      check the copy that is there
     python3 tools/fetch_uvm.py --digest DIR print the digest of an extracted tree
+    python3 tools/fetch_uvm.py --lock FILE  the same for another locked release
 
 third_party/uvm.lock names the release (version), where it comes from
 (repository, tag and commit) and content_sha256, a digest of every file of
@@ -12,6 +13,11 @@ the release: its path below the top directory and the SHA-256 of its bytes.
 The archive is fetched by commit, and the check is made on the extracted
 files rather than on the archive, whose compressed bytes the host may change.
 The library goes to third_party/uvm/<version>/, which is not committed.
+
+--lock names another lock of the same form, such as
+third_party/uvm-2020.3.2.lock, which Nightly uses to run the suite with a
+second release (tools/run_with_uvm.py). Its commit may be empty when the
+release is published only as an archive; the check is the same.
 """
 
 import argparse
@@ -71,12 +77,14 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="only check the copy that is there")
     ap.add_argument("--digest", type=Path, help="print the digest of an extracted tree")
+    ap.add_argument("--lock", type=Path, default=LOCK,
+                    help="the lock of the release (default: third_party/uvm.lock)")
     args = ap.parse_args()
     if args.digest:
         value, count = digest(args.digest)
         print(json.dumps({"content_sha256": value, "files": count}))
         return 0
-    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    lock = json.loads(args.lock.read_text(encoding="utf-8"))
     target = ROOT / "third_party" / "uvm" / lock["version"]
     if not args.check and not target.is_dir():
         with urllib.request.urlopen(lock["archive"], timeout=120) as response:
@@ -94,7 +102,8 @@ def main() -> int:
     if problem:
         print(problem, file=sys.stderr)
         return 1
-    print(f"UVM {lock['version']} ({lock['commit'][:12]}) is in {target.relative_to(ROOT)}")
+    origin = lock["commit"][:12] or lock["archive"]
+    print(f"UVM {lock['version']} ({origin}) is in {target.relative_to(ROOT)}")
     return 0
 
 

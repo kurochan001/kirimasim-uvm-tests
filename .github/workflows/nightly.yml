@@ -15,6 +15,14 @@ name: Nightly
 # The fixed-release Verilator 5.054 checks stay in Check and Regression, and
 # Lyra and Ghost are measured locally, so they are not run here.
 #
+# Both simulators also run every test with UVM 2020.3.2, the newer Accellera
+# release (third_party/uvm-2020.3.2.lock, fetched from accellera.org), through
+# tools/run_with_uvm.py, under the same conditions. Their records name the
+# release, the history keeps them as kirimasim@2020.3.2 and
+# iverilog-uvm@2020.3.2, and the report compares them with the pinned release
+# test by test. The expectations and the cause record stay those of the pinned
+# release. These runs do not decide whether the workflow succeeds.
+#
 # A test that does not match is not an error of a simulator's job: its runner
 # then ends with status 1 and has written its results. A runner that ends with
 # a higher status (wrong arguments, a changed build) or without its JSON file
@@ -101,6 +109,29 @@ jobs:
           tail -n 1 results/kirimasim.log >> "$GITHUB_STEP_SUMMARY"
           if [ "$status" -gt 1 ] || [ ! -f results/kirimasim.json ]; then
             echo "::error::The runner of kirimasim ended with status $status and no valid results."
+            exit 1
+          fi
+
+      - name: Fetch UVM 2020.3.2
+        id: uvm2020_3_2
+        continue-on-error: true
+        run: python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock
+
+      - name: Run the suite with UVM 2020.3.2
+        if: steps.uvm2020_3_2.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 120
+        run: |
+          status=0
+          python3 tools/run_with_uvm.py --lock third_party/uvm-2020.3.2.lock tools/run_kirimasim.py \
+            --kirimasim kirimasim/build/release/src/driver/kirimasim \
+            --timeout 900 -j "$(nproc)" --json results/kirimasim-uvm-2020.3.2.json \
+            > results/kirimasim-uvm-2020.3.2.log || status=$?
+          cat results/kirimasim-uvm-2020.3.2.log
+          echo "UVM 2020.3.2: $(tail -n 1 results/kirimasim-uvm-2020.3.2.log)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -gt 1 ] || [ ! -f results/kirimasim-uvm-2020.3.2.json ]; then
+            rm -f results/kirimasim-uvm-2020.3.2.json
+            echo "::warning::The run of kirimasim with UVM 2020.3.2 ended with status $status and no valid results."
             exit 1
           fi
 
@@ -203,16 +234,20 @@ jobs:
           path: ~/iverilog-uvm
           key: iverilog-uvm-${{ steps.head.outputs.sha }}-ubuntu-24.04
 
-  # One job for each seed. The address space of each process is limited: in
-  # the December 5 measurement, vvp kept allocating memory in three tests.
+  # One job for each seed and each UVM release. The address space of each
+  # process is limited: in the December 5 measurement, vvp kept allocating
+  # memory in three tests. A job with UVM 2020.3.2 does not decide whether the
+  # workflow succeeds.
   iverilog-uvm:
     needs: iverilog-uvm-build
     runs-on: ubuntu-24.04
     timeout-minutes: 300
+    continue-on-error: ${{ matrix.uvm != 'pinned' }}
     strategy:
       fail-fast: false
       matrix:
         seed: [1, 73]
+        uvm: [pinned, "2020.3.2"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -230,31 +265,45 @@ jobs:
           "$HOME/iverilog-uvm/bin/iverilog" -V | head -n 1
 
       - name: Fetch the UVM library
-        run: python3 tools/fetch_uvm.py
+        env:
+          UVM: ${{ matrix.uvm }}
+        run: |
+          if [ "$UVM" = pinned ]; then
+            python3 tools/fetch_uvm.py
+          else
+            python3 tools/fetch_uvm.py --lock "third_party/uvm-$UVM.lock"
+          fi
 
       - name: Run the suite
         timeout-minutes: 285
         env:
           SEED: ${{ matrix.seed }}
+          UVM: ${{ matrix.uvm }}
         run: |
           mkdir -p seeds
           ulimit -v 4194304
+          if [ "$UVM" = pinned ]; then
+            runner=(python3 tools/run_iverilog.py)
+          else
+            runner=(python3 tools/run_with_uvm.py --lock "third_party/uvm-$UVM.lock" tools/run_iverilog.py)
+          fi
+          out="seeds/iverilog-uvm-$UVM-seed-$SEED"
           status=0
-          python3 tools/run_iverilog.py --variant iverilog-uvm \
+          "${runner[@]}" --variant iverilog-uvm \
             --iverilog "$HOME/iverilog-uvm/bin/iverilog" --seed "$SEED" --timeout 900 \
-            -j "$(nproc)" --json "seeds/iverilog-uvm-seed-$SEED.json" \
-            > "seeds/iverilog-uvm-seed-$SEED.log" || status=$?
-          cat "seeds/iverilog-uvm-seed-$SEED.log"
-          echo "Seed $SEED: $(tail -n 1 "seeds/iverilog-uvm-seed-$SEED.log")" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$status" -gt 1 ] || [ ! -f "seeds/iverilog-uvm-seed-$SEED.json" ]; then
-            echo "::error::The runner of iverilog-uvm ended with status $status and no valid results."
+            -j "$(nproc)" --json "$out.json" > "$out.log" || status=$?
+          cat "$out.log"
+          echo "UVM $UVM, seed $SEED: $(tail -n 1 "$out.log")" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -gt 1 ] || [ ! -f "$out.json" ]; then
+            rm -f "$out.json"
+            echo "::error::The runner of iverilog-uvm (UVM $UVM) ended with status $status and no valid results."
             exit 1
           fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: seed-iverilog-uvm-${{ matrix.seed }}
+          name: seed-iverilog-uvm-${{ matrix.uvm }}-${{ matrix.seed }}
           path: seeds/
           if-no-files-found: warn
 
@@ -281,15 +330,21 @@ jobs:
           merge-multiple: true
 
       # A test of iverilog-uvm matches only when it matches on both seeds, so
-      # the night has a result of iverilog-uvm only when both seeds have one.
+      # the night has a result of iverilog-uvm for a release only when both
+      # seeds have one.
       - name: Merge the seeds of iverilog-uvm
         run: |
-          if [ -f seeds/iverilog-uvm-seed-1.json ] && [ -f seeds/iverilog-uvm-seed-73.json ]; then
-            python3 tools/merge_seeds.py --output results/iverilog-uvm.json \
-              seeds/iverilog-uvm-seed-1.json seeds/iverilog-uvm-seed-73.json
-          else
-            echo "::warning::A seed of iverilog-uvm has no results, so iverilog-uvm is left out of this night."
-          fi
+          for uvm in pinned 2020.3.2; do
+            one="seeds/iverilog-uvm-$uvm-seed-1.json"
+            other="seeds/iverilog-uvm-$uvm-seed-73.json"
+            out=results/iverilog-uvm.json
+            [ "$uvm" = pinned ] || out="results/iverilog-uvm-uvm-$uvm.json"
+            if [ -f "$one" ] && [ -f "$other" ]; then
+              python3 tools/merge_seeds.py --output "$out" "$one" "$other"
+            else
+              echo "::warning::A seed of iverilog-uvm (UVM $uvm) has no results, so it is left out of this night."
+            fi
+          done
 
       - name: Check out the results branch
         run: |
@@ -310,12 +365,15 @@ jobs:
             exit 1
           fi
           builds=()
-          if [ -f results/kirimasim.json ] && [ -f results/builds/kirimasim ]; then
-            builds+=(--build "kirimasim=$(cat results/builds/kirimasim)")
-          fi
-          if [ -f results/iverilog-uvm.json ] && [ -n "$IVERILOG_UVM_SHA" ]; then
-            builds+=(--build "iverilog-uvm=$IVERILOG_UVM_SHA")
-          fi
+          # The source commit of each build, for every result made with it.
+          add_build() {  # history id, result file, commit
+            if [ -f "$2" ] && [ -n "$3" ]; then builds+=(--build "$1=$3"); fi
+          }
+          kirimasim_sha=$(cat results/builds/kirimasim 2>/dev/null || true)
+          add_build kirimasim results/kirimasim.json "$kirimasim_sha"
+          add_build kirimasim@2020.3.2 results/kirimasim-uvm-2020.3.2.json "$kirimasim_sha"
+          add_build iverilog-uvm results/iverilog-uvm.json "$IVERILOG_UVM_SHA"
+          add_build iverilog-uvm@2020.3.2 results/iverilog-uvm-uvm-2020.3.2.json "$IVERILOG_UVM_SHA"
           python3 tools/results_history.py update --history history \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             "${builds[@]}" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"
