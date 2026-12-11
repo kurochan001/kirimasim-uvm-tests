@@ -57,7 +57,7 @@ upstreamのコミットはコードを取り込んだ時点の正確な内容を
   変更点：テスト数は`suite_stats.py`ではなくこのスイートのcheckoutから数え、章はテストのディレクトリ
   （`u05`は第5章、`uB`は附属書B）とします。program VPIの範囲、規格適合の表、Ghostの注記は除きます。
   2つのIcarus Verilogのビルドはvariant（`iverilog-uvm`と`icarus`）で分けて保ちます。
-  結果ごとに、期待どおりのコンパイル拒否、DPIが必要なテスト、kirimasimの立ち上げ段階別の結果、seed、
+  結果ごとに、期待どおりのコンパイル拒否、DPIが必要なテスト、固定版ライブラリが原因の不一致（`coverage/known_causes.json`による）、kirimasimの立ち上げ段階別の結果、seed、
   多い理由、`--build`で渡したビルドのソースのcommitも記録します。`main`のREADME用の要約図
   （`charts/summary.svg`）と段階別の図を加え、レポートの文はこのスイートの説明にしています。
   回帰テスト（`tools/test_results_history.py`）は独自です。

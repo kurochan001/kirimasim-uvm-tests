@@ -4823,3 +4823,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 ## 2026-12-11 resultsブランチの夜間実行結果
 
 所有者の依頼で、kirimasim-testsのNightlyと同じようにNightly（[`nightly.yml`](../.github/workflows/nightly.yml)）が毎晩スイートを実行し、READMEに最新の夜の結果を表示するようにしました。kirimasimとiverilog-uvmの最新の`main`をソースからビルドし、全テストを固定版UVM 2020.3.1・DPI無効・1テスト900秒で、kirimasimは既定のシード、iverilog-uvmはシード1と73で実行して、結果を`results`ブランチの履歴に加えます。kirimasim-testsから改変した[`results_history.py`](../tools/results_history.py)がそこにレポートと図を書き、`main`のREADMEはそのブランチの`charts/summary.ja.svg`を表示します。[`merge_seeds.py`](../tools/merge_seeds.py)はiverilog-uvmの2つのシードをまとめ、kirimasim-testsから複製した[`results_ratchet.py`](../tools/results_ratchet.py)は、前の夜に一致したテストが一致しなくなるとkirimasimのjobを失敗させます。runner、テスト、保存済みの記録は変えていません。[夜間実行](results.ja.md#夜間実行) · [出典](provenance.ja.md#夜間実行の履歴とラチェット)
+
+## 2026-12-12 Nightlyで固定版ライブラリが原因の不一致を分ける
+
+所有者の依頼で、Nightlyのレポートは、[原因の記録](../coverage/known_causes.json)で原因が`library`または`interpretation`のテストの不一致を分けて数えるようにしました。固定版ライブラリのため、これらのテストはどのシミュレータでも期待値に届きません。要件を観測できていないので不一致のままですが、シミュレータを測る不一致とは混ぜません。2026-12-11の実行では、kirimasimの不一致386件のうち380件、iverilog-uvmの519件のうち381件がこれに当たります。`results`ブランチにあるこの実行の記録は、一致しなかった全テストとその理由が出ているジョブのログから補いました。[夜間実行](results.ja.md#夜間実行)

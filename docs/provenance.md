@@ -63,8 +63,10 @@ which has the same owner and license.
   the normative-scope table and the Ghost annotations are left out; the two
   Icarus Verilog builds are kept apart under their variants (`iverilog-uvm` and
   `icarus`); a result also records its expected compiler rejections, its tests
-  that need DPI, its results by kirimasim bring-up stage, its seeds, the most
-  frequent reasons and, with `--build`, the source commit of the build; a
+  that need DPI, its differences that the pinned library causes (from
+  `coverage/known_causes.json`), its results by kirimasim bring-up stage, its
+  seeds, the most frequent reasons and, with `--build`, the source commit of
+  the build; a
   summary chart (`charts/summary.svg`) for the README of `main` and a chart by
   stage are added; the report text describes this suite. Its regression tests
   (`tools/test_results_history.py`) are original.

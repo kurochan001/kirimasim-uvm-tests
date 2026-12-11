@@ -18,6 +18,7 @@ FACTS = {
     "stages": {"1": 2, "6": 1, "4": 1},
     "stage_of": {"u05/test_a": 1, "u05/test_b": 1, "u18/test_c": 6, "uB/test_d": 4},
     "illegal": {"uB/test_d"},
+    "library": {"u18/test_c"},
 }
 
 
@@ -65,9 +66,36 @@ class Helpers(unittest.TestCase):
         self.assertEqual(info["chapters"], {"u05": [1, 2], "u18": [0, 1], "uB": [1, 1]})
         self.assertEqual(info["stages"], {"1": [1, 2], "4": [1, 1], "6": [0, 1]})
         self.assertEqual(history.parts(info), {"runtime": 1, "rejection": 1, "fail": 0,
-                                               "known": 0, "other": 1, "dpi": 1})
+                                               "library": 0, "known": 0, "other": 1, "dpi": 1})
         self.assertNotIn("reasons", info)   # no reason shared by two tests
         self.assertIsNone(info["changes"])
+
+    def test_differences_caused_by_the_pinned_library_are_counted_apart(self):
+        tests = {"u05/test_a": {"status": "fail", "reason": "output differs"},
+                 "u05/test_b": {"status": "fail", "reason": "output differs"},
+                 "u18/test_c": {"status": "fail", "reason": "library differs"},
+                 "u18/test_e": {"status": "fail", "reason": "library differs"},
+                 "u18/test_f": {"status": "pass"}}
+        library = {"u18/test_c", "u18/test_e", "u18/test_f"}
+        info = history.summarize(result("kirimasim", "kirimasim", tests), None, library=library)
+        self.assertEqual(info["library_fails"], 2)
+        self.assertEqual(history.parts(info)["fail"], 2)
+        self.assertEqual(history.parts(info)["library"], 2)
+        # Their reasons are left to the cause record.
+        self.assertEqual(info["reasons"], {"fail": [["output differs", 2]]})
+        # A result recorded before the count was kept has none.
+        del info["library_fails"]
+        self.assertEqual(history.parts(info)["library"], 0)
+
+    def test_the_library_causes_come_from_the_cause_record(self):
+        blocked = history.library_blocked()
+        causes = json.loads(history.CAUSE_RECORD.read_text(encoding="utf-8"))["causes"]
+        self.assertEqual(blocked, {c["test"] for c in causes
+                                   if c["cause"] in ("library", "interpretation")})
+        self.assertTrue(blocked)
+        self.assertFalse(any(c["test"] in blocked for c in causes
+                             if c["cause"] in ("simulator", "condition")))
+        self.assertEqual(history.library_blocked(Path("missing.json")), set())
 
     def test_reasons_need_two_tests_and_leave_out_dpi(self):
         tests = {f"u05/test_{i}": {"status": "unsupported", "reason": "randc"} for i in range(3)}
@@ -190,7 +218,7 @@ class Update(unittest.TestCase):
                         {"variant": "iverilog-uvm", "seeds": [1, 73]}),
                  builds={"iverilog-uvm": "e" * 40})
         self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
-                 self.kirimasim(["pass", "pass", "pass", "unsupported"]))
+                 self.kirimasim(["pass", "pass", "fail", "unsupported"]))
         charts = self.directory / "charts"
         for name in ("summary", "overview", "rate", "stages", "chapters",
                      "status-kirimasim", "status-iverilog-uvm"):
@@ -207,7 +235,11 @@ class Update(unittest.TestCase):
         self.assertIn("2026-12-10 17:00", english)
         summary = (charts / "summary.svg").read_text(encoding="utf-8")
         self.assertIn("recorded 2026-12-10", summary)
-        self.assertIn("since the previous run: +1 −0", summary)
+        self.assertIn("since the previous run: +1 −1", summary)
+        # u18/test_c differs because of the pinned library.
+        self.assertIn("1 differ (1 by the pinned library)", summary)
+        self.assertIn("| 1 (1) |", english)
+        self.assertIn("うち固定版ライブラリ 1", (charts / "summary.ja.svg").read_text(encoding="utf-8"))
 
     def test_the_job_summary_lists_the_run(self):
         run = self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
