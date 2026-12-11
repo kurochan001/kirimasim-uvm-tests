@@ -1,0 +1,84 @@
+name: Probe Xezim
+
+# Temporary probe of Xezim (https://github.com/aionhw/xezim) before it is added
+# to Nightly: builds its latest main, prints its options and what it prints for
+# a few tests, and runs the whole suite once with seed 1 through the draft
+# runner. The branch is deleted afterwards.
+
+on:
+  push:
+    branches: [probe/xezim]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: aionhw/xezim
+          path: xezim
+
+      - name: Build Xezim
+        working-directory: xezim
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD | tee -a "$GITHUB_STEP_SUMMARY"
+          rustc --version; cargo --version; nproc; free -g
+          start=$(date +%s)
+          cargo build --release --locked
+          echo "build seconds: $(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+          ls -la target/release/xezim
+          ./target/release/xezim --version || echo "--version exit $?"
+          ./target/release/xezim --help || echo "--help exit $?"
+
+      - name: Fetch the UVM library
+        run: python3 tools/fetch_uvm.py
+
+      - name: Print what Xezim does with a few tests
+        run: |
+          python3 probe_xezim.py xezim/target/release/xezim \
+            tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv \
+            tests/u13/test_test_argument_selection_creates_the_registered_test_under_the_implicit_root.sv \
+            tests/u09/test_common_phases_before_run_stay_at_zero_and_run_end_shares_the_final_time.sv \
+            tests/u06/test_report_server_counts_severity_and_id.sv \
+            tests/u14/test_sequence_start_orders_default_hooks.sv \
+            tests/u18/test_reg_field_set_changes_desired_without_predicting_mirror.sv \
+            tests/u05/test_direct_void_extension_has_no_inherited_object_name_method.sv \
+            tests/u05/test_object_virtual_base_rejects_direct_construction.sv \
+            tests/u05/test_port_base_virtual_declaration_rejects_direct_construction.sv
+
+      - name: Run the suite with seed 1
+        timeout-minutes: 240
+        run: |
+          mkdir -p results
+          start=$(date +%s)
+          status=0
+          python3 tools/run_xezim.py --xezim xezim/target/release/xezim --seed 1 \
+            --timeout 300 -j "$(nproc)" --json results/xezim-seed-1.json > results/xezim-seed-1.log || status=$?
+          echo "runner status $status, seconds $(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+          tail -n 1 results/xezim-seed-1.log | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import collections, json, re
+          d = json.load(open("results/xezim-seed-1.json"))
+          print(d["version"])
+          print(collections.Counter(v["status"] for v in d["tests"].values()))
+          for status in ("unsupported", "fail"):
+              c = collections.Counter(re.sub(r"\d+", "N", v.get("reason", ""))[:150]
+                                      for v in d["tests"].values() if v["status"] == status)
+              print(f"--- {status}: {sum(c.values())}")
+              for reason, n in c.most_common(60):
+                  print(f"{n:5d}  {reason}")
+          PY
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: probe-xezim
+          path: results/
+          if-no-files-found: warn
