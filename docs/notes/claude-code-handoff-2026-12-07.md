@@ -15,6 +15,6 @@ Written on 2026-12-07 at the maintainer's request, at commit `0a16d71`, by a Cla
 ## What is left
 
 - U1: there is no `CONTRIBUTING.md`. The rules are in the README's "Reporting issues", in [the FAQ's posting policy](../faq.md#commercial-simulator-and-issue-reporting-policy) and in the issue form. Propose a `CONTRIBUTING.md` with its Japanese version that gathers them, as the other repositories of the series have, and wait for the maintainer to approve its text.
-- U2: the README's results table names `f4013f2c` "kirimasim 0.5.0 release". It is the commit "Release kirimasim 0.5.0", but the tag `v0.5.0` points to `ec31382c`, its descendant. Say so in the row, so that a reader who checks out the tag knows the difference.
+- U2 (done on 2026-12-12): the README's results table names `f4013f2c` "kirimasim 0.5.0 release". It is the commit "Release kirimasim 0.5.0", but the tag `v0.5.0` points to `ec31382c`, its descendant. Say so in the row, so that a reader who checks out the tag knows the difference.
 - U3: when a full run with kirimasim 0.6.0 or later is made, change the row of kirimasim-uvm-tests in kirimasim's compatibility table, or ask for it.
 - U4: the documents in `docs/` use lower-case names (`faq.md`, `glossary.md`) where kirimasim, kirimaspice and the others use `FAQ.md` and `GLOSSARY.md`. Renaming them breaks links from elsewhere; propose it only together with the reorganization in kirimasim-tests, if the maintainer wants the names to match.

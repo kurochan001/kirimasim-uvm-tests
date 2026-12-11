@@ -15,6 +15,6 @@
 ## 残っていること
 
 - U1：`CONTRIBUTING.md` がありません。規則は README の「変更・質問の報告」、[FAQ の投稿方針](../faq.ja.md)、Issue フォームにあります。シリーズのほかのリポジトリと同じように、それをまとめた `CONTRIBUTING.md` とその日本語版を提案し、本文について保守者の承認を待ちます。
-- U2：README の結果の表は `f4013f2c` を「kirimasim 0.5.0 release」と呼んでいます。これはコミット「Release kirimasim 0.5.0」ですが、タグ `v0.5.0` はその子孫の `ec31382c` を指します。タグを取り出す読者が違いを知れるよう、その行に書き添えます。
+- U2（2026-12-12 に対応済み）：README の結果の表は `f4013f2c` を「kirimasim 0.5.0 release」と呼んでいます。これはコミット「Release kirimasim 0.5.0」ですが、タグ `v0.5.0` はその子孫の `ec31382c` を指します。タグを取り出す読者が違いを知れるよう、その行に書き添えます。
 - U3：kirimasim 0.6.0 以降で全件を実行したら、kirimasim の互換表の kirimasim-uvm-tests の行を直すか、直すよう依頼します。
 - U4：`docs/` の文書は小文字の名前（`faq.md`、`glossary.md`）ですが、kirimasim や kirimaspice などは `FAQ.md` と `GLOSSARY.md` です。名前を変えるとほかからのリンクが切れるので、保守者が名前をそろえたい場合に限り、kirimasim-tests の整理と合わせて提案します。
