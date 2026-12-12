@@ -4,6 +4,31 @@
 
 2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
 
+## 2026-12-12 12月5日の記録をMacへ戻す（WSL2への依頼）
+
+[docs/results.ja.md](docs/results.ja.md#icarus-verilogとlyraの比較測定) と [docs/kirimasim-stages.ja.md](docs/kirimasim-stages.ja.md) は、12月5日の測定記録 `out/issue1/` の8ファイルに「（ローカル）」のリンクを張っています。記録はWSL2のマシンにしかなく、Macのチェックアウトでは16件のリンクが開けません。所有者の判断で、WSL2から一時ブランチ `transfer/issue1-records` を経由してMacへ写します。このリポジトリは公開なので、ブランチがある間は記録も公開されます。
+
+WSL2では、次のとおりにしてください。
+
+1. `out/issue1/` があるチェックアウトで `main` を取り込み、次の8ファイルがそろっていることを確かめます：`iverilog-uvm-full-seed-1.json`、`iverilog-uvm-full-seed-73.json`、`icarus-master-full.json`、`icarus-v13_0-full.json`、`lyra-opt-stage0.json`、`lyra-opt-short.json`、`lyra-opt-full.json`、`kirimasim-0.5.0-full.json`。
+2. 8ファイルに、ホームのパス、ユーザー名、ホスト名、`/mnt/c/Users` が含まれていないことを確かめます。1件でも含まれていたら、push せずに止め、どのファイルかだけをこの節に書いて所有者に伝えてください（含まれていた文字列は書かないでください）。
+3. 記録は書き換えずに、8ファイルと `SHA256SUMS` だけを持つ孤立したブランチ `transfer/issue1-records` を作って push します。`main` には commit も push もしません。PR は作りません。どのworkflowもこのブランチでは動きません。
+
+```sh
+cd <out/issue1/ があるチェックアウト>
+git pull --ff-only origin main
+files=$(ls out/issue1/{iverilog-uvm-full-seed-1,iverilog-uvm-full-seed-73,icarus-master-full,icarus-v13_0-full,lyra-opt-stage0,lyra-opt-short,lyra-opt-full,kirimasim-0.5.0-full}.json)   # 8件そろわなければここで止める
+grep -l -e "$HOME" -e "$(whoami)" -e "$(hostname)" -e /mnt/c/Users $files   # 1件でも出たら止める
+tmp=$(mktemp -d)/transfer
+git worktree add --orphan -b transfer/issue1-records "$tmp"
+mkdir "$tmp/issue1" && cp $files "$tmp/issue1/"
+(cd "$tmp" && sha256sum issue1/*.json > SHA256SUMS && git add issue1 SHA256SUMS \
+  && git commit -m "Records of the December 5 runs for the Mac" && git push origin transfer/issue1-records)
+git worktree remove "$tmp"
+```
+
+Mac側では、ブランチを取得して `SHA256SUMS` を照合し、Macの `out/issue1/` に置いて、リンクと各記録の件数がドキュメントと合うことを確かめます。その後でブランチを削除し、この節を消します。WSL2の `out/issue1/` は消さないでください。
+
 ## 2026-12-06 kirimasim 5fc42115の全件測定
 
 - kirimasimの `main` の先頭 `5fc42115` をMac上で `release` presetでビルドし、`e80f62d1` の全2,826入力を0.5.0と同じ条件で測りました。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、段階ごとの件数まで0.5.0と同じです。4並列で16分でした。 [全件測定](docs/kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
@@ -176,6 +201,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+**Records of December 5 to the Mac (request to WSL2, December 12).** [docs/results.md](docs/results.md#icarus-verilog-and-lyra-comparison) and [docs/kirimasim-stages.md](docs/kirimasim-stages.md) link eight local records of the December 5 runs in `out/issue1/` (`iverilog-uvm-full-seed-1.json`, `iverilog-uvm-full-seed-73.json`, `icarus-master-full.json`, `icarus-v13_0-full.json`, `lyra-opt-stage0.json`, `lyra-opt-short.json`, `lyra-opt-full.json`, `kirimasim-0.5.0-full.json`). They are only on the WSL2 machine, so 16 links do not open in the Mac's checkout. The owner chose to copy them through a temporary branch, `transfer/issue1-records`; the repository is public, so the records are public while the branch exists. On WSL2: pull `main` in the checkout that holds `out/issue1/` and check that the eight files are there; check that none of them contains the home path, the user name, the host name or `/mnt/c/Users`, and if one does, stop without pushing and name only the file here; then, without changing the records, push an orphan branch `transfer/issue1-records` that holds only the eight files under `issue1/` and a `SHA256SUMS`, with the commands of the Japanese section. Do not commit to or push `main`, and do not open a pull request; no workflow runs on that branch. On the Mac, the branch is fetched, `SHA256SUMS` is checked, the files go to `out/issue1/`, and the links and the counts of each record are checked against the documents; then the branch is deleted and this request is removed. Keep `out/issue1/` on WSL2.
 
 **kirimasim 5fc42115 (December 6).** The head of kirimasim `main`, `5fc42115`, was built on the Mac with the `release` preset and ran all 2,826 inputs of `e80f62d1` under the conditions of the 0.5.0 run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of 0.5.0 in every stage, in 16 minutes with 4 at a time. Its row replaces that of 0.5.0 in the README figure with the same counts. `out/issue1/figure.py` (local, on WSL2) still draws the 0.5.0 row, so name the row `5fc42115` when you redraw the figure. The build is in `out/kirimasim-main-5fc42115/` and the run in `out/kirimasim-targeted-5fc42115/` (both local). [5fc42115 full run](docs/kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
 
