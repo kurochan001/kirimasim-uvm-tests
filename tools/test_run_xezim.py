@@ -85,6 +85,34 @@ class XezimRunner(unittest.TestCase):
         self.assertEqual(self.execute(result(FINISHED, 0, ""))[0],
                          ("fail", "the design was accepted, but it is illegal"))
 
+    def test_a_place_after_the_message_is_moved_to_the_front(self):
+        self.write(":should_fail_because: illegal\n"
+                   ":expected_stderr_regex: (?=.*t\\.sv:3:[0-9]+:)(?=.*protected)")
+        trailing = ("Simulation error: Illegal access to protected member 'new' at /x/t.sv:3:7 "
+                    "(member of class 'c')\n")
+        self.assertEqual(self.execute(result("", 1, trailing))[0], ("pass", ""))
+        elsewhere = trailing.replace("t.sv:3:7", "t.sv:9:7")
+        verdict = self.execute(result("", 1, elsewhere))[0]
+        self.assertEqual(verdict[0], "fail")
+        self.assertIn("the first is: Simulation error: /x/t.sv:9:7: Illegal access to protected "
+                      "member 'new' (member of class 'c')", verdict[1])
+        self.assertEqual(
+            run_xezim.place_first("Simulation error: Cannot assign to const property 'p::x' "
+                                  "at t.sv:32:7 (IEEE 1800-2023 \u00a78.19)\n"),
+            "Simulation error: t.sv:32:7: Cannot assign to const property 'p::x' "
+            "(IEEE 1800-2023 \u00a78.19)\n")
+        for unchanged in ("Simulation error: t.sv:2:1: 'x' is not a member of class 'c'",
+                          "Simulation error: Cannot instantiate abstract class 'c'",
+                          "Simulation error: Illegal access to local member 'x' at byte 120",
+                          "t.sv:4:5: error: stopped at t.sv:4:9",
+                          "UT: Simulation error: m at t.sv:1:1"):
+            self.assertEqual(run_xezim.place_first(unchanged), unchanged)
+        self.write()
+        verdict = self.execute(result("", 1, trailing))[0]
+        self.assertEqual(verdict, ("fail", "elaboration failed: Simulation error: /x/t.sv:3:7: "
+                                           "Illegal access to protected member 'new' "
+                                           "(member of class 'c')"))
+
     def test_a_test_that_needs_dpi_is_not_run(self):
         self.write(":uvm_dpi: yes")
         verdict, calls = self.execute()
