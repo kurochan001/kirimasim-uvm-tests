@@ -42,7 +42,7 @@ class KnownCauses(unittest.TestCase):
         self.make("u06/test_hdl", "spec", extra=":uvm_hdl_backend: vpi\n:uvm_dpi: yes\n")
         self.make("u06/test_fourstate", "spec", fourstate="yes")
         self.data = {
-            "schema_version": 2, "standard": "1800.2-2020", "library": "9.9",
+            "schema_version": 3, "standard": "1800.2-2020", "library": "9.9",
             "simulator": "verilator@5.054", "status": "partial",
             "reproducers": {"fixture-repro": {
                 "clauses_1800_2023": ["8.21"],
@@ -189,6 +189,31 @@ class KnownCauses(unittest.TestCase):
         data["reproducers"]["spare-repro"]["source"] = ["module spare_repro;", "endmodule"]
         self.rejects(data, "reproducers not used by any entry: spare-repro")
 
+    def test_a_verilator_match_names_a_reproducer_of_a_library_blocked_runtime_entry(self):
+        data = copy.deepcopy(self.data)
+        data["status"] = "complete"
+        data["reproducers"]["match-repro"] = copy.deepcopy(data["reproducers"]["fixture-repro"])
+        data["reproducers"]["match-repro"]["source"] = ["module match_repro;", "endmodule"]
+        self.rejects(data, "reproducers not used by any entry: match-repro")
+        data["causes"][1]["verilator_match"] = "match-repro"
+        self.validate(data)
+        data["causes"][1]["cause"] = "interpretation"
+        data["causes"][1]["evidence"] = {"clauses": ["5.2"], "readings": [text(), text()],
+                                         "basis": "ambiguity"}
+        self.validate(data)
+        data["causes"][1]["verilator_match"] = "other"
+        self.rejects(data, "reproducer 'other' is not defined")
+        data = copy.deepcopy(self.data)
+        data["status"] = "complete"
+        data["causes"][0]["verilator_match"] = "fixture-repro"
+        self.rejects(data, "only a runtime entry with the cause library or interpretation")
+        data = copy.deepcopy(self.data)
+        data["status"] = "complete"
+        data["causes"][1].update(cause="unassigned", evidence={}, note=None,
+                                 verilator_match="fixture-repro")
+        data["status"] = "partial"
+        self.rejects(data, "only a runtime entry with the cause library or interpretation")
+
     def test_a_reproducer_is_one_module_without_uvm(self):
         for source, message in ((["module other;", "endmodule"], "one module named"),
                                 (["import uvm_pkg::*;", "module fixture_repro;", "endmodule"],
@@ -327,6 +352,26 @@ class KnownCauses(unittest.TestCase):
         write(changed)
         with self.assertRaisesRegex(known_causes.CauseError, "1 entries that are not known"):
             known_causes.check_results(data, path)
+        matched = copy.deepcopy(data)
+        matched["causes"][1]["verilator_match"] = "fixture-repro"
+        self.validate(matched)
+        write(records)
+        with self.assertRaisesRegex(known_causes.CauseError, "1 known records without an entry"):
+            known_causes.check_results(matched, path)
+        passed = copy.deepcopy(records)
+        passed["u05/test_runtime"] = {"status": "pass",
+                                      "inputs_sha256": records["u05/test_runtime"]["inputs_sha256"]}
+        write(passed)
+        self.assertEqual(known_causes.check_results(matched, path), 3)
+        passed["u05/test_runtime"]["inputs_sha256"] = "0" * 64
+        write(passed)
+        with self.assertRaisesRegex(known_causes.CauseError, "measured with other inputs"):
+            known_causes.check_results(matched, path)
+        del passed["u05/test_runtime"]
+        write(passed)
+        with self.assertRaisesRegex(known_causes.CauseError, "records a Verilator match, but the "
+                                                             "record is missing"):
+            known_causes.check_results(matched, path)
 
     def test_summary_separates_the_kirimasim_targets(self):
         data = copy.deepcopy(self.data)
@@ -338,6 +383,9 @@ class KnownCauses(unittest.TestCase):
                                                   "blocked_by_pinned_library": 1,
                                                   "not_yet_classified": 1})
         self.assertEqual(s["with_condition"], 1)
+        self.assertEqual(s["verilator_match"], 0)
+        data["causes"][1]["verilator_match"] = "fixture-repro"
+        self.assertEqual(known_causes.summary(data, self.root)["verilator_match"], 1)
 
     def test_candidates_list_interpretation_then_library_then_simulator(self):
         data = copy.deepcopy(self.data)

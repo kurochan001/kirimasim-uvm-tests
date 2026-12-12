@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "standard": "1800.2-2020",
   "library": "2020.3.1",
   "simulator": "verilator@5.054",
