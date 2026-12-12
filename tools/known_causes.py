@@ -42,12 +42,20 @@ An interpretation also names the basis of its two readings:
 The basis separates the readings that depend on a probable misprint; it does
 not decide that the text is one, which is left to a person.
 
+A runtime entry with the cause library or interpretation may also name, as
+verilator_match, a reproducer showing that Verilator 5.054 reaches the
+expected output only through a difference from IEEE 1800-2023. Such a test is
+not tagged although Verilator matches it: its Verilator record is a pass, not
+a known difference, and its kind is the one a conforming simulator shows.
+
 The evidence of each cause is checked against the repository: library files
 and the text that each names must exist in the pinned library, clauses must be
 listed in tools/clauses_1800_2.txt, controls must be tagged tests, and the
 recorded input fingerprint must equal the current one, so a changed test needs
 a new diagnosis. With --results, the known records of a combined runner JSON
-must be exactly the entries, with the same kinds and fingerprints.
+must be exactly the entries without verilator_match, with the same kinds and
+fingerprints, and the entries with it must be pass records with the same
+fingerprints.
 
 summary counts the entries by cause and separates the kirimasim targets:
 inputs that measure a simulator against the standard, and inputs that the
@@ -315,7 +323,7 @@ def validate(data, root=None):
     root = root or ROOT
     keys(data, {"schema_version", "standard", "library", "simulator", "status",
                 "reproducers", "causes"}, RECORD.name)
-    require(data["schema_version"] == 2, "unsupported schema_version")
+    require(data["schema_version"] == 3, "unsupported schema_version")
     require(data["standard"] == STANDARD, f"standard must be {STANDARD}")
     library, version = library_dir(root)
     require(data["library"] == version, f"library must be the pinned UVM {version}")
@@ -333,7 +341,7 @@ def validate(data, root=None):
     used = set()
     for n, entry in enumerate(causes):
         keys(entry, {"test", "inputs_sha256", "kind", "cause", "evidence", "note", "review"},
-             f"causes[{n}]", ("condition",))
+             f"causes[{n}]", ("condition", "verilator_match"))
         name = entry["test"]
         where = f"causes[{name}]"
         require(name in tests, f"{where}: no such test")
@@ -364,6 +372,14 @@ def validate(data, root=None):
                 f"{where}: only a test that selects a DPI condition can have cause condition")
         validate_evidence(entry, where, clauses=clauses, library=library, tests=tests,
                           reproducers=data["reproducers"], used=used)
+        if "verilator_match" in entry:
+            match = entry["verilator_match"]
+            require(entry["kind"] == "runtime" and entry["cause"] in LIBRARY_BLOCKED,
+                    f"{where}: only a runtime entry with the cause "
+                    + " or ".join(LIBRARY_BLOCKED) + " has a Verilator match")
+            require(match in data["reproducers"],
+                    f"{where}: reproducer {match!r} is not defined")
+            used.add(match)
         if entry["cause"] == "unassigned":
             require(entry["note"] is None, f"{where}: an unassigned entry has no note yet")
         else:
@@ -394,7 +410,9 @@ def check_results(data, path):
             f"{path.name}: not a Verilator 5.054 record")
     known = {name: record for name, record in results["tests"].items()
              if record["status"] == "known"}
-    entries = {entry["test"]: entry for entry in recorded(data)}
+    entries = {entry["test"]: entry for entry in recorded(data)
+               if "verilator_match" not in entry}
+    matched = [entry for entry in recorded(data) if "verilator_match" in entry]
     require(set(known) == set(entries),
             f"{path.name}: {len(set(known) - set(entries))} known records without an entry, "
             f"{len(set(entries) - set(known))} entries that are not known records")
@@ -404,7 +422,14 @@ def check_results(data, path):
                 f"{name}: the record is not a {entry['kind']} difference")
         require(record.get("inputs_sha256") == entry["inputs_sha256"],
                 f"{name}: the record was measured with other inputs")
-    return len(known)
+    for entry in matched:
+        record = results["tests"].get(entry["test"])
+        require(record is not None and record["status"] == "pass",
+                f"{entry['test']}: the entry records a Verilator match, but the record is "
+                + (record["status"] if record else "missing"))
+        require(record.get("inputs_sha256") == entry["inputs_sha256"],
+                f"{entry['test']}: the record was measured with other inputs")
+    return len(known) + len(matched)
 
 
 def summary(data, root=None):
@@ -429,6 +454,7 @@ def summary(data, root=None):
         "by_cause_and_kind": {c: {k: kinds[(c, k)] for k in KINDS} for c in CAUSES},
         "interpretation_by_basis": {b: bases[b] for b in BASES},
         "with_condition": sum(1 for e in known if e.get("condition")),
+        "verilator_match": sum(1 for e in known if "verilator_match" in e),
         "kirimasim_targets": {
             "measurable": len(tests) - blocked - causes["unassigned"],
             "blocked_by_pinned_library": blocked,
@@ -444,7 +470,8 @@ def candidates(data):
     return [{"test": e["test"], "cause": e["cause"], "kind": e["kind"],
              "basis": e["evidence"].get("basis"),
              "clauses": e["evidence"].get("clauses", []),
-             "reproducer": e["evidence"].get("reproducer"), "note": e["note"]} for e in chosen]
+             "reproducer": e["evidence"].get("reproducer"),
+             "verilator_match": e.get("verilator_match"), "note": e["note"]} for e in chosen]
 
 
 def reproduce(data, verilator):
@@ -508,6 +535,9 @@ def print_summary(s, lang):
               "four-state without a Verilator record")
         print("Known differences by cause: " + ", ".join(f"{k} {v}" for k, v in c.items())
               + f" ({s['with_condition']} need a DPI condition)")
+        if s["verilator_match"]:
+            print(f"Verilator matches {s['verilator_match']} of them only through a recorded "
+                  "difference from IEEE 1800-2023")
         print("Interpretations by basis: "
               + ", ".join(f"{k} {v}" for k, v in s["interpretation_by_basis"].items()))
         print(f"Four-state tests that the pinned library keeps from the expectation: "
@@ -523,6 +553,9 @@ def print_summary(s, lang):
                  "simulator": "simulator", "condition": "実行条件", "unassigned": "未分類"}
         print("既知の違いの原因：" + "・".join(f"{names[k]} {v}件" for k, v in c.items())
               + f"（DPIの実行条件が要るもの{s['with_condition']}件）")
+        if s["verilator_match"]:
+            print(f"うちVerilatorが一致するのは、記録したIEEE 1800-2023との違いによるもの"
+                  f"{s['verilator_match']}件")
         print("interpretationの根拠：" + "・".join(
             f"{k} {v}件" for k, v in s["interpretation_by_basis"].items()))
         print("固定版libraryのために期待値に届かない4値のテスト："
@@ -554,9 +587,9 @@ def main(argv=None):
                   if args.lang == "en" else f"{len(data['causes'])}件の記録がテストと一致します")
             if args.results is not None:
                 n = check_results(data, args.results)
-                print(f"{n} known records of {args.results.name} match the entries"
+                print(f"{n} records of {args.results.name} match the entries"
                       if args.lang == "en"
-                      else f"{args.results.name}のknown {n}件が記録と一致します")
+                      else f"{args.results.name}の{n}件が記録と一致します")
         elif args.command == "summary":
             s = summary(data)
             if args.json:
