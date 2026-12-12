@@ -71,7 +71,8 @@ which has the same owner and license.
   summary chart (`charts/summary.svg`) for the README of `main` and a chart by
   stage are added; the report text describes this suite. Its regression tests
   (`tools/test_results_history.py`) are original.
-- `tools/merge_seeds.py`, which merges the seed records of one build, and
+- `tools/merge_seeds.py`, which merges the seed records of one build,
+  `tools/merge_parts.py`, which merges the shard records of one run, and
   `tools/run_with_uvm.py`, which runs a runner with another locked UVM release,
   and their regression tests are original suite code.
 

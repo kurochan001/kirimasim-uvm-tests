@@ -61,7 +61,7 @@ upstreamのコミットはコードを取り込んだ時点の正確な内容を
   多い理由、`--build`で渡したビルドのソースのcommitも記録します。`--suite`は、以前のsuite commitのローカル実行を、そのcommitのcheckoutで数えます。LyraとGhostのローカル実行の行には注記を付けます。`main`のREADME用の要約図
   （`charts/summary.svg`）と段階別の図を加え、レポートの文はこのスイートの説明にしています。
   回帰テスト（`tools/test_results_history.py`）は独自です。
-- seedごとの記録をまとめる`tools/merge_seeds.py`、別のlockのUVMリリースでrunnerを動かす`tools/run_with_uvm.py`、およびそれらの回帰テストは、このスイート独自のコードです。
+- seedごとの記録をまとめる`tools/merge_seeds.py`、shardごとの記録をまとめる`tools/merge_parts.py`、別のlockのUVMリリースでrunnerを動かす`tools/run_with_uvm.py`、およびそれらの回帰テストは、このスイート独自のコードです。
 
 ## このスイート独自のツール
 

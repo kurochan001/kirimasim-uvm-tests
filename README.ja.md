@@ -182,7 +182,7 @@ Checkは固定した `pyslang` リリースで全テストをelaborateします�
 詳しい実行条件と記録の範囲は[実行結果と測定方法](docs/results.ja.md)、ライブラリの制約とspecのみのケースは
 [既知差分](docs/known-differences.ja.md)にあります。[Check](.github/workflows/check.yml)はツール・metadata・ライブラリ・台帳・原因の記録・reportの宣言・立ち上げ段階の検査と、slangでのelaborationとAPIの集計を行い、
 pushとpull requestごとに入力が変わった通常oracle付きVerilator検査と固定canary 1件を実行します。
-[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2343件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
+[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2343件と2値でspecのみの475件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
 両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。Ghost、HDL、公式のIcarus Verilog、Lyraのrunnerはローカルで測定します。kirimasimとiverilog-uvmはローカルでも測定し、毎晩[Nightly](.github/workflows/nightly.yml)でも実行します。NightlyはXezimも実行し、結果を`results`ブランチに公開します。CheckやRegressionとは別の手動のworkflowである[Compare](.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。
 
 ## ドキュメント

@@ -129,6 +129,20 @@ class Shards(unittest.TestCase):
         self.assertEqual(len(flat), len(set(flat)))
         self.assertEqual(set(flat), set(tests))
 
+    def test_all_selects_every_two_state_test(self):
+        everything = ci_select.selection(True)
+        tagged = set(ci_select.tagged())
+        self.assertTrue(tagged < set(everything))
+        self.assertTrue(all(suite_results.header(t).get("fourstate") == "no" for t in everything))
+        untagged = [t for t in everything if t not in tagged]
+        self.assertTrue(untagged)
+        parts = [ci_select.shard(everything, i, 20) for i in range(20)]
+        flat = [t for part in parts for t in part]
+        self.assertEqual(sorted(flat), everything)
+        plan = ci_select.regression_plan([], everything=True)
+        self.assertEqual(plan["checks"], str(len(everything)))
+        self.assertEqual(plan["count"], str(ci_select.SHARDS))
+
     def test_out_of_range_or_empty_shard_is_rejected(self):
         with self.assertRaises(ValueError):
             ci_select.shard(["a"], 1, 1)

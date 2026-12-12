@@ -1022,7 +1022,7 @@ and a review of the change. Each short set must keep tagged simulation tests of 
 
 Check runs the tagged checks whose recorded inputs changed, plus a canary, and
 falls back to the canary alone with a warning when it cannot cover a change.
-Regression runs all 2343 tagged checks in 20 disjoint shards, the 20
+Regression runs all 2343 tagged checks and the 475 two-state spec-only tests in 20 disjoint shards, the 20
 command-line checks and the 26 regex-DPI variants, manually and weekly. [The CI section](results.md#continuous-integration)
 gives the fallbacks and limits, and why the earlier 8-shard Check never finished.
 After a change to the runner, the library lock or many inputs, dispatch
