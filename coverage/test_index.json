@@ -9540,11 +9540,11 @@
     },
     "uB/test_size_version_packer_minimum_capacity_8_83": {
       "primary_clause": "B.6.3",
-      "inputs_sha256": "83f2acac4ff689eddaf21a151783421f89aa19e2b035097e3241d7030281c775"
+      "inputs_sha256": "441ab9ee8c29c8b26cd8dacf54a909e22a5af9a9e40a27f33125c1ff7dec430c"
     },
     "uB/test_size_version_packer_minimum_capacity_64_83": {
       "primary_clause": "B.6.3",
-      "inputs_sha256": "efbdf4f8693c3c5abd6feef4f0aadb93bcf8f6f0528e1352f39ab73a8fcafe15"
+      "inputs_sha256": "896bf4d4fbf840e128a5712d990360a4ca26991ecddbdbd4b80cf871c8f489d4"
     },
     "uB/test_size_version_standard_version_define_83": {
       "primary_clause": "B.7.1",

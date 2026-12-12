@@ -29,7 +29,7 @@ A runtime match at seeds 1/73 still counts as one fixture, while a seed requeste
 
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
-| Verilator 5.054, pinned UVM | 2345 `pass`: 2250 runtime + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
+| Verilator 5.054, pinned UVM | 2345 `pass`: 2250 runtime (two of them untagged) + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
 | Verilator 5.054, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
 | Verilator 5.054, original command-line VPI bridge and pinned regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
@@ -211,11 +211,11 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 332 library, 63 interpretation,
+differences separately from the symptom categories below: 332 library, 65 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 473 measured spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 468 are simulation cases.
+The 475 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 470 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
 Of these, 313 first differ at runtime seed 1 without seed 73. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
@@ -332,10 +332,11 @@ controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
 With the two December 4 additions, the Verilator measurements cover the 2826 tests (2726 simulation/100 elaboration) except the eight four-state inputs. Ordinary results
-are 2345 matches: 2250 runtime inputs at both seeds and 95 compiler rejections.
+are 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
+two untagged runtime inputs also match.
 Known inputs total 473: 327 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 481
-with the eight four-state inputs. The command-line condition keeps 23 fixtures
+and five accepted illegal designs without runtime; spec-only cases total 483
+with the two untagged matches and the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. The Ghost bundled subset has 1077 compatible records. Its 1749 unmeasured inputs include 1649 simulations and 100 elaboration cases. See the pinned-mode selection above for the separate library condition.
 
@@ -503,12 +504,12 @@ baseline in place. When no verified baseline exists, a global input has changed,
 or more than 30 checks are affected, Check runs the canary and asks for a full
 Regression. The first full Regression after adopting the baseline marker establishes
 the initial comparison point. Another warning names changed files that only a separate DPI condition exercises, which Check does not run. The setup action stops unless the Verilator it restored or built reports release 5.054. The Verilator job also rebuilds the cause
-record's nine reproducers. A green Check covers the selected checks only.
+record's ten reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2345 tagged ordinary checks (2250
+weekly (Saturdays 17:23 UTC). It runs all 2343 tagged ordinary checks (2248
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-in 20 disjoint shards (five of 118 and fifteen of 117), at most 4 concurrent so
+in 20 disjoint shards (three of 118 and seventeen of 117), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be

@@ -318,10 +318,11 @@ controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
 The full measurement snapshot has 2826 tests (2726 simulation/100 elaboration). Ordinary results
-are 2345 matches: 2250 runtime inputs at both seeds and 95 compiler rejections.
+are 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
+two untagged runtime inputs also match.
 Known inputs total 473: 327 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 481
-with the eight four-state inputs. The command-line condition keeps 23 fixtures
+and five accepted illegal designs without runtime; spec-only cases total 483
+with the two untagged matches and the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
 

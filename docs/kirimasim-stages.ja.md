@@ -26,13 +26,13 @@ kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_
 | 段階 | UVMの部分 | marker（例） | テスト | Verilator 5.054で記録済み | 短いセット |
 | --- | --- | --- | --- | --- | --- |
 | 0 | uvm_pkgだけ | なし。overrideで決める | 1 | 1 | 1 |
-| 1 | 最小のrun_test | なし。既定の段階 | 1036 | 879 | 5 |
+| 1 | 最小のrun_test | なし。既定の段階 | 1036 | 877 | 5 |
 | 2 | factory | `::type_id`、`uvm_factory`、`uvm_object_wrapper`、override、`create_*_by_name`、`get_type()` | 102 | 93 | 5 |
 | 3 | config_db | `uvm_config_db`、`uvm_resource*`、`apply_config_settings` | 114 | 95 | 5 |
 | 4 | sequence | `uvm_sequence`、`uvm_sequencer`、`uvm_driver`、`start_item`、`` `uvm_do ``などのsequenceのmacro | 340 | 277 | 5 |
 | 5 | TLM | port・export・imp、`uvm_analysis_*`、`uvm_tlm_*`、`` `uvm_*_imp_decl ``、`uvm_subscriber` | 252 | 226 | 5 |
 | 6 | register層 | `uvm_reg*`、`uvm_mem*`、`uvm_vreg*`、`uvm_hdl_*`、register層のenum | 981 | 774 | 5 |
-| 計 | | | 2826 | 2345 | 31 |
+| 計 | | | 2826 | 2343 | 31 |
 
 紛らわしいものは意図して除いています。sequence item（`uvm_sequence_item`）だけではテストは段階4にならず、`uvm_reg_data_t`などのtypedefだけでは段階6にならず、`` `uvm_do_callbacks ``はcallbackのmacroでsequenceのmacroではありません。toolの単体テストが、短いcodeの断片でこれらを確かめます。
 
