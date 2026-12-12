@@ -229,6 +229,8 @@ runtime 2入力はseed 1で停止し、限定したrecent-set sort順とno-DPI�
 
 UVMを使わないSystemVerilogの最小例では、両シードともkirimasimは `base hidden 11`、Verilator 5.054は `base hidden 21` を出力しました。`derived hidden 21` と `base virtual 22` は両方で一致しました。最初の観測で、リソース検索の処理に依存せず呼び出し先の違いを確認できます。 [最小例](repro/2026-12-04/resource_pool_dispatch.sv)
 
+12月12日、2つ目の最小例で、Verilator 5.054の呼び出し先が一定しないことを確認しました（macOS版、シード1・73）。virtualでないメソッドを持つ基底クラスと、そのメソッドを `virtual` で再宣言する派生クラスを同じpackageに置き、基底型のハンドルから呼びます。この形では、Verilatorは基底メソッドの `base handle 11` を出力しました。同じ基底を拡張して `virtual` で再宣言するクラスをmoduleにも宣言すると、そのクラスを生成も呼び出しもしないのに、同じ呼び出しが派生メソッドの `base handle 21` になりました。このため、このテストが5.054で一致することは、5.054が8.20を文面どおりに扱うことを一般には示しません。記録に留め、upstreamへは報告していません。 [最小例](repro/2026-12-12/virtual_override_of_a_non_virtual_method.sv) · [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2)
+
 - [typed最大値・混合型](../tests/uC/test_resource_db_typed_highest_precedence_filters_higher_values_of_other_types.sv).
 - [typed最大値・最初の同順位](../tests/uC/test_resource_db_typed_highest_precedence_returns_the_first_matching_maximum.sv).
 - [typed最大値・既定object](../tests/uC/test_resource_db_default_type_selects_the_highest_object_container.sv).
@@ -301,6 +303,8 @@ Verilator 5.052では64 bitを超えるenumのメソッドを呼べず、reserve
 
 - [field_flag_user_extension_129](../tests/uB/test_size_version_field_flag_user_extension_129_83.sv).
 - [packer_minimum_define](../tests/uB/test_size_version_packer_minimum_define_83.sv).
+
+容量の2件（[8ビット](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)と[64ビット](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)）は、Verilator 5.054で一致してtag付きですが、kirimasimとiverilog-uvmでは一致しません。固定版のpackerは32768ビットのベクタにビットを保持し、0〜63ビットに2つの位置を保存するため、64ビット目から詰め始めます（`src/base/uvm_packer.svh` の `flush`）。このため32768ビットを詰めると、末尾の64ビットがベクタの外に出ます。IEEE 1800-2023の11.5.1では、2状態の値を範囲外で読むと0です。12月12日、Verilator 5.054が読み戻せる理由を最小例で確認しました（macOS版、シード1・73）。32768ビットのベクタでは、範囲外への書き込みが最下位のビットに入り、範囲外の読み出しもそのビットを返します。100ビットのベクタでは、範囲外への書き込みは入らず、読み出しは0です。フィールドを詰める・取り出す処理は0〜63ビットを使わないので、あふれた分がそこに残ります。1800.2-2020のB.6.3が定める最小32768ビットに、実装が自分のために予約するビットを含めるかは、本文から決まりません。期待値と `:oracle:` は変えていません。Verilatorの動作は記録に留め、upstreamへは報告していません。 [最小例](repro/2026-12-12/wide_vector_out_of_range_index.sv) · [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2)
 
 新しいruntime 2入力はseed 1でexit 0の差分を保持し、seed 73結果はありません。負のID閾値では字義的NONE期待に対して配送が0となり、
 字義的kill入力はSTOPPED／kill／bodyが一致してもpost_body／post_startの呼出しが両方0です。
