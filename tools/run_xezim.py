@@ -35,8 +35,12 @@ needs the library's DPI-C and VPI code, which this runner leaves out with
 UVM_NO_DPI like the other runners. Xezim ends a run that it could not parse
 or elaborate with exit code 1 and without the closing line "Simulation
 finished at time N"; the checked build wrote such an error as "<file>:<line>:
-<column>: error: ..." or "Simulation error: ...", the latter with or without
-a place. Xezim documents no form for a construct it does not support yet, and
+<column>: error: ..." or "Simulation error: ...", the latter with a place
+before the message, a place after it or none. A place after the message, as in
+"Simulation error: <message> at <file>:<line>:<column> (...)", is the place of
+the offending code, as one before it is; before the messages are checked or
+quoted, the runner moves such a place to the front, giving "Simulation error:
+<file>:<line>:<column>: <message> (...)", and changes nothing else. Xezim documents no form for a construct it does not support yet, and
 the checked build printed none, so every such error fails the test: only the
 tests that need DPI are unsupported. A test with `:should_fail_because:`
 matches when Xezim stops before the simulation with an error at the place
@@ -82,6 +86,8 @@ DEFAULT_TIMEOUT = 900
 NO_DPI = "this runner passes no DPI back end"
 SIMULATED = re.compile(r"^Simulation finished at time ", re.MULTILINE)
 LOCATED_ERROR = re.compile(r"^\S+:\d+:\d+: error: ", re.MULTILINE)
+TRAILING_PLACE = re.compile(r"^(Simulation error: )(.+?) at (\S+:\d+:\d+)(?=[\s(]|$)(.*)$",
+                            re.MULTILINE)
 ANY_ERROR = re.compile(r"\berror\b", re.IGNORECASE)
 REVISION = re.compile(r"[0-9a-f]{7,40}")
 DECLARATIONS = suite_results.ROOT / "coverage" / "uvm_reports.json"
@@ -141,6 +147,15 @@ def short(line: str) -> str:
     return line.replace(str(suite_results.ROOT) + "/", "")
 
 
+def place_first(messages: str) -> str:
+    """The messages with the place of each "Simulation error: <message> at
+    <file>:<line>:<column><rest>" moved to the front, as "Simulation error:
+    <file>:<line>:<column>: <message><rest>", the form of Xezim's other
+    elaboration errors that name a place. The words are kept as Xezim wrote
+    them; a line in another form is left as it is."""
+    return TRAILING_PLACE.sub(r"\1\3: \2\4", messages)
+
+
 def first_error(messages: str) -> str:
     located = LOCATED_ERROR.search(messages)
     if located:
@@ -191,7 +206,7 @@ def run(test: Path, xezim: str, declarations: dict | None = None, *,
                                timeout=timeout_seconds)
         except subprocess.TimeoutExpired:
             return "fail", "timed out"
-    messages = r.stdout + "\n" + r.stderr
+    messages = place_first(r.stdout + "\n" + r.stderr)
     if r.returncode < 0:
         return "fail", f"crashed (signal {-r.returncode})"
     got = uvm_common.observed(r.stdout)

@@ -699,11 +699,13 @@ python3 tools/run_xezim.py --xezim /path/to/xezim/target/release/xezim \
 
 Xezimは未対応の構文を報告する形を文書化しておらず、確かめたビルドもそうした形を出さなかったため、シミュレーションより前のエラーはどれもfailとします。unsupportedになるのは、実行せずに報告する`:uvm_dpi: yes`のテストだけです。コンパイル拒否を期待するテストは、Xezimがシミュレーションより前に`:expected_stderr_regex:`が指す位置のエラーで止まった場合だけ通過します。比較するのは汎用の`:expected_stdout:`だけです。
 
+Xezimのelaborationのエラーには、`Simulation error: Illegal access to protected member 'new' at tests/uF/….sv:35:47 (member of class 'uvm_root')`のように、位置をメッセージの後ろに書くものがあります。Xezimのソースでは、この位置も、前に書く場合と同じく問題のコードの位置です。runnerは、メッセージを照合したり引用したりする前に、この位置を前に移して、Xezimのほかのelaborationのエラーと同じ`Simulation error: file:line:column: message (…)`の形にします。ほかは変えません。語、位置、行の残りはXezimが出したままです。`Simulation error: Cannot instantiate abstract class 'uvm_object'`のように位置をまったく含まないエラーは、これまでどおり、エラーの位置を指定するテストには一致しません。この変更の前にXezim `d79a26a4`を実行した2026-12-12のNightlyでは、位置を移せば、両方のシードで7件の失敗が期待どおりの拒否になっていました。protectedのメンバー（`create_item`、`add_coverage`、`build_coverage`、`reg_seq`、`mem_seq`、`new`）への不正なアクセス6件と、`const`のプロパティへの代入1件です。
+
 runnerのコマンド、メッセージ、終了コードは、2026-12-11に`ubuntu-24.04`上のコミット`d79a26a4`（0.11.7）のビルドで確かめました。確かめた一時的なworkflowでは、全テストをシード1で1回実行しました。
 
 - ビルドには、Xezimの`.cargo/config.toml`が指定するclang、`llvm-ar`、`llvm-ranlib`が要ります。Xezim自身のCIは`apt-get install clang llvm`で入れています。リポジトリは`Cargo.lock`をcommitしておらず、フロントエンドはGitリポジトリ`aionhw/xezim-core`から取り込みます（`d79a26a4`のビルドはそのコミット`20470226`を使いました）。`cargo build --release`は4コアで約10分でした。
 - `xezim -V`は`xezim version 0.11.7`と`git d79a26a (…)`の行を出し、記録は両方でビルドを名乗ります。この版に`--version`はありません。
-- 解析またはelaborationができなかった実行は、終了コード1で、最後の行`Simulation finished at time N`なしで終わりました。解析のエラーは`file:line:column: error: …`の形で、elaborationのエラーは`Simulation error:`で始まり、位置を含むものと含まないものがありました。シミュレーションした実行は、その最後の行で終わりました。
+- 解析またはelaborationができなかった実行は、終了コード1で、最後の行`Simulation finished at time N`なしで終わりました。解析のエラーは`file:line:column: error: …`の形で、elaborationのエラーは`Simulation error:`で始まり、位置をメッセージの前に書くもの、後ろに書くもの（`… at file:line:column`）、位置を含まないものがありました。シミュレーションした実行は、その最後の行で終わりました。
 - 全テストの実行は、4件ずつ並行して11分でした。
 
 `--timeout`は1テストの上限で、既定は900秒です。`--json`の結果には、実行ファイルのSHA-256、時間単位、時間の上限、固定版UVMのlock、reportの宣言、シード、`--revision`を記録します。`--revision`はrunnerが検証できないため、渡されたとおりに記録します。実行前後で実行ファイル、ライブラリ、設定が変わった場合は、終了コード2を返して結果を書きません。
