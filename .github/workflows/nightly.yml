@@ -391,6 +391,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      # To find and download the record of the latest full Regression.
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -446,6 +448,38 @@ jobs:
           else
             git worktree add -q --orphan -b results history
           fi
+
+      # The weekly Regression runs Verilator 5.054 on every two-state test and
+      # keeps the merged record of a full run on main as the artifact
+      # verilator-regression (.github/workflows/regression.yml). The newest one
+      # that the history does not hold yet is added at its own time, before
+      # the night, and counted in a checkout of the commit that Regression ran.
+      # A failure here leaves Verilator out and does not stop the night.
+      - name: Add the latest full Regression of Verilator
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=verilator-regression&per_page=30" \
+            --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main")][0]
+                  | select(. != null) | "\(.workflow_run.id) \(.workflow_run.head_sha)"')
+          if [ -z "$found" ]; then
+            echo "No record of a full Regression is kept."
+            exit 0
+          fi
+          read -r run sha <<< "$found"
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
+          if [ -f history/history.json ] && grep -qF "\"$url\"" history/history.json; then
+            echo "The history already holds Regression run $run."
+            exit 0
+          fi
+          gh run download "$run" -n verilator-regression -D regression
+          git fetch -q --depth 1 origin "$sha"
+          git worktree add -q --detach regression-suite "$sha"
+          time=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["generated_at"])' \
+            regression/verilator-regression.json)
+          python3 tools/results_history.py update --history history --suite regression-suite \
+            --run-url "$url" --time "$time" regression/verilator-regression.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Update the history
         env:

@@ -67,7 +67,8 @@ which has the same owner and license.
   `coverage/known_causes.json`), its results by kirimasim bring-up stage, its
   seeds, the most frequent reasons and, with `--build`, the source commit of
   the build; `--suite` counts a local run of an earlier suite commit in a
-  checkout of that commit, and notes describe the local rows of Lyra and Ghost; a
+  checkout of that commit, and notes describe the local rows of Lyra and Ghost and the Regression row of
+  Verilator; a
   summary chart (`charts/summary.svg`) for the README of `main` and a chart by
   stage are added; the report text describes this suite. Its regression tests
   (`tools/test_results_history.py`) are original.

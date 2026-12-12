@@ -185,6 +185,8 @@ class Helpers(unittest.TestCase):
             self.assertIn("local", history.note(sim, "ja"))
         self.assertIn("default seed", history.note("lyra"))
         self.assertIn("1 and 73", history.note("ghost"))
+        self.assertIn("weekly Regression", history.note("verilator"))
+        self.assertIn("Regression", history.note("verilator", "ja"))
 
     def test_build_arguments_need_a_full_commit(self):
         self.assertEqual(history.build_argument("kirimasim=" + "a" * 40), ("kirimasim", "a" * 40))
