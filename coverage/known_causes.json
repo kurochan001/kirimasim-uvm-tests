@@ -416,6 +416,42 @@
         "en": "The typedef chain names drv #(item)::type_id, the specialization's typedef of registry #(drv #(REQ)) (6.18, 8.25.1). A conforming simulator builds the design and prints \"accepted 1\". Verilator 5.054 on macOS reports Expected module parameterization (V3Param.cpp:2855). In the Ubuntu CI build the same reproducer exits with 139 and the wrapper reports a Verilator internal fault. slang accepts the design without diagnostics.",
         "ja": "typedefの連鎖は、specializationがregistry #(drv #(REQ))をtypedefしたtype_idをdrv #(item)::type_idとして名指す（6.18、8.25.1）。規格に従うsimulatorはこのdesignをbuildし、\"accepted 1\"を表示する。macOS上のVerilator 5.054は「Expected module parameterization」（V3Param.cpp:2855）を報告する。UbuntuのCIでは同じ再現例が終了コード139で止まり、ラッパーがVerilatorの内部障害を報告する。slangは診断なしで受け入れる。"
       }
+    },
+    "wide-vector-out-of-range-index": {
+      "clauses_1800_2023": [
+        "11.5.1"
+      ],
+      "source": [
+        "// Writes to bits beyond a packed vector have no effect, and a two-state read",
+        "// beyond it returns 0 (11.5.1). The vector here is 32768 bits wide.",
+        "module wide_vector_out_of_range_index;",
+        "  bit [32767:0] wide;",
+        "  int index;",
+        "  bit beyond;",
+        "",
+        "  initial begin",
+        "    for (int i = 0; i < 8; i++) begin",
+        "      index = 32768 + i;",
+        "      wide[index] = 1'b1;",
+        "    end",
+        "    index = 32770;",
+        "    beyond = wide[index];",
+        "    if (wide != 0 || beyond != 0) $fatal(1, \"an index beyond the vector reached its bits\");",
+        "    $display(\"unchanged\");",
+        "    $finish;",
+        "  end",
+        "endmodule"
+      ],
+      "conforming": "accepts",
+      "verilator": "rejects",
+      "rejection": {
+        "stage": "run",
+        "diagnostic": "%Fatal: .*wide_vector_out_of_range_index\\.sv:\\d+: Assertion failed in [^\\n]+: an\\ index\\ beyond\\ the\\ vector\\ reached\\ its\\ bits$"
+      },
+      "explanation": {
+        "en": "A conforming simulator leaves the vector unchanged and reads 0 beyond it. Verilator 5.054 writes the bits beyond a 32768-bit vector into its lowest bits and reads them back from there; it keeps such writes out of a 100-bit vector.",
+        "ja": "規格に従うsimulatorはベクタを変えず、範囲外の読み出しは0になる。Verilator 5.054は、32768ビットのベクタの範囲外への書き込みを最下位のビットに入れ、範囲外の読み出しもそこから返す。100ビットのベクタでは、範囲外への書き込みは入らない。"
+      }
     }
   },
   "causes": [
@@ -11220,6 +11256,74 @@
       "note": {
         "en": "B.3.2.1 makes a statically added sequence available in all instances of the library type; the pinned base constructor calls its own non-virtual init_sequence_library, so a subtype's static list reaches an instance only if its constructor calls the subtype's method, which the standard does not define.",
         "ja": "B.3.2.1は、静的に加えたsequenceをそのlibrary型のすべてのinstanceで使えるとする。固定版の基底のconstructorは自身の非virtualのinit_sequence_libraryを呼ぶため、subtypeの静的な一覧は、そのconstructorがsubtypeのmethodを呼んだときにしかinstanceに入らない。このmethodは規格にない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "uB/test_size_version_packer_minimum_capacity_64_83",
+      "inputs_sha256": "896bf4d4fbf840e128a5712d990360a4ca26991ecddbdbd4b80cf871c8f489d4",
+      "kind": "runtime",
+      "cause": "interpretation",
+      "evidence": {
+        "clauses": [
+          "B.6.3",
+          "16.5.3.2",
+          "16.5.3.3"
+        ],
+        "readings": [
+          {
+            "en": "The default packer can hold 32768 bits of packed fields (B.6.3). Bits that an implementation keeps for its own state are not counted: their number is left to the implementation (16.5.3.2), and counting them would leave the fields no definite minimum.",
+            "ja": "既定のpackerは、詰めたfieldを32768ビット保持できる（B.6.3）。実装が自身の状態のために持つビットは数えない。その数は実装に任されており（16.5.3.2）、数えるとfieldに確かな最小値が残らないからである。"
+          },
+          {
+            "en": "The 32768 bits include the packer's own state. The library keeps its two positions in bits 0 to 63 of a 32768-bit vector and holds 32704 bits of fields.",
+            "ja": "32768ビットにはpacker自身の状態も含まれる。libraryは32768ビットのベクタの0〜63ビットに2つの位置を保存し、fieldは32704ビットまで保持する。"
+          }
+        ],
+        "basis": "ambiguity"
+      },
+      "verilator_match": "wide-vector-out-of-range-index",
+      "note": {
+        "en": "The test packs 512 64-bit fields. The library starts packing at bit 64 of its 32768-bit vector, so the last field lies beyond it, and a conforming simulator reads it back as 0 (11.5.1 of IEEE 1800-2023). Verilator 5.054 reads it back because an index beyond a 32768-bit vector reaches its lowest bits, as the reproducer shows.",
+        "ja": "テストは64ビットのfieldを512個詰める。libraryは32768ビットのベクタの64ビット目から詰めるので、最後の1個はベクタの外に出て、規格に従うsimulatorでは0として読み戻される（IEEE 1800-2023の11.5.1）。Verilator 5.054が読み戻せるのは、再現例のとおり、32768ビットのベクタの外を指す添字が最下位のビットに届くからである。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "uB/test_size_version_packer_minimum_capacity_8_83",
+      "inputs_sha256": "441ab9ee8c29c8b26cd8dacf54a909e22a5af9a9e40a27f33125c1ff7dec430c",
+      "kind": "runtime",
+      "cause": "interpretation",
+      "evidence": {
+        "clauses": [
+          "B.6.3",
+          "16.5.3.2",
+          "16.5.3.3"
+        ],
+        "readings": [
+          {
+            "en": "The default packer can hold 32768 bits of packed fields (B.6.3). Bits that an implementation keeps for its own state are not counted: their number is left to the implementation (16.5.3.2), and counting them would leave the fields no definite minimum.",
+            "ja": "既定のpackerは、詰めたfieldを32768ビット保持できる（B.6.3）。実装が自身の状態のために持つビットは数えない。その数は実装に任されており（16.5.3.2）、数えるとfieldに確かな最小値が残らないからである。"
+          },
+          {
+            "en": "The 32768 bits include the packer's own state. The library keeps its two positions in bits 0 to 63 of a 32768-bit vector and holds 32704 bits of fields.",
+            "ja": "32768ビットにはpacker自身の状態も含まれる。libraryは32768ビットのベクタの0〜63ビットに2つの位置を保存し、fieldは32704ビットまで保持する。"
+          }
+        ],
+        "basis": "ambiguity"
+      },
+      "verilator_match": "wide-vector-out-of-range-index",
+      "note": {
+        "en": "The test packs 4096 8-bit fields. The library starts packing at bit 64 of its 32768-bit vector, so the last eight fields lie beyond it, and a conforming simulator reads them back as 0 (11.5.1 of IEEE 1800-2023). Verilator 5.054 reads them back because an index beyond a 32768-bit vector reaches its lowest bits, as the reproducer shows.",
+        "ja": "テストは8ビットのfieldを4096個詰める。libraryは32768ビットのベクタの64ビット目から詰めるので、最後の8個はベクタの外に出て、規格に従うsimulatorでは0として読み戻される（IEEE 1800-2023の11.5.1）。Verilator 5.054が読み戻せるのは、再現例のとおり、32768ビットのベクタの外を指す添字が最下位のビットに届くからである。"
       },
       "review": {
         "status": "ai",

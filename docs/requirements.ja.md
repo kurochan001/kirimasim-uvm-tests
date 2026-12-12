@@ -247,8 +247,8 @@ JSONは、`requirements_without_direct_tests`（controlのみも含む日英の�
 u01の新しい段階0の入力1件は、uvm_pkgをimportし、UVM_LOWをimportとpackage名の両方から名指しするだけで、UVM objectを作らず、run_testも呼びません。最初の凍結のまま、tag付けの前後でseed 1／73が一致し、新しい義務1件で扱います。
 AI義務は4151件で、旧要求4150件と分類445件はすべて同一です。直接対応は2707テスト、control対応は158テスト、controlのみは56テストです。元の通常2755記録と旧既知463入力は全て維持します。新しい入力はM1に数えます。
 
-全件測定のスナップショットは2826テスト（simulation 2726／elaboration 100）です。通常一致は2345件で、runtime両seed 2250入力とcompiler拒否95件です。
-既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは4値の8入力を含めて481件です。
+全件測定のスナップショットは2826テスト（simulation 2726／elaboration 100）です。タグ付きの通常一致は2343件で、runtime両seed 2248入力とcompiler拒否95件です。タグのないruntime 2入力も一致します。
+既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは、一致するタグなしの2入力と4値の8入力を含めて483件です。
 command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。
 
 主引用がある番号は1329で、candidateは0件1158／目標未満764／2件以上560です。
