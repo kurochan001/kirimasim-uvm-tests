@@ -4851,3 +4851,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 ## 2026-12-12 全体のRegressionでspecのみのテストも実行し、記録を残す
 
 所有者の依頼でVerilator 5.054を夜間実行のレポートに載せるため、[Regression](../.github/workflows/regression.yml)の全体の実行で、2値でspecのみの475件も実行するようにしました。選択には[`ci_select.py`](../tools/ci_select.py)に加えた`--all`を使い、2,818件を141件または140件の20 shardに分けます。runnerは一致しないspecのみのテストを`known`と報告するので、これまでどおりshardを失敗させるのはタグ付き検査だけです。4値のテスト8件は実行しません。全体の実行では各shardが記録を残し、最後のjobが新しい[`merge_parts.py`](../tools/merge_parts.py)で20個の記録を1つにまとめ、成果物`verilator-regression`として90日間保ちます。`merge_parts.py`は、選んだテストがちょうど1回ずつ含まれることを求めます。絞った実行は、これまでどおりタグ付き検査だけを選び、記録は残しません。12月5日の全体の実行は約11.5時間で、加えたテストで各shardは約2割長くなります。[継続的インテグレーション](results.ja.md#継続的インテグレーション)
+
+## 2026-12-12 NightlyがVerilatorの最新の全体Regressionを加える
+
+所有者の選択により、夜間実行のレポートにVerilator 5.054も載せるようにしました。全体の実行には何時間もかかり、固定版の結果はテストが変わったときにしか変わらないため、毎晩の実行ではなく毎週のRegressionの結果を使います。[Nightly](../.github/workflows/nightly.yml)のpublish jobは、その夜の結果の前に、`main`での全体のRegressionの記録`verilator-regression`のうち、履歴にまだない最新のものを加えます。時刻はその記録のもので、テストは`--suite`でRegressionが実行したcommitのcheckoutで数えます。このためにActionsの成果物を読む権限を加えました。この手順が失敗しても、その夜はVerilatorを載せないだけで、止まりません。レポートの注記で、Verilatorで一致したテストにタグを付けているので、その一致数は独立した測定ではなく基準であることを説明しています。最初の記録は、次の全体のRegressionのものです。[夜間実行](results.ja.md#夜間実行)

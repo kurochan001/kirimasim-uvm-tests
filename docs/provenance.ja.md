@@ -58,7 +58,7 @@ upstreamのコミットはコードを取り込んだ時点の正確な内容を
   （`u05`は第5章、`uB`は附属書B）とします。program VPIの範囲、規格適合の表、Ghostの注記は除きます。
   2つのIcarus Verilogのビルドはvariant（`iverilog-uvm`と`icarus`）で分けて保ちます。
   結果ごとに、期待どおりのコンパイル拒否、DPIが必要なテスト、固定版ライブラリが原因の不一致（`coverage/known_causes.json`による）、kirimasimの立ち上げ段階別の結果、seed、
-  多い理由、`--build`で渡したビルドのソースのcommitも記録します。`--suite`は、以前のsuite commitのローカル実行を、そのcommitのcheckoutで数えます。LyraとGhostのローカル実行の行には注記を付けます。`main`のREADME用の要約図
+  多い理由、`--build`で渡したビルドのソースのcommitも記録します。`--suite`は、以前のsuite commitのローカル実行を、そのcommitのcheckoutで数えます。LyraとGhostのローカル実行の行と、RegressionによるVerilatorの行には注記を付けます。`main`のREADME用の要約図
   （`charts/summary.svg`）と段階別の図を加え、レポートの文はこのスイートの説明にしています。
   回帰テスト（`tools/test_results_history.py`）は独自です。
 - seedごとの記録をまとめる`tools/merge_seeds.py`、shardごとの記録をまとめる`tools/merge_parts.py`、別のlockのUVMリリースでrunnerを動かす`tools/run_with_uvm.py`、およびそれらの回帰テストは、このスイート独自のコードです。

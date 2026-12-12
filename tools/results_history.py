@@ -171,6 +171,11 @@ NOTES = {
     "iverilog-uvm": "iverilog-uvm is a separate fork of Icarus Verilog that adds UVM "
                     "support. A test matches only when it matches on both seeds 1 and 73.",
     "xezim": "A test of Xezim matches only when it matches on both seeds 1 and 73.",
+    "verilator": "Verilator 5.054 is the fixed release that the oracle tags name: a test is "
+                 "tagged when it matched with it, so its matches are a reference rather than an "
+                 "independent measurement. Its results are those of the latest full run of the "
+                 "weekly Regression over the two-state tests, at seeds 1 and 73; a spec-only test "
+                 "that differs is a known difference, and the eight four-state tests are not run.",
     "lyra": "The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took "
             "4 hours 40 minutes with 16 tests at a time. Its results are those of a local run, "
             "marked local. Lyra has no option for the seed, so each test ran once with its "
@@ -184,6 +189,10 @@ NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
                     "seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
     "xezim": "Xezim も、seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
+    "verilator": "Verilator 5.054 は oracle のタグが指す固定版です。Verilator で一致したテストに"
+                 "タグを付けているので、その一致数は独立した測定ではなく基準です。結果は、毎週の "
+                 "Regression の最新の全体実行で 2 値のテストを seed 1 と 73 で実行したものです。"
+                 "一致しない spec のみのテストは既知の差異とし、4 値のテスト 8 件は実行しません。",
     "lyra": "Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、全テストの実行には "
             "16 件ずつ並行して 4 時間 40 分かかりました。結果はローカル実行のもので、local と"
             "表示します。Lyra にはシードを指定するオプションがないため、各テストを既定のシードで"

@@ -397,6 +397,8 @@ python3 tools/results_history.py update --history ../results --source local \
 
 新しいローカル実行も、同じ方法で行を置き換えます。
 
+Verilator 5.054の行は毎週の[Regression](#継続的インテグレーション)から作ります。Nightlyは毎晩、その夜の結果の前に、`main`での全体の実行がまとめた記録（成果物`verilator-regression`）のうち、履歴にまだない最新のものを加えます。時刻はその記録のもので、テストはRegressionが実行したcommitのcheckoutで数えます。行はその日付を保ち、その実行へリンクします。この手順が失敗しても、その夜はVerilatorを載せないだけで、止まりません。`verilator@5.054`のタグは、Verilator 5.054で一致したテストに付けているので、その一致数は独立した測定ではなく基準です。一致しないspecのみのテストは既知の差異とし、4値のテスト8件は実行しません。
+
 Nightlyは、kirimasimとiverilog-uvmで全テストを新しいAccellera版のUVM 2020.3.2（[lock](../third_party/uvm-2020.3.2.lock)）でも実行します。accellera.orgからの取得は一度だけで、その後はダイジェストをキーにActionsのキャッシュに保ちます（[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)）。[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)がrunnerにその版を使わせ、runnerとその指紋は変えません。記録は設定に版を持ち、レポートでは（UVM 2020.3.2）と付いた行になります。さらに、シミュレータごとに2つの版の結果をテスト単位で比べる節があり、両方で一致・片方だけで一致・どちらでも不一致の件数と、原因の記録で固定版ライブラリが原因とされる不一致のうち2020.3.2で一致した件数を示します。期待値と原因の記録は固定版のままなので、2020.3.2の行は不一致を原因で分けず、これらの実行はworkflowの成否も決めません。12月12日のNightlyが実行したビルド`33170598`より前のkirimasimはUVM 2020.3.2をコンパイルできず、2020.3.2でのkirimasimの全テストが未対応でした。2020.3.2の`uvm_reg_bus_op`はメンバーに既定値を持ち、`uvm_reg_map`がそのキューを持つためで、これは[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)で依頼した機能です。そのビルドで実行した12月12日のNightlyでは、kirimasimは2020.3.2で2274件のテストに一致しました。
 
 kirimasimのjobは、前の夜に一致したテストが一致しなくなったり未対応になったりすると失敗します（[`tools/results_ratchet.py`](../tools/results_ratchet.py)、kirimasim-testsからの複製）。その場合も結果は公開します。一致しないテストがあるだけではjobは失敗しないため、Nightlyが緑でも全テストが一致したとは限りません。結果を出さずに終わったシミュレータはその夜の記録から外れ、レポートは以前の結果をその日付のまま残します。全テストのステータスはブランチの`latest/<simulator>.json`に、全理由はワークフロー実行のジョブログにあります。
