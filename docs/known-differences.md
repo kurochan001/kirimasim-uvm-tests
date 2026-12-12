@@ -292,6 +292,8 @@ On December 4, kirimasim `d9d77154` and Ghost with pinned UVM reached the base m
 
 A standalone SystemVerilog example produced `base hidden 11` in kirimasim and `base hidden 21` in Verilator 5.054 at both seeds. Both reported `derived hidden 21` and `base virtual 22`. The first observation isolates the disputed dispatch from the resource lookup algorithms. [Standalone example](repro/2026-12-04/resource_pool_dispatch.sv)
 
+On December 12, a second standalone example showed that Verilator 5.054 does not choose the method consistently (macOS build, seeds 1 and 73). A package declares a base class with a non-virtual method and a derived class that re-declares it `virtual`, and the call goes through a base handle. Verilator printed `base handle 11`, the base method. When the module also declares a class that extends the same base with its own `virtual` re-declaration, and never constructs or calls it, the same call printed `base handle 21`, the derived method. The match of this fixture on 5.054 therefore does not show that 5.054 follows the literal reading of 8.20 in general. This is recorded only and has not been reported upstream. [Standalone example](repro/2026-12-12/virtual_override_of_a_non_virtual_method.sv) · [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2)
+
 - [typed maximum, mixed types](../tests/uC/test_resource_db_typed_highest_precedence_filters_higher_values_of_other_types.sv).
 - [typed maximum, first tie](../tests/uC/test_resource_db_typed_highest_precedence_returns_the_first_matching_maximum.sv).
 - [typed maximum, default object](../tests/uC/test_resource_db_default_type_selects_the_highest_object_container.sv).
@@ -404,6 +406,8 @@ Verilator 5.052 rejected the reserved+129 flag extension because it could not ca
 
 - [field_flag_user_extension_129](../tests/uB/test_size_version_field_flag_user_extension_129_83.sv).
 - [packer_minimum_define](../tests/uB/test_size_version_packer_minimum_define_83.sv).
+
+The two capacity fixtures, [8-bit](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv) and [64-bit](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv), match on Verilator 5.054 and are tagged; kirimasim and iverilog-uvm do not match them. The pinned packer keeps its bits in a 32768-bit vector and starts packing at bit 64, because it stores its two positions in bits 0 to 63 (`src/base/uvm_packer.svh`, `flush`). A 32768-bit history therefore ends 64 bits beyond the vector, and IEEE 1800-2023 11.5.1 gives 0 for a two-state read out of bounds. On December 12, a standalone example showed how Verilator 5.054 reads them back (macOS build, seeds 1 and 73). Writes beyond a 32768-bit vector land in its lowest bits, and a read beyond it returns those bits; a 100-bit vector keeps such writes out and reads 0. Packing and unpacking fields do not use bits 0 to 63, so the overflow survives there. Whether the 32768-bit minimum of 1800.2-2020 B.6.3 counts bits that an implementation reserves for itself is not settled by its text. The expectations and the `:oracle:` tags are unchanged. The Verilator behavior is recorded only and has not been reported upstream. [Standalone example](repro/2026-12-12/wide_vector_out_of_range_index.sv) · [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2)
 
 Two new runtime inputs retain seed-1 differences with exit 0 and no seed 73.
 The negative-ID limit filters the qualified literal NONE input; the literal kill
