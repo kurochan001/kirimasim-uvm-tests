@@ -1,6 +1,398 @@
 {
  "runs": [
   {
+   "time": "2026-12-04T07:57:13Z",
+   "suite_commit": "10bdfbbe3ab98a34d7036bd93a5d24da64068dcd",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/46da1e344c7ea394b001d0b6705bf8dfebef8f0d/docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep",
+   "tests": 2826,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 73,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 245,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 214,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1036,
+    "2": 102,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "ghost": {
+     "name": "Ghost",
+     "version": "private build bab5ba40edd9",
+     "counts": {
+      "pass": 2333,
+      "fail": 493,
+      "known": 0,
+      "unsupported": 0
+     },
+     "rejections": 50,
+     "unsupported_dpi": 0,
+     "library_fails": 393,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       31,
+       39
+      ],
+      "u05": [
+       74,
+       100
+      ],
+      "u06": [
+       64,
+       73
+      ],
+      "u07": [
+       24,
+       35
+      ],
+      "u08": [
+       63,
+       72
+      ],
+      "u09": [
+       57,
+       64
+      ],
+      "u10": [
+       134,
+       145
+      ],
+      "u11": [
+       19,
+       22
+      ],
+      "u12": [
+       190,
+       208
+      ],
+      "u13": [
+       51,
+       59
+      ],
+      "u14": [
+       127,
+       155
+      ],
+      "u15": [
+       116,
+       131
+      ],
+      "u16": [
+       152,
+       189
+      ],
+      "u17": [
+       7,
+       11
+      ],
+      "u18": [
+       526,
+       667
+      ],
+      "u19": [
+       148,
+       179
+      ],
+      "uB": [
+       217,
+       245
+      ],
+      "uC": [
+       65,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       149,
+       214
+      ],
+      "uG": [
+       17,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       872,
+       1036
+      ],
+      "2": [
+       94,
+       102
+      ],
+      "3": [
+       70,
+       114
+      ],
+      "4": [
+       280,
+       340
+      ],
+      "5": [
+       229,
+       252
+      ],
+      "6": [
+       787,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "exit code 2, expected 0",
+        34
+       ],
+       [
+        "output differs",
+        17
+       ]
+      ]
+     },
+     "changes": null
+    }
+   },
+   "source": "local"
+  },
+  {
+   "time": "2026-12-05T13:27:45Z",
+   "suite_commit": "761b6441a1e37f4ff9e2feffbd5132a91df8e118",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/46da1e344c7ea394b001d0b6705bf8dfebef8f0d/docs/history.md#2026-12-05-lyra-over-every-input",
+   "tests": 2826,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 73,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 245,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 214,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1036,
+    "2": 102,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "lyra": {
+     "name": "lyra",
+     "version": "build 118168e2a235",
+     "uvm": "2020.3.1",
+     "counts": {
+      "pass": 2359,
+      "fail": 400,
+      "known": 0,
+      "unsupported": 67
+     },
+     "rejections": 99,
+     "unsupported_dpi": 61,
+     "library_fails": 388,
+     "chapters": {
+      "u01": [
+       31,
+       39
+      ],
+      "u05": [
+       78,
+       100
+      ],
+      "u06": [
+       67,
+       73
+      ],
+      "u07": [
+       32,
+       35
+      ],
+      "u08": [
+       63,
+       72
+      ],
+      "u09": [
+       60,
+       64
+      ],
+      "u10": [
+       135,
+       145
+      ],
+      "u11": [
+       19,
+       22
+      ],
+      "u12": [
+       192,
+       208
+      ],
+      "u13": [
+       52,
+       59
+      ],
+      "u14": [
+       126,
+       155
+      ],
+      "u15": [
+       116,
+       131
+      ],
+      "u16": [
+       158,
+       189
+      ],
+      "u17": [
+       6,
+       11
+      ],
+      "u18": [
+       528,
+       667
+      ],
+      "u19": [
+       134,
+       179
+      ],
+      "uB": [
+       214,
+       245
+      ],
+      "uC": [
+       65,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       179,
+       214
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       890,
+       1036
+      ],
+      "2": [
+       93,
+       102
+      ],
+      "3": [
+       95,
+       114
+      ],
+      "4": [
+       278,
+       340
+      ],
+      "5": [
+       228,
+       252
+      ],
+      "6": [
+       774,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "compilation failed: tests/u16/helpers93_table/table_fixture93.svh:31:23: error: cannot mix strings and integers in a concatenation (use a cast if this is desire",
+        2
+       ],
+       [
+        "undeclared UVM_ERROR: UVM_ERROR [RegModel] Unable to randomize policy",
+        2
+       ]
+      ],
+      "unsupported": [
+       [
+        "the '%u' conversion is not yet supported",
+        4
+       ],
+       [
+        "a '$sscanf' output argument other than an integral variable, a string variable or an unpacked array of bytes is not yet supported",
+        2
+       ]
+      ]
+     },
+     "changes": null,
+     "source_commit": "3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d"
+    }
+   },
+   "source": "local"
+  },
+  {
    "time": "2026-12-11T14:20:15Z",
    "suite_commit": "43d790dfab6e1e6986fcd8f37f21ad3c036defbf",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253",

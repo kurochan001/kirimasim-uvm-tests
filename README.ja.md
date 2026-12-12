@@ -21,12 +21,18 @@ workflowが緑でも全テストが一致したわけではありません。ま
 | iverilog-uvm | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-12 10:01 | [`4babfa4`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/4babfa4e343e33d5d35cb3632587baf74fe38256) | 1, 73 | 2246 (79.5%) | 2244 / 2 | 519 (381) | 61 (61) |
 | iverilog-uvm (UVM 2020.3.2) | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-12 10:01 | [`4babfa4`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/4babfa4e343e33d5d35cb3632587baf74fe38256) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 (0) | 61 (61) |
 | xezim | xezim version 0.11.7 (git d79a26a), [`d79a26a4f`](https://github.com/aionhw/xezim/commit/d79a26a4fd0fb48aadbe785d97dae6566129713f) | 2026-12-12 10:01 | [`4babfa4`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/4babfa4e343e33d5d35cb3632587baf74fe38256) | 1, 73 | 2211 (78.2%) | 2198 / 13 | 554 (369) | 61 (61) |
+| lyra | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | 既定 | 2359 (83.5%) | 2260 / 99 | 400 (388) | 67 (61) |
+| Ghost | private build bab5ba40edd9 | 2026-12-04 07:57 (local) | [`10bdfbb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/10bdfbbe3ab98a34d7036bd93a5d24da64068dcd) | 1, 73 | 2333 (82.6%) | 2283 / 50 | 493 (393) | 0 (0) |
 
 （UVM 2020.3.2）と付いた行は、同じテストを固定版の2020.3.1ではなくUVM 2020.3.2で実行した結果です（tools/run_with_uvm.py）。期待値と原因の記録は固定版のものなので、不一致を原因で分けていません。版による違いは[下の比較](#uvm-202032と固定版の比較)にあります。
 
 iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
 Xezim も、seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
+
+Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、全テストの実行には 16 件ずつ並行して 4 時間 40 分かかりました。結果はローカル実行のもので、local と表示します。Lyra にはシードを指定するオプションがないため、各テストを既定のシードで1 回実行しました。
+
+Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは夜間実行の runner では動かせません。結果は固定版ライブラリを使ったローカル実行のもので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
 ![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261212T100112)
 
@@ -155,6 +161,25 @@ iverilog-uvm、2020.3.1だけで一致（3件）: `u05/test_field_op_rejects_com
 | `output differs: line 2 is 'UT: responses \x01 \x01 reusable 1 empty 1', expected 'UT: responses alpha beta reusable 1 empty 1'` | 2 |
 | `undeclared UVM_ERROR: UVM_ERROR [RegModel] Unable to randomize policy` | 2 |
 
+### lyra
+
+| 未対応 (unsupported)の理由 | テスト数 |
+| --- | ---: |
+| `the '%u' conversion is not yet supported` | 4 |
+| `a '$sscanf' output argument other than an integral variable, a string variable or an unpacked array of bytes is not yet supported` | 2 |
+
+| 不一致 (fail)の理由 | テスト数 |
+| --- | ---: |
+| `compilation failed: tests/u16/helpers93_table/table_fixture93.svh:31:23: error: cannot mix strings and integers in a concatenation (use a cast if this is desire` | 2 |
+| `undeclared UVM_ERROR: UVM_ERROR [RegModel] Unable to randomize policy` | 2 |
+
+### Ghost
+
+| 不一致 (fail)の理由 | テスト数 |
+| --- | ---: |
+| `exit code 2, expected 0` | 34 |
+| `output differs` | 17 |
+
 ## シミュレータごとの推移
 
 ![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261212T100112)
@@ -167,16 +192,22 @@ iverilog-uvm、2020.3.1だけで一致（3件）: `u05/test_field_op_rejects_com
 
 ![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261212T100112)
 
+![lyra：ステータス別の結果](charts/status-lyra.ja.svg?v=20261212T100112)
+
+![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261212T100112)
+
 ## 最近の実行
 
 各シミュレータの一致したテスト数と、その前回の実行からの増減です。ビルドは変わったときに表示します。
 
-| 実行 (UTC) | スイート | テスト数 | kirimasim | kirimasim (UVM 2020.3.2) | iverilog-uvm | iverilog-uvm (UVM 2020.3.2) | xezim |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-12 10:01](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48952383796) | [`4babfa4`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/4babfa4e343e33d5d35cb3632587baf74fe38256) | 2826 | 2270 `331705983` | 2274 (+2175 −0) `331705983` | 2246 | 2249 | 2211 `d79a26a4f` |
-| [2026-12-12 00:28](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48892443600) | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 2826 | 2270 `8d6274134` | 99 `8d6274134` | 2246 | 2249 | — |
-| [2026-12-11 22:48](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48876882951) | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 2826 | 2270 `c52e6bc4a` | — | 2246 | 2249 `a5c63134f` | — |
-| [2026-12-11 14:20](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | 2826 | 2270 `da750929b` | — | 2246 `a5c63134f` | — | — |
+| 実行 (UTC) | スイート | テスト数 | kirimasim | kirimasim (UVM 2020.3.2) | iverilog-uvm | iverilog-uvm (UVM 2020.3.2) | xezim | lyra | Ghost |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-12 10:01](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48952383796) | [`4babfa4`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/4babfa4e343e33d5d35cb3632587baf74fe38256) | 2826 | 2270 `331705983` | 2274 (+2175 −0) `331705983` | 2246 | 2249 | 2211 `d79a26a4f` | — | — |
+| [2026-12-12 00:28](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48892443600) | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 2826 | 2270 `8d6274134` | 99 `8d6274134` | 2246 | 2249 | — | — | — |
+| [2026-12-11 22:48](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48876882951) | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 2826 | 2270 `c52e6bc4a` | — | 2246 | 2249 `a5c63134f` | — | — | — |
+| [2026-12-11 14:20](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | 2826 | 2270 `da750929b` | — | 2246 `a5c63134f` | — | — | — | — |
+| [2026-12-05 13:27](https://github.com/kurochan001/kirimasim-uvm-tests/blob/46da1e344c7ea394b001d0b6705bf8dfebef8f0d/docs/history.md#2026-12-05-lyra-over-every-input) (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | 2826 | — | — | — | — | — | 2359 `3bdf49ae8` | — |
+| [2026-12-04 07:57](https://github.com/kurochan001/kirimasim-uvm-tests/blob/46da1e344c7ea394b001d0b6705bf8dfebef8f0d/docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep) (local) | [`10bdfbb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/10bdfbbe3ab98a34d7036bd93a5d24da64068dcd) | 2826 | — | — | — | — | — | — | 2333 `private build bab5ba40edd9` |
 
 ## ファイル
 

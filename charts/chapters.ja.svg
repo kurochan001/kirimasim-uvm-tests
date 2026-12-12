@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="638" viewBox="0 0 1110 638" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1490" height="638" viewBox="0 0 1490 638" role="img">
 <title>章・附属書別の一致テスト数</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
-<rect class="bg" width="1110" height="638" rx="6"/>
+<rect class="bg" width="1490" height="638" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">章・附属書別の一致テスト数</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">各シミュレータの最新記録（日付・スイートのコミットは列ごとに異なる場合があります）</text>
 <text x="235.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
@@ -24,6 +24,14 @@
 <text x="995.0" y="86.0" class="muted" text-anchor="middle">d79a26a4f</text>
 <text x="995.0" y="102.0" class="muted" text-anchor="middle">2026-12-12 10:01 UTC</text>
 <text x="995.0" y="118.0" class="muted" text-anchor="middle">スイート 4babfa4 / nightly</text>
+<text x="1185.0" y="70.0" text-anchor="middle" font-weight="600">lyra</text>
+<text x="1185.0" y="86.0" class="muted" text-anchor="middle">3bdf49ae8</text>
+<text x="1185.0" y="102.0" class="muted" text-anchor="middle">2026-12-05 13:27 UTC</text>
+<text x="1185.0" y="118.0" class="muted" text-anchor="middle">スイート 761b644 / local</text>
+<text x="1375.0" y="70.0" text-anchor="middle" font-weight="600">Ghost</text>
+<text x="1375.0" y="86.0" class="muted" text-anchor="middle">private build bab5ba40edd9</text>
+<text x="1375.0" y="102.0" class="muted" text-anchor="middle">2026-12-04 07:57 UTC</text>
+<text x="1375.0" y="118.0" class="muted" text-anchor="middle">スイート 10bdfbb / local</text>
 <text x="20.0" y="149.0" text-anchor="start">u01  第1章</text>
 <rect x="142" y="136" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="149.0" text-anchor="middle">31/39  79%</text>
@@ -35,6 +43,10 @@
 <text x="805.0" y="149.0" text-anchor="middle">32/39  82%</text>
 <rect x="902" y="136" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="149.0" text-anchor="middle">31/39  79%</text>
+<rect x="1092" y="136" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="149.0" text-anchor="middle">31/39  79%</text>
+<rect x="1282" y="136" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="149.0" text-anchor="middle">31/39  79%</text>
 <text x="20.0" y="171.0" text-anchor="start">u05  第5章</text>
 <rect x="142" y="158" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="171.0" text-anchor="middle">78/100  78%</text>
@@ -46,6 +58,10 @@
 <text x="805.0" y="171.0" text-anchor="middle">72/100  72%</text>
 <rect x="902" y="158" width="186" height="18" rx="3" style="fill:hsl(77,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="171.0" text-anchor="middle">64/100  64%</text>
+<rect x="1092" y="158" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="171.0" text-anchor="middle">78/100  78%</text>
+<rect x="1282" y="158" width="186" height="18" rx="3" style="fill:hsl(89,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="171.0" text-anchor="middle">74/100  74%</text>
 <text x="20.0" y="193.0" text-anchor="start">u06  第6章</text>
 <rect x="142" y="180" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="193.0" text-anchor="middle">67/73  92%</text>
@@ -57,6 +73,10 @@
 <text x="805.0" y="193.0" text-anchor="middle">64/73  88%</text>
 <rect x="902" y="180" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="193.0" text-anchor="middle">64/73  88%</text>
+<rect x="1092" y="180" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="193.0" text-anchor="middle">67/73  92%</text>
+<rect x="1282" y="180" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="193.0" text-anchor="middle">64/73  88%</text>
 <text x="20.0" y="215.0" text-anchor="start">u07  第7章</text>
 <rect x="142" y="202" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="215.0" text-anchor="middle">32/35  91%</text>
@@ -68,6 +88,10 @@
 <text x="805.0" y="215.0" text-anchor="middle">21/35  60%</text>
 <rect x="902" y="202" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="215.0" text-anchor="middle">25/35  71%</text>
+<rect x="1092" y="202" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="215.0" text-anchor="middle">32/35  91%</text>
+<rect x="1282" y="202" width="186" height="18" rx="3" style="fill:hsl(82,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="215.0" text-anchor="middle">24/35  69%</text>
 <text x="20.0" y="237.0" text-anchor="start">u08  第8章</text>
 <rect x="142" y="224" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="237.0" text-anchor="middle">63/72  88%</text>
@@ -79,6 +103,10 @@
 <text x="805.0" y="237.0" text-anchor="middle">62/72  86%</text>
 <rect x="902" y="224" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="237.0" text-anchor="middle">59/72  82%</text>
+<rect x="1092" y="224" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="237.0" text-anchor="middle">63/72  88%</text>
+<rect x="1282" y="224" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="237.0" text-anchor="middle">63/72  88%</text>
 <text x="20.0" y="259.0" text-anchor="start">u09  第9章</text>
 <rect x="142" y="246" width="186" height="18" rx="3" style="fill:hsl(112,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="259.0" text-anchor="middle">60/64  94%</text>
@@ -90,6 +118,10 @@
 <text x="805.0" y="259.0" text-anchor="middle">57/64  89%</text>
 <rect x="902" y="246" width="186" height="18" rx="3" style="fill:hsl(99,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="259.0" text-anchor="middle">53/64  83%</text>
+<rect x="1092" y="246" width="186" height="18" rx="3" style="fill:hsl(112,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="259.0" text-anchor="middle">60/64  94%</text>
+<rect x="1282" y="246" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="259.0" text-anchor="middle">57/64  89%</text>
 <text x="20.0" y="281.0" text-anchor="start">u10  第10章</text>
 <rect x="142" y="268" width="186" height="18" rx="3" style="fill:hsl(112,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="281.0" text-anchor="middle">135/145  93%</text>
@@ -101,6 +133,10 @@
 <text x="805.0" y="281.0" text-anchor="middle">123/145  85%</text>
 <rect x="902" y="268" width="186" height="18" rx="3" style="fill:hsl(108,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="281.0" text-anchor="middle">130/145  90%</text>
+<rect x="1092" y="268" width="186" height="18" rx="3" style="fill:hsl(112,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="281.0" text-anchor="middle">135/145  93%</text>
+<rect x="1282" y="268" width="186" height="18" rx="3" style="fill:hsl(111,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="281.0" text-anchor="middle">134/145  92%</text>
 <text x="20.0" y="303.0" text-anchor="start">u11  第11章</text>
 <rect x="142" y="290" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="303.0" text-anchor="middle">19/22  86%</text>
@@ -112,6 +148,10 @@
 <text x="805.0" y="303.0" text-anchor="middle">18/22  82%</text>
 <rect x="902" y="290" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="303.0" text-anchor="middle">18/22  82%</text>
+<rect x="1092" y="290" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="303.0" text-anchor="middle">19/22  86%</text>
+<rect x="1282" y="290" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="303.0" text-anchor="middle">19/22  86%</text>
 <text x="20.0" y="325.0" text-anchor="start">u12  第12章</text>
 <rect x="142" y="312" width="186" height="18" rx="3" style="fill:hsl(111,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="325.0" text-anchor="middle">192/208  92%</text>
@@ -123,6 +163,10 @@
 <text x="805.0" y="325.0" text-anchor="middle">188/208  90%</text>
 <rect x="902" y="312" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="325.0" text-anchor="middle">165/208  79%</text>
+<rect x="1092" y="312" width="186" height="18" rx="3" style="fill:hsl(111,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="325.0" text-anchor="middle">192/208  92%</text>
+<rect x="1282" y="312" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="325.0" text-anchor="middle">190/208  91%</text>
 <text x="20.0" y="347.0" text-anchor="start">u13  第13章</text>
 <rect x="142" y="334" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="347.0" text-anchor="middle">52/59  88%</text>
@@ -134,6 +178,10 @@
 <text x="805.0" y="347.0" text-anchor="middle">45/59  76%</text>
 <rect x="902" y="334" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="347.0" text-anchor="middle">49/59  83%</text>
+<rect x="1092" y="334" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="347.0" text-anchor="middle">52/59  88%</text>
+<rect x="1282" y="334" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="347.0" text-anchor="middle">51/59  86%</text>
 <text x="20.0" y="369.0" text-anchor="start">u14  第14章</text>
 <rect x="142" y="356" width="186" height="18" rx="3" style="fill:hsl(78,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="369.0" text-anchor="middle">101/155  65%</text>
@@ -145,6 +193,10 @@
 <text x="805.0" y="369.0" text-anchor="middle">124/155  80%</text>
 <rect x="902" y="356" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="369.0" text-anchor="middle">126/155  81%</text>
+<rect x="1092" y="356" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="369.0" text-anchor="middle">126/155  81%</text>
+<rect x="1282" y="356" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="369.0" text-anchor="middle">127/155  82%</text>
 <text x="20.0" y="391.0" text-anchor="start">u15  第15章</text>
 <rect x="142" y="378" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="391.0" text-anchor="middle">100/131  76%</text>
@@ -156,6 +208,10 @@
 <text x="805.0" y="391.0" text-anchor="middle">114/131  87%</text>
 <rect x="902" y="378" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="391.0" text-anchor="middle">116/131  89%</text>
+<rect x="1092" y="378" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="391.0" text-anchor="middle">116/131  89%</text>
+<rect x="1282" y="378" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="391.0" text-anchor="middle">116/131  89%</text>
 <text x="20.0" y="413.0" text-anchor="start">u16  第16章</text>
 <rect x="142" y="400" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="413.0" text-anchor="middle">160/189  85%</text>
@@ -167,6 +223,10 @@
 <text x="805.0" y="413.0" text-anchor="middle">151/189  80%</text>
 <rect x="902" y="400" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="413.0" text-anchor="middle">135/189  71%</text>
+<rect x="1092" y="400" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="413.0" text-anchor="middle">158/189  84%</text>
+<rect x="1282" y="400" width="186" height="18" rx="3" style="fill:hsl(97,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="413.0" text-anchor="middle">152/189  80%</text>
 <text x="20.0" y="435.0" text-anchor="start">u17  第17章</text>
 <rect x="142" y="422" width="186" height="18" rx="3" style="fill:hsl(55,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="435.0" text-anchor="middle">5/11  45%</text>
@@ -178,6 +238,10 @@
 <text x="805.0" y="435.0" text-anchor="middle">6/11  55%</text>
 <rect x="902" y="422" width="186" height="18" rx="3" style="fill:hsl(76,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="435.0" text-anchor="middle">7/11  64%</text>
+<rect x="1092" y="422" width="186" height="18" rx="3" style="fill:hsl(65,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="435.0" text-anchor="middle">6/11  55%</text>
+<rect x="1282" y="422" width="186" height="18" rx="3" style="fill:hsl(76,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="435.0" text-anchor="middle">7/11  64%</text>
 <text x="20.0" y="457.0" text-anchor="start">u18  第18章</text>
 <rect x="142" y="444" width="186" height="18" rx="3" style="fill:hsl(91,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="457.0" text-anchor="middle">506/667  76%</text>
@@ -189,6 +253,10 @@
 <text x="805.0" y="457.0" text-anchor="middle">530/667  79%</text>
 <rect x="902" y="444" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="457.0" text-anchor="middle">511/667  77%</text>
+<rect x="1092" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="457.0" text-anchor="middle">528/667  79%</text>
+<rect x="1282" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="457.0" text-anchor="middle">526/667  79%</text>
 <text x="20.0" y="479.0" text-anchor="start">u19  第19章</text>
 <rect x="142" y="466" width="186" height="18" rx="3" style="fill:hsl(90,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="479.0" text-anchor="middle">134/179  75%</text>
@@ -200,6 +268,10 @@
 <text x="805.0" y="479.0" text-anchor="middle">129/179  72%</text>
 <rect x="902" y="466" width="186" height="18" rx="3" style="fill:hsl(89,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="479.0" text-anchor="middle">133/179  74%</text>
+<rect x="1092" y="466" width="186" height="18" rx="3" style="fill:hsl(90,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="479.0" text-anchor="middle">134/179  75%</text>
+<rect x="1282" y="466" width="186" height="18" rx="3" style="fill:hsl(99,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="479.0" text-anchor="middle">148/179  83%</text>
 <text x="20.0" y="501.0" text-anchor="start">uB  附属書B</text>
 <rect x="142" y="488" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="501.0" text-anchor="middle">196/245  80%</text>
@@ -211,6 +283,10 @@
 <text x="805.0" y="501.0" text-anchor="middle">209/245  85%</text>
 <rect x="902" y="488" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="501.0" text-anchor="middle">215/245  88%</text>
+<rect x="1092" y="488" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="501.0" text-anchor="middle">214/245  87%</text>
+<rect x="1282" y="488" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="501.0" text-anchor="middle">217/245  89%</text>
 <text x="20.0" y="523.0" text-anchor="start">uC  附属書C</text>
 <rect x="142" y="510" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="523.0" text-anchor="middle">66/78  85%</text>
@@ -222,6 +298,10 @@
 <text x="805.0" y="523.0" text-anchor="middle">56/78  72%</text>
 <rect x="902" y="510" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="523.0" text-anchor="middle">60/78  77%</text>
+<rect x="1092" y="510" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="523.0" text-anchor="middle">65/78  83%</text>
+<rect x="1282" y="510" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="523.0" text-anchor="middle">65/78  83%</text>
 <text x="20.0" y="545.0" text-anchor="start">uD  附属書D</text>
 <rect x="142" y="532" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="545.0" text-anchor="middle">25/28  89%</text>
@@ -233,6 +313,10 @@
 <text x="805.0" y="545.0" text-anchor="middle">24/28  86%</text>
 <rect x="902" y="532" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="545.0" text-anchor="middle">24/28  86%</text>
+<rect x="1092" y="532" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="545.0" text-anchor="middle">25/28  89%</text>
+<rect x="1282" y="532" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="545.0" text-anchor="middle">25/28  89%</text>
 <text x="20.0" y="567.0" text-anchor="start">uE  附属書E</text>
 <rect x="142" y="554" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="567.0" text-anchor="middle">75/89  84%</text>
@@ -244,6 +328,10 @@
 <text x="805.0" y="567.0" text-anchor="middle">75/89  84%</text>
 <rect x="902" y="554" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="567.0" text-anchor="middle">75/89  84%</text>
+<rect x="1092" y="554" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="567.0" text-anchor="middle">77/89  87%</text>
+<rect x="1282" y="554" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="567.0" text-anchor="middle">77/89  87%</text>
 <text x="20.0" y="589.0" text-anchor="start">uF  附属書F</text>
 <rect x="142" y="576" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="589.0" text-anchor="middle">171/214  80%</text>
@@ -255,6 +343,10 @@
 <text x="805.0" y="589.0" text-anchor="middle">147/214  69%</text>
 <rect x="902" y="576" width="186" height="18" rx="3" style="fill:hsl(84,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="589.0" text-anchor="middle">149/214  70%</text>
+<rect x="1092" y="576" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="589.0" text-anchor="middle">179/214  84%</text>
+<rect x="1282" y="576" width="186" height="18" rx="3" style="fill:hsl(84,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="589.0" text-anchor="middle">149/214  70%</text>
 <text x="20.0" y="611.0" text-anchor="start">uG  附属書G</text>
 <rect x="142" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
 <text x="235.0" y="611.0" text-anchor="middle">2/23  9%</text>
@@ -266,4 +358,8 @@
 <text x="805.0" y="611.0" text-anchor="middle">2/23  9%</text>
 <rect x="902" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
 <text x="995.0" y="611.0" text-anchor="middle">2/23  9%</text>
+<rect x="1092" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
+<text x="1185.0" y="611.0" text-anchor="middle">2/23  9%</text>
+<rect x="1282" y="598" width="186" height="18" rx="3" style="fill:hsl(89,70%,45%);fill-opacity:0.35"/>
+<text x="1375.0" y="611.0" text-anchor="middle">17/23  74%</text>
 </svg>

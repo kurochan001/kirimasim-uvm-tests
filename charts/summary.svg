@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="394" viewBox="0 0 880 394" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="510" viewBox="0 0 880 510" role="img">
 <title>Nightly results of the UVM suite: Latest run 2026-12-12 10:01 UTC · suite 4babfa4 · 2826 tests · pinned UVM 2020.3.1, UVM 2020.3.2 where marked</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-pass{stroke:#1a7f37;fill:#1a7f37}.c-fail{stroke:#cf222e;fill:#cf222e}.c-known{stroke:#8c959f;fill:#8c959f}.c-unsupported{stroke:#bf8700;fill:#bf8700}.c-rejection{stroke:#4ac26b;fill:#4ac26b}.c-library{stroke:#ffaba8;fill:#ffaba8}.c-dpi{stroke:#eac54f;fill:#eac54f}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-pass{stroke:#3fb950;fill:#3fb950}.c-fail{stroke:#f85149;fill:#f85149}.c-known{stroke:#6e7681;fill:#6e7681}.c-unsupported{stroke:#d29922;fill:#d29922}.c-rejection{stroke:#196c2e;fill:#196c2e}.c-library{stroke:#6e2a2c;fill:#6e2a2c}.c-dpi{stroke:#845306;fill:#845306}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
-<rect class="bg" width="880" height="394" rx="6"/>
+<rect class="bg" width="880" height="510" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">Nightly results of the UVM suite</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Latest run 2026-12-12 10:01 UTC · suite 4babfa4 · 2826 tests · pinned UVM 2020.3.1, UVM 2020.3.2 where marked</text>
 <rect class="c-pass" x="20" y="66" width="12" height="12" rx="2"/>
@@ -76,4 +76,30 @@
 <text x="654.0" y="362.0" class="muted small" text-anchor="start">554 differ (369 by the pinned library)</text>
 <text x="654.0" y="376.0" class="muted small" text-anchor="start">61 unsupported</text>
 <text x="230.0" y="368.0" class="muted small" text-anchor="start">2198 runtime + 13 rejections · first run</text>
+<text x="20.0" y="402.0" class="strong" text-anchor="start">lyra</text>
+<text x="20.0" y="418.0" class="muted small" text-anchor="start">3bdf49ae8</text>
+<text x="20.0" y="433.0" class="muted small" text-anchor="start">recorded 2026-12-05 (local)</text>
+<rect class="track" x="230" y="390" width="410" height="20" rx="3"/>
+<rect class="c-pass" x="230.0" y="390" width="327.9" height="20"/>
+<rect class="c-rejection" x="557.9" y="390" width="14.4" height="20"/>
+<rect class="c-fail" x="572.2" y="390" width="1.7" height="20"/>
+<rect class="c-library" x="574.0" y="390" width="56.3" height="20"/>
+<rect class="c-unsupported" x="630.3" y="390" width="0.9" height="20"/>
+<rect class="c-dpi" x="631.2" y="390" width="8.8" height="20"/>
+<text x="654.0" y="405.0" class="strong" text-anchor="start">2359 match (83.5%)</text>
+<text x="654.0" y="420.0" class="muted small" text-anchor="start">400 differ (388 by the pinned library)</text>
+<text x="654.0" y="434.0" class="muted small" text-anchor="start">67 unsupported</text>
+<text x="230.0" y="426.0" class="muted small" text-anchor="start">2260 runtime + 99 rejections · first run</text>
+<text x="20.0" y="460.0" class="strong" text-anchor="start">Ghost</text>
+<text x="20.0" y="476.0" class="muted small" text-anchor="start">private build bab5ba40edd9 · seeds 1, 73</text>
+<text x="20.0" y="491.0" class="muted small" text-anchor="start">recorded 2026-12-04 (local)</text>
+<rect class="track" x="230" y="448" width="410" height="20" rx="3"/>
+<rect class="c-pass" x="230.0" y="448" width="331.2" height="20"/>
+<rect class="c-rejection" x="561.2" y="448" width="7.3" height="20"/>
+<rect class="c-fail" x="568.5" y="448" width="14.5" height="20"/>
+<rect class="c-library" x="583.0" y="448" width="57.0" height="20"/>
+<text x="654.0" y="463.0" class="strong" text-anchor="start">2333 match (82.6%)</text>
+<text x="654.0" y="478.0" class="muted small" text-anchor="start">493 differ (393 by the pinned library)</text>
+<text x="654.0" y="492.0" class="muted small" text-anchor="start">0 unsupported</text>
+<text x="230.0" y="484.0" class="muted small" text-anchor="start">2283 runtime + 50 rejections · first run</text>
 </svg>
