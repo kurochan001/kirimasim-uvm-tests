@@ -52,10 +52,12 @@ class UseLock(unittest.TestCase):
             self.assertEqual(uvm_common.version_problem(test), "")
 
     def test_only_the_runners_that_take_another_release(self):
-        r = subprocess.run([sys.executable, str(SCRIPT), "--lock", str(self.lock),
-                            "tools/run_verilator.py"], capture_output=True, text=True)
-        self.assertEqual(r.returncode, 2)
-        self.assertIn("must be one of run_kirimasim.py, run_iverilog.py", r.stderr)
+        for runner in ("tools/run_ghost.py", "tools/run_lyra.py"):
+            r = subprocess.run([sys.executable, str(SCRIPT), "--lock", str(self.lock), runner],
+                               capture_output=True, text=True)
+            self.assertEqual(r.returncode, 2)
+            self.assertIn("must be one of run_kirimasim.py, run_iverilog.py, run_verilator.py",
+                          r.stderr)
 
     def test_the_lock_of_2020_3_2(self):
         lock = json.loads((uvm_common.ROOT / "third_party" / "uvm-2020.3.2.lock")

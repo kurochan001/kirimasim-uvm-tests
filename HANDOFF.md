@@ -4,6 +4,48 @@
 
 2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
 
+## 2026-12-12 Verilator 5.054とUVM 2020.3.2の全件測定（WSL2への依頼）
+
+所有者は、固定版のUVMを2020.3.1から2020.3.2へ移すことを決めました。その最初の段階として、`main`を変える前に、Verilator 5.054でUVM 2020.3.2を使って2値のテスト2,818件をシード1と73で測り、2020.3.1の結果と比べます。所有者の判断で、この測定はWSL2のマシンで行います。Macでの11件の試行では、Verilator 5.054は2020.3.2をコンパイルでき、結果の変わるテストがありました。期待値、タグ、原因の記録は変えません。この測定の記録は、タグの根拠にはなりません。
+
+WSL2では、次のとおりにしてください。`main`にはcommitもpushもしないでください。PRも作らないでください。
+
+1. 測定に使うチェックアウトで`git pull --ff-only origin main`を実行し、`tools/run_with_uvm.py`が`run_verilator.py`を受け付けることを確かめます（`--help`の一覧に出ます）。
+2. `python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock`でUVM 2020.3.2を取得します。
+3. `verilator --version`が`Verilator 5.054`を出すことを確かめます。ない場合は、[`.github/actions/setup-verilator/action.yml`](.github/actions/setup-verilator/action.yml)と同じ手順（タグ`v5.054`のcommitを確かめ、`./configure --prefix=<任意のディレクトリ>`、`make`、`make install`）でビルドし、その`bin`を`PATH`の先頭に置きます。システムのVerilatorは変えないでください。
+4. 20個に分けて測ります。分けた1個の記録がすでにあれば飛ばすので、中断しても同じコマンドで続きから再開できます。`-j`は、1件あたり4 GB以上のメモリが残る数にしてください。
+
+```sh
+out=out/uvm-2020.3.2; mkdir -p "$out"
+for i in $(seq 0 19); do
+  [ -f "$out/verilator-$i.json" ] && continue
+  python3 tools/ci_select.py --shard "$i/20" --all --output "$out/verilator-$i.paths"
+  mapfile -t cases < "$out/verilator-$i.paths"
+  python3 tools/run_with_uvm.py --lock third_party/uvm-2020.3.2.lock tools/run_verilator.py \
+    --seeds 1 73 --build-jobs 2 -j 6 --json "$out/verilator-$i.json.part" "${cases[@]}" \
+    > "$out/verilator-$i.log" 2>&1
+  [ -f "$out/verilator-$i.json.part" ] && mv "$out/verilator-$i.json.part" "$out/verilator-$i.json"
+done
+python3 tools/merge_parts.py --expect 2818 --output "$out/verilator-5.054-uvm-2020.3.2.json" "$out"/verilator-{0..19}.json
+```
+
+5. まとめた記録に、ホームのパス、ユーザー名、ホスト名、`/mnt/c/Users`が含まれていないことを確かめます。1件でも含まれていたら、pushせずに止め、そのことだけをこの節に書いて所有者に伝えてください（含まれていた文字列は書かないでください）。
+6. 記録は書き換えずに、まとめた記録と`SHA256SUMS`、かかった時間と`-j`の値だけを書いた`RUN.txt`を持つ孤立したブランチ`transfer/uvm-2020.3.2-verilator`をpushします。このリポジトリは公開なので、ブランチがある間は記録も公開されます。どのworkflowもこのブランチでは動きません。
+
+```sh
+grep -l -e "$HOME" -e "$(whoami)" -e "$(hostname)" -e /mnt/c/Users "$out/verilator-5.054-uvm-2020.3.2.json"   # 何か出たら止める
+tmp=$(mktemp -d)/transfer
+git worktree add --orphan -b transfer/uvm-2020.3.2-verilator "$tmp"
+cp "$out/verilator-5.054-uvm-2020.3.2.json" "$tmp/"
+(cd "$tmp" && sha256sum verilator-5.054-uvm-2020.3.2.json > SHA256SUMS \
+  && printf 'elapsed: <時間>\njobs: -j <値> --build-jobs 2\n' > RUN.txt \
+  && git add . && git commit -m "Verilator 5.054 with UVM 2020.3.2 for the Mac" \
+  && git push origin transfer/uvm-2020.3.2-verilator)
+git worktree remove "$tmp"
+```
+
+Mac側では、ブランチを取得して`SHA256SUMS`を照合し、テストごとに2020.3.1の結果と比べて、移行計画の第1段階（結果が変わったテストを規格と照らす）に進みます。その後でブランチを削除し、この節を消します。WSL2の`out/uvm-2020.3.2/`は消さないでください。GhostとLyraは、固定版を2020.3.2へ移した後に測り直します。
+
 ## 2026-12-06 kirimasim 5fc42115の全件測定
 
 - kirimasimの `main` の先頭 `5fc42115` をMac上で `release` presetでビルドし、`e80f62d1` の全2,826入力を0.5.0と同じ条件で測りました。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、段階ごとの件数まで0.5.0と同じです。4並列で16分でした。 [全件測定](docs/kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
@@ -176,6 +218,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+**Verilator 5.054 with UVM 2020.3.2 (request to WSL2, December 12).** The owner decided to move the pinned UVM from 2020.3.1 to 2020.3.2. As its first stage, before `main` changes, Verilator 5.054 runs the 2,818 two-state tests with UVM 2020.3.2 at seeds 1 and 73, to be compared with the 2020.3.1 results; the owner chose the WSL2 machine for it. In a trial of 11 tests on the Mac, Verilator 5.054 compiled 2020.3.2 and some results changed. The expectations, tags and cause record stay as they are, and this record is not evidence for a tag. On WSL2, without committing to or pushing `main` and without a pull request: pull `main` and check that `tools/run_with_uvm.py --help` lists `run_verilator.py`; fetch the release with `python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock`; check that `verilator --version` prints `Verilator 5.054`, or build it as [`.github/actions/setup-verilator/action.yml`](.github/actions/setup-verilator/action.yml) does into a directory of its own and put its `bin` first on `PATH`, leaving the system's Verilator alone; run the 20 parts with the loop of the Japanese section, which skips a part whose record exists so that it resumes after an interruption, with a `-j` that leaves at least 4 GB of memory per test, and merge them with `merge_parts.py --expect 2818`; check that the merged record contains no home path, user name, host name or `/mnt/c/Users`, and if it does, stop without pushing and say only that here; then, without changing the record, push an orphan branch `transfer/uvm-2020.3.2-verilator` that holds the merged record, a `SHA256SUMS` and a `RUN.txt` with only the elapsed time and the `-j` used. The repository is public, so the record is public while the branch exists; no workflow runs on that branch. On the Mac, the branch is fetched, `SHA256SUMS` is checked and each test is compared with its 2020.3.1 result for the first stage of the plan (checking the tests whose result changed against the standard); then the branch is deleted and this request is removed. Keep `out/uvm-2020.3.2/` on WSL2. Ghost and Lyra are measured again after the pinned release has moved.
 
 **kirimasim 5fc42115 (December 6).** The head of kirimasim `main`, `5fc42115`, was built on the Mac with the `release` preset and ran all 2,826 inputs of `e80f62d1` under the conditions of the 0.5.0 run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of 0.5.0 in every stage, in 16 minutes with 4 at a time. Its row replaces that of 0.5.0 in the README figure with the same counts. `out/issue1/figure.py` (local, on WSL2) still draws the 0.5.0 row, so name the row `5fc42115` when you redraw the figure. The build is in `out/kirimasim-main-5fc42115/` and the run in `out/kirimasim-targeted-5fc42115/` (both local). [5fc42115 full run](docs/kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
 
