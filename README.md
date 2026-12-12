@@ -193,8 +193,8 @@ library limitations and spec-only tests. [Check](.github/workflows/check.yml)
 runs tool, metadata, library, ledger, cause-record, report-declaration and bring-up-stage checks, the slang elaboration and the API census, and, for each push or pull request,
 the tagged ordinary Verilator checks whose inputs changed plus one canary.
 [Regression](.github/workflows/regression.yml) runs all 2343 tagged ordinary
-checks in 20 shards, the twenty explicit command-line checks and the twenty-six
-regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. The ordinary Verilator jobs in both workflows select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, the HDL runner, the official Icarus Verilog builds and Lyra are measured locally; kirimasim and iverilog-uvm are measured locally and every night by [Nightly](.github/workflows/nightly.yml), which also runs Xezim and publishes its results on the `results` branch. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
+checks and the 475 two-state spec-only tests in 20 shards, the twenty explicit command-line checks and the twenty-six
+regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. Check's ordinary Verilator job selects tagged tests; Regression records a spec-only test that differs as known, without failing, and keeps the merged record of a full run. Check also elaborates spec-only fixtures with slang. Ghost, the HDL runner, the official Icarus Verilog builds and Lyra are measured locally; kirimasim and iverilog-uvm are measured locally and every night by [Nightly](.github/workflows/nightly.yml), which also runs Xezim and publishes its results on the `results` branch. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
 
 ## Documentation
 

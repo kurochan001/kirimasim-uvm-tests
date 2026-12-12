@@ -1360,7 +1360,7 @@ without callbacks. The pinned Verilator run reaches the blocked-state
 observation, then its watchdog expires. The cause record classifies this as a simulator difference. Its reproducer `class-event-trigger-then-reassign` triggers a class-member event and reassigns it in the same function.
 
 The 483 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
-The ordinary runner and the full Regression select 2343 tagged checks (2248 runtime and 95 compile rejections). With no explicit paths, `--all` also selects the 475 two-state spec-only cases and records mismatches or build failures as `known`.
+The ordinary runner selects 2343 tagged checks (2248 runtime and 95 compile rejections); the full Regression also runs the 475 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 475 two-state spec-only cases and records mismatches or build failures as `known`.
 The ordinary runtime records for 313 cases establish their first difference
 at seed 1, without seed 73 results. The report-handler action reset, unbound
 sequence library, repeated byte enables, empty byte enables, read length,

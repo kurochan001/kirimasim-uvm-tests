@@ -520,12 +520,14 @@ record's ten reproducers. A green Check covers the selected checks only.
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
 weekly (Saturdays 17:23 UTC). It runs all 2343 tagged ordinary checks (2248
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-in 20 disjoint shards (three of 118 and seventeen of 117), at most 4 concurrent so
+and the 475 two-state spec-only tests in 20 disjoint shards (eighteen of 141 and two of 140), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be
 narrowed to directories under `tests/` (input `directories`); a plan job then
 selects the ordinary checks that use files from those directories and allocates one shard per 115 checks, rounded up, with a maximum of 20. The same input-file filter applies to the command-line and regex-DPI jobs, including tests elsewhere that use a shared helper. The weekly run is never narrowed.
+
+A full run selects the spec-only tests with [`tools/ci_select.py --all`](../tools/ci_select.py), the selection of `run_verilator.py --all`; the runner reports one that differs as `known`, and only a tagged check that differs fails a shard. The eight four-state tests are not run, as Verilator is a two-state simulator. A narrowed run selects only tagged checks. Each shard of a full run keeps its record, even when a tagged check failed, and the last job merges the 20 records with [`tools/merge_parts.py`](../tools/merge_parts.py), which requires every selected test exactly once, into the artifact `verilator-regression`, kept for 90 days. The spec-only tests were added on December 12; until then a full run took about 11.5 hours, and the added tests lengthen each shard by about a fifth.
 
 The former single Check ran the whole selection on every push. Its unsharded
 [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/41976785278)

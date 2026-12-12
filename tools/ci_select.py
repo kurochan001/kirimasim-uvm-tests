@@ -3,8 +3,8 @@
 
 Usage:
     python3 tools/ci_select.py --base REV --output FILE [--limit N]
-    python3 tools/ci_select.py --shard INDEX/COUNT [--directories DIRS] --output FILE
-    python3 tools/ci_select.py --plan [--directories DIRS] --output FILE
+    python3 tools/ci_select.py --shard INDEX/COUNT [--all] [--directories DIRS] --output FILE
+    python3 tools/ci_select.py --plan [--all] [--directories DIRS] --output FILE
 
 The tagged checks are those that tools/run_verilator.py runs by default (the
 `:oracle:` lists verilator@5.054). FILE receives one test path per line.
@@ -20,6 +20,11 @@ never stands in for the full selection.
 
 --shard writes one disjoint, deterministic partition of the whole selection
 for the Regression workflow; the shards of a COUNT together cover it exactly.
+With --all, the selection of --shard and --plan is every two-state test, as
+`tools/run_verilator.py --all` selects: the tagged checks and the spec-only
+tests, which the runner reports as known when they differ and which do not
+fail the run. A full Regression run uses it, so that its records hold every
+test that Verilator runs.
 
 --directories (names under tests/, such as "u17 uG") narrows a Regression run
 to the tagged checks that collect a file from one of those directories: their
@@ -62,8 +67,13 @@ SHARDS = 20
 SHARD_SIZE = 115
 
 
+def selection(everything: bool = False) -> list[Path]:
+    """The tagged checks, or with everything every two-state test."""
+    return sorted(run_verilator.selected(suite_results.find_tests(), everything))
+
+
 def tagged() -> list[Path]:
-    return sorted(run_verilator.selected(suite_results.find_tests(), False))
+    return selection(False)
 
 
 def changed_paths(base: str) -> set[str] | None:
@@ -138,12 +148,12 @@ def shard_count(selected: int, narrowed: bool) -> int:
     return min(SHARDS, -(-selected // SHARD_SIZE))
 
 
-def regression_plan(directories: list[str]) -> dict[str, str]:
+def regression_plan(directories: list[str], everything: bool = False) -> dict[str, str]:
     """The GitHub outputs that shape one Regression run."""
     import run_verilator_cmdline
     import run_verilator_regex
     narrowed = bool(directories)
-    tests = tagged()
+    tests = selection(everything)
     cmdline = run_verilator_cmdline.selected(suite_results.find_tests())
     regex = [ROOT / "tests" / (name + ".sv")
              for name, is_tagged in run_verilator_regex.variants().items() if is_tagged]
@@ -185,6 +195,8 @@ def main() -> int:
     mode.add_argument("--plan", action="store_true", help="append the Regression plan to FILE")
     ap.add_argument("--directories", default="",
                     help="narrow --shard or --plan to tests that use these directories")
+    ap.add_argument("--all", action="store_true",
+                    help="--shard or --plan every two-state test, not only the tagged checks")
     ap.add_argument("--limit", type=int, default=LIMIT,
                     help=f"most affected checks run before falling back (default {LIMIT})")
     ap.add_argument("--output", type=Path, required=True, help="file that receives the paths")
@@ -194,21 +206,24 @@ def main() -> int:
     directories = args.directories.split()
     if directories and args.base is not None:
         ap.error("--directories is for --shard or --plan")
+    if args.all and args.base is not None:
+        ap.error("--all is for --shard or --plan")
+    kind = "two-state tests" if args.all else "tagged checks"
     if args.status_output is not None and args.base is None:
         ap.error("--status-output is for --base")
     if args.plan:
         try:
-            outputs = regression_plan(directories)
+            outputs = regression_plan(directories, args.all)
         except ValueError as e:
             ap.error(str(e))
         args.output.parent.mkdir(parents=True, exist_ok=True)
         with args.output.open("a", encoding="utf-8") as f:
             f.write("".join(f"{k}={v}\n" for k, v in outputs.items()))
         summary(f"Regression plan for {' '.join(directories) or 'every directory'}: "
-                f"{outputs['checks']} tagged checks in {outputs['count']} shards; command-line "
+                f"{outputs['checks']} {kind} in {outputs['count']} shards; command-line "
                 f"job {outputs['cmdline']}, regex-DPI job {outputs['regex']}")
         return 0
-    tests = tagged()
+    tests = selection(args.all)
     if args.shard is not None:
         try:
             if directories:
@@ -217,7 +232,7 @@ def main() -> int:
             selected = shard(tests, index, count)
         except ValueError as e:
             ap.error(str(e))
-        summary(f"Shard {index}/{count}: {len(selected)} of {len(tests)} tagged checks"
+        summary(f"Shard {index}/{count}: {len(selected)} of {len(tests)} {kind}"
                 + (f" that use {' '.join(directories)}" if directories else ""))
     else:
         changed = changed_paths(args.base)

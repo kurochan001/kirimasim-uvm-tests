@@ -14,6 +14,13 @@ name: Regression
 # command-line checks and the regex-DPI variants that collect a file from those
 # directories, in one shard for every 115 checks (tools/ci_select.py --plan).
 # This confirms a directory whose inputs changed without the full selection.
+#
+# A full run also runs the two-state spec-only tests (tools/ci_select.py --all),
+# which the runner reports as known when they differ, without failing the run.
+# Each shard keeps its record, and the last job merges the 20 records
+# (tools/merge_parts.py) into the artifact verilator-regression, which the
+# Nightly workflow adds to the history on the results branch, so that the
+# Nightly report shows Verilator 5.054 with the date of its latest full run.
 
 on:
   workflow_dispatch:
@@ -41,6 +48,7 @@ jobs:
       shards: ${{ steps.plan.outputs.shards }}
       count: ${{ steps.plan.outputs.count }}
       full: ${{ steps.plan.outputs.full }}
+      checks: ${{ steps.plan.outputs.checks }}
       cmdline: ${{ steps.plan.outputs.cmdline }}
       cmdline_tests: ${{ steps.plan.outputs.cmdline_tests }}
       regex: ${{ steps.plan.outputs.regex }}
@@ -52,7 +60,12 @@ jobs:
         id: plan
         env:
           DIRECTORIES: ${{ inputs.directories }}
-        run: python3 tools/ci_select.py --plan --directories "$DIRECTORIES" --output "$GITHUB_OUTPUT"
+        # A whole run selects every two-state test; a narrowed one, the tagged checks.
+        run: |
+          all=()
+          if [ -z "${DIRECTORIES// /}" ]; then all=(--all); fi
+          python3 tools/ci_select.py --plan "${all[@]}" --directories "$DIRECTORIES" \
+            --output "$GITHUB_OUTPUT"
 
   cmdline:
     name: command-line checks
@@ -115,27 +128,41 @@ jobs:
 
       - uses: ./.github/actions/setup-verilator
 
-      - name: Select this shard of the tagged checks
+      - name: Select this shard
         env:
           SHARD: ${{ matrix.shard }}
           COUNT: ${{ needs.plan.outputs.count }}
           DIRECTORIES: ${{ inputs.directories }}
-        run: >-
-          python3 tools/ci_select.py --shard "$SHARD/$COUNT" --directories "$DIRECTORIES"
-          --output out/verilator-shard.paths
+          FULL: ${{ needs.plan.outputs.full }}
+        run: |
+          all=()
+          if [ "$FULL" = true ]; then all=(--all); fi
+          python3 tools/ci_select.py --shard "$SHARD/$COUNT" "${all[@]}" \
+            --directories "$DIRECTORIES" --output out/verilator-shard.paths
 
-      - name: Tagged Verilator checks (runtime seeds 1 and 73)
+      # An untagged test that differs is reported as known and does not fail the job.
+      - name: Verilator checks (runtime seeds 1 and 73)
         run: |
           mapfile -t cases < out/verilator-shard.paths
           test "${#cases[@]}" -gt 0
           python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
             --json out/verilator-shard.json "${cases[@]}"
 
+      # Kept also when a tagged check failed: the record holds its reason.
+      - name: Keep the record of a shard of a full run
+        if: ${{ !cancelled() && needs.plan.outputs.full == 'true' && hashFiles('out/verilator-shard.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verilator-shard-${{ matrix.shard }}
+          path: out/verilator-shard.json
+          retention-days: 7
+          if-no-files-found: error
+
   verilator:
     needs: [plan, cmdline, regex, verilator_shards]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       # A job that the plan did not select is skipped; every selected job must succeed.
       - name: Require the plan and every selected job to succeed
@@ -155,3 +182,30 @@ jobs:
       - name: Mark verified Verilator baseline
         if: ${{ success() && needs.plan.outputs.full == 'true' }}
         run: echo "The full Verilator regression passed."
+
+      # The records of a full run are merged even when a check failed; a
+      # missing shard leaves the run without a merged record.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ !cancelled() && needs.plan.outputs.full == 'true' }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: ${{ !cancelled() && needs.plan.outputs.full == 'true' }}
+        with:
+          pattern: verilator-shard-*
+          path: shards
+
+      - name: Merge the records of the shards
+        if: ${{ !cancelled() && needs.plan.outputs.full == 'true' }}
+        env:
+          CHECKS: ${{ needs.plan.outputs.checks }}
+        run: |
+          python3 tools/merge_parts.py --expect "$CHECKS" --output out/verilator-regression.json \
+            shards/*/verilator-shard.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && needs.plan.outputs.full == 'true' && hashFiles('out/verilator-regression.json') != '' }}
+        with:
+          name: verilator-regression
+          path: out/verilator-regression.json
+          retention-days: 90
+          if-no-files-found: error
