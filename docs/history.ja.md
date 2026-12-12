@@ -4843,3 +4843,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 ## 2026-12-12 Xezimのrunnerがメッセージの後ろの位置を読む
 
 所有者の依頼で、[`run_xezim.py`](../tools/run_xezim.py)は、Xezimが`Simulation error: Illegal access to protected member 'new' at <file>:<line>:<column> (…)`のようにメッセージの後ろに書くelaborationのエラーの位置を、照合の前に、Xezimのほかのelaborationのエラーと同じ`Simulation error: <file>:<line>:<column>: …`の形で前に移すようにしました。Xezimのソースでは、この位置は問題のコードの位置です。runnerはほかを変えず、テストと`:expected_stderr_regex:`も変えていません。2026-12-12のNightlyでXezim `d79a26a4`が期待した位置や語なしで拒否した81件のうち、7件は位置をメッセージの後ろに書いており、両方のシードで一致するようになります。73件は位置を含みません。テストは、エラーがテスト自身の不正なコードのものであることを確かめるために位置を求めるので、これらは失敗のままです。残る1件は語が異なり、これも失敗のままです。[Xezimのrunner](testing.ja.md#xezim)
+
+## 2026-12-12 夜間実行のレポートにLyraとGhostを載せる
+
+所有者の依頼で、`results`ブランチのレポートと図に、Nightlyでは実行できないLyraとGhostも載せるようにしました。Lyraはx86-64のLinuxが必要で、全テストに16件ずつ並行して4時間40分かかり、Ghostの実行ファイルは非公開です。どちらの行もローカル実行の結果で、localと表示し、実行日時をそのまま保ちます。Lyraは12月5日にsuite `761b6441`で`3bdf49ae`を既定のシードで1回実行した結果（一致2,359件、不一致400件、未対応67件）、Ghostは12月4日にsuite `10bdfbbe`でシード1と73の結果をまとめたもの（一致2,333件、不一致493件）です。それぞれの記録の2,826件すべての入力の指紋が、そのsuite commitのものと一致することを確かめました。こうした実行を、実行したsuiteのテスト、段階、原因で数えるため、[`results_history.py`](../tools/results_history.py)の`update`は、そのcommitのcheckoutを指す`--suite`を受け付けます。レポートの注記で2つの行を説明しています。[夜間実行](results.ja.md#夜間実行)

@@ -4,7 +4,7 @@
 Usage:
     python3 tools/results_history.py update --history DIR [--suite-commit SHA]
                                             [--run-url URL] [--time ISO]
-                                            [--source nightly|local]
+                                            [--source nightly|local] [--suite CHECKOUT]
                                             [--build SIMULATOR=COMMIT ...] RESULT.json ...
     python3 tools/results_history.py render --history DIR
 
@@ -57,7 +57,11 @@ results that the README of main shows. A simulator without a runner
 
 In the Nightly workflow (.github/workflows/nightly.yml), DIR is a checkout of
 the results branch, and the tests are counted in the checkout of the suite
-commit that was run. This file is adapted from tools/results_history.py of
+commit that was run. A local run of an earlier suite commit is counted in a
+checkout of that commit, which --suite names (a git worktree, for example):
+its tests, coverage/kirimasim_stages.json and coverage/known_causes.json are
+read there, while this checkout's tools draw the charts. --suite-commit then
+defaults to the HEAD of that checkout and, when given, must be it. This file is adapted from tools/results_history.py of
 kirimasim-tests; docs/provenance.md names the commit and lists the changes.
 """
 
@@ -167,11 +171,27 @@ NOTES = {
     "iverilog-uvm": "iverilog-uvm is a separate fork of Icarus Verilog that adds UVM "
                     "support. A test matches only when it matches on both seeds 1 and 73.",
     "xezim": "A test of Xezim matches only when it matches on both seeds 1 and 73.",
+    "lyra": "The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took "
+            "4 hours 40 minutes with 16 tests at a time. Its results are those of a local run, "
+            "marked local. Lyra has no option for the seed, so each test ran once with its "
+            "default seed.",
+    "ghost": "Ghost is an unreleased simulator that takes part under an alias; its executable "
+             "cannot run on the Nightly's runners. Its results are those of a local run with the "
+             "pinned library, marked local; a test matches only when it matches on both "
+             "seeds 1 and 73.",
 }
 NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
                     "seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
     "xezim": "Xezim も、seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
+    "lyra": "Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、全テストの実行には "
+            "16 件ずつ並行して 4 時間 40 分かかりました。結果はローカル実行のもので、local と"
+            "表示します。Lyra にはシードを指定するオプションがないため、各テストを既定のシードで"
+            "1 回実行しました。",
+    "ghost": "Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは"
+             "夜間実行の runner では動かせません。結果は固定版ライブラリを使ったローカル実行の"
+             "もので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と"
+             "数えます。",
 }
 
 
@@ -258,11 +278,13 @@ def chapter_title(chapter: str, language: str = "en") -> str:
     return localized(language, f"Annex {tail}", f"附属書{tail}")
 
 
-def stage_record() -> dict:
-    """coverage/kirimasim_stages.json, or {} when it is missing."""
-    if not STAGE_RECORD.is_file():
+def stage_record(path: Path | None = None) -> dict:
+    """coverage/kirimasim_stages.json (or the record at path), or {} when it
+    is missing."""
+    path = path or STAGE_RECORD
+    if not path.is_file():
         return {}
-    return json.loads(STAGE_RECORD.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def stage_title(stage: str, record: dict, language: str = "en") -> str:
@@ -284,10 +306,15 @@ def library_blocked(record: Path = CAUSE_RECORD) -> set[str]:
 def suite_facts(root: Path = ROOT) -> dict:
     """The tests of the checkout: their number, the directories and stages they
     fall in, the tests that expect a compiler rejection, and the tests that the
-    pinned library keeps from their expectation."""
+    pinned library keeps from their expectation. Another checkout of the suite
+    is read with its own stage and cause records."""
+    root = root.resolve()
+    own = root == ROOT
     tests = suite_results.find_tests(root)
     ids = [t.resolve().relative_to(root / "tests").with_suffix("").as_posix() for t in tests]
-    stages = stage_record().get("tests", {})
+    stages = stage_record(None if own else root / "coverage" / "kirimasim_stages.json") \
+        .get("tests", {})
+    causes = CAUSE_RECORD if own else root / "coverage" / "known_causes.json"
     return {
         "tests": len(ids),
         "chapters": dict(sorted(Counter(chapter_of(t) for t in ids).items(),
@@ -296,7 +323,7 @@ def suite_facts(root: Path = ROOT) -> dict:
         "stage_of": {t: stages[t] for t in ids if t in stages},
         "illegal": {t for t, path in zip(ids, tests)
                     if "should_fail_because" in suite_results.header(path)},
-        "library": library_blocked() & set(ids),
+        "library": library_blocked(causes) & set(ids),
     }
 
 
@@ -424,10 +451,11 @@ def summarize(result: dict, before: dict[str, str] | None, illegal: set[str] = f
     }
 
 
-def suite_commit() -> str:
-    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"],
-                       capture_output=True, text=True)
-    return r.stdout.strip()
+def suite_commit(root: Path = ROOT, revision: str = "HEAD") -> str:
+    """The full commit that revision names in the checkout root, or ""."""
+    r = subprocess.run(["git", "-C", str(root), "rev-parse", "--verify", "--quiet",
+                        f"{revision}^{{commit}}"], capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
 
 
 def compare_releases(pinned: dict[str, str], other: dict[str, str],
@@ -457,8 +485,9 @@ def compare_releases(pinned: dict[str, str], other: dict[str, str],
 
 
 def update(directory: Path, results: list[Path], commit: str, run_url: str, time: str,
-           source: str = "nightly", builds: dict[str, str] | None = None) -> dict:
-    facts = suite_facts()
+           source: str = "nightly", builds: dict[str, str] | None = None,
+           suite: Path | None = None) -> dict:
+    facts = suite_facts(suite) if suite else suite_facts()
     builds = builds or {}
     run = {
         "time": time,
@@ -926,9 +955,11 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
             detail += tr(f" · seeds {seeds_text(info)}", f"・seed {seeds_text(info)}")
         body.append(text(name_x, y + 30, detail, "muted small"))
         if run is not newest:
+            local = run.get("source") == "local"
             body.append(text(name_x, y + 45, tr(
-                f"recorded {parse_time(run['time']):%Y-%m-%d}",
-                f"{parse_time(run['time']):%Y-%m-%d}の記録"), "muted small"))
+                f"recorded {parse_time(run['time']):%Y-%m-%d}" + (" (local)" if local else ""),
+                f"{parse_time(run['time']):%Y-%m-%d}の記録" + ("（ローカル）" if local else "")),
+                "muted small"))
         body.append(f'<rect class="track" x="{bar_x}" y="{y + 2}" '
                     f'width="{bar_right - bar_x}" height="20" rx="3"/>')
         x = bar_x
@@ -1496,6 +1527,9 @@ def main() -> int:
                     help="origin of this run (default: nightly)")
     up.add_argument("--build", action="append", type=build_argument, default=[],
                     metavar="SIMULATOR=COMMIT", help="source commit of a built simulator")
+    up.add_argument("--suite", type=Path, default=None, metavar="CHECKOUT",
+                    help="checkout of the suite commit whose tests are counted "
+                         "(default: this checkout)")
     up.add_argument("results", nargs="+", type=Path, help="--json files of the runners")
     rd = sub.add_parser("render", help="draw the charts and the report again")
     rd.add_argument("--history", type=Path, required=True, help="directory of the history")
@@ -1505,8 +1539,18 @@ def main() -> int:
         render(args.history, prune(args.history))
         return 0
     time = args.time or dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    run = update(args.history, args.results, args.suite_commit or suite_commit(),
-                 args.run_url, time, args.source, dict(args.build))
+    commit = args.suite_commit or suite_commit()
+    if args.suite:
+        if not (args.suite / "tests").is_dir():
+            ap.error(f"--suite: {args.suite} is not a checkout of the suite")
+        head = suite_commit(args.suite)
+        if not head:
+            ap.error(f"--suite: {args.suite} is not a git checkout")
+        if args.suite_commit and suite_commit(args.suite, args.suite_commit) != head:
+            ap.error(f"--suite-commit {args.suite_commit} is not the HEAD of {args.suite}")
+        commit = head
+    run = update(args.history, args.results, commit, args.run_url, time, args.source,
+                 dict(args.build), args.suite)
     sys.stdout.write(summary(run))
     sys.stdout.write("\n<details>\n<summary>日本語</summary>\n\n" + summary(run, "ja")
                      + "\n</details>\n")
