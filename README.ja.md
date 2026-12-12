@@ -4,29 +4,30 @@
 
 [kirimasim-uvm-tests](https://github.com/kurochan001/kirimasim-uvm-tests) の[夜間ワークフロー](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml)がこのブランチを更新します。毎晩、最新の kirimasim と最新の iverilog-uvm をソースからビルドし、`main` の全テストを固定版の UVM 2020.3.1 ライブラリで、DPI を使わずに実行して、結果を `history.json` に追加し、以下の図を描きます。ローカル実行の結果も取り込むことができ、`local` と表示します。
 
-最新の実行: 2026-12-11 22:48 UTC、スイートのコミット [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a)、テスト2826件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48876882951)。
+最新の実行: 2026-12-12 00:28 UTC、スイートのコミット [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7)、テスト2826件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48892443600)。
 
-![各シミュレータの最新結果](charts/summary.ja.svg?v=20261211T224830)
+![各シミュレータの最新結果](charts/summary.ja.svg?v=20261212T002849)
 
 ## シミュレータごとの最新結果
 
 各行には、そのシミュレータの最新の実行記録を使います。実行日時、スイートのコミット、テスト数は異なる場合があり、古い結果の日時はそのまま保持します。
 
-workflowが緑でも全テストが一致したわけではありません。また一致は、規格から導いた期待値との照合であり、規格適合の証明ではありません。件数を比べる前に[結果の読み方](https://github.com/kurochan001/kirimasim-uvm-tests/blob/14e47d79b432c8e836e29e750f1063698dfd4a3a/docs/reading-guide.ja.md#結果を読む)と[各ステータスの意味](https://github.com/kurochan001/kirimasim-uvm-tests/blob/14e47d79b432c8e836e29e750f1063698dfd4a3a/docs/faq.ja.md#q5-passfailknownunsupportedはどう違いますか)を読んでください。「実行」は設計を実行して期待どおりの行を出力した一致、「拒否」は不正な設計をコンパイラが期待どおりの診断で拒否した一致です。未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト（括弧内）を数えます。不一致の括弧内は固定版ライブラリが原因の不一致で、[原因の記録](https://github.com/kurochan001/kirimasim-uvm-tests/blob/14e47d79b432c8e836e29e750f1063698dfd4a3a/docs/known-differences.ja.md#既知差分の原因)で原因がlibraryまたはinterpretationのテストです。固定版UVM 2020.3.1そのものが、どのシミュレータでも期待値に届かないようにしているため、シミュレータの測定にはなりません。残りの不一致がシミュレータを測ります。
+workflowが緑でも全テストが一致したわけではありません。また一致は、規格から導いた期待値との照合であり、規格適合の証明ではありません。件数を比べる前に[結果の読み方](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7/docs/reading-guide.ja.md#結果を読む)と[各ステータスの意味](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7/docs/faq.ja.md#q5-passfailknownunsupportedはどう違いますか)を読んでください。「実行」は設計を実行して期待どおりの行を出力した一致、「拒否」は不正な設計をコンパイラが期待どおりの診断で拒否した一致です。未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト（括弧内）を数えます。不一致の括弧内は固定版ライブラリが原因の不一致で、[原因の記録](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7/docs/known-differences.ja.md#既知差分の原因)で原因がlibraryまたはinterpretationのテストです。固定版UVM 2020.3.1そのものが、どのシミュレータでも期待値に届かないようにしているため、シミュレータの測定にはなりません。残りの不一致がシミュレータを測ります。
 
 | シミュレータ | ビルド | 実行 (UTC) | スイート | seed | 一致 | 実行 / 拒否 | 不一致（うち固定版ライブラリが原因） | 未対応（うちDPIが必要） |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.6.1 (commit c52e6bc4ab4b), built with GNU 13.3.0, [`c52e6bc4a`](https://github.com/kurochan001/kirimasim/commit/c52e6bc4ab4b0c0eb344e21c8852b1ea2f802549) | 2026-12-11 22:48 | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 既定 | 2270 (80.3%) | 2171 / 99 | 386 (380) | 170 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-11 22:48 | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 1, 73 | 2246 (79.5%) | 2244 / 2 | 519 (381) | 61 (61) |
-| iverilog-uvm (UVM 2020.3.2) | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-11 22:48 | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 (0) | 61 (61) |
-
-iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
+| kirimasim | kirimasim 0.6.1 (commit 8d62741343fe), built with GNU 13.3.0, [`8d6274134`](https://github.com/kurochan001/kirimasim/commit/8d62741343fef65df094a3b83ee9988a2b5c863d) | 2026-12-12 00:28 | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 既定 | 2270 (80.3%) | 2171 / 99 | 386 (380) | 170 (61) |
+| kirimasim (UVM 2020.3.2) | kirimasim 0.6.1 (commit 8d62741343fe), built with GNU 13.3.0, [`8d6274134`](https://github.com/kurochan001/kirimasim/commit/8d62741343fef65df094a3b83ee9988a2b5c863d) | 2026-12-12 00:28 | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 既定 | 99 (3.5%) | 0 / 99 | 77 (0) | 2650 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-12 00:28 | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 1, 73 | 2246 (79.5%) | 2244 / 2 | 519 (381) | 61 (61) |
+| iverilog-uvm (UVM 2020.3.2) | Icarus Verilog version 13.0 (devel) (a5c63134), [`a5c63134f`](https://github.com/dsellerbrock/iverilog-uvm/commit/a5c63134f3101c1d8a5047322c424a7243c5f24c) | 2026-12-12 00:28 | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 (0) | 61 (61) |
 
 （UVM 2020.3.2）と付いた行は、同じテストを固定版の2020.3.1ではなくUVM 2020.3.2で実行した結果です（tools/run_with_uvm.py）。期待値と原因の記録は固定版のものなので、不一致を原因で分けていません。版による違いは[下の比較](#uvm-202032と固定版の比較)にあります。
 
-![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261211T224830)
+iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
-![一致したテストの割合](charts/rate.ja.svg?v=20261211T224830)
+![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261212T002849)
+
+![一致したテストの割合](charts/rate.ja.svg?v=20261212T002849)
 
 ## 最新の実行での変化
 
@@ -36,11 +37,14 @@ iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォーク�
 
 ## UVM 2020.3.2と固定版の比較
 
-同じ夜（2026-12-11）に、同じテストを固定版のUVM 2020.3.1とUVM 2020.3.2で実行した結果の比較です。期待値は規格から導いたもので、版によりません。最後の列は、原因の記録で固定版が原因とされる不一致のうち、UVM 2020.3.2では一致したテストの数です。
+同じ夜（2026-12-12）に、同じテストを固定版のUVM 2020.3.1とUVM 2020.3.2で実行した結果の比較です。期待値は規格から導いたもので、版によりません。最後の列は、原因の記録で固定版が原因とされる不一致のうち、UVM 2020.3.2では一致したテストの数です。
 
 | シミュレータ | テスト数 | 両方で一致 | 2020.3.2だけで一致 | 2020.3.1だけで一致 | どちらでも不一致 | 固定版が原因の不一致のうち2020.3.2で一致 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| kirimasim | 2826 | 99 | 0 | 2171 | 556 | 0 / 380 |
 | iverilog-uvm | 2826 | 2243 | 6 | 3 | 574 | 6 / 381 |
+
+kirimasim、2020.3.1だけで一致（2171件）: `u01/test_boolean_return_lock_0_98`, `u01/test_boolean_return_lock_1_98`, `u01/test_boolean_return_memory_0_98`, `u01/test_boolean_return_memory_1_98`, `u01/test_boolean_return_register_0_98`, `u01/test_boolean_return_register_1_98`, `u01/test_boolean_return_virtual_0_98`, `u01/test_boolean_return_virtual_1_98`, `u01/test_case_sensitive_component_0_101`, `u01/test_case_sensitive_component_1_101`, `u01/test_case_sensitive_memory_0_101`, `u01/test_case_sensitive_memory_1_101`, `u01/test_case_sensitive_pool_0_101`, `u01/test_case_sensitive_pool_1_101`, `u01/test_inherited_api_callback_0_99`, `u01/test_inherited_api_callback_1_99`, `u01/test_inherited_api_item_0_99`, `u01/test_inherited_api_item_1_99`, `u01/test_inherited_api_memory_0_99`, `u01/test_inherited_api_memory_1_99`, `u01/test_inherited_api_register_0_99`, `u01/test_inherited_api_register_1_99`, `u01/test_inherited_api_transaction_0_99`, `u01/test_inherited_api_transaction_1_99`, `u01/test_random_stability_enum_0_97`, `u01/test_random_stability_enum_1_97`, `u01/test_random_stability_object_0_97`, `u01/test_random_stability_object_1_97`, `u01/test_random_stability_split_0_97`, `u01/test_random_stability_split_1_97`、ほか2141件
 
 iverilog-uvm、2020.3.2だけで一致（6件）: `u01/test_case_sensitive_register_0_101`, `u01/test_case_sensitive_register_1_101`, `u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots`, `u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants`, `uF/test_run_test_callbacks_bracket_real_phasing_and_observe_core_lifecycle_states`, `uF/test_run_test_callbacks_without_deletion_observe_each_registered_hook_and_core_states`
 
@@ -49,15 +53,15 @@ iverilog-uvm、2020.3.1だけで一致（3件）: `u05/test_field_op_rejects_com
 
 ## kirimasimの立ち上げ段階別
 
-各テストには、使うUVMの部分に応じた[立ち上げ段階](https://github.com/kurochan001/kirimasim-uvm-tests/blob/14e47d79b432c8e836e29e750f1063698dfd4a3a/docs/kirimasim-stages.ja.md)（0：uvm_pkgだけ〜6：register層）があります。各セルは一致数／結果の件数です。
+各テストには、使うUVMの部分に応じた[立ち上げ段階](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7/docs/kirimasim-stages.ja.md)（0：uvm_pkgだけ〜6：register層）があります。各セルは一致数／結果の件数です。
 
-![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261211T224830)
+![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261212T002849)
 
 ## 章・附属書別
 
 テストのディレクトリは IEEE 1800.2-2020 の章または附属書ごとです（u05 は第5章、uB は附属書B）。各セルは一致数／結果の件数です。
 
-![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261211T224830)
+![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261212T002849)
 
 ## 多い理由
 
@@ -78,6 +82,29 @@ iverilog-uvm、2020.3.1だけで一致（3件）: `u05/test_field_op_rejects_com
 | 不一致 (fail)の理由 | テスト数 |
 | --- | ---: |
 | `output differs (exit 2): error: null class handle access [uvm_pkg @ 0ps]` | 3 |
+
+### kirimasim (UVM 2020.3.2)
+
+| 未対応 (unsupported)の理由 | テスト数 |
+| --- | ---: |
+| `container of unpacked structures with member defaults (not implemented yet)` | 2522 |
+| `associative array assignment pattern or user-defined default (not implemented yet)` | 42 |
+| `comparison of these types (not implemented yet)` | 18 |
+| `assignment of this unpacked array value (not implemented yet)` | 3 |
+| `class property of a structure with member defaults (not implemented yet)` | 2 |
+
+| 不一致 (fail)の理由 | テスト数 |
+| --- | ---: |
+| `output differs (exit 2): error: no member named 'get_slices' in 'uvm_hdl_path_concat'` | 9 |
+| `output differs (exit 2): error: no member named 'set_selection_mode' in 'library92'` | 8 |
+| `output differs (exit 2): error: too many arguments provided to function-like macro` | 6 |
+| `output differs (exit 2): error: value of type 'T' (aka 'uvm_sequence_item') cannot be assigned to type 'BUSTYPE' (aka 'packet88')` | 4 |
+| `output differs (exit 2): error: no member named 'get_highest_precedence' in class 'uvm_resource_db'` | 3 |
+| `output differs (exit 2): error: no member named 'set_slices' in 'uvm_hdl_path_concat'` | 3 |
+| `output differs (exit 2): error: use of undeclared identifier 'get_report_message'` | 3 |
+| `output differs (exit 2): error: 'complete_service' cannot inherit from virtual class 'uvm_coreservice_t' without providing an implementation for pure virtual me` | 2 |
+| `output differs (exit 2): error: no member named 'get_num_sequences_executed' in 'library_type' (aka 'uvm_sequence_library#(packet,REQ (aka packet))')` | 2 |
+| `output differs (exit 2): error: no member named 'push_active_policy' in 'original_object'` | 2 |
 
 ### iverilog-uvm
 
@@ -107,20 +134,23 @@ iverilog-uvm、2020.3.1だけで一致（3件）: `u05/test_field_op_rejects_com
 
 ## シミュレータごとの推移
 
-![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261211T224830)
+![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261212T002849)
 
-![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261211T224830)
+![kirimasim (UVM 2020.3.2)：ステータス別の結果](charts/status-kirimasim@2020.3.2.ja.svg?v=20261212T002849)
 
-![iverilog-uvm (UVM 2020.3.2)：ステータス別の結果](charts/status-iverilog-uvm@2020.3.2.ja.svg?v=20261211T224830)
+![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261212T002849)
+
+![iverilog-uvm (UVM 2020.3.2)：ステータス別の結果](charts/status-iverilog-uvm@2020.3.2.ja.svg?v=20261212T002849)
 
 ## 最近の実行
 
 各シミュレータの一致したテスト数と、その前回の実行からの増減です。ビルドは変わったときに表示します。
 
-| 実行 (UTC) | スイート | テスト数 | kirimasim | iverilog-uvm | iverilog-uvm (UVM 2020.3.2) |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [2026-12-11 22:48](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48876882951) | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 2826 | 2270 `c52e6bc4a` | 2246 | 2249 `a5c63134f` |
-| [2026-12-11 14:20](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | 2826 | 2270 `da750929b` | 2246 `a5c63134f` | — |
+| 実行 (UTC) | スイート | テスト数 | kirimasim | kirimasim (UVM 2020.3.2) | iverilog-uvm | iverilog-uvm (UVM 2020.3.2) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-12 00:28](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48892443600) | [`8b89d2c`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7) | 2826 | 2270 `8d6274134` | 99 `8d6274134` | 2246 | 2249 |
+| [2026-12-11 22:48](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48876882951) | [`14e47d7`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/14e47d79b432c8e836e29e750f1063698dfd4a3a) | 2826 | 2270 `c52e6bc4a` | — | 2246 | 2249 `a5c63134f` |
+| [2026-12-11 14:20](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) | [`43d790d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/43d790dfab6e1e6986fcd8f37f21ad3c036defbf) | 2826 | 2270 `da750929b` | — | 2246 `a5c63134f` | — |
 
 ## ファイル
 

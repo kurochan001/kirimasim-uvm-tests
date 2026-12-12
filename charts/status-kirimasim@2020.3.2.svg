@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="340" viewBox="0 0 880 340" role="img">
+<title>kirimasim (UVM 2020.3.2): results by status: Tests that match, differ, are known differences, or use what the simulator does not support</title>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-pass{stroke:#1a7f37;fill:#1a7f37}.c-fail{stroke:#cf222e;fill:#cf222e}.c-known{stroke:#8c959f;fill:#8c959f}.c-unsupported{stroke:#bf8700;fill:#bf8700}.c-rejection{stroke:#4ac26b;fill:#4ac26b}.c-library{stroke:#ffaba8;fill:#ffaba8}.c-dpi{stroke:#eac54f;fill:#eac54f}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-pass{stroke:#3fb950;fill:#3fb950}.c-fail{stroke:#f85149;fill:#f85149}.c-known{stroke:#6e7681;fill:#6e7681}.c-unsupported{stroke:#d29922;fill:#d29922}.c-rejection{stroke:#196c2e;fill:#196c2e}.c-library{stroke:#6e2a2c;fill:#6e2a2c}.c-dpi{stroke:#845306;fill:#845306}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
+<rect class="bg" width="880" height="340" rx="6"/>
+<text x="20.0" y="28.0" class="title" text-anchor="start">kirimasim (UVM 2020.3.2): results by status</text>
+<text x="20.0" y="48.0" class="muted" text-anchor="start">Tests that match, differ, are known differences, or use what the simulator does not support</text>
+<rect class="c-pass" x="20" y="64" width="12" height="12" rx="2"/>
+<text x="38.0" y="74.0" text-anchor="start">match</text>
+<rect class="c-fail" x="84.0" y="64" width="12" height="12" rx="2"/>
+<text x="102.0" y="74.0" text-anchor="start">differ</text>
+<rect class="c-unsupported" x="154.8" y="64" width="12" height="12" rx="2"/>
+<text x="172.8" y="74.0" text-anchor="start">unsupported</text>
+<line class="grid" x1="64" x2="856" y1="300.0" y2="300.0"/>
+<text x="56.0" y="304.0" class="muted" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="856" y1="258.4" y2="258.4"/>
+<text x="56.0" y="262.4" class="muted" text-anchor="end">600</text>
+<line class="grid" x1="64" x2="856" y1="216.8" y2="216.8"/>
+<text x="56.0" y="220.8" class="muted" text-anchor="end">1200</text>
+<line class="grid" x1="64" x2="856" y1="175.2" y2="175.2"/>
+<text x="56.0" y="179.2" class="muted" text-anchor="end">1800</text>
+<line class="grid" x1="64" x2="856" y1="133.6" y2="133.6"/>
+<text x="56.0" y="137.6" class="muted" text-anchor="end">2400</text>
+<line class="grid" x1="64" x2="856" y1="92.0" y2="92.0"/>
+<text x="56.0" y="96.0" class="muted" text-anchor="end">3000</text>
+<line class="axis" x1="64" x2="856" y1="300" y2="300"/>
+<line class="axis" x1="363.2" x2="363.2" y1="300" y2="304"/>
+<text x="363.2" y="318.0" class="muted" text-anchor="middle">12-11</text>
+<line class="axis" x1="676.9" x2="676.9" y1="300" y2="304"/>
+<text x="676.9" y="318.0" class="muted" text-anchor="middle">12-12</text>
+<rect class="c-pass" x="512.3" y="293.1" width="28.0" height="6.9"/>
+<rect class="c-fail" x="512.3" y="287.8" width="28.0" height="5.3"/>
+<rect class="c-unsupported" x="512.3" y="104.1" width="28.0" height="183.7"/>
+</svg>

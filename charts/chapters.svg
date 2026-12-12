@@ -1,173 +1,221 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="732" height="638" viewBox="0 0 732 638" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="922" height="638" viewBox="0 0 922 638" role="img">
 <title>Matching tests by clause and annex</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
-<rect class="bg" width="732" height="638" rx="6"/>
+<rect class="bg" width="922" height="638" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">Matching tests by clause and annex</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Latest recorded result for each simulator; dates and suite commits can differ</text>
 <text x="237.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
-<text x="237.0" y="86.0" class="muted" text-anchor="middle">c52e6bc4a</text>
-<text x="237.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 22:48 UTC</text>
-<text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite 14e47d7 / nightly</text>
-<text x="427.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
-<text x="427.0" y="86.0" class="muted" text-anchor="middle">a5c63134f</text>
-<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 22:48 UTC</text>
-<text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite 14e47d7 / nightly</text>
-<text x="617.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm (UVM 2020.3.2)</text>
+<text x="237.0" y="86.0" class="muted" text-anchor="middle">8d6274134</text>
+<text x="237.0" y="102.0" class="muted" text-anchor="middle">2026-12-12 00:28 UTC</text>
+<text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite 8b89d2c / nightly</text>
+<text x="427.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim (UVM 2020.3.2)</text>
+<text x="427.0" y="86.0" class="muted" text-anchor="middle">8d6274134</text>
+<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-12 00:28 UTC</text>
+<text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite 8b89d2c / nightly</text>
+<text x="617.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
 <text x="617.0" y="86.0" class="muted" text-anchor="middle">a5c63134f</text>
-<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-11 22:48 UTC</text>
-<text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite 14e47d7 / nightly</text>
+<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-12 00:28 UTC</text>
+<text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite 8b89d2c / nightly</text>
+<text x="807.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm (UVM 2020.3.2)</text>
+<text x="807.0" y="86.0" class="muted" text-anchor="middle">a5c63134f</text>
+<text x="807.0" y="102.0" class="muted" text-anchor="middle">2026-12-12 00:28 UTC</text>
+<text x="807.0" y="118.0" class="muted" text-anchor="middle">Suite 8b89d2c / nightly</text>
 <text x="20.0" y="149.0" text-anchor="start">u01  Clause 1</text>
 <rect x="144" y="136" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="149.0" text-anchor="middle">31/39  79%</text>
-<rect x="334" y="136" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="149.0" text-anchor="middle">30/39  77%</text>
-<rect x="524" y="136" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
-<text x="617.0" y="149.0" text-anchor="middle">32/39  82%</text>
+<rect x="334" y="136" width="186" height="18" rx="3" style="fill:hsl(0,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="149.0" text-anchor="middle">0/39  0%</text>
+<rect x="524" y="136" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
+<text x="617.0" y="149.0" text-anchor="middle">30/39  77%</text>
+<rect x="714" y="136" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="149.0" text-anchor="middle">32/39  82%</text>
 <text x="20.0" y="171.0" text-anchor="start">u05  Clause 5</text>
 <rect x="144" y="158" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="171.0" text-anchor="middle">78/100  78%</text>
-<rect x="334" y="158" width="186" height="18" rx="3" style="fill:hsl(88,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="171.0" text-anchor="middle">73/100  73%</text>
-<rect x="524" y="158" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
-<text x="617.0" y="171.0" text-anchor="middle">72/100  72%</text>
+<rect x="334" y="158" width="186" height="18" rx="3" style="fill:hsl(6,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="171.0" text-anchor="middle">5/100  5%</text>
+<rect x="524" y="158" width="186" height="18" rx="3" style="fill:hsl(88,70%,45%);fill-opacity:0.35"/>
+<text x="617.0" y="171.0" text-anchor="middle">73/100  73%</text>
+<rect x="714" y="158" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="171.0" text-anchor="middle">72/100  72%</text>
 <text x="20.0" y="193.0" text-anchor="start">u06  Clause 6</text>
 <rect x="144" y="180" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="193.0" text-anchor="middle">67/73  92%</text>
-<rect x="334" y="180" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="193.0" text-anchor="middle">64/73  88%</text>
+<rect x="334" y="180" width="186" height="18" rx="3" style="fill:hsl(5,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="193.0" text-anchor="middle">3/73  4%</text>
 <rect x="524" y="180" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="193.0" text-anchor="middle">64/73  88%</text>
+<rect x="714" y="180" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="193.0" text-anchor="middle">64/73  88%</text>
 <text x="20.0" y="215.0" text-anchor="start">u07  Clause 7</text>
 <rect x="144" y="202" width="186" height="18" rx="3" style="fill:hsl(110,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="215.0" text-anchor="middle">32/35  91%</text>
-<rect x="334" y="202" width="186" height="18" rx="3" style="fill:hsl(72,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="215.0" text-anchor="middle">21/35  60%</text>
+<rect x="334" y="202" width="186" height="18" rx="3" style="fill:hsl(38,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="215.0" text-anchor="middle">11/35  31%</text>
 <rect x="524" y="202" width="186" height="18" rx="3" style="fill:hsl(72,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="215.0" text-anchor="middle">21/35  60%</text>
+<rect x="714" y="202" width="186" height="18" rx="3" style="fill:hsl(72,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="215.0" text-anchor="middle">21/35  60%</text>
 <text x="20.0" y="237.0" text-anchor="start">u08  Clause 8</text>
 <rect x="144" y="224" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="237.0" text-anchor="middle">63/72  88%</text>
-<rect x="334" y="224" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="237.0" text-anchor="middle">62/72  86%</text>
+<rect x="334" y="224" width="186" height="18" rx="3" style="fill:hsl(3,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="237.0" text-anchor="middle">2/72  3%</text>
 <rect x="524" y="224" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="237.0" text-anchor="middle">62/72  86%</text>
+<rect x="714" y="224" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="237.0" text-anchor="middle">62/72  86%</text>
 <text x="20.0" y="259.0" text-anchor="start">u09  Clause 9</text>
 <rect x="144" y="246" width="186" height="18" rx="3" style="fill:hsl(112,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="259.0" text-anchor="middle">60/64  94%</text>
-<rect x="334" y="246" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="259.0" text-anchor="middle">57/64  89%</text>
+<rect x="334" y="246" width="186" height="18" rx="3" style="fill:hsl(6,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="259.0" text-anchor="middle">3/64  5%</text>
 <rect x="524" y="246" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="259.0" text-anchor="middle">57/64  89%</text>
+<rect x="714" y="246" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="259.0" text-anchor="middle">57/64  89%</text>
 <text x="20.0" y="281.0" text-anchor="start">u10  Clause 10</text>
 <rect x="144" y="268" width="186" height="18" rx="3" style="fill:hsl(112,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="281.0" text-anchor="middle">135/145  93%</text>
-<rect x="334" y="268" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="281.0" text-anchor="middle">123/145  85%</text>
+<rect x="334" y="268" width="186" height="18" rx="3" style="fill:hsl(0,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="281.0" text-anchor="middle">0/145  0%</text>
 <rect x="524" y="268" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="281.0" text-anchor="middle">123/145  85%</text>
+<rect x="714" y="268" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="281.0" text-anchor="middle">123/145  85%</text>
 <text x="20.0" y="303.0" text-anchor="start">u11  Clause 11</text>
 <rect x="144" y="290" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="303.0" text-anchor="middle">19/22  86%</text>
-<rect x="334" y="290" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="303.0" text-anchor="middle">18/22  82%</text>
+<rect x="334" y="290" width="186" height="18" rx="3" style="fill:hsl(0,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="303.0" text-anchor="middle">0/22  0%</text>
 <rect x="524" y="290" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="303.0" text-anchor="middle">18/22  82%</text>
+<rect x="714" y="290" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="303.0" text-anchor="middle">18/22  82%</text>
 <text x="20.0" y="325.0" text-anchor="start">u12  Clause 12</text>
 <rect x="144" y="312" width="186" height="18" rx="3" style="fill:hsl(111,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="325.0" text-anchor="middle">192/208  92%</text>
-<rect x="334" y="312" width="186" height="18" rx="3" style="fill:hsl(108,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="325.0" text-anchor="middle">188/208  90%</text>
+<rect x="334" y="312" width="186" height="18" rx="3" style="fill:hsl(1,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="325.0" text-anchor="middle">1/208  0%</text>
 <rect x="524" y="312" width="186" height="18" rx="3" style="fill:hsl(108,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="325.0" text-anchor="middle">188/208  90%</text>
+<rect x="714" y="312" width="186" height="18" rx="3" style="fill:hsl(108,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="325.0" text-anchor="middle">188/208  90%</text>
 <text x="20.0" y="347.0" text-anchor="start">u13  Clause 13</text>
 <rect x="144" y="334" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="347.0" text-anchor="middle">52/59  88%</text>
-<rect x="334" y="334" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="347.0" text-anchor="middle">45/59  76%</text>
+<rect x="334" y="334" width="186" height="18" rx="3" style="fill:hsl(14,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="347.0" text-anchor="middle">7/59  12%</text>
 <rect x="524" y="334" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="347.0" text-anchor="middle">45/59  76%</text>
+<rect x="714" y="334" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="347.0" text-anchor="middle">45/59  76%</text>
 <text x="20.0" y="369.0" text-anchor="start">u14  Clause 14</text>
 <rect x="144" y="356" width="186" height="18" rx="3" style="fill:hsl(78,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="369.0" text-anchor="middle">101/155  65%</text>
-<rect x="334" y="356" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="369.0" text-anchor="middle">124/155  80%</text>
+<rect x="334" y="356" width="186" height="18" rx="3" style="fill:hsl(2,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="369.0" text-anchor="middle">2/155  1%</text>
 <rect x="524" y="356" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="369.0" text-anchor="middle">124/155  80%</text>
+<rect x="714" y="356" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="369.0" text-anchor="middle">124/155  80%</text>
 <text x="20.0" y="391.0" text-anchor="start">u15  Clause 15</text>
 <rect x="144" y="378" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="391.0" text-anchor="middle">100/131  76%</text>
-<rect x="334" y="378" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="391.0" text-anchor="middle">114/131  87%</text>
+<rect x="334" y="378" width="186" height="18" rx="3" style="fill:hsl(2,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="391.0" text-anchor="middle">2/131  2%</text>
 <rect x="524" y="378" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="391.0" text-anchor="middle">114/131  87%</text>
+<rect x="714" y="378" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="391.0" text-anchor="middle">114/131  87%</text>
 <text x="20.0" y="413.0" text-anchor="start">u16  Clause 16</text>
 <rect x="144" y="400" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="413.0" text-anchor="middle">160/189  85%</text>
-<rect x="334" y="400" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="413.0" text-anchor="middle">151/189  80%</text>
+<rect x="334" y="400" width="186" height="18" rx="3" style="fill:hsl(6,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="413.0" text-anchor="middle">9/189  5%</text>
 <rect x="524" y="400" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="413.0" text-anchor="middle">151/189  80%</text>
+<rect x="714" y="400" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="413.0" text-anchor="middle">151/189  80%</text>
 <text x="20.0" y="435.0" text-anchor="start">u17  Clause 17</text>
 <rect x="144" y="422" width="186" height="18" rx="3" style="fill:hsl(55,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="435.0" text-anchor="middle">5/11  45%</text>
-<rect x="334" y="422" width="186" height="18" rx="3" style="fill:hsl(65,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="435.0" text-anchor="middle">6/11  55%</text>
+<rect x="334" y="422" width="186" height="18" rx="3" style="fill:hsl(0,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="435.0" text-anchor="middle">0/11  0%</text>
 <rect x="524" y="422" width="186" height="18" rx="3" style="fill:hsl(65,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="435.0" text-anchor="middle">6/11  55%</text>
+<rect x="714" y="422" width="186" height="18" rx="3" style="fill:hsl(65,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="435.0" text-anchor="middle">6/11  55%</text>
 <text x="20.0" y="457.0" text-anchor="start">u18  Clause 18</text>
 <rect x="144" y="444" width="186" height="18" rx="3" style="fill:hsl(91,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="457.0" text-anchor="middle">506/667  76%</text>
-<rect x="334" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="457.0" text-anchor="middle">528/667  79%</text>
+<rect x="334" y="444" width="186" height="18" rx="3" style="fill:hsl(1,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="457.0" text-anchor="middle">3/667  0%</text>
 <rect x="524" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
-<text x="617.0" y="457.0" text-anchor="middle">530/667  79%</text>
+<text x="617.0" y="457.0" text-anchor="middle">528/667  79%</text>
+<rect x="714" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="457.0" text-anchor="middle">530/667  79%</text>
 <text x="20.0" y="479.0" text-anchor="start">u19  Clause 19</text>
 <rect x="144" y="466" width="186" height="18" rx="3" style="fill:hsl(90,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="479.0" text-anchor="middle">134/179  75%</text>
-<rect x="334" y="466" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="479.0" text-anchor="middle">129/179  72%</text>
+<rect x="334" y="466" width="186" height="18" rx="3" style="fill:hsl(3,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="479.0" text-anchor="middle">5/179  3%</text>
 <rect x="524" y="466" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="479.0" text-anchor="middle">129/179  72%</text>
+<rect x="714" y="466" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="479.0" text-anchor="middle">129/179  72%</text>
 <text x="20.0" y="501.0" text-anchor="start">uB  Annex B</text>
 <rect x="144" y="488" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="501.0" text-anchor="middle">196/245  80%</text>
-<rect x="334" y="488" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="501.0" text-anchor="middle">209/245  85%</text>
+<rect x="334" y="488" width="186" height="18" rx="3" style="fill:hsl(2,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="501.0" text-anchor="middle">4/245  2%</text>
 <rect x="524" y="488" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="501.0" text-anchor="middle">209/245  85%</text>
+<rect x="714" y="488" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="501.0" text-anchor="middle">209/245  85%</text>
 <text x="20.0" y="523.0" text-anchor="start">uC  Annex C</text>
 <rect x="144" y="510" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="523.0" text-anchor="middle">66/78  85%</text>
-<rect x="334" y="510" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="523.0" text-anchor="middle">56/78  72%</text>
+<rect x="334" y="510" width="186" height="18" rx="3" style="fill:hsl(8,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="523.0" text-anchor="middle">5/78  6%</text>
 <rect x="524" y="510" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="523.0" text-anchor="middle">56/78  72%</text>
+<rect x="714" y="510" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="523.0" text-anchor="middle">56/78  72%</text>
 <text x="20.0" y="545.0" text-anchor="start">uD  Annex D</text>
 <rect x="144" y="532" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="545.0" text-anchor="middle">25/28  89%</text>
-<rect x="334" y="532" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="545.0" text-anchor="middle">24/28  86%</text>
+<rect x="334" y="532" width="186" height="18" rx="3" style="fill:hsl(4,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="545.0" text-anchor="middle">1/28  4%</text>
 <rect x="524" y="532" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="545.0" text-anchor="middle">24/28  86%</text>
+<rect x="714" y="532" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="545.0" text-anchor="middle">24/28  86%</text>
 <text x="20.0" y="567.0" text-anchor="start">uE  Annex E</text>
 <rect x="144" y="554" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="567.0" text-anchor="middle">75/89  84%</text>
-<rect x="334" y="554" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="567.0" text-anchor="middle">75/89  84%</text>
+<rect x="334" y="554" width="186" height="18" rx="3" style="fill:hsl(3,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="567.0" text-anchor="middle">2/89  2%</text>
 <rect x="524" y="554" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="567.0" text-anchor="middle">75/89  84%</text>
+<rect x="714" y="554" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="567.0" text-anchor="middle">75/89  84%</text>
 <text x="20.0" y="589.0" text-anchor="start">uF  Annex F</text>
 <rect x="144" y="576" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="589.0" text-anchor="middle">171/214  80%</text>
-<rect x="334" y="576" width="186" height="18" rx="3" style="fill:hsl(82,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="589.0" text-anchor="middle">147/214  69%</text>
+<rect x="334" y="576" width="186" height="18" rx="3" style="fill:hsl(19,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="589.0" text-anchor="middle">34/214  16%</text>
 <rect x="524" y="576" width="186" height="18" rx="3" style="fill:hsl(82,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="589.0" text-anchor="middle">147/214  69%</text>
+<rect x="714" y="576" width="186" height="18" rx="3" style="fill:hsl(82,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="589.0" text-anchor="middle">147/214  69%</text>
 <text x="20.0" y="611.0" text-anchor="start">uG  Annex G</text>
 <rect x="144" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
 <text x="237.0" y="611.0" text-anchor="middle">2/23  9%</text>
-<rect x="334" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
-<text x="427.0" y="611.0" text-anchor="middle">2/23  9%</text>
+<rect x="334" y="598" width="186" height="18" rx="3" style="fill:hsl(0,70%,45%);fill-opacity:0.35"/>
+<text x="427.0" y="611.0" text-anchor="middle">0/23  0%</text>
 <rect x="524" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
 <text x="617.0" y="611.0" text-anchor="middle">2/23  9%</text>
+<rect x="714" y="598" width="186" height="18" rx="3" style="fill:hsl(10,70%,45%);fill-opacity:0.35"/>
+<text x="807.0" y="611.0" text-anchor="middle">2/23  9%</text>
 </svg>
