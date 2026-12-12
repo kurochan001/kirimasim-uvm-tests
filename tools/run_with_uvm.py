@@ -19,6 +19,13 @@ The Nightly workflow (.github/workflows/nightly.yml) runs kirimasim and
 iverilog-uvm this way with UVM 2020.3.2 beside the pinned 2020.3.1, to see
 which results the newer release changes. The expectations and the cause
 record (coverage/known_causes.json) stay those of the pinned release.
+
+tools/run_verilator.py is accepted too, for the measurement before a move of
+the pinned release: its record names the release in "uvm", and it is not
+evidence for an oracle tag, which names the pinned release. tools/run_lyra.py
+and tools/run_ghost.py are not accepted: Ghost checks the :uvm: of a test
+against the lock itself, and both are measured again once the pinned release
+has moved.
 """
 
 import argparse
@@ -29,7 +36,7 @@ from pathlib import Path
 import suite_results
 import uvm_common
 
-RUNNERS = ("run_kirimasim.py", "run_iverilog.py")
+RUNNERS = ("run_kirimasim.py", "run_iverilog.py", "run_verilator.py")
 
 
 def use_lock(path: Path) -> dict:
@@ -56,7 +63,7 @@ def use_lock(path: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--lock", type=Path, required=True, help="the lock of the release to use")
-    ap.add_argument("runner", type=Path, help="tools/run_kirimasim.py or tools/run_iverilog.py")
+    ap.add_argument("runner", type=Path, help=", ".join(f"tools/{r}" for r in RUNNERS))
     ap.add_argument("arguments", nargs=argparse.REMAINDER, help="the arguments of the runner")
     args = ap.parse_args()
     if args.runner.name not in RUNNERS:
