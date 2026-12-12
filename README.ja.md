@@ -30,7 +30,7 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 [![最新の夜間実行の結果：各シミュレータの一致・不一致・未対応のテスト数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
-固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。（UVM 2020.3.2）と付いた行は、同じテストを新しいAccellera版のUVM 2020.3.2で実行した結果で、レポートで固定版と比べています。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
+固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。（UVM 2020.3.2）と付いた行は、同じテストを新しいAccellera版のUVM 2020.3.2で実行した結果で、レポートで固定版と比べています。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Lyraは12月5日、Ghostは12月4日）を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
 
 ## UVM対応の進捗
 

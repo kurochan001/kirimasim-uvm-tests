@@ -153,6 +153,39 @@ class Helpers(unittest.TestCase):
         self.assertTrue(facts["illegal"])
         self.assertTrue(all(chapter_id in facts["chapters"] for chapter_id in ("u05", "uB")))
 
+    def test_the_facts_of_another_checkout_come_from_its_records(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for name, extra in (("u05/test_a", ""), ("uB/test_d", ":should_fail_because: x\n")):
+                path = root / "tests" / f"{name}.sv"
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(f"/*\n:name: {name}\n{extra}*/\n", encoding="utf-8")
+            history.save_json(root / "coverage" / "kirimasim_stages.json",
+                              {"tests": {"u05/test_a": 2, "uB/test_d": 5}})
+            history.save_json(root / "coverage" / "known_causes.json", {"causes": [
+                {"test": "u05/test_a", "cause": "interpretation"},
+                {"test": "uB/test_d", "cause": "simulator"},
+                {"test": "u18/test_gone", "cause": "library"}]})
+            facts = history.suite_facts(root)
+        self.assertEqual(facts["tests"], 2)
+        self.assertEqual(facts["chapters"], {"u05": 1, "uB": 1})
+        self.assertEqual(facts["stages"], {"2": 1, "5": 1})
+        self.assertEqual(facts["illegal"], {"uB/test_d"})
+        self.assertEqual(facts["library"], {"u05/test_a"})
+
+    def test_the_suite_commit_of_a_checkout(self):
+        head = history.suite_commit()
+        self.assertRegex(head, r"^[0-9a-f]{40}$")
+        self.assertEqual(history.suite_commit(history.ROOT, head[:12]), head)
+        self.assertEqual(history.suite_commit(history.ROOT, "no-such-revision"), "")
+
+    def test_local_simulators_have_notes(self):
+        for sim in ("lyra", "ghost"):
+            self.assertIn("local", history.note(sim))
+            self.assertIn("local", history.note(sim, "ja"))
+        self.assertIn("default seed", history.note("lyra"))
+        self.assertIn("1 and 73", history.note("ghost"))
+
     def test_build_arguments_need_a_full_commit(self):
         self.assertEqual(history.build_argument("kirimasim=" + "a" * 40), ("kirimasim", "a" * 40))
         for bad in ("kirimasim=abc", "=" + "a" * 40, "kirimasim"):

@@ -386,6 +386,17 @@ JSON出力は選択した実行のローカル記録であり、公開されるC
 - 2件以上のテストに共通する理由（多い順）。固定版ライブラリが原因の不一致は、原因の記録に原因があるため除きます。
 - 毎晩の件数の図と表
 
+レポートと図には、Nightlyでは実行できないシミュレータのローカル実行の結果も、その実行日時を付け、localと表示して載せます。Lyraはx86-64のLinuxが必要で、全テストの実行には16件ずつ並行して4時間40分かかりました。Ghostの実行ファイルは非公開です。載せているのは、12月5日にsuite `761b6441`でLyra `3bdf49ae`を既定のシードで1回実行した結果と、12月4日にsuite `10bdfbbe`でGhostをシード1と73で実行し`merge_seeds.py`でまとめた結果です。取り込む前に、それぞれの記録の2826件すべての入力の指紋が、そのsuite commitのものと一致することを確かめました。Ghostの記録の一致は2333件です。[現在のスナップショット](#現在のスナップショット)の表が加えている、改訂した定数フィールドの診断のテストの後日の測定は含みません。ローカル実行は、実行したsuite commitをgit worktreeなどで取り出し、テスト、段階、原因をそこで数えて取り込みます。
+
+```sh
+git worktree add --detach ../suite-761b6441 761b6441
+python3 tools/results_history.py update --history ../results --source local \
+  --suite ../suite-761b6441 --time 2026-12-05T13:27:45Z \
+  --build lyra=3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d out/lyra.json
+```
+
+新しいローカル実行も、同じ方法で行を置き換えます。
+
 Nightlyは、kirimasimとiverilog-uvmで全テストを新しいAccellera版のUVM 2020.3.2（[lock](../third_party/uvm-2020.3.2.lock)）でも実行します。accellera.orgからの取得は一度だけで、その後はダイジェストをキーにActionsのキャッシュに保ちます（[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)）。[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)がrunnerにその版を使わせ、runnerとその指紋は変えません。記録は設定に版を持ち、レポートでは（UVM 2020.3.2）と付いた行になります。さらに、シミュレータごとに2つの版の結果をテスト単位で比べる節があり、両方で一致・片方だけで一致・どちらでも不一致の件数と、原因の記録で固定版ライブラリが原因とされる不一致のうち2020.3.2で一致した件数を示します。期待値と原因の記録は固定版のままなので、2020.3.2の行は不一致を原因で分けず、これらの実行はworkflowの成否も決めません。12月12日のNightlyが実行したビルド`33170598`より前のkirimasimはUVM 2020.3.2をコンパイルできず、2020.3.2でのkirimasimの全テストが未対応でした。2020.3.2の`uvm_reg_bus_op`はメンバーに既定値を持ち、`uvm_reg_map`がそのキューを持つためで、これは[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)で依頼した機能です。そのビルドで実行した12月12日のNightlyでは、kirimasimは2020.3.2で2274件のテストに一致しました。
 
 kirimasimのjobは、前の夜に一致したテストが一致しなくなったり未対応になったりすると失敗します（[`tools/results_ratchet.py`](../tools/results_ratchet.py)、kirimasim-testsからの複製）。その場合も結果は公開します。一致しないテストがあるだけではjobは失敗しないため、Nightlyが緑でも全テストが一致したとは限りません。結果を出さずに終わったシミュレータはその夜の記録から外れ、レポートは以前の結果をその日付のまま残します。全テストのステータスはブランチの`latest/<simulator>.json`に、全理由はワークフロー実行のジョブログにあります。
