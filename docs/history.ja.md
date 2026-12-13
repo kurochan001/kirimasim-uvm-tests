@@ -4557,7 +4557,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
 
 期待値を保持し、テストの分類を `spec` に変更して既知のライブラリ差分として登録しました。変更後の通常ランナーでも `--seeds 1 73 2` で不一致を再現し、`known` と判定しました。同じkirimasim 0.2.1ビルドでは従来と同じ構文が `unsupported` でした。
 
-12月4日にkirimasim `d9d77154` でも、固定版ライブラリで同じ28シードを測定しました。解放済み領域に重なる割り当てが少なくとも1回あったのは13シードです。全224要求で、前提条件、範囲と割り当ての有効性、保持中の領域の状態、解放後の状態は期待値に一致しました。検証済みSIRから実行し、シード0・1・73ではソースからの実行と観測が一致しました。 [kirimasimのシード別結果（ローカル）](../out/kirimasim-mam-seed-sweep/result.json)
+12月4日にkirimasim `d9d77154` でも、固定版ライブラリで同じ28シードを測定しました。解放済み領域に重なる割り当てが少なくとも1回あったのは13シードです。全224要求で、前提条件、範囲と割り当ての有効性、保持中の領域の状態、解放後の状態は期待値に一致しました。検証済みSIRから実行し、シード0・1・73ではソースからの実行と観測が一致しました。 kirimasimのシード別結果（ローカル、`out/kirimasim-mam-seed-sweep/result.json`）
 
 ## 2026-11-28 シーケンサの所有権と関連性
 
@@ -4633,7 +4633,7 @@ pyslang 12.1.0でエラボレーションを確認しました。kirimasim 0.2.1
 
 #3995では `process::await()` で中断したクラスのタスクから、fork側に完了が伝わるよう修正されました。UVMの異常終了は #3996 で追跡され、待機から再開したfork分岐が次の待機をまたいで実行状態とスコープを保持するよう修正されました。 Ghost #3995 · Ghost #3996
 
-修正後の同じ手元ビルドで、単独の最小例と元のUVMテストを各8回実行しました。シード1・73、通常・strictの各組み合わせを2回ずつ試し、全試行で一致しました。単独例では対象が `KILLED` になり、待機側が復帰しました。ライブラリ方式ではドライバが22、23を順に受け取り、取り消したシーケンスの送信件数、UVM_ERROR、UVM_FATAL、終了コードはいずれも0でした。 [再検証結果（ローカル）](../out/sequencer-recovery-retest-20261129/result.json) · [元の取消テスト](#2026-11-29-アイテム許可後の取消と配送再開)
+修正後の同じ手元ビルドで、単独の最小例と元のUVMテストを各8回実行しました。シード1・73、通常・strictの各組み合わせを2回ずつ試し、全試行で一致しました。単独例では対象が `KILLED` になり、待機側が復帰しました。ライブラリ方式ではドライバが22、23を順に受け取り、取り消したシーケンスの送信件数、UVM_ERROR、UVM_FATAL、終了コードはいずれも0でした。 再検証結果（ローカル、`out/sequencer-recovery-retest-20261129/result.json`） · [元の取消テスト](#2026-11-29-アイテム許可後の取消と配送再開)
 
 ## 2026-11-29 シーケンサなしでのライブラリ起動
 
@@ -4649,7 +4649,7 @@ Verilator 5.054とGhostのライブラリ方式で、シード1・73とも一致
 
 ## 2026-11-29 Ghostの直近の失敗調査
 
-スイート `eabbf093` で、`ef3f1cf2` 以降の入力変更が影響する15件をライブラリ方式で再実行しました。11月29日のビルドで、シード1・73とも同じ11件が通過し、同じ4件が失敗しました。3件は固定版Accellera UVMの挙動で、リセット後に残るレポートアクション、シーケンスライブラリのnullシーケンサの拒否、GREEDYによる解放済み領域の再利用です。残る1件ではGhostとVerilator 5.054がともに、不正な同種TLM2接続の後にinitiatorの接続先を保持しました。接続先が空になるという期待はスイートが採る限定解釈です。 [原因台帳](../coverage/known_causes.json) · [対象テストの再検証集計（ローカル）](../out/ghost-recent-triage-20261129/triage-summary.json)
+スイート `eabbf093` で、`ef3f1cf2` 以降の入力変更が影響する15件をライブラリ方式で再実行しました。11月29日のビルドで、シード1・73とも同じ11件が通過し、同じ4件が失敗しました。3件は固定版Accellera UVMの挙動で、リセット後に残るレポートアクション、シーケンスライブラリのnullシーケンサの拒否、GREEDYによる解放済み領域の再利用です。残る1件ではGhostとVerilator 5.054がともに、不正な同種TLM2接続の後にinitiatorの接続先を保持しました。接続先が空になるという期待はスイートが採る限定解釈です。 [原因台帳](../coverage/known_causes.json) · 対象テストの再検証集計（ローカル、`out/ghost-recent-triage-20261129/triage-summary.json`）
 
 #3985、#3995、#3996の元のケースは、両シードの通常・strictで通過しました。取消テストの旧試作では、書き込み側が `#0` を挟んでも待機側が送信後に再開しました。UVMを使わずクラスメソッド内のforkに絞ると、Ghostはシードとモードの全4組み合わせで `wait (ready)` のときに `sent=1`、`wait (this.ready)` のときに `sent=0` を観測しました。Verilator 5.054は両方で `sent=0` でした。#3850の元の再現例も同じGhostビルドで通過しました。 Ghost #4011
 
@@ -4661,7 +4661,7 @@ Verilator 5.054とGhostの固定版ライブラリ方式はシード1・73で、
 
 ## 2026-11-29 Ghost修正後の入れ子forkの待機
 
-更新後の手元ビルドで、`this` の明示と正の遅延を使う対照を含め、#4011の単独例が計12回通過しました。現行のUVM取消テストもシード1・73、通常・strictですべて通過しました。旧試作の `#0` 版では、全4条件で待機側が再開する前に取り消す予定の要求が送信されました。 Ghost #4011 · [再検証記録（ローカル）](../out/ghost-wait-fix-retest-20261129/results.json)
+更新後の手元ビルドで、`this` の明示と正の遅延を使う対照を含め、#4011の単独例が計12回通過しました。現行のUVM取消テストもシード1・73、通常・strictですべて通過しました。旧試作の `#0` 版では、全4条件で待機側が再開する前に取り消す予定の要求が送信されました。 Ghost #4011 · 再検証記録（ローカル、`out/ghost-wait-fix-retest-20261129/results.json`）
 
 書き込み側を入れ子のforkで起動し、別分岐がクラスのハンドル経由で待つ単独例でも再現しました。Ghostは全4条件で `sent=1` を観測しました。内側のforkを外すか `#0` を `#1` にすると `sent=0` になりました。待機式に `this` を明示しても差分は残ります。Verilator 5.054は入れ子のまま `sent=0` でした。 Ghost #4026
 
@@ -4673,67 +4673,67 @@ Verilator 5.054とGhostのライブラリ方式は、シード1・73で一致し
 
 ## 2026-11-29 入れ子forkの待機の修正確認
 
-#4026の修正後、単独再現例と3つの対照は待機時に `sent=0`、fork完了後に `sent=1` となりました。シード1・73と通常・strictを組み合わせた計16試行で一致しました。以前に失敗した `#0` 付きのUVM試作と現行の取消テストも、同じ4条件でそれぞれ通過しました。UVMの全8試行で、待機していたシーケンスが22と23を配送し、取り消された側の送信は0件、UVMのエラーと致命的エラーも0件でした。 Ghost #4026 · [再検証記録（ローカル）](../out/ghost-nested-wait-fix-retest-20261129/results.json)
+#4026の修正後、単独再現例と3つの対照は待機時に `sent=0`、fork完了後に `sent=1` となりました。シード1・73と通常・strictを組み合わせた計16試行で一致しました。以前に失敗した `#0` 付きのUVM試作と現行の取消テストも、同じ4条件でそれぞれ通過しました。UVMの全8試行で、待機していたシーケンスが22と23を配送し、取り消された側の送信は0件、UVMのエラーと致命的エラーも0件でした。 Ghost #4026 · 再検証記録（ローカル、`out/ghost-nested-wait-fix-retest-20261129/results.json`）
 
 ## 2026-11-29 部分バイト書き込みのレーン選択
 
 9ビットと13ビットの書き込みを `reg2bus` で変換する段階6のテストを追加しました。各幅で、完全なバイトだけを有効にした場合と、部分バイトだけを有効にした場合を検査します。二つの入力バイトは共通の有効ビットでも値が異なるため、バイト順を限定せずに誤ったレーンの選択を検出できます。ペイロードがWRITEとアドレスを保持し、元のビット範囲を満たし、有効な1バイトの有効ビットが選んだ入力と一致することを確認します。IEEE 1800.2-2020の19.2.2.2.1節、19.1.2.3〜19.1.2.5節、12.3.4.2.9〜12.3.4.2.13節に従います。 [回帰テスト](../tests/u19/test_reg_tlm_adapter_reg2bus_preserves_partial_byte_lane_selection.sv)
 
-Verilator 5.054とGhostのライブラリ方式で、4条件すべてがシード1・73で一致しました。Ghostで、マスクとデータを一緒に逆順にし、パディングと無効バイトの値を変更しても一致しました。有効レーンを入れ替えるか有効ビットを一つ反転すると、両シードの全条件で期待どおり不一致になりました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · [対照実験の記録（ローカル）](../out/tlm-adapter-partial-byte-lane-selection/mutation-results.json)
+Verilator 5.054とGhostのライブラリ方式で、4条件すべてがシード1・73で一致しました。Ghostで、マスクとデータを一緒に逆順にし、パディングと無効バイトの値を変更しても一致しました。有効レーンを入れ替えるか有効ビットを一つ反転すると、両シードの全条件で期待どおり不一致になりました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · 対照実験の記録（ローカル、`out/tlm-adapter-partial-byte-lane-selection/mutation-results.json`）
 
 ## 2026-11-29 読み出しの転送長と配列容量
 
 同じ4バイトの配列と全有効マスクを使い、ストリーミングを使わない正常な読み出しを `bus2reg` で変換する段階6のテストを追加しました。転送長は4バイト、次に2バイトと指定します。IEEE 1800.2-2020の12.3.4.2.10節に従い、転送長が2なら配列の先頭2バイトだけが有効になることを期待します。有効データの集合、コマンド、アドレス、成功状態を検査し、出力バイト順と無効レーンの値は任意とします。 [読み出しの転送長のテスト](../tests/u19/test_reg_tlm_adapter_bus2reg_limits_active_bytes_to_data_length.sv)
 
-固定版UVM 2020.3.1を使うVerilator 5.054とGhostでは、両シードで転送長4・2ともに4バイトすべてが有効でした。固定版アダプターはデータ配列とマスク配列を末尾まで走査します。隔離したライブラリのコピーでマスクの走査を転送長までに絞ると、両エンジンのシード1・73で期待値に一致しました。固定版での結果はライブラリの実行時既知差分として記録しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · [対照実験の記録（ローカル）](../out/tlm-adapter-read-length/bounded-mask-control.json)
+固定版UVM 2020.3.1を使うVerilator 5.054とGhostでは、両シードで転送長4・2ともに4バイトすべてが有効でした。固定版アダプターはデータ配列とマスク配列を末尾まで走査します。隔離したライブラリのコピーでマスクの走査を転送長までに絞ると、両エンジンのシード1・73で期待値に一致しました。固定版での結果はライブラリの実行時既知差分として記録しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · 対照実験の記録（ローカル、`out/tlm-adapter-read-length/bounded-mask-control.json`）
 
 ## 2026-11-29 配送済みアイテムの取消と完了通知
 
 段階4のテストを追加しました。ドライバは `grab` を持つシーケンスからアイテム11を受け取り、別シーケンスが待機している間に送信元を停止します。IEEE 1800.2-2020の14.2.5.11節、14.2.5.12節、15.4.1節、15.2.1.2.1〜15.2.1.2.3節に従い、送信元の停止と `grab` の解放後も、`item_done()` まで同じアイテムが処理中であることを検査します。ドライバが完了を通知した直後に処理中のアイテムが消え、続くアイテム22・23を別シーケンスから受け取れることと、停止したシーケンスの `finish_item()` から処理が再開しないことも確認します。 [個別取消のテスト](../tests/u15/test_sequencer_kill_after_delivery_preserves_driver_acknowledgement.sv)
 
-Verilator 5.054とGhostのライブラリ方式で、シード1・73とも一致しました。Ghostではstrictでも一致し、UVMのエラーと致命的エラーは0件でした。送信前の取消と、一括停止で保持中の要求を破棄して新規要求を受け取る既存の `stop_sequences()` テストも、両シードで通過しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · [比較試行の記録（ローカル）](../out/sequencer-kill-after-delivery/comparison-trials.json)
+Verilator 5.054とGhostのライブラリ方式で、シード1・73とも一致しました。Ghostではstrictでも一致し、UVMのエラーと致命的エラーは0件でした。送信前の取消と、一括停止で保持中の要求を破棄して新規要求を受け取る既存の `stop_sequences()` テストも、両シードで通過しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · 比較試行の記録（ローカル、`out/sequencer-kill-after-delivery/comparison-trials.json`）
 
 ## 2026-11-29 取消後のポーリング再開
 
 段階4のテストを追加しました。空のシーケンサをポーリングした後、`try_next_item()` で選ばれた唯一のシーケンスを、許可後かつ送信前に停止します。どちらのポーリングも `null` を返すことを期待します。IEEE 1800.2-2020の15.5.2.4節では、アイテムが返ったときに完了通知を行います。別シーケンスが要求を出してから再びポーリングし、アイテム22の受け取りと完了を検査します。 [ポーリング再開のテスト](../tests/u15/test_sequencer_try_next_item_recovers_after_selected_sequence_is_killed.sv)
 
-Verilator 5.054と更新後のGhostのライブラリ方式は、シード1・73とも取消直後に `null` を返しました。次の呼び出しでは新しい要求が待機していましたが、両方とも前のpullが未完了だと報告しました。固定版UVM 2020.3.1は選択時に二つの状態フラグを設定し、取消後の再調停で次の候補がない場合に解除しません。隔離したUVMのコピーでその経路だけフラグを解除すると、両エンジンのシード1・73で配送と完了が期待どおりになりました。更新後のGhostはstrictでも同じライブラリ差分を再現しました。#4011の修正を含む以前のビルドの追試は、制限時間までに取消中のポーリングを完了しませんでした。#4026の修正を含むビルドでは終了してVerilatorと同じライブラリ差分が観測できました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · [対照実験（ローカル）](../out/sequencer-try-next-after-cancel/clear-stale-pull-control.json) · [Ghostのビルド比較（ローカル）](../out/sequencer-try-next-after-cancel/snapshot-comparison.json)
+Verilator 5.054と更新後のGhostのライブラリ方式は、シード1・73とも取消直後に `null` を返しました。次の呼び出しでは新しい要求が待機していましたが、両方とも前のpullが未完了だと報告しました。固定版UVM 2020.3.1は選択時に二つの状態フラグを設定し、取消後の再調停で次の候補がない場合に解除しません。隔離したUVMのコピーでその経路だけフラグを解除すると、両エンジンのシード1・73で配送と完了が期待どおりになりました。更新後のGhostはstrictでも同じライブラリ差分を再現しました。#4011の修正を含む以前のビルドの追試は、制限時間までに取消中のポーリングを完了しませんでした。#4026の修正を含むビルドでは終了してVerilatorと同じライブラリ差分が観測できました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · 対照実験（ローカル、`out/sequencer-try-next-after-cancel/clear-stale-pull-control.json`） · Ghostのビルド比較（ローカル、`out/sequencer-try-next-after-cancel/snapshot-comparison.json`）
 
 ## 2026-11-29 広幅レジスタ予測のバイトイネーブル
 
 リトルエンディアンの16ビットバスで32ビットのRWレジスタへの書き込みを観測する段階6のテストを追加しました。下位ビートの下位バイトと上位ビートの上位バイトだけを有効にします。IEEE 1800.2-2020の19.3.2.1節、19.1.2.5節、18.4.4.15節、18.5.5.17節に従い、最初のビートではミラー `11223344` と通知0件を保ち、完了時に有効な2バイトを反映した `dd2233aa` と対象レジスタの通知1件を期待します。両方の到着順を検査します。 [広幅レジスタ予測のテスト](../tests/u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables.sv)
 
-固定版UVM 2020.3.1を使うVerilator 5.054とGhostでは、シード1・73とも最初のビートでミラーを保持し、完了時に1件通知しました。最終ミラーは下位ビートが先で `1122bb44`、上位ビートが先で `112233aa` でした。固定版はデータをビート位置に配置する一方、`do_predict()` には最後のマスクをその位置に合わせず渡します。隔離したUVMのコピーで各ビートのマスクを対応位置に合成すると、両シード・両エンジンで到着順によらず `dd2233aa` になりました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · [対照実験（ローカル）](../out/predictor-wide-beat-masks/accumulated-mask-control.json)
+固定版UVM 2020.3.1を使うVerilator 5.054とGhostでは、シード1・73とも最初のビートでミラーを保持し、完了時に1件通知しました。最終ミラーは下位ビートが先で `1122bb44`、上位ビートが先で `112233aa` でした。固定版はデータをビート位置に配置する一方、`do_predict()` には最後のマスクをその位置に合わせず渡します。隔離したUVMのコピーで各ビートのマスクを対応位置に合成すると、両シード・両エンジンで到着順によらず `dd2233aa` になりました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · 対照実験（ローカル、`out/predictor-wide-beat-masks/accumulated-mask-control.json`）
 
 ## 2026-11-29 再予約した領域の保護
 
 1ロケーションを2バイトとするメモリ管理で、位置8から8バイトと、位置12の隣接領域を予約する段階6のテストを追加しました。最初の領域をハンドルから解放し、位置8〜11を別のハンドルで予約し直します。IEEE 1800.2-2020の18.12.5.3節に従い、古いハンドルではエラーが報告されることを確認します。公開イテレーターには有効な二つの予約が残り、重複予約は `null` を返します。有効な新しいハンドルを解放すると、隣接予約を保持したまま同じ範囲を再利用できます。観測の根拠は18.12.5.1節、18.12.5.3節、18.12.6.2節、18.12.7.2.5節です。 [メモリ管理のテスト](../tests/u18/test_mam_stale_descriptor_cannot_release_replacement.sv)
 
-Verilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。隔離したライブラリのコピーで開始位置と終了位置だけを照合するよう変更すると、古いハンドルが新しい予約を解放しました。Ghostの両シードで、エラーと有効ハンドルが失われ、重複予約が通ることを検出しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · [対照実験（ローカル）](../out/mam-stale-replacement/offset-matching-control.json)
+Verilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。隔離したライブラリのコピーで開始位置と終了位置だけを照合するよう変更すると、古いハンドルが新しい予約を解放しました。Ghostの両シードで、エラーと有効ハンドルが失われ、重複予約が通ることを検出しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · 対照実験（ローカル、`out/mam-stale-replacement/offset-matching-control.json`）
 
 ## 2026-11-29 仮想レジスタ配列が使用中の領域の保護
 
 位置8から8ビットの仮想レジスタを二つ実装する段階6のテストを追加しました。IEEE 1800.2-2020の18.9.1.1.5節に従い、マネージャーに使用中の領域を渡しても元の記述子が列挙され、重複予約が拒否されることを検査します。独立したモデルでは18.9.1.1.6節に従って仮想レジスタ自身から領域を解放し、配列が未実装になり、同じ範囲を予約できることを確認します。マネージャーに直接渡したときの診断内容は判定対象外です。 [仮想レジスタ領域のテスト](../tests/u18/test_mam_cannot_release_active_virtual_register_region.sv)
 
-固定版UVM 2020.3.1で、Verilator 5.054とGhostのライブラリ方式はシード1・73とも同じ差分を示しました。Ghostは比較基準のビルドと11月29日のビルドで確認しました。マネージャーは、配列が領域とメモリのハンドルを参照したまま記述子を削除し、重複予約を受け付けました。独立したモデルでの仮想レジスタ自身による解放は、期待どおりでした。隔離したUVMのコピーで、登録中の仮想レジスタが使用している領域をマネージャーから解放しないようにすると、両エンジン・両シードで期待値に一致しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · [11月29日のGhost測定（ローカル）](../out/mam-active-vreg/latest-results.json) · [対照実験（ローカル）](../out/mam-active-vreg/control-results.json)
+固定版UVM 2020.3.1で、Verilator 5.054とGhostのライブラリ方式はシード1・73とも同じ差分を示しました。Ghostは比較基準のビルドと11月29日のビルドで確認しました。マネージャーは、配列が領域とメモリのハンドルを参照したまま記述子を削除し、重複予約を受け付けました。独立したモデルでの仮想レジスタ自身による解放は、期待どおりでした。隔離したUVMのコピーで、登録中の仮想レジスタが使用している領域をマネージャーから解放しないようにすると、両エンジン・両シードで期待値に一致しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [原因台帳](../coverage/known_causes.json) · 11月29日のGhost測定（ローカル、`out/mam-active-vreg/latest-results.json`） · 対照実験（ローカル、`out/mam-active-vreg/control-results.json`）
 
 ## 2026-11-30 境界をまたぐ予約と再設定
 
 位置4〜27から8〜23への縮小を試みる段階6のテストを追加しました。1ロケーションは2バイトです。位置14〜15の予約を保持し、別々のマネージャーで下限をまたぐ6〜9、または上限をまたぐ22〜25も予約します。IEEE 1800.2-2020の18.12節と18.12.4.2節に従い、縮小の試行後も二つの記述子と旧範囲が有効であることを確認します。境界をまたぐ予約を明示的に解放した後は、同じ設定を適用できます。再試行の戻り値が旧設定を示し、内側の予約を保持し、旧範囲だけに含まれる位置の予約は拒否され、新しい境界上は予約できることを検査します。 [再設定のテスト](../tests/u18/test_mam_reconfigure_preserves_regions_crossing_candidate_bounds.sv)
 
-タグを付けた入力はVerilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。新しいGhostビルドは通常・strictの両方で一致しました。隔離したUVMのコピーで既存領域の境界検査を省くと、最初の試行で縮小が適用され、旧範囲だけに含まれる位置を予約できなくなりました。上下限それぞれで、両シードともこの差分を検出しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · [境界検査の対照実験（ローカル）](../out/mam-shrink-crossing/control-comparison.json)
+タグを付けた入力はVerilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。新しいGhostビルドは通常・strictの両方で一致しました。隔離したUVMのコピーで既存領域の境界検査を省くと、最初の試行で縮小が適用され、旧範囲だけに含まれる位置を予約できなくなりました。上下限それぞれで、両シードともこの差分を検出しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · 境界検査の対照実験（ローカル、`out/mam-shrink-crossing/control-comparison.json`）
 
 ## 2026-11-30 メモリ再設定時のバイト幅の保持
 
 IEEE 1800.2-2020の18.12.4.2節では、1ロケーションあたりのバイト幅はメモリ割り当てマネージャーの構築時に決まります。段階6のテストでは、空のマネージャーの範囲を保ったまま、2バイトから4バイト、4バイトから2バイトへ変更しようとします。位置4から5バイトを予約すると、元の幅が2バイトなら位置4〜6の6バイト、4バイトなら位置4〜5の8バイトを確保します。元の幅のまま範囲を3〜12に変えると、戻り値は以前の幅を示し、予約と幅も保持されます。 [バイト幅のテスト](../tests/u18/test_mam_reconfigure_keeps_location_width.sv)
 
-タグを付けた入力はVerilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。新しいGhostビルドはstrictでも一致しました。隔離したUVMのコピーで幅の検査を省くと、変更先の幅で新しい予約が作られ、増減の両方向とも両シードで範囲とサイズの差分を検出しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · [幅の検査の対照実験（ローカル）](../out/mam-location-width/control-comparison.json)
+タグを付けた入力はVerilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。新しいGhostビルドはstrictでも一致しました。隔離したUVMのコピーで幅の検査を省くと、変更先の幅で新しい予約が作られ、増減の両方向とも両シードで範囲とサイズの差分を検出しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · 幅の検査の対照実験（ローカル、`out/mam-location-width/control-comparison.json`）
 
 ## 2026-12-02 管理範囲と割り当て設定の切り替え
 
 IEEE 1800.2-2020の18.12.4.2節に従い、段階6のテストで管理範囲を0〜15から4〜19へ、設定をGREEDY／BROADからTHRIFTY／NEARBYへ同時に切り替え、元に戻します。1ロケーションを2バイトとし、位置8〜9の予約を保持します。各再設定の戻り値で旧設定を、照会で新設定を確認します。旧範囲だけに含まれる境界で3バイトを予約すると `null` が返り、新たに使える境界では正確に2ロケーションを予約できます。モードと局所性は設定値、上下限は明示的な予約で検査します。 [再設定のテスト](../tests/u18/test_mam_reconfigure_switches_bounds_and_allocation_settings.sv)
 
-タグを付けた入力は、Verilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。新しいGhostビルドはstrictでも一致しました。隔離したUVMの別々のコピーで旧モードか旧局所性を残すと、両シードで切り替え直後の現在値と、復元時に返る以前の設定が期待値から外れました。境界上の予約結果は一致しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · [設定の対照実験（ローカル）](../out/mam-settings-switch/control-comparison.json)
+タグを付けた入力は、Verilator 5.054とGhostのライブラリ方式でシード1・73とも一致しました。新しいGhostビルドはstrictでも一致しました。隔離したUVMの別々のコピーで旧モードか旧局所性を残すと、両シードで切り替え直後の現在値と、復元時に返る以前の設定が期待値から外れました。境界上の予約結果は一致しました。pyslang 12.1.0はエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [現在の測定結果](results.ja.md#現在のスナップショット) · 設定の対照実験（ローカル、`out/mam-settings-switch/control-comparison.json`）
 
 ## 2026-12-02 再設定後の割り当て先の選択
 
@@ -4745,42 +4745,42 @@ IEEE 1800.2-2020の18.12.4.2節に従い、段階6のテストで管理範囲を
 
 一つのマップ付きメモリで位置4〜5と6〜7を隣接して予約し、独自バックドアで呼び出しと記憶値を観測します。最初の領域の最終位置ではread、write、peek、pokeが成功し、隣の記述子からも自身の先頭を読み出せます。IEEE 1800.2-2020の18.12.7.2.8節、18.12.7.2.9節、18.12.7.2.12節、18.12.7.2.13節が述べる領域内へのアクセスを、領域外の指定時にも隣接領域を保護する意味に読みます。条項は範囲内を記述しているため、限定した解釈として記録します。 [領域境界のテスト](../tests/u18/test_memory_region_first_offset_past_end_protects_neighbor.sv)
 
-Ghostのライブラリ方式とVerilatorはシード1・73とも有効な位置の対照に一致しました。最初の記述子に領域長と同じオフセットを渡すと、固定版では四つの操作が隣の領域に達し、writeとpokeは値を変えました。隔離したライブラリで等しい場合も拒否するよう境界判定を調整すると、両シードで期待値に一致しました。今回の3件はpyslang 12.1.0でエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 [境界の対照実験（ローカル）](../out/repository-continuation-20261202/placement/region-control.json) · [原因台帳](../coverage/known_causes.json)
+Ghostのライブラリ方式とVerilatorはシード1・73とも有効な位置の対照に一致しました。最初の記述子に領域長と同じオフセットを渡すと、固定版では四つの操作が隣の領域に達し、writeとpokeは値を変えました。隔離したライブラリで等しい場合も拒否するよう境界判定を調整すると、両シードで期待値に一致しました。今回の3件はpyslang 12.1.0でエラボレーションに成功し、kirimasim 0.2.1は既知の未対応型 `uvm_object_wrapper` で停止しました。 境界の対照実験（ローカル、`out/repository-continuation-20261202/placement/region-control.json`） · [原因台帳](../coverage/known_causes.json)
 ## 2026-12-02 別ファイルに定義したパラメーター付きクラスのファクトリ置換
 
 パケットを定義するパッケージで8ビットと16ビットの特殊化を用意し、別パッケージで8ビットのプロキシを `env.active.packet` に限って置換します。葉の名前を揃え、型とパスを一方ずつ変えます。両方の条件を満たす2件では置換型になり、`env.preview` にある同じ型と `env.active` にある16ビットの型はそれぞれ元のラッパーを返します。データは各生成物に独立して保持されます。根拠は8.3.1.4.1、8.3.1.5、8.2.4.2.4、B.2.1.2です。 [テスト](../tests/u08/test_parameterized_factory_instance_override_matches_type_and_path.sv)
 
-pyslang 12.1.0は既定のコンパイル単位の扱いでelaborationを通過しました。Verilator 5.054とGhostのライブラリ方式はシード1・73で期待どおりでした。Ghostの `--lrm-strict` でも一致しました。kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` で止まりました。 [観測記録（ローカル）](../out/repository-continuation-20261202/factory/test_parameterized_factory_instance_override_matches_type_and_path/replay.json)
+pyslang 12.1.0は既定のコンパイル単位の扱いでelaborationを通過しました。Verilator 5.054とGhostのライブラリ方式はシード1・73で期待どおりでした。Ghostの `--lrm-strict` でも一致しました。kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` で止まりました。 観測記録（ローカル、`out/repository-continuation-20261202/factory/test_parameterized_factory_instance_override_matches_type_and_path/replay.json`）
 
 ## 2026-12-02 メモリ領域のバーストを記憶モデルへ書き込む検査
 
 8〜11番地を予約し、領域内オフセット2から2要素を `burst_write` します。実際の `uvm_mem` と独自フロントドアを通じて、絶対位置10・11に値が入ることを確かめます。事前にメモリへ直接6・7番地を書き、同じ記憶モデルを検証します。オフセットを変換せずに書いた場合に当たる2位置と、バーストの直前・直後の値は保持されます。領域の転送は18.12.7.2.10を根拠にします。下位のメモリメソッドの印刷された宣言には開始オフセットがなく、この検査では18.6.5.3の本文に従います。 [テスト](../tests/u18/test_memory_region_burst_write_updates_only_its_absolute_locations.sv)
 
-領域末尾までの書き込みを含めて、Verilator 5.054とGhostのライブラリ方式はシード1・73で3行すべて一致しました。Ghostのstrictでも一致し、pyslang 12.1.0のelaborationも通過しました。kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` に到達しました。 [観測記録（ローカル）](../out/repository-continuation-20261202/burst/test_memory_region_burst_write_updates_only_its_absolute_locations/replay.json)
+領域末尾までの書き込みを含めて、Verilator 5.054とGhostのライブラリ方式はシード1・73で3行すべて一致しました。Ghostのstrictでも一致し、pyslang 12.1.0のelaborationも通過しました。kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` に到達しました。 観測記録（ローカル、`out/repository-continuation-20261202/burst/test_memory_region_burst_write_updates_only_its_absolute_locations/replay.json`）
 
 ## 2026-12-02 領域のバースト読み出しで要求した要素数
 
-幅を揃えた記憶モデルで、`uvm_mem::burst_read` を直接呼ぶ場合と `uvm_mem_region::burst_read` を比較しました。直接呼ぶ場合は2要素を受け取り、6・7番地の値が返りました。領域経由でも呼び出し元で2要素を確保すると、変換後の10番地には到達しますが、状態は `UVM_IS_OK` のまま空配列が返ります。Ghostのライブラリ方式とVerilator 5.054はシード1・73で同じ結果でした。固定版UVMの隔離コピーで領域側の引数を `output` から `ref` に変えると、Ghostの両シードで2つの値が返りました。 [再現例（ローカル）](../out/repository-continuation-20261202/region-read-probe/region_burst_reads.sv) · [観測記録（ローカル）](../out/repository-continuation-20261202/region-read-probe/summary.json)
+幅を揃えた記憶モデルで、`uvm_mem::burst_read` を直接呼ぶ場合と `uvm_mem_region::burst_read` を比較しました。直接呼ぶ場合は2要素を受け取り、6・7番地の値が返りました。領域経由でも呼び出し元で2要素を確保すると、変換後の10番地には到達しますが、状態は `UVM_IS_OK` のまま空配列が返ります。Ghostのライブラリ方式とVerilator 5.054はシード1・73で同じ結果でした。固定版UVMの隔離コピーで領域側の引数を `output` から `ref` に変えると、Ghostの両シードで2つの値が返りました。 再現例（ローカル、`out/repository-continuation-20261202/region-read-probe/region_burst_reads.sv`） · 観測記録（ローカル、`out/repository-continuation-20261202/region-read-probe/summary.json`）
 
 18.12.7.2.11の宣言は `output` と記載し、下位メソッドを定める18.6.5.4を参照しています。下位メソッドは `ref` を取り、既存の配列長で読み出し回数を決めます。規格の読み方を照合する残件として記録しました。既存の委譲テストでは、観測用のメモリが返すデータを自ら用意します。 [委譲テスト](../tests/u18/test_memory_region_burst_read_delegates_relative_offsets_context_data_and_status.sv)
 
 ## 2026-12-02 待機中の書き込みとFIFOのflush
 
-以前のテストは、満杯のFIFOで待っていた `put` が、同時に実行された `flush` の後に必ず値を残すと仮定していました。固定版UVMはメールボックスが空になるまで取り出しを続けます。その途中で再開した `put` は受理され、同じ `flush` がその値も取り除くことがあります。以前のGhostの測定では `put` が戻った時点でFIFOが空で、その後のblocking `get` がwatchdogに達しました。 [以前の調査（ローカル）](../out/library-retest-20261126/triage-483/findings.json)
+以前のテストは、満杯のFIFOで待っていた `put` が、同時に実行された `flush` の後に必ず値を残すと仮定していました。固定版UVMはメールボックスが空になるまで取り出しを続けます。その途中で再開した `put` は受理され、同じ `flush` がその値も取り除くことがあります。以前のGhostの測定では `put` が戻った時点でFIFOが空で、その後のblocking `get` がwatchdogに達しました。 以前の調査（ローカル、`out/library-retest-20261126/triage-483/findings.json`）
 
-修正後は `put_ap` で待機していた値の受理を観測し、両方の呼び出しが終わった時点でFIFOを調べます。空か新しい値だけが残る状態を許容し、古い値の消去と、その後の独立した転送の成功を確かめます。根拠は12.2.4.2.1、12.2.8.1.5、12.2.8.2.6です。Verilator 5.054とGhostの新旧ライブラリ方式でシード1・73とも通過し、新しいGhostではstrictでも通過しました。格納数を別の実行で記録すると、両シードでVerilatorは1件、Ghostは0件でした。過去の同梱方式の記録は修正前の入力指紋です。 [修正したテスト](../tests/u12/test_tlm_fifo_flush_releases_capacity_to_an_already_blocked_producer.sv) · [観測記録（ローカル）](../out/repository-continuation-20261202/fifo/test_tlm_fifo_flush_releases_capacity_to_an_already_blocked_producer/replay.json) · [格納数の追試（ローカル）](../out/repository-continuation-20261202/fifo/occupancy-control/results.json)
+修正後は `put_ap` で待機していた値の受理を観測し、両方の呼び出しが終わった時点でFIFOを調べます。空か新しい値だけが残る状態を許容し、古い値の消去と、その後の独立した転送の成功を確かめます。根拠は12.2.4.2.1、12.2.8.1.5、12.2.8.2.6です。Verilator 5.054とGhostの新旧ライブラリ方式でシード1・73とも通過し、新しいGhostではstrictでも通過しました。格納数を別の実行で記録すると、両シードでVerilatorは1件、Ghostは0件でした。過去の同梱方式の記録は修正前の入力指紋です。 [修正したテスト](../tests/u12/test_tlm_fifo_flush_releases_capacity_to_an_already_blocked_producer.sv) · 観測記録（ローカル、`out/repository-continuation-20261202/fifo/test_tlm_fifo_flush_releases_capacity_to_an_already_blocked_producer/replay.json`） · 格納数の追試（ローカル、`out/repository-continuation-20261202/fifo/occupancy-control/results.json`）
 
 ## 2026-12-02 広幅レジスタ読み出しの失敗ビート
 
 32ビットのRWレジスタを16ビットずつ2回で読み、先頭と最終のビートを別々の試行で失敗させます。1ビートの時点ではミラー値が保持され、通知はありません。失敗した読み出しでミラー値と所望値が保持される期待は19.3.2.1、19.1.2.6、17.2.2.1、18.4.4.15を合わせた読み方です。ビートごとの状態をまとめる規則は明示されていないため、原因台帳では解釈差分としました。続く正常な読み出しでは、再試行の値 `b6d29a13` がミラー値と通知に反映されます。 [テスト](../tests/u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat.sv) · [原因台帳](../coverage/known_causes.json)
 
-Ghostのライブラリ方式とVerilator 5.054は、シード1・73とも先頭ビートの失敗時に元の値 `11223344` を保持しました。最終ビートだけが失敗した場合は、両方がミラー値と所望値を `cf77a53c` に更新しました。固定版の予測器は最初の状態を保留項目に保存します。隔離したUVMで完了前に `UVM_NOT_OK` を伝えると、Ghostの両シードで期待値に一致しました。再読み出しはすべての実行で成功しました。pyslang 12.1.0は検査を通過し、kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` で止まりました。 [観測記録（ローカル）](../out/predictor-failed-beat/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat/replay.json) · [隔離対照（ローカル）](../out/predictor-failed-beat/control.json)
+Ghostのライブラリ方式とVerilator 5.054は、シード1・73とも先頭ビートの失敗時に元の値 `11223344` を保持しました。最終ビートだけが失敗した場合は、両方がミラー値と所望値を `cf77a53c` に更新しました。固定版の予測器は最初の状態を保留項目に保存します。隔離したUVMで完了前に `UVM_NOT_OK` を伝えると、Ghostの両シードで期待値に一致しました。再読み出しはすべての実行で成功しました。pyslang 12.1.0は検査を通過し、kirimasim 0.4.0は既知の未対応型 `uvm_object_wrapper` で止まりました。 観測記録（ローカル、`out/predictor-failed-beat/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat/replay.json`） · 隔離対照（ローカル、`out/predictor-failed-beat/control.json`）
 
 ## 2026-12-04 到着順を変えた3ワードのレジスタ読み出し
 
 16ビット幅のリトルエンディアンのバスで、48ビットレジスタの中央・上位・下位ワードを順に観測します。19.3.2.1に従い、最初の2ワードではミラー値と通知数を保持し、全ワードの到着時にアドレスに応じて `fed12ea57a36` を組み立てて通知します。続く読み出しでは上位・下位・中央の順で到着し、今回は最後に `54abcf980312` が通知されます。通知の対象、マップ、読み出し種別も確認します。 [テスト](../tests/u19/test_reg_predictor_three_word_reads_complete_in_address_order.sv)
 
-固定版UVM 2020.3.1でVerilator 5.054とGhostのライブラリ方式がシード1・73で全6行に一致しました。pyslang 12.1.0でもエラボレーションが通過しました。kirimasim開発版 `d9d77154` は、同じ入力から生成したSIRを読み込み、シード1・73と `vm`・`native` の4設定で全6行に一致しました。 [Verilatorの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-verilator.json) · [Ghostのシード1（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-1.json) · [Ghostのシード73（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-73.json) · [kirimasimの判定（ローカル）](../out/kirimasim-uvm-main-d9d77154/three-word-kirimasim-results.json)
+固定版UVM 2020.3.1でVerilator 5.054とGhostのライブラリ方式がシード1・73で全6行に一致しました。pyslang 12.1.0でもエラボレーションが通過しました。kirimasim開発版 `d9d77154` は、同じ入力から生成したSIRを読み込み、シード1・73と `vm`・`native` の4設定で全6行に一致しました。 Verilatorの判定（ローカル、`out/kirimasim-uvm-main-d9d77154/three-word-verilator.json`） · Ghostのシード1（ローカル、`out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-1.json`） · Ghostのシード73（ローカル、`out/kirimasim-uvm-main-d9d77154/three-word-ghost-raw-73.json`） · kirimasimの判定（ローカル、`out/kirimasim-uvm-main-d9d77154/three-word-kirimasim-results.json`）
 
 ## 2026-12-04 領域のバースト読み出しと動的配列の引数方向
 
@@ -4792,9 +4792,9 @@ UVMを使わない対照で、2要素を確保した動的配列を `output` の
 
 16ビットのRTLワードを `0xab5d` で初期化し、レジスタモデルでは上位バイトだけをフィールドとして構成しました。バイトイネーブルに対応したフロントドアでそのフィールドに `0x43` を書くとき、18.5.5.9に従ってマスク `2` で書き込み、実際の読み戻し値を `0x435d` と期待します。 [テスト](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) · [IEEE 1800.2-2020](https://standards.ieee.org/ieee/1800.2/7567/)
 
-固定版UVM 2020.3.1では個別アクセス可能と判定されましたが、データを8ビットずらした際に下位バイトもマスクに含まれました。シード1・73ともVerilator 5.054とGhostの通常・strictでマスク `3`、読み戻し値 `0x4300` を確認しました。UVMの隔離コピーでずらした下位バイトを選択しないようにすると、Ghostは両モードと両シードの全4試行で期待値に一致しました。固定版UVMの差分として原因台帳に記録しました。 [再現と対照実験（ローカル）](../out/rtl-field-mask-isolation/summary.json) · [原因台帳](../coverage/known_causes.json)
+固定版UVM 2020.3.1では個別アクセス可能と判定されましたが、データを8ビットずらした際に下位バイトもマスクに含まれました。シード1・73ともVerilator 5.054とGhostの通常・strictでマスク `3`、読み戻し値 `0x4300` を確認しました。UVMの隔離コピーでずらした下位バイトを選択しないようにすると、Ghostは両モードと両シードの全4試行で期待値に一致しました。固定版UVMの差分として原因台帳に記録しました。 再現と対照実験（ローカル、`out/rtl-field-mask-isolation/summary.json`） · [原因台帳](../coverage/known_causes.json)
 
-kirimasim開発版 `d9d77154` は、このRTL検査をドライバの仮想インターフェースのクラスプロパティで未対応と判定しました。同じビルドで本体の単独検査 `property` も同じ診断になりました。 [kirimasimの判定（ローカル）](../out/rtl-field-mask-isolation/kirimasim.json) · [本体の単独検査](https://github.com/kurochan001/kirimasim/blob/d9d771544d5579a976824dc7eb6d4f119ba50a24/tests/cli/run_virtual_interface_tests.py#L36)
+kirimasim開発版 `d9d77154` は、このRTL検査をドライバの仮想インターフェースのクラスプロパティで未対応と判定しました。同じビルドで本体の単独検査 `property` も同じ診断になりました。 kirimasimの判定（ローカル、`out/rtl-field-mask-isolation/kirimasim.json`） · [本体の単独検査](https://github.com/kurochan001/kirimasim/blob/d9d771544d5579a976824dc7eb6d4f119ba50a24/tests/cli/run_virtual_interface_tests.py#L36)
 
 ## 2026-12-05 Icarus Verilog、iverilog-uvm、Lyraの比較測定
 
@@ -4859,3 +4859,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 ## 2026-12-12 固定版UVMを2020.3.2へ移す計画と最初の段階
 
 所有者は、固定版のUVMライブラリを2020.3.1からUVM 2020.3.2へ移すことを決めました。期待値はIEEE 1800.2-2020から導いたままです。移るのは、テストを測るライブラリと、それに結び付いた記録です。具体的には、2,826件すべての`:uvm:`、lock、入力の指紋、原因の記録の476件、Verilatorのタグ、文書の約106か所です。原因の記録が引用するライブラリのコード558か所のうち555か所は2020.3.2でも変わりません。ただし、`get_reg_by_name`のように、引用したコードが同じでも周りの動作が変わることがあるので、移行は実行の結果で判断します。Macでの11件の試行では、Verilator 5.054は2020.3.2をコンパイルできました。原因の記録で固定版ライブラリが原因とされ、kirimasimが2020.3.2で一致した7件のうち6件が一致し、タグ付きの3件が一致しなくなりました。そのうち1件は、2020.3.2の規格との新しい違いを示しています。2020.3.2の`uvm_coreservice_t`は、F.4.1.4にない純粋仮想メソッド`get_test_runner`を加えたので、規格の26個のメソッドを実装した具象クラスが不正になります。所有者が選んだ手順は次のとおりです。まず、`main`を変える前に、WSL2のマシンでVerilator 5.054により2値のテスト2,818件を2020.3.2で測ります（[`HANDOFF.md`](../HANDOFF.md)）。次に、結果が変わったテストを規格と照らします。その後で、項目ごとに版を切り替えます。`get_test_runner`のような2020.3.2の規格との違いは、これまでどおり原因をlibraryとして記録し、upstreamへの報告は所有者が決めます。移行の後、Nightlyは2020.3.1を実行しません。GhostとLyraは2020.3.2で測り直します。最初の段階のため、[`run_with_uvm.py`](../tools/run_with_uvm.py)は`run_verilator.py`も受け付けます。その記録は`uvm`に版を記し、タグの根拠にはなりません。
+
+## 2026-12-13 ローカルの記録をリンクではなくパスで示す
+
+11の文書で、Markdownのリンク270個が`out/`の下のローカルの記録を指していました。`out/`はGitの対象外なので、どれもGitHubや新しいcloneでは開けませんでした。いまは、`out/issue1/iverilog-uvm-full-seed-1.json`のようにパスを文字で示し、リンクの語と「ローカル」はそのまま残しています。[`HANDOFF.md`](../HANDOFF.md)には、これらのパスはGitHubにないと書きました。記録、結果、件数は変わりません。ほかの相対リンクはすべて追跡されたファイルと見出しを指し、このリポジトリのGitHubのURLもすべて開けます。

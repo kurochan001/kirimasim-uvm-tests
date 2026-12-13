@@ -60,7 +60,7 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 
 各ビルドの `./configure` には、導入先を指す `--prefix` も渡しました。13.0は、`autoconf.sh` が追跡対象の `configure` を作り直すため、そのままでは版の表示が `v13_0-dirty` になります。`configure` の実行後に追跡対象の内容へ戻してからビルドし、`v13_0` と表示するものを測りました。
 
-**iverilog-uvm。** シード1は `pass` 2,247件、シード73は `pass` 2,246件で、どちらも未対応は61件です。判定がシードで変わったのは1件だけで、シード1では一致し、シード73では観測行が一致しませんでした。別の3件は両シードとも失敗で、一致しない行だけが異なります。未対応の61件は `:uvm_dpi: yes` のテストで、runnerがDPIのバックエンドを渡さないため実行していません。時間切れは0件です。フォークの `+ntb_random_seed` は、このビルドでもシード1と73で `$urandom` と `randomize()` の値を変え、同じシードでは同じ値を返しました。段階0のコンパイルが読んだファイルは、固定版UVMの165件、テスト1件、時間単位のファイル1件だけで、フォークが同梱するUVMは読んでいません。 [シードで判定が変わったテスト](../tests/u18/test_mam_thrifty_reuses_released_space_after_reconfiguration.sv) · [シード1の記録（ローカル）](../out/issue1/iverilog-uvm-full-seed-1.json) · [シード73の記録（ローカル）](../out/issue1/iverilog-uvm-full-seed-73.json)
+**iverilog-uvm。** シード1は `pass` 2,247件、シード73は `pass` 2,246件で、どちらも未対応は61件です。判定がシードで変わったのは1件だけで、シード1では一致し、シード73では観測行が一致しませんでした。別の3件は両シードとも失敗で、一致しない行だけが異なります。未対応の61件は `:uvm_dpi: yes` のテストで、runnerがDPIのバックエンドを渡さないため実行していません。時間切れは0件です。フォークの `+ntb_random_seed` は、このビルドでもシード1と73で `$urandom` と `randomize()` の値を変え、同じシードでは同じ値を返しました。段階0のコンパイルが読んだファイルは、固定版UVMの165件、テスト1件、時間単位のファイル1件だけで、フォークが同梱するUVMは読んでいません。 [シードで判定が変わったテスト](../tests/u18/test_mam_thrifty_reuses_released_space_after_reconfiguration.sv) · シード1の記録（ローカル、`out/issue1/iverilog-uvm-full-seed-1.json`） · シード73の記録（ローカル、`out/issue1/iverilog-uvm-full-seed-73.json`）
 
 | 段階 | テスト | 実行時一致 | 期待した拒否 | 失敗 | 未対応 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -141,9 +141,9 @@ tag付きの実行時テストで一致しなかった37件は、観測行の不
 - [`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv)
 - [`uC/test_typed_resource_scalar_string_queue_values_preserve_copy_semantics_accessor_invariance`](../tests/uC/test_typed_resource_scalar_string_queue_values_preserve_copy_semantics_accessor_invariance.sv)
 
-**公式のIcarus Verilog。** masterは、`:uvm_dpi: yes` の61件を除く2,765件すべてが、最初の診断 `sorry: Unpacked structs not supported.` で未対応になりました。runnerはこの形の診断を未対応と数えます。診断の位置まで保存した段階0のテストと、コンパイル拒否を期待する100件では、固定版UVMの `uvm_object_globals.svh:707` でした。段階0のテストは `-g2017` と `-g2023` でも同じでした。13.0は、同じ2,765件すべてが固定版UVMの `dpi/uvm_svcmd_dpi.svh:81` の構文エラーで止まりました。どちらもテストのコードに達する前に固定版UVMのパッケージで止まるので、この結果は個々のテストの内容を測ったものではありません。公式版にはシードを指定するoptionの記載がないため、既定のシードで1回だけ測りました。 [masterの記録（ローカル）](../out/issue1/icarus-master-full.json) · [13.0の記録（ローカル）](../out/issue1/icarus-v13_0-full.json)
+**公式のIcarus Verilog。** masterは、`:uvm_dpi: yes` の61件を除く2,765件すべてが、最初の診断 `sorry: Unpacked structs not supported.` で未対応になりました。runnerはこの形の診断を未対応と数えます。診断の位置まで保存した段階0のテストと、コンパイル拒否を期待する100件では、固定版UVMの `uvm_object_globals.svh:707` でした。段階0のテストは `-g2017` と `-g2023` でも同じでした。13.0は、同じ2,765件すべてが固定版UVMの `dpi/uvm_svcmd_dpi.svh:81` の構文エラーで止まりました。どちらもテストのコードに達する前に固定版UVMのパッケージで止まるので、この結果は個々のテストの内容を測ったものではありません。公式版にはシードを指定するoptionの記載がないため、既定のシードで1回だけ測りました。 masterの記録（ローカル、`out/issue1/icarus-master-full.json`） · 13.0の記録（ローカル、`out/issue1/icarus-v13_0-full.json`）
 
-**Lyra。** 測った実行ファイルは `bazel build -c opt //:lyra` でビルドしたものです。LyraのREADMEにあるビルドの手順は `bazel build //:lyra` で、Bazelの既定のコンパイルモード `fastbuild` になります。同じ負荷の下で続けて測ると、段階0のテストのビルドは、`fastbuild` の実行ファイルで510秒、`-c opt` の実行ファイルで95秒でした。`-c opt` の実行ファイルは、`lyra.runfiles` ディレクトリと `lyra.repo_mapping` とともにBazelの出力ディレクトリから写し、runnerはその写しを実行しました。`fastbuild` の実行ファイルで始めた全件の測定は912件で止めました。その912件では、判定も記録した理由も `-c opt` の実行ファイルと同じです。`-c opt` の測定は `pass` 2,359件、`fail` 400件、未対応67件で、時間切れは0件です。Lyraにはシードを指定するoptionの記載がないため、どのテストも既定のシードで1回だけ実行しました。 [段階0の記録（ローカル）](../out/issue1/lyra-opt-stage0.json) · [代表31件の記録（ローカル）](../out/issue1/lyra-opt-short.json) · [全件の記録（ローカル）](../out/issue1/lyra-opt-full.json)
+**Lyra。** 測った実行ファイルは `bazel build -c opt //:lyra` でビルドしたものです。LyraのREADMEにあるビルドの手順は `bazel build //:lyra` で、Bazelの既定のコンパイルモード `fastbuild` になります。同じ負荷の下で続けて測ると、段階0のテストのビルドは、`fastbuild` の実行ファイルで510秒、`-c opt` の実行ファイルで95秒でした。`-c opt` の実行ファイルは、`lyra.runfiles` ディレクトリと `lyra.repo_mapping` とともにBazelの出力ディレクトリから写し、runnerはその写しを実行しました。`fastbuild` の実行ファイルで始めた全件の測定は912件で止めました。その912件では、判定も記録した理由も `-c opt` の実行ファイルと同じです。`-c opt` の測定は `pass` 2,359件、`fail` 400件、未対応67件で、時間切れは0件です。Lyraにはシードを指定するoptionの記載がないため、どのテストも既定のシードで1回だけ実行しました。 段階0の記録（ローカル、`out/issue1/lyra-opt-stage0.json`） · 代表31件の記録（ローカル、`out/issue1/lyra-opt-short.json`） · 全件の記録（ローカル、`out/issue1/lyra-opt-full.json`）
 
 | 段階 | テスト | 実行時一致 | 期待した拒否 | 失敗 | 未対応 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -348,9 +348,9 @@ python3 tools/full_output.py compare out/full-verilator out/full-kirimasim --jso
 
 両方の `capture` に `--seed` を付けると、各シミュレータにシードを指定して記録できます。省略時、Verilatorはシード1、kirimasimはシミュレータの既定値を使います。後者は索引のシード欄が `null` になります。
 
-以前のVerilator 5.054の4件では、シード1での再実行とシード1・73の間で全出力が一致しました。12月4日は、段階0のパッケージ読み込みとreport serverの重要度・ID件数の2件で、正規化後の全出力が一致しました。Verilator 5.054はシード1、kirimasim `d9d77154` はrunnerの既定条件で実行しました。報告元ファイルの絶対パスと相対パスは、同じ表記に正規化しています。[ローカルの比較結果](../out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json)
+以前のVerilator 5.054の4件では、シード1での再実行とシード1・73の間で全出力が一致しました。12月4日は、段階0のパッケージ読み込みとreport serverの重要度・ID件数の2件で、正規化後の全出力が一致しました。Verilator 5.054はシード1、kirimasim `d9d77154` はrunnerの既定条件で実行しました。報告元ファイルの絶対パスと相対パスは、同じ表記に正規化しています。ローカルの比較結果（`out/kirimasim-uvm-20261204/full-output/comparison-d9d77154.json`）
 
-段階0のパッケージ読み込みは、両方のシミュレータにシード73を指定した場合も、正規化後の全出力が一致しました。 [シード73の比較（ローカル）](../out/kirimasim-seed-check/comparison-73.json)
+段階0のパッケージ読み込みは、両方のシミュレータにシード73を指定した場合も、正規化後の全出力が一致しました。 シード73の比較（ローカル、`out/kirimasim-seed-check/comparison-73.json`）
 
 ## 再現と結果の保存
 

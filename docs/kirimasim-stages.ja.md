@@ -72,49 +72,49 @@ kirimasimの測定には、ローカルで使える実行ファイルが必要�
 
 kirimasim本体でReleaseビルド `82056b45` を使い、このスイートの `2e7f084d` を固定版UVM 2020.3.1・DPI無効で測定しました。7段階の代表31件が、シード1・73と `vm`・`native` の各設定ですべて期待値に一致しました。計124試行が通過しています。[公開測定記録](https://github.com/kurochan001/kirimasim/blob/26236f8bbf9692f1ac38ea1dd5207247dfb69624/docs/measurements/2026-12-04/p5-uvm-short-sets.json)
 
-ローカルの `d9d77154` でも124試行すべてが期待値に一致しました。ソースからの実行32試行と、検証済みSIRからの実行92試行です。段階0はソースからの実行とSIRからの実行の両方で4設定すべてが一致しました。記録には2つのReleaseビルドの指紋と各試行で使ったビルドを残しています。[ローカルの再測定](../out/kirimasim-uvm-20261204/pinned/sir-replay/results.json)
+ローカルの `d9d77154` でも124試行すべてが期待値に一致しました。ソースからの実行32試行と、検証済みSIRからの実行92試行です。段階0はソースからの実行とSIRからの実行の両方で4設定すべてが一致しました。記録には2つのReleaseビルドの指紋と各試行で使ったビルドを残しています。ローカルの再測定（`out/kirimasim-uvm-20261204/pinned/sir-replay/results.json`）
 
-後続の `f4010fe9` は、スイート `6c078ee7` の124試行をすべてソースから実行して通過しました。各試行の入力指紋、終了コード、観測行は `d9d77154` の対応する記録と一致しました。 [ソースからの測定（ローカル）](../out/kirimasim-targeted-f4010fe9/short-sets/result.json) · [試行別の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/short-sets/comparison.json)
+後続の `f4010fe9` は、スイート `6c078ee7` の124試行をすべてソースから実行して通過しました。各試行の入力指紋、終了コード、観測行は `d9d77154` の対応する記録と一致しました。 ソースからの測定（ローカル、`out/kirimasim-targeted-f4010fe9/short-sets/result.json`） · 試行別の照合（ローカル、`out/kirimasim-targeted-f4010fe9/short-sets/comparison.json`）
 
-0.4.1の開発ビルド `10d5be86` は、スイート `e3b168b0` の全124試行をソースから実行して通過しました。シードとtierが同じ `f4010fe9` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/10d5be86) · [短いセットの照合（ローカル）](../out/kirimasim-targeted-10d5be86/short-sets/comparison-f4010fe9.json)
+0.4.1の開発ビルド `10d5be86` は、スイート `e3b168b0` の全124試行をソースから実行して通過しました。シードとtierが同じ `f4010fe9` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/10d5be86) · 短いセットの照合（ローカル、`out/kirimasim-targeted-10d5be86/short-sets/comparison-f4010fe9.json`）
 
-公開mainの `56bf484f` も、スイート `e8b18aee` の全124試行をソースから実行して通過しました。シードとtierが同じ `10d5be86` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。測定に使った実行ファイルは、変更のない作業ツリーからReleaseで作り直したものです。依存ライブラリの版はkirimasimが固定した版と一致することを確かめています。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/56bf484f) · [ビルドの由来（ローカル）](../out/kirimasim-main-56bf484f/binary.json) · [短いセットの照合（ローカル）](../out/kirimasim-targeted-56bf484f/short-sets/comparison-10d5be86.json)
+公開mainの `56bf484f` も、スイート `e8b18aee` の全124試行をソースから実行して通過しました。シードとtierが同じ `10d5be86` の記録と照合し、入力指紋・判定・終了コード・観測行がすべて一致しました。測定に使った実行ファイルは、変更のない作業ツリーからReleaseで作り直したものです。依存ライブラリの版はkirimasimが固定した版と一致することを確かめています。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/56bf484f) · ビルドの由来（ローカル、`out/kirimasim-main-56bf484f/binary.json`） · 短いセットの照合（ローカル、`out/kirimasim-targeted-56bf484f/short-sets/comparison-10d5be86.json`）
 
 ### 12月4日のソース測定
 
-`d9d77154` を表示するローカル実行ファイルでスイート `2fee0671` を固定版UVM・DPI無効で測定しました。実行ファイルの指紋は、開発中の `randc` 対応がある作業ツリーのビルドと一致しました。先に完了した100件は全7段階に分布し、実行時の一致79件、期待したコンパイル拒否1件、失敗20件でした。失敗20件のうち14件はGhostとの観測行と終了コードが一致し、6件は固定版UVMの宣言に関するコンパイル差分でした。 [ビルドの由来（ローカル）](../out/kirimasim-randc-replay/provenance.json) · [100件時点の記録（ローカル）](../out/kirimasim-uvm-main-d9d77154/checkpoint-100.json)
+`d9d77154` を表示するローカル実行ファイルでスイート `2fee0671` を固定版UVM・DPI無効で測定しました。実行ファイルの指紋は、開発中の `randc` 対応がある作業ツリーのビルドと一致しました。先に完了した100件は全7段階に分布し、実行時の一致79件、期待したコンパイル拒否1件、失敗20件でした。失敗20件のうち14件はGhostとの観測行と終了コードが一致し、6件は固定版UVMの宣言に関するコンパイル差分でした。 ビルドの由来（ローカル、`out/kirimasim-randc-replay/provenance.json`） · 100件時点の記録（ローカル、`out/kirimasim-uvm-main-d9d77154/checkpoint-100.json`）
 
-先に完了した250件では、実行時の一致194件、期待したコンパイル拒否4件、失敗45件、未対応7件でした。失敗は固定版UVMの既知差43件と規格解釈2件です。未対応は仮想インターフェースのクラスプロパティ5件とDPIを必要とする2件です。ファクトリの一覧を調べる4件は、標準出力と標準エラーを連結して照合するランナー修正後に、同じビルドと入力で再実行して通過しました。 [250件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-250.json) · [ファクトリ4件の再実行（ローカル）](../out/kirimasim-uvm-main-d9d77154/factory-streams-after.json)
+先に完了した250件では、実行時の一致194件、期待したコンパイル拒否4件、失敗45件、未対応7件でした。失敗は固定版UVMの既知差43件と規格解釈2件です。未対応は仮想インターフェースのクラスプロパティ5件とDPIを必要とする2件です。ファクトリの一覧を調べる4件は、標準出力と標準エラーを連結して照合するランナー修正後に、同じビルドと入力で再実行して通過しました。 250件の比較（ローカル、`out/kirimasim-uvm-main-d9d77154/comparison-250.json`） · ファクトリ4件の再実行（ローカル、`out/kirimasim-uvm-main-d9d77154/factory-streams-after.json`）
 
-先に完了した500件では、実行時の一致389件、期待したコンパイル拒否10件、失敗78件、未対応23件でした。ファクトリ4件の再実行を反映しています。失敗の内訳は固定版UVMに起因する71件と規格解釈の7件です。未対応は連想配列の代入パターンまたはユーザー指定の既定値15件、仮想インターフェースのクラスプロパティ6件、DPIを必要とする2件でした。 [500件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-500.json)
+先に完了した500件では、実行時の一致389件、期待したコンパイル拒否10件、失敗78件、未対応23件でした。ファクトリ4件の再実行を反映しています。失敗の内訳は固定版UVMに起因する71件と規格解釈の7件です。未対応は連想配列の代入パターンまたはユーザー指定の既定値15件、仮想インターフェースのクラスプロパティ6件、DPIを必要とする2件でした。 500件の比較（ローカル、`out/kirimasim-uvm-main-d9d77154/comparison-500.json`）
 
-先に完了した1,000件では、実行時の一致735件、期待したコンパイル拒否52件、失敗136件、未対応77件でした。ファクトリ4件の再実行を反映しています。失敗は固定版UVMの差分119件と規格解釈17件です。未対応の最初の診断は、連想配列のパターンまたは既定値30件、`pre_randomize` の呼び出し28件、動的コンテナ式9件、仮想インターフェースのクラスプロパティ6件でした。残る4件はDPIが必要です。 [1,000件の比較（ローカル）](../out/kirimasim-uvm-main-d9d77154/comparison-1000.json)
+先に完了した1,000件では、実行時の一致735件、期待したコンパイル拒否52件、失敗136件、未対応77件でした。ファクトリ4件の再実行を反映しています。失敗は固定版UVMの差分119件と規格解釈17件です。未対応の最初の診断は、連想配列のパターンまたは既定値30件、`pre_randomize` の呼び出し28件、動的コンテナ式9件、仮想インターフェースのクラスプロパティ6件でした。残る4件はDPIが必要です。 1,000件の比較（ローカル、`out/kirimasim-uvm-main-d9d77154/comparison-1000.json`）
 
 ![同じ1,000入力についてkirimasim開発版とリリース版、Ghost、Verilatorの結果を比較し、開発版の結果を7段階で示す。](images/kirimasim-source-checkpoint.ja.svg)
 
-全2,824件の測定は12月4日に完了しました。全件記録の失敗389件のうち4件は、ランナーの修正後に同じビルドと入力で再実行して通過したファクトリの検査です。これを反映すると、実行時の一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応184件です。タイムアウトと異常終了は0件です。並列数を変えて再開したときと測定の終了時に、実行ファイル・ランナー・固定版UVM・入力の指紋が開始時の条件と一致することを確かめています。 [全件記録（ローカル）](../out/kirimasim-uvm-main-d9d77154/result.json) · [段階別の集計（ローカル）](../out/kirimasim-uvm-main-d9d77154/summary.json)
+全2,824件の測定は12月4日に完了しました。全件記録の失敗389件のうち4件は、ランナーの修正後に同じビルドと入力で再実行して通過したファクトリの検査です。これを反映すると、実行時の一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応184件です。タイムアウトと異常終了は0件です。並列数を変えて再開したときと測定の終了時に、実行ファイル・ランナー・固定版UVM・入力の指紋が開始時の条件と一致することを確かめています。 全件記録（ローカル、`out/kirimasim-uvm-main-d9d77154/result.json`） · 段階別の集計（ローカル、`out/kirimasim-uvm-main-d9d77154/summary.json`）
 
-固定スナップショットの後に追加した2件も、同じ開発ビルドとライブラリでソースから実行しました。3ワードのレジスタ予測は通過し、RTLバイトマスクのケースはクラス内の仮想インターフェースが未対応のため停止しました。 [追加2件の結果（ローカル）](../out/kirimasim-uvm-main-d9d77154/two-new-inputs.json)
+固定スナップショットの後に追加した2件も、同じ開発ビルドとライブラリでソースから実行しました。3ワードのレジスタ予測は通過し、RTLバイトマスクのケースはクラス内の仮想インターフェースが未対応のため停止しました。 追加2件の結果（ローカル、`out/kirimasim-uvm-main-d9d77154/two-new-inputs.json`）
 
 シーケンスライブラリの15件は、どれも連想配列の既定値を最初の診断に出しました。同じコンパイルログには、`uvm_sequence_library` の16ビット `randc`、`sequences.size()` を使う制約範囲、単一メンバーを対象にする `randomize(select_rand)` の3つも未対応と記録されています。 [固定版の宣言と制約](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L191-L233) · [ランダム選択](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L718-L727)
 
 #### 暗黙の乱数化フックと配列引数
 
-UVMを使わない2つの最小例で `d9d77154` と `90d23767` の診断を再現しました。暗黙の基底フックを `super.pre_randomize()` で呼ぶとクラス組み込みメソッドの診断になります。基底に空のフックを明示する対照では、派生側のフックがそれぞれ1回呼ばれます。クラスハンドルの固定長配列を動的配列の入力引数に渡すとコンテナの診断になり、渡す側を動的配列にすると3つのハンドルを保持して通過します。GhostとVerilator 5.054は、元の例と対照の両方にシード1・73で一致しました。 [暗黙のフック](repro/2026-12-04/implicit_super_hooks.sv) · [配列引数](repro/2026-12-04/fixed_handle_array_argument.sv) · [各試行の結果（ローカル）](../out/kirimasim-compile-controls/standalone-verified.json)
+UVMを使わない2つの最小例で `d9d77154` と `90d23767` の診断を再現しました。暗黙の基底フックを `super.pre_randomize()` で呼ぶとクラス組み込みメソッドの診断になります。基底に空のフックを明示する対照では、派生側のフックがそれぞれ1回呼ばれます。クラスハンドルの固定長配列を動的配列の入力引数に渡すとコンテナの診断になり、渡す側を動的配列にすると3つのハンドルを保持して通過します。GhostとVerilator 5.054は、元の例と対照の両方にシード1・73で一致しました。 [暗黙のフック](repro/2026-12-04/implicit_super_hooks.sv) · [配列引数](repro/2026-12-04/fixed_handle_array_argument.sv) · 各試行の結果（ローカル、`out/kirimasim-compile-controls/standalone-verified.json`）
 
-`90d23767` ではUVMの対照2件も元の期待値に一致しました。割り当てポリシーのケースは基底フックを明示し、間接レジスタのケースは2つの対象レジスタ一覧を動的配列にしました。 [割り当てポリシー](../tests/u18/test_mam_policy_default_repeated_0_90.sv) · [間接レジスタ](../tests/u18/test_indirect_register_base_view_routes_selected_real_writes_and_reads.sv) · [UVMの対照結果（ローカル）](../out/kirimasim-compile-controls/uvm-controls.json)
+`90d23767` ではUVMの対照2件も元の期待値に一致しました。割り当てポリシーのケースは基底フックを明示し、間接レジスタのケースは2つの対象レジスタ一覧を動的配列にしました。 [割り当てポリシー](../tests/u18/test_mam_policy_default_repeated_0_90.sv) · [間接レジスタ](../tests/u18/test_indirect_register_base_view_routes_selected_real_writes_and_reads.sv) · UVMの対照結果（ローカル、`out/kirimasim-compile-controls/uvm-controls.json`）
 
 #### ファクトリと設定の全件測定
 
-固定スナップショットのファクトリ102件と設定114件は全件のソース測定が完了しました。ファクトリは実行時一致90件、期待したコンパイル拒否3件、失敗8件、未対応1件でした。設定は実行時一致64件、期待したコンパイル拒否31件、失敗15件、未対応4件でした。同じ216入力について公開版0.4.0は実行時一致0件、期待した拒否34件でした。 [段階別の全件結果と入力指紋（ローカル）](../out/kirimasim-uvm-main-d9d77154/completed-stages-2-and-3.json)
+固定スナップショットのファクトリ102件と設定114件は全件のソース測定が完了しました。ファクトリは実行時一致90件、期待したコンパイル拒否3件、失敗8件、未対応1件でした。設定は実行時一致64件、期待したコンパイル拒否31件、失敗15件、未対応4件でした。同じ216入力について公開版0.4.0は実行時一致0件、期待した拒否34件でした。 段階別の全件結果と入力指紋（ローカル、`out/kirimasim-uvm-main-d9d77154/completed-stages-2-and-3.json`）
 
 #### マップの登録解除と連想配列の走査
 
 レジスタブロックの2件は、`unregister()` 内でnullハンドルにアクセスして停止しました。固定版UVMは `foreach` で走査している連想配列から要素を削除します。最小例では削除後にkirimasimが存在しないキーを走査し、GhostとVerilator 5.054は元の3キーを走査しました。走査を終えてから削除する対照では、3つのシミュレータが同じキーを走査しました。走査中の配列サイズの変更はIEEE 1800-2023の12.7.3で扱われます。 [最小例](repro/2026-12-04/unregister_foreach_delete.sv) · [IEEE 1800-2023](https://ieeexplore.ieee.org/document/10458102)
 
-隔離したUVMのコピーでキーを先に集め、走査後に削除するようにすると、kirimasimで2件とも期待値に一致しました。元の固定版ライブラリを使った後続Ghostビルドでも、2件ともシード1・73で通過しました。 [レジスタとメモリの検査](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [仮想レジスタの検査](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · [対照実験（ローカル）](../out/registration-foreach-delete/summary.json)
+隔離したUVMのコピーでキーを先に集め、走査後に削除するようにすると、kirimasimで2件とも期待値に一致しました。元の固定版ライブラリを使った後続Ghostビルドでも、2件ともシード1・73で通過しました。 [レジスタとメモリの検査](../tests/u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map.sv) · [仮想レジスタの検査](../tests/u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory.sv) · 対照実験（ローカル、`out/registration-foreach-delete/summary.json`）
 
-`f4010fe9` のマップ登録解除テストでも、同じ箇所でnullハンドルへのアクセスを確認しました。同じ隔離ライブラリを使うと、解除したマップと保持した別マップの両方で元の期待値に一致しました。 [マップ登録解除の検査](../tests/u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer.sv) · [対照結果（ローカル）](../out/registration-foreach-delete/map-f401.json)
+`f4010fe9` のマップ登録解除テストでも、同じ箇所でnullハンドルへのアクセスを確認しました。同じ隔離ライブラリを使うと、解除したマップと保持した別マップの両方で元の期待値に一致しました。 [マップ登録解除の検査](../tests/u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer.sv) · 対照結果（ローカル、`out/registration-foreach-delete/map-f401.json`）
 
 #### GREEDYの割り当て
 
@@ -122,25 +122,25 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 
 #### パッカーに保持できるデータ量
 
-`f4010fe9` の最小容量テスト2件はGhostと同じ結果でした。パッカーは要求したビット数を数えて消費し、末尾のデータが不一致になりました。固定版の格納領域は32,768ビットで、2つのカーソルがビット64から始まるため、データに使える容量は4,088バイトです。境界の対照では4,089バイト目で初めて不一致になり、`UVM_PACKER_MAX_BYTES=4104` でコンパイルすると元の2件ともデータが期待値に一致しました。 [固定版の実装](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_packer.svh#L417-L428) · [対照4試行（ローカル）](../out/packer-capacity-f401/summary.json)
+`f4010fe9` の最小容量テスト2件はGhostと同じ結果でした。パッカーは要求したビット数を数えて消費し、末尾のデータが不一致になりました。固定版の格納領域は32,768ビットで、2つのカーソルがビット64から始まるため、データに使える容量は4,088バイトです。境界の対照では4,089バイト目で初めて不一致になり、`UVM_PACKER_MAX_BYTES=4104` でコンパイルすると元の2件ともデータが期待値に一致しました。 [固定版の実装](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_packer.svh#L417-L428) · 対照4試行（ローカル、`out/packer-capacity-f401/summary.json`）
 
 #### kirimasimのmainでの追試
 
-`90d23767` でソース測定から6入力を再実行し、判定と診断がすべて一致しました。パッケージ読み込みとオブジェクト比較フックは通過し、登録解除の2件は同じnullハンドルへのアクセスを再現しました。シーケンスライブラリは連想配列の既定値、RTLのanalysis FIFOは仮想インターフェースの診断を再現しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/90d23767) · [入力指紋と結果の照合（ローカル）](../out/kirimasim-targeted-90d23767/comparison.json)
+`90d23767` でソース測定から6入力を再実行し、判定と診断がすべて一致しました。パッケージ読み込みとオブジェクト比較フックは通過し、登録解除の2件は同じnullハンドルへのアクセスを再現しました。シーケンスライブラリは連想配列の既定値、RTLのanalysis FIFOは仮想インターフェースの診断を再現しました。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/90d23767) · 入力指紋と結果の照合（ローカル、`out/kirimasim-targeted-90d23767/comparison.json`）
 
-`f4010fe9` と `d9d77154` では、シード1で同じ4入力がすべて通過しました。パッケージ読み込み、マクロと明示的な再乱数化によるシーケンスアイテムの検査、割り当てポリシーの `post_randomize()` が対象です。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/f4010fe9) · [4件の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/four-representatives.json)
+`f4010fe9` と `d9d77154` では、シード1で同じ4入力がすべて通過しました。パッケージ読み込み、マクロと明示的な再乱数化によるシーケンスアイテムの検査、割り当てポリシーの `post_randomize()` が対象です。 [kirimasimのコミット](https://github.com/kurochan001/kirimasim/commit/f4010fe9) · 4件の比較（ローカル、`out/kirimasim-targeted-f4010fe9/four-representatives.json`）
 
-`f4010fe9` で先に完了した500件は、実行時一致390件、期待したコンパイル拒否10件、失敗78件、未対応22件でした。対応する `d9d77154` の入力と指紋・判定がすべて一致しました。 [同じ500入力の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json)
+`f4010fe9` で先に完了した500件は、実行時一致390件、期待したコンパイル拒否10件、失敗78件、未対応22件でした。対応する `d9d77154` の入力と指紋・判定がすべて一致しました。 同じ500入力の比較（ローカル、`out/kirimasim-targeted-f4010fe9/comparison-d9d77154-500.json`）
 
-先に完了した1,000件は、実行時一致736件、期待したコンパイル拒否52件、失敗135件、未対応77件でした。対応する `d9d77154` の記録と、1,000件の入力指紋・判定・保存された観測行がすべて一致しました。 [同じ1,000入力の比較（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json)
+先に完了した1,000件は、実行時一致736件、期待したコンパイル拒否52件、失敗135件、未対応77件でした。対応する `d9d77154` の記録と、1,000件の入力指紋・判定・保存された観測行がすべて一致しました。 同じ1,000入力の比較（ローカル、`out/kirimasim-targeted-f4010fe9/comparison-d9d77154-1000.json`）
 
-その後に照合した `randc` の検査では、保存済みのローカルビルドが同じアイテムを8回送り、2ビットの値が全種類を2巡しました。`90d23767` と `f4010fe9` は `randc` を未対応と報告しました。UVMを使わない2巡の最小例でも、シード0・1・73で同じ差が再現しました。別の `randc` 対応ビルドでは通過し、main `10d5be86` の実行ファイルでは未対応を確認しました。元のUVMテストはGhostのライブラリ方式でシード1・73とも通過しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · [試行別の記録（ローカル）](../out/kirimasim-randc-replay/standalone-verified.json)
+その後に照合した `randc` の検査では、保存済みのローカルビルドが同じアイテムを8回送り、2ビットの値が全種類を2巡しました。`90d23767` と `f4010fe9` は `randc` を未対応と報告しました。UVMを使わない2巡の最小例でも、シード0・1・73で同じ差が再現しました。別の `randc` 対応ビルドでは通過し、main `10d5be86` の実行ファイルでは未対応を確認しました。元のUVMテストはGhostのライブラリ方式でシード1・73とも通過しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · 試行別の記録（ローカル、`out/kirimasim-randc-replay/standalone-verified.json`）
 
-両ビルドの全件測定が終わった後、入力指紋が一致する2,824件をすべて照合しました。判定または保存済みの観測行が異なったのは、この `randc` の検査1件だけでした。 [全件の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/comparison-d9d77154.json)
+両ビルドの全件測定が終わった後、入力指紋が一致する2,824件をすべて照合しました。判定または保存済みの観測行が異なったのは、この `randc` の検査1件だけでした。 全件の照合（ローカル、`out/kirimasim-targeted-f4010fe9/comparison-d9d77154.json`）
 
 ### kirimasim f4010fe9のソースからの全件測定
 
-12月4日にスイート `6c078ee7` の全2,826入力の測定が完了しました。固定版UVM 2020.3.1・DPI無効・既定シードで、1入力の上限は900秒です。未対応186件にはDPIを要求する61件を含みます。 [全件記録（ローカル）](../out/kirimasim-targeted-f4010fe9/result.json)
+12月4日にスイート `6c078ee7` の全2,826入力の測定が完了しました。固定版UVM 2020.3.1・DPI無効・既定シードで、1入力の上限は900秒です。未対応186件にはDPIを要求する61件を含みます。 全件記録（ローカル、`out/kirimasim-targeted-f4010fe9/result.json`）
 
 | 段階 | 入力 | 実行時一致 | 期待したコンパイル拒否 | 失敗 | 未対応 |
 | --- | --- | --- | --- | --- | --- |
@@ -153,17 +153,17 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 | 6 | 981 | 729 | 10 | 167 | 75 |
 | 計 | 2,826 | 2,156 | 99 | 385 | 186 |
 
-`f4010fe9` の比較では、kirimasim 0.4.0、Verilator 5.054、Ghostのライブラリ方式と入力指紋が一致する2,824件を照合しました。このソース測定の残る2入力では、48ビットの予測器が通過し、RTLフィールド書き込みが仮想インターフェースプロパティの未対応に到達しました。その後に診断位置を更新したコールバックの引数個数テストも、同じ実行ファイルで期待した拒否を確認しました。 [当時の入力指紋の照合（ローカル）](../out/kirimasim-targeted-f4010fe9/shared-input-comparison.json) · [更新後のコールバック検査（ローカル）](../out/callback-arity-location/kirimasim-default.json)
+`f4010fe9` の比較では、kirimasim 0.4.0、Verilator 5.054、Ghostのライブラリ方式と入力指紋が一致する2,824件を照合しました。このソース測定の残る2入力では、48ビットの予測器が通過し、RTLフィールド書き込みが仮想インターフェースプロパティの未対応に到達しました。その後に診断位置を更新したコールバックの引数個数テストも、同じ実行ファイルで期待した拒否を確認しました。 当時の入力指紋の照合（ローカル、`out/kirimasim-targeted-f4010fe9/shared-input-comparison.json`） · 更新後のコールバック検査（ローカル、`out/callback-arity-location/kirimasim-default.json`）
 
-ルート拡張の失敗1件は、観測3行が一致し終了コードも0でした。ランナーは表示された `UVM/ROOT/MULTI` のfatalを未宣言として扱いました。IEEE 1800.2-2020 F.7.2.1が求めるfatalを台帳に登録した後、同じテストが `f4010fe9` の既定シード・シード1・73で通過しました。Ghostは期待したfatalの後に両シードで終了コード2を返しました。上表は先に完了した全件測定の値です。 [ルート拡張の検査](../tests/uF/test_root_extension_construction_requires_fatal_88.sv) · [報告の台帳](../coverage/uvm_reports.json) · [個別測定の比較（ローカル）](../out/root-extension-report-f401/comparison.json)
+ルート拡張の失敗1件は、観測3行が一致し終了コードも0でした。ランナーは表示された `UVM/ROOT/MULTI` のfatalを未宣言として扱いました。IEEE 1800.2-2020 F.7.2.1が求めるfatalを台帳に登録した後、同じテストが `f4010fe9` の既定シード・シード1・73で通過しました。Ghostは期待したfatalの後に両シードで終了コード2を返しました。上表は先に完了した全件測定の値です。 [ルート拡張の検査](../tests/uF/test_root_extension_construction_requires_fatal_88.sv) · [報告の台帳](../coverage/uvm_reports.json) · 個別測定の比較（ローカル、`out/root-extension-report-f401/comparison.json`）
 
-共通入力のうち、Verilator 5.054でシミュレータ起因の既知差分がある12件は `f4010fe9` の実行時観測が一致しました。Verilator側の再現例は、パラメーター付きレジストリの別名、イベントの待機、パッケージ内のクラスのキャスト、`$finish` 後の終了、先行する型引数を参照する既定型です。 [既知差分の原因](known-differences.ja.md#既知差分の原因) · [照合した12入力（ローカル）](../out/kirimasim-targeted-f4010fe9/runtime-matches-with-verilator-known.json)
+共通入力のうち、Verilator 5.054でシミュレータ起因の既知差分がある12件は `f4010fe9` の実行時観測が一致しました。Verilator側の再現例は、パラメーター付きレジストリの別名、イベントの待機、パッケージ内のクラスのキャスト、`$finish` 後の終了、先行する型引数を参照する既定型です。 [既知差分の原因](known-differences.ja.md#既知差分の原因) · 照合した12入力（ローカル、`out/kirimasim-targeted-f4010fe9/runtime-matches-with-verilator-known.json`）
 
-同じ `f4010fe9` 測定では、Ghostの失敗記録493件のうち76件が期待値に一致しました。48件はGhostのstrict診断で通過し、25件はGhostの仕様どおりのエラー終了、2件はマクロ定義側での期待した拒否、1件は固定版UVMのリソース待機者の起床タイミングでした。 [Ghostの原因調査](ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [照合したテストID（ローカル）](../out/kirimasim-targeted-f4010fe9/source-passes-with-ghost-failures.json)
+同じ `f4010fe9` 測定では、Ghostの失敗記録493件のうち76件が期待値に一致しました。48件はGhostのstrict診断で通過し、25件はGhostの仕様どおりのエラー終了、2件はマクロ定義側での期待した拒否、1件は固定版UVMのリソース待機者の起床タイミングでした。 [Ghostの原因調査](ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · 照合したテストID（ローカル、`out/kirimasim-targeted-f4010fe9/source-passes-with-ghost-failures.json`）
 
 #### 未対応の構文をUVMから切り分けた例
 
-DPIを要求しない未対応125件のうち、次の3グループを最初の診断から切り分けました。単独例でも `f4010fe9` のシード1・73でそれぞれの診断を再現しました。各マクロで有効にする対照と元の例が期待する `UT:` 出力は同じです。GhostとVerilator 5.054では元の例と対照が両シードで通過し、`f4010fe9` では対照が通過しました。 [ケース別の全件記録（ローカル）](../out/kirimasim-targeted-f4010fe9/summary.json)
+DPIを要求しない未対応125件のうち、次の3グループを最初の診断から切り分けました。単独例でも `f4010fe9` のシード1・73でそれぞれの診断を再現しました。各マクロで有効にする対照と元の例が期待する `UT:` 出力は同じです。GhostとVerilator 5.054では元の例と対照が両シードで通過し、`f4010fe9` では対照が通過しました。 ケース別の全件記録（ローカル、`out/kirimasim-targeted-f4010fe9/summary.json`）
 
 - 連想配列の42件はすべて、シーケンスライブラリの `seqs_distrib[string] = '{default:0}` に到達しました。42件とも追加で `randc` と副作用のあるメンバー代入の未対応を報告しました。単独例では、未登録のキーを追加せずに既定値を読み出します。`EXPLICIT_LOOKUP` の対照は `exists()` でキーを確認し、同じ値を返します。 [固定版の宣言](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/seq/uvm_sequence_library.svh#L184-L205) · [単独例](repro/2026-12-04/class_assoc_default.sv)
 - 仮想インターフェースの15件はすべて、`T` が仮想インターフェースの `uvm_resource#(T)` の `val` に到達しました。単独例では、クラスのプロパティを通して2つのインターフェースのうち選んだ方に書き込みます。`MODULE_PROPERTY` の対照では同じ仮想インターフェースをモジュール内に保持します。 [固定版のメンバー](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_resource.svh#L52-L60) · [単独例](repro/2026-12-04/class_virtual_interface.sv)
@@ -171,23 +171,23 @@ DPIを要求しない未対応125件のうち、次の3グループを最初の�
 
 ### kirimasim 10d5be86のソースからの全件測定
 
-12月4日にスイート `e3b168b0` の全2,826入力の測定が完了しました。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。実行時一致2,157件、期待したコンパイル拒否99件、失敗384件、未対応186件でした。タイムアウトと異常終了は0件です。 [全件記録（ローカル）](../out/kirimasim-targeted-10d5be86/result.json)
+12月4日にスイート `e3b168b0` の全2,826入力の測定が完了しました。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。実行時一致2,157件、期待したコンパイル拒否99件、失敗384件、未対応186件でした。タイムアウトと異常終了は0件です。 全件記録（ローカル、`out/kirimasim-targeted-10d5be86/result.json`）
 
-ルート拡張に必要なfatalを台帳に登録したことで、段階1の実行時一致は822件から823件に増えました。他の段階の件数は `f4010fe9` と同じです。コールバックと定数フィールドのマクロ検査は診断の期待を更新した入力です。これら2件とルート拡張について `f4010fe9` の個別再実行も照合に用いると、現行スイートの全2,826件で判定と保存済みの観測行が一致しました。 [以前のビルドとの照合（ローカル）](../out/kirimasim-targeted-10d5be86/comparison.json)
+ルート拡張に必要なfatalを台帳に登録したことで、段階1の実行時一致は822件から823件に増えました。他の段階の件数は `f4010fe9` と同じです。コールバックと定数フィールドのマクロ検査は診断の期待を更新した入力です。これら2件とルート拡張について `f4010fe9` の個別再実行も照合に用いると、現行スイートの全2,826件で判定と保存済みの観測行が一致しました。 以前のビルドとの照合（ローカル、`out/kirimasim-targeted-10d5be86/comparison.json`）
 
-リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,156件、期待したコンパイル拒否97件でした。図のGhostの棒は12月4日のライブラリ方式の全件測定を使っています。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合と段階別結果（ローカル）](../out/kirimasim-targeted-10d5be86/shared-input-comparison.json)
+リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,156件、期待したコンパイル拒否97件でした。図のGhostの棒は12月4日のライブラリ方式の全件測定を使っています。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · 入力指紋の照合と段階別結果（ローカル、`out/kirimasim-targeted-10d5be86/shared-input-comparison.json`）
 
 ### kirimasim 56bf484fのソースからの全件測定
 
-12月4日にスイート `e8b18aee` の全2,826入力の測定が完了しました。テストの入力は `10d5be86` の測定に使った `e3b168b0` と同じです。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件でした。未対応にはDPIを要求する61件を含みます。タイムアウトと異常終了は0件です。 [全件記録（ローカル）](../out/kirimasim-targeted-56bf484f/result.json)
+12月4日にスイート `e8b18aee` の全2,826入力の測定が完了しました。テストの入力は `10d5be86` の測定に使った `e3b168b0` と同じです。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件でした。未対応にはDPIを要求する61件を含みます。タイムアウトと異常終了は0件です。 全件記録（ローカル、`out/kirimasim-targeted-56bf484f/result.json`）
 
-`10d5be86` と全件を照合すると、判定が変わったのは段階4の `randc` の検査1件だけでした。未対応から通過に変わり、同じアイテムを8回送って2ビットの値が全種類を2巡しました。ほかの2,825件は判定と保存済みの観測行が一致しました。この検査はシード1・73でも通過しました。UVMを使わない2巡の単独例も、シード0・1・73で2巡を出力しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · [全件の照合（ローカル）](../out/kirimasim-targeted-56bf484f/comparison.json) · [単独例の試行（ローカル）](../out/kirimasim-targeted-56bf484f/randc-standalone.json)
+`10d5be86` と全件を照合すると、判定が変わったのは段階4の `randc` の検査1件だけでした。未対応から通過に変わり、同じアイテムを8回送って2ビットの値が全種類を2巡しました。ほかの2,825件は判定と保存済みの観測行が一致しました。この検査はシード1・73でも通過しました。UVMを使わない2巡の単独例も、シード0・1・73で2巡を出力しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · 全件の照合（ローカル、`out/kirimasim-targeted-56bf484f/comparison.json`） · 単独例の試行（ローカル、`out/kirimasim-targeted-56bf484f/randc-standalone.json`）
 
-リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,157件、期待したコンパイル拒否97件でした。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · [入力指紋の照合と段階別結果（ローカル）](../out/kirimasim-targeted-56bf484f/shared-input-comparison.json)
+リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,157件、期待したコンパイル拒否97件でした。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · 入力指紋の照合と段階別結果（ローカル、`out/kirimasim-targeted-56bf484f/shared-input-comparison.json`）
 
 ### kirimasim 0.5.0リリース版の全件測定
 
-12月5日にスイート `761b6441` の全2,826入力の測定が完了しました。テストの入力は、`56bf484f` の測定に使った `e8b18aee` と同じです。実行ファイルは、リリース版0.5.0のcommit `f4013f2c` から `release` presetでx86-64のUbuntu 24.04上にビルドし、`kirimasim 0.5.0 (commit f4013f2c6934), built with Clang 20.1.8` と表示します。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。0.5.0は `--uvm-dpi` でUVMライブラリのDPI関数を提供しますが、runnerはこれを渡さないため、条件は `56bf484f` と同じです。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件でした。未対応にはDPIを要求する61件を含みます。タイムアウトと異常終了は0件です。 [全件記録（ローカル）](../out/issue1/kirimasim-0.5.0-full.json)
+12月5日にスイート `761b6441` の全2,826入力の測定が完了しました。テストの入力は、`56bf484f` の測定に使った `e8b18aee` と同じです。実行ファイルは、リリース版0.5.0のcommit `f4013f2c` から `release` presetでx86-64のUbuntu 24.04上にビルドし、`kirimasim 0.5.0 (commit f4013f2c6934), built with Clang 20.1.8` と表示します。固定版UVM 2020.3.1・既定シード・DPI無効で、1入力の上限は900秒です。0.5.0は `--uvm-dpi` でUVMライブラリのDPI関数を提供しますが、runnerはこれを渡さないため、条件は `56bf484f` と同じです。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件でした。未対応にはDPIを要求する61件を含みます。タイムアウトと異常終了は0件です。 全件記録（ローカル、`out/issue1/kirimasim-0.5.0-full.json`）
 
 | 段階 | 入力 | 実行時一致 | 期待したコンパイル拒否 | 失敗 | 未対応 |
 | --- | --- | --- | --- | --- | --- |
@@ -206,18 +206,18 @@ READMEの比較図の2,822入力では、0.5.0は実行時一致2,170件、期�
 
 ### kirimasim 5fc42115のソースからの全件測定
 
-12月6日にスイート `e80f62d1` の全2,826入力の測定が完了しました。テストの入力、runner、固定版ライブラリは、`56bf484f` と0.5.0の測定に使った `e8b18aee` と同じです。実行ファイルは、kirimasimの `main` の先頭 `5fc42115` を新しく複製し、Mac上で `release` presetでビルドしました。依存ライブラリはビルドがすべて自分で取得し、`56bf484f` のビルドと同じcommitで、DPI用のlibffi 3.8.2が加わっています。表示は `kirimasim 0.5.0 (commit 5fc42115ccff), built with AppleClang 21.0.0.21000401` です。`v0.5.0` のタグは `f4013f2c` ではなく、ブランチ `release/0.5.0-counts` の `ec31382c` を指しています。`f4013f2c` より後のタグのソースの変更は、同じパッチとして `main` にあり、`5fc42115` に含まれます。固定版UVM 2020.3.1・既定シード・DPI無効・1入力900秒の条件で、4並列で16分でした。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、タイムアウトと異常終了はありませんでした。段階ごとの件数は、上の0.5.0の表とすべて同じです。0.5.0の記録はx86-64のマシンにあるため、テストごとの照合はしていません。 [全件記録（ローカル）](../out/kirimasim-targeted-5fc42115/result.json) · [ビルドの由来（ローカル）](../out/kirimasim-main-5fc42115/binary.json)
+12月6日にスイート `e80f62d1` の全2,826入力の測定が完了しました。テストの入力、runner、固定版ライブラリは、`56bf484f` と0.5.0の測定に使った `e8b18aee` と同じです。実行ファイルは、kirimasimの `main` の先頭 `5fc42115` を新しく複製し、Mac上で `release` presetでビルドしました。依存ライブラリはビルドがすべて自分で取得し、`56bf484f` のビルドと同じcommitで、DPI用のlibffi 3.8.2が加わっています。表示は `kirimasim 0.5.0 (commit 5fc42115ccff), built with AppleClang 21.0.0.21000401` です。`v0.5.0` のタグは `f4013f2c` ではなく、ブランチ `release/0.5.0-counts` の `ec31382c` を指しています。`f4013f2c` より後のタグのソースの変更は、同じパッチとして `main` にあり、`5fc42115` に含まれます。固定版UVM 2020.3.1・既定シード・DPI無効・1入力900秒の条件で、4並列で16分でした。実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件で、タイムアウトと異常終了はありませんでした。段階ごとの件数は、上の0.5.0の表とすべて同じです。0.5.0の記録はx86-64のマシンにあるため、テストごとの照合はしていません。 全件記録（ローカル、`out/kirimasim-targeted-5fc42115/result.json`） · ビルドの由来（ローカル、`out/kirimasim-main-5fc42115/binary.json`）
 
 同じMacで測った `56bf484f` と比べると、15件の判定が変わりました。15件とも、virtual interface型のクラスのプロパティが未実装のため未対応だったテストです。13件が一致に、2件が失敗に変わりました。
 
 - [`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) は、`mask 2` を期待する箇所で `mask 3` を出力します。
 - [`uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134`](../tests/uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134.sv) は、`first reads 4 writes 0 by_address 1 1 1 1` を期待する箇所で `first reads 3 writes 0 by_address 1 1 0 1` を出力します。
 
-ほかの2,811入力は、判定と観測行が変わりませんでした。READMEの比較図の2,822入力では、`5fc42115` は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件で、この行が0.5.0の行を置き換えます。15件の変化のうち、図の入力に含まれないのは上の1件目だけです。 [`56bf484f` との照合（ローカル）](../out/kirimasim-targeted-5fc42115/comparison.json) · [図の入力（ローカル）](../out/kirimasim-targeted-5fc42115/shared-input-comparison.json) · [READMEの比較図](../README.ja.md#uvm対応の進捗)
+ほかの2,811入力は、判定と観測行が変わりませんでした。READMEの比較図の2,822入力では、`5fc42115` は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件で、この行が0.5.0の行を置き換えます。15件の変化のうち、図の入力に含まれないのは上の1件目だけです。 `56bf484f` との照合（ローカル、`out/kirimasim-targeted-5fc42115/comparison.json`） · 図の入力（ローカル、`out/kirimasim-targeted-5fc42115/shared-input-comparison.json`） · [READMEの比較図](../README.ja.md#uvm対応の進捗)
 
 ### リリース版0.4.0の全体測定
 
-以下はkirimasim 0.4.0（simulatorのcommit `4133d0dffc11`、release build）の現行記録です。12月2日の固定スナップショット2,818件と、同じビルドで個別測定した7件を段階別に集計しました。個別測定には変更したFIFOテスト1件の差し替えを含みます。固定スナップショットの2,818件では、同じ入力指紋を持つ0.2.1の判定・診断とすべて一致しました。 [全件記録（ローカル）](../out/predictor-failed-beat/kirimasim-current.json)
+以下はkirimasim 0.4.0（simulatorのcommit `4133d0dffc11`、release build）の現行記録です。12月2日の固定スナップショット2,818件と、同じビルドで個別測定した7件を段階別に集計しました。個別測定には変更したFIFOテスト1件の差し替えを含みます。固定スナップショットの2,818件では、同じ入力指紋を持つ0.2.1の判定・診断とすべて一致しました。 全件記録（ローカル、`out/predictor-failed-beat/kirimasim-current.json`）
 
 runnerは `--timescale=1ns/1ps` で時間単位を指定し、`-D` でmacroを渡し、終了コードとreportの宣言を検査します。DPIを要求するテストはsimulatorを起動せずに `unsupported` と記録します。
 
@@ -238,7 +238,7 @@ runnerは `--timescale=1ns/1ps` で時間単位を指定し、`-D` でmacroを�
 
 ![パッケージの読み込みが連想配列の宣言に達する。整数だけを使う最小例はkirimasimで構文解析を通過し、Verilatorでは実行して41を出力する。](images/kirimasim-stage-zero.ja.svg)
 
-診断には `uvm_policy` の `m_extensions` が現れます。オブジェクトハンドルを値、ラッパーハンドルを添字にしたクラスメンバーの連想配列です。同じkirimasimビルドは、整数だけを使う単独例の `parse` を通過しました。シミュレーションでは、クラス内とモジュール内のどちらの `int values[int]` も未対応でした。クラス内の固定長配列では同じ書き込みと読み出しを完了しました。Verilator 5.054は両方の連想配列で `UT: stored 41` を出力しました。 [固定版の宣言](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_policy.svh#L51) · [観測記録（ローカル）](../out/repository-continuation-20261202/kirimasim-040/array-control/scope-control.json) · [追加の対照（ローカル）](../out/repository-continuation-20261202/kirimasim-040/array-control/further-controls.json)
+診断には `uvm_policy` の `m_extensions` が現れます。オブジェクトハンドルを値、ラッパーハンドルを添字にしたクラスメンバーの連想配列です。同じkirimasimビルドは、整数だけを使う単独例の `parse` を通過しました。シミュレーションでは、クラス内とモジュール内のどちらの `int values[int]` も未対応でした。クラス内の固定長配列では同じ書き込みと読み出しを完了しました。Verilator 5.054は両方の連想配列で `UT: stored 41` を出力しました。 [固定版の宣言](https://github.com/accellera-official/uvm-core/blob/78c06547a2a0a29b3dc9dcafae62b75b2ff61544/src/base/uvm_policy.svh#L51) · 観測記録（ローカル、`out/repository-continuation-20261202/kirimasim-040/array-control/scope-control.json`） · 追加の対照（ローカル、`out/repository-continuation-20261202/kirimasim-040/array-control/further-controls.json`）
 
 リポジトリのルートから各ソースを個別に実行します。期待出力はどちらも `UT: stored 41` です。 [クラスメンバー](repro/2026-12-02/class_member_associative_array.sv) · [モジュールスコープ](repro/2026-12-02/module_scope_associative_array.sv)
 
