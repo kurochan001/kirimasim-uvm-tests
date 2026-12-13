@@ -4,7 +4,7 @@
 :tags: u18 uvm
 :type: simulation
 :lrm: 1800.2-2020 18.8.5.7 18.8.2 18.8.5.3 18.8.5.4 18.4.4.15 1800-2023 6.21 8.20 8.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :spec_check: ai
 :fourstate: no

@@ -4,7 +4,7 @@
 :tags: uG uvm
 :type: simulation
 :lrm: 1800.2-2020 G.1.4.2 G.1.4.1 G.1.3.4
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :spec_check: ai
 :fourstate: no

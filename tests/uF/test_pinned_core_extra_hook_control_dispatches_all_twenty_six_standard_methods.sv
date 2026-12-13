@@ -4,7 +4,7 @@
 :tags: uF uvm
 :type: simulation
 :lrm: 1800.2-2020 F.4.1.2 F.4.1.1 F.4 F.4.1.3 F.4.1.4.1 F.4.1.4.2 F.4.1.4.3 F.4.1.4.4 F.4.1.4.5 F.4.1.4.6 F.4.1.4.7 F.4.1.4.8 F.4.1.4.9 F.4.1.4.10 F.4.1.4.11 F.4.1.4.12 F.4.1.4.13 F.4.1.4.14 F.4.1.4.15 F.4.1.4.16 F.4.1.4.17 F.4.1.4.18 F.4.1.4.19 F.4.1.4.20 F.4.1.4.21 F.4.1.4.22 F.4.1.4.23 F.4.1.4.24 F.4.1.4.25 F.4.1.4.26 1800-2023 6.21 8.20 8.21 13.5.2 18.13.3 18.13.4
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no
@@ -126,7 +126,7 @@
 // How the expected output follows from the standard:
 // 1. 1800.2-2020 F.4.1.4.1 (UVM-CORE-DECL-AUDIT-GET-ROOT-PURE) gives rule 1
 //    above. Setup: An original extension implements the other twenty-five
-//    printed pure methods and the pinned release extra phase-hopper hook,
+//    printed pure methods and the pinned release extra hooks,
 //    omitting only this selected printed method. Expected: Compilation rejects
 //    the concrete extension and identifies this input and get_root; no runtime
 //    binary is executed.
@@ -139,7 +139,7 @@
 //    type/argument/return identity.
 // 3. 1800.2-2020 F.4.1.4.2 (UVM-CORE-DECL-AUDIT-GET-FACTORY-PURE) gives rule 3
 //    above. Setup: An original extension implements the other twenty-five
-//    printed pure methods and the pinned release extra phase-hopper hook,
+//    printed pure methods and the pinned release extra hooks,
 //    omitting only this selected printed method. Expected: Compilation rejects
 //    the concrete extension and identifies this input and get_factory; no
 //    runtime binary is executed.
@@ -152,7 +152,7 @@
 //    type/argument/return identity.
 // 5. 1800.2-2020 F.4.1.4.3 (UVM-CORE-DECL-AUDIT-SET-FACTORY-PURE) gives rule 5
 //    above. Setup: An original extension implements the other twenty-five
-//    printed pure methods and the pinned release extra phase-hopper hook,
+//    printed pure methods and the pinned release extra hooks,
 //    omitting only this selected printed method. Expected: Compilation rejects
 //    the concrete extension and identifies this input and set_factory; no
 //    runtime binary is executed.
@@ -166,7 +166,7 @@
 // 7. 1800.2-2020 F.4.1.4.4 (UVM-CORE-DECL-AUDIT-GET-REPORT-SERVER-PURE) gives
 //    rule 7 above. Setup: An original extension implements the other
 //    twenty-five printed pure methods and the pinned release extra
-//    phase-hopper hook, omitting only this selected printed method. Expected:
+//    hooks, omitting only this selected printed method. Expected:
 //    Compilation rejects the concrete extension and identifies this input and
 //    get_report_server; no runtime binary is executed.
 // 8. 1800.2-2020 F.4.1.4.4 (UVM-CORE-DECL-AUDIT-GET-REPORT-SERVER-DECLARATION)
@@ -179,7 +179,7 @@
 // 9. 1800.2-2020 F.4.1.4.5 (UVM-CORE-DECL-AUDIT-SET-REPORT-SERVER-PURE) gives
 //    rule 9 above. Setup: An original extension implements the other
 //    twenty-five printed pure methods and the pinned release extra
-//    phase-hopper hook, omitting only this selected printed method. Expected:
+//    hooks, omitting only this selected printed method. Expected:
 //    Compilation rejects the concrete extension and identifies this input and
 //    set_report_server; no runtime binary is executed.
 // 10. 1800.2-2020 F.4.1.4.5
@@ -193,7 +193,7 @@
 // 11. 1800.2-2020 F.4.1.4.6 (UVM-CORE-DECL-AUDIT-GET-DEFAULT-TR-DATABASE-PURE)
 //     gives rule 11 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_default_tr_database; no runtime binary is executed.
 // 12. 1800.2-2020 F.4.1.4.6
@@ -207,7 +207,7 @@
 // 13. 1800.2-2020 F.4.1.4.7 (UVM-CORE-DECL-AUDIT-SET-DEFAULT-TR-DATABASE-PURE)
 //     gives rule 13 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_default_tr_database; no runtime binary is executed.
 // 14. 1800.2-2020 F.4.1.4.7
@@ -221,7 +221,7 @@
 // 15. 1800.2-2020 F.4.1.4.8 (UVM-CORE-DECL-AUDIT-GET-COMPONENT-VISITOR-PURE)
 //     gives rule 15 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_component_visitor; no runtime binary is executed.
 // 16. 1800.2-2020 F.4.1.4.8
@@ -235,7 +235,7 @@
 // 17. 1800.2-2020 F.4.1.4.9 (UVM-CORE-DECL-AUDIT-SET-COMPONENT-VISITOR-PURE)
 //     gives rule 17 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_component_visitor; no runtime binary is executed.
 // 18. 1800.2-2020 F.4.1.4.9
@@ -249,7 +249,7 @@
 // 19. 1800.2-2020 F.4.1.4.10
 //     (UVM-CORE-DECL-AUDIT-SET-PHASE-MAX-READY-TO-END-PURE) gives rule 19
 //     above. Setup: An original extension implements the other twenty-five
-//     printed pure methods and the pinned release extra phase-hopper hook,
+//     printed pure methods and the pinned release extra hooks,
 //     omitting only this selected printed method. Expected: Compilation
 //     rejects the concrete extension and identifies this input and
 //     set_phase_max_ready_to_end; no runtime binary is executed.
@@ -264,7 +264,7 @@
 // 21. 1800.2-2020 F.4.1.4.11
 //     (UVM-CORE-DECL-AUDIT-GET-PHASE-MAX-READY-TO-END-PURE) gives rule 21
 //     above. Setup: An original extension implements the other twenty-five
-//     printed pure methods and the pinned release extra phase-hopper hook,
+//     printed pure methods and the pinned release extra hooks,
 //     omitting only this selected printed method. Expected: Compilation
 //     rejects the concrete extension and identifies this input and
 //     get_phase_max_ready_to_end; no runtime binary is executed.
@@ -279,7 +279,7 @@
 // 23. 1800.2-2020 F.4.1.4.12 (UVM-CORE-DECL-AUDIT-SET-DEFAULT-PRINTER-PURE)
 //     gives rule 23 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_default_printer; no runtime binary is executed.
 // 24. 1800.2-2020 F.4.1.4.12
@@ -293,7 +293,7 @@
 // 25. 1800.2-2020 F.4.1.4.13 (UVM-CORE-DECL-AUDIT-GET-DEFAULT-PRINTER-PURE)
 //     gives rule 25 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_default_printer; no runtime binary is executed.
 // 26. 1800.2-2020 F.4.1.4.13
@@ -307,7 +307,7 @@
 // 27. 1800.2-2020 F.4.1.4.14 (UVM-CORE-DECL-AUDIT-SET-DEFAULT-PACKER-PURE)
 //     gives rule 27 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_default_packer; no runtime binary is executed.
 // 28. 1800.2-2020 F.4.1.4.14
@@ -321,7 +321,7 @@
 // 29. 1800.2-2020 F.4.1.4.15 (UVM-CORE-DECL-AUDIT-GET-DEFAULT-PACKER-PURE)
 //     gives rule 29 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_default_packer; no runtime binary is executed.
 // 30. 1800.2-2020 F.4.1.4.15
@@ -335,7 +335,7 @@
 // 31. 1800.2-2020 F.4.1.4.16 (UVM-CORE-DECL-AUDIT-SET-DEFAULT-COMPARER-PURE)
 //     gives rule 31 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_default_comparer; no runtime binary is executed.
 // 32. 1800.2-2020 F.4.1.4.16
@@ -349,7 +349,7 @@
 // 33. 1800.2-2020 F.4.1.4.17 (UVM-CORE-DECL-AUDIT-GET-DEFAULT-COMPARER-PURE)
 //     gives rule 33 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_default_comparer; no runtime binary is executed.
 // 34. 1800.2-2020 F.4.1.4.17
@@ -363,7 +363,7 @@
 // 35. 1800.2-2020 F.4.1.4.18 (UVM-CORE-DECL-AUDIT-SET-DEFAULT-COPIER-PURE)
 //     gives rule 35 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_default_copier; no runtime binary is executed.
 // 36. 1800.2-2020 F.4.1.4.18
@@ -377,7 +377,7 @@
 // 37. 1800.2-2020 F.4.1.4.19 (UVM-CORE-DECL-AUDIT-GET-DEFAULT-COPIER-PURE)
 //     gives rule 37 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_default_copier; no runtime binary is executed.
 // 38. 1800.2-2020 F.4.1.4.19
@@ -391,7 +391,7 @@
 // 39. 1800.2-2020 F.4.1.4.20 (UVM-CORE-DECL-AUDIT-GET-GLOBAL-SEED-PURE) gives
 //     rule 39 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_global_seed; no runtime binary is executed.
 // 40. 1800.2-2020 F.4.1.4.20 (UVM-CORE-DECL-AUDIT-GET-GLOBAL-SEED-DECLARATION)
@@ -404,7 +404,7 @@
 // 41. 1800.2-2020 F.4.1.4.21 (UVM-CORE-DECL-AUDIT-SET-RESOURCE-POOL-PURE)
 //     gives rule 41 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_resource_pool; no runtime binary is executed.
 // 42. 1800.2-2020 F.4.1.4.21
@@ -418,7 +418,7 @@
 // 43. 1800.2-2020 F.4.1.4.22 (UVM-CORE-DECL-AUDIT-GET-RESOURCE-POOL-PURE)
 //     gives rule 43 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_resource_pool; no runtime binary is executed.
 // 44. 1800.2-2020 F.4.1.4.22
@@ -433,7 +433,7 @@
 //     (UVM-CORE-DECL-AUDIT-SET-RESOURCE-POOL-DEFAULT-PRECEDENCE-PURE) gives
 //     rule 45 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_resource_pool_default_precedence; no runtime binary is executed.
 // 46. 1800.2-2020 F.4.1.4.23
@@ -448,7 +448,7 @@
 //     (UVM-CORE-DECL-AUDIT-GET-RESOURCE-POOL-DEFAULT-PRECEDENCE-PURE) gives
 //     rule 47 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_resource_pool_default_precedence; no runtime binary is executed.
 // 48. 1800.2-2020 F.4.1.4.24
@@ -462,7 +462,7 @@
 // 49. 1800.2-2020 F.4.1.4.25 (UVM-CORE-DECL-AUDIT-GET-UVM-SEEDING-PURE) gives
 //     rule 49 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     get_uvm_seeding; no runtime binary is executed.
 // 50. 1800.2-2020 F.4.1.4.25 (UVM-CORE-DECL-AUDIT-GET-UVM-SEEDING-DECLARATION)
@@ -475,7 +475,7 @@
 // 51. 1800.2-2020 F.4.1.4.26 (UVM-CORE-DECL-AUDIT-SET-UVM-SEEDING-PURE) gives
 //     rule 51 above. Setup: An original extension implements the other
 //     twenty-five printed pure methods and the pinned release extra
-//     phase-hopper hook, omitting only this selected printed method. Expected:
+//     hooks, omitting only this selected printed method. Expected:
 //     Compilation rejects the concrete extension and identifies this input and
 //     set_uvm_seeding; no runtime binary is executed.
 // 52. 1800.2-2020 F.4.1.4.26 (UVM-CORE-DECL-AUDIT-SET-UVM-SEEDING-DECLARATION)

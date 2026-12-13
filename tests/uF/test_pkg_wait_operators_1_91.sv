@@ -4,7 +4,7 @@
 :tags: uF uvm
 :type: simulation
 :lrm: 1800.2-2020 F.2.5.3 9.3.1.1.3 9.3.1.3.1 9.3.1.4.1 9.3.1.8.3 F.2.5.2 1800-2023 6.21 8.20 8.21 9.2 9.4 11.4
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers91_wait/wait_fixture91.svh
 :incdirs: helpers91_wait
 :oracle: spec verilator@5.054

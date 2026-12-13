@@ -4,7 +4,7 @@
 :tags: uB uvm
 :type: simulation
 :lrm: 1800.2-2020 B.3.2.1 B.3.2.2 14.4 14.4.2 14.4.5.6 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :spec_check: ai
 :fourstate: no

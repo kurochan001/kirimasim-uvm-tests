@@ -4,7 +4,7 @@
 :tags: u18 uvm
 :type: simulation
 :lrm: 1800.2-2020 18.12.9.2.5 18.12.2.1 18.12.2.2 18.12.9.2.1 18.12.9.2.2 18.12.9.2.3 1800-2023 6.21 18.5 18.7
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers89_cfg_random/configuration_rand_fixture89.svh
 :incdirs: helpers89_cfg_random
 :oracle: spec verilator@5.054

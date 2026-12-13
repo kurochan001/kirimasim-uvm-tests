@@ -4,7 +4,7 @@
 :tags: u12 uvm
 :type: simulation
 :lrm: 1800.2-2020 12.2.10.3.2 12.2.10.3.1 5.5.2 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no

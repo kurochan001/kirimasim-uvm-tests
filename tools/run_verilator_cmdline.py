@@ -185,7 +185,7 @@ def main() -> int:
     statuses = {}
     configuration = {"seeds": args.seeds, "uvm": uvm_common.lock()["version"],
                      "uvm_cmdline_backend": "original-vpi-process-arguments",
-                     "regex_dpi": "pinned-uvm-2020.3.1", "hdl_dpi": False,
+                     "regex_dpi": "pinned-uvm-2020.3.2", "hdl_dpi": False,
                      "uvm_reports": declarations_sha}
     with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
         futures = {pool.submit(run, t, args.verilator, args.seeds[0], args.build_jobs,

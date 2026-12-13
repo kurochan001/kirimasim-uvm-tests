@@ -4,7 +4,7 @@
 :tags: u18 uvm
 :type: simulation
 :lrm: 1800.2-2020 18.12.7 18.12.4.1 18.12.5.1 18.12.5.2 18.12.5.4 18.12.6.2 18.12.7.1 18.12.7.2.1 18.12.7.2.2 18.12.7.2.3 18.12.7.2.4 18.12.7.2.5 18.12.7.2.6 18.12.7.2.7 1800-2023 6.21 8.20
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers90_region/region_fixture90.svh
 :incdirs: helpers90_region
 :oracle: spec verilator@5.054

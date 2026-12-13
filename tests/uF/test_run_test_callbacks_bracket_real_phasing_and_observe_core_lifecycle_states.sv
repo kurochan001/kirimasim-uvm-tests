@@ -4,8 +4,8 @@
 :tags: uF uvm
 :type: simulation
 :lrm: 1800.2-2020 F.6.2.6 F.6.2.2 F.6.2.3 F.6.2.5 F.2.10 F.3.1.1 F.3.1.2 F.7.3.1 F.7.3.4 1800-2023 6.21 8.20 8.21
-:uvm: 2020.3.1
-:oracle: spec
+:uvm: 2020.3.2
+:oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no
 :nondeterministic: no

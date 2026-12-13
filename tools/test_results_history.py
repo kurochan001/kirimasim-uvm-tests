@@ -42,14 +42,14 @@ class Helpers(unittest.TestCase):
     def test_another_uvm_release_is_kept_apart(self):
         pinned = history.pinned_uvm()
         same = result("kirimasim", "kirimasim", {}, {"uvm": pinned})
-        other = result("kirimasim", "kirimasim", {}, {"uvm": "2020.3.2"})
-        fork = result("iverilog", "iverilog-uvm", {}, {"variant": "iverilog-uvm", "uvm": "2020.3.2"})
+        other = result("kirimasim", "kirimasim", {}, {"uvm": "2020.3.1"})
+        fork = result("iverilog", "iverilog-uvm", {}, {"variant": "iverilog-uvm", "uvm": "2020.3.1"})
         self.assertEqual(history.track(same), "kirimasim")
-        self.assertEqual(history.track(other), "kirimasim@2020.3.2")
-        self.assertEqual(history.track(fork), "iverilog-uvm@2020.3.2")
-        self.assertEqual(history.base_of("iverilog-uvm@2020.3.2"), "iverilog-uvm")
-        self.assertTrue(history.has_runner("kirimasim@2020.3.2"))
-        self.assertEqual(history.summarize(other, None)["name"], "kirimasim (UVM 2020.3.2)")
+        self.assertEqual(history.track(other), "kirimasim@2020.3.1")
+        self.assertEqual(history.track(fork), "iverilog-uvm@2020.3.1")
+        self.assertEqual(history.base_of("iverilog-uvm@2020.3.1"), "iverilog-uvm")
+        self.assertTrue(history.has_runner("kirimasim@2020.3.1"))
+        self.assertEqual(history.summarize(other, None)["name"], "kirimasim (UVM 2020.3.1)")
         self.assertEqual(history.summarize(same, None)["name"], "kirimasim")
 
     def test_releases_are_compared_test_by_test(self):
@@ -302,25 +302,25 @@ class Update(unittest.TestCase):
         pinned = self.kirimasim(["pass", "fail", "fail", "pass"])
         other = result("kirimasim", "kirimasim", dict(zip(
             ["u05/test_a", "u05/test_b", "u18/test_c", "uB/test_d"],
-            ["pass", "fail", "pass", "unsupported"])), {"uvm": "2020.3.2"})
+            ["pass", "fail", "pass", "unsupported"])), {"uvm": "2020.3.1"})
         run = self.add("2026-12-12T17:00:00Z", "https://example.test/runs/3", pinned, other)
-        self.assertEqual(list(run["simulators"]), ["kirimasim", "kirimasim@2020.3.2"])
+        self.assertEqual(list(run["simulators"]), ["kirimasim", "kirimasim@2020.3.1"])
         # The cause record is that of the pinned release only.
         self.assertEqual(run["simulators"]["kirimasim"]["library_fails"], 1)
-        self.assertEqual(run["simulators"]["kirimasim@2020.3.2"]["library_fails"], 0)
-        cmp = run["releases"]["kirimasim@2020.3.2"]
+        self.assertEqual(run["simulators"]["kirimasim@2020.3.1"]["library_fails"], 0)
+        cmp = run["releases"]["kirimasim@2020.3.1"]
         self.assertEqual((cmp["both"], cmp["only_release"], cmp["only_pinned"]), (1, 1, 1))
         self.assertEqual((cmp["library_matched"], cmp["library_total"]), (1, 1))
         english = (self.directory / "README.md").read_text(encoding="utf-8")
         japanese = (self.directory / "README.ja.md").read_text(encoding="utf-8")
-        self.assertIn("## UVM 2020.3.2 compared with the pinned release", english)
+        self.assertIn("## UVM 2020.3.1 compared with the pinned release", english)
         self.assertIn("| kirimasim | 4 | 1 | 1 | 1 | 1 | 1 / 1 |", english)
-        self.assertIn("(#uvm-202032-compared-with-the-pinned-release)", english)
-        self.assertIn("## UVM 2020.3.2と固定版の比較", japanese)
-        self.assertIn("(#uvm-202032と固定版の比較)", japanese)
-        self.assertIn("kirimasim, only on 2020.3.2 (1): `u18/test_c`", english)
-        ET.parse(self.directory / "charts" / "status-kirimasim@2020.3.2.svg")
-        self.assertIn("kirimasim (UVM 2020.3.2)",
+        self.assertIn("(#uvm-202031-compared-with-the-pinned-release)", english)
+        self.assertIn("## UVM 2020.3.1と固定版の比較", japanese)
+        self.assertIn("(#uvm-202031と固定版の比較)", japanese)
+        self.assertIn("kirimasim, only on 2020.3.1 (1): `u18/test_c`", english)
+        ET.parse(self.directory / "charts" / "status-kirimasim@2020.3.1.svg")
+        self.assertIn("kirimasim (UVM 2020.3.1)",
                       (self.directory / "charts" / "summary.svg").read_text(encoding="utf-8"))
 
     def test_the_job_summary_lists_the_run(self):

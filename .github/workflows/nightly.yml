@@ -97,7 +97,9 @@ jobs:
           build/release/src/driver/kirimasim --version
 
       - name: Fetch the UVM library
-        run: python3 tools/fetch_uvm.py
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm.lock
 
       # The step stops 15 minutes before the job's limit, so that the partial
       # log is still uploaded.
@@ -270,7 +272,9 @@ jobs:
 
       - name: Fetch the UVM library
         if: matrix.uvm == 'pinned'
-        run: python3 tools/fetch_uvm.py
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm.lock
 
       - name: Fetch UVM ${{ matrix.uvm }}
         if: matrix.uvm != 'pinned'
@@ -350,7 +354,9 @@ jobs:
           target/release/xezim -V
 
       - name: Fetch the UVM library
-        run: python3 tools/fetch_uvm.py
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm.lock
 
       - name: Run the suite
         timeout-minutes: 90

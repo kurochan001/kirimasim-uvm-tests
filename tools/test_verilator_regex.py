@@ -53,7 +53,7 @@ class VariantBuild(unittest.TestCase):
         self.write()
 
     def write(self, extra=""):
-        self.test.write_text("/*\n:uvm: 2020.3.1\n:fourstate: no\n:expected_stdout: UT: done\n"
+        self.test.write_text("/*\n:uvm: 2020.3.2\n:fourstate: no\n:expected_stdout: UT: done\n"
                              f"{extra}*/\nmodule test_sample; endmodule\n")
 
     def execute(self, runs):

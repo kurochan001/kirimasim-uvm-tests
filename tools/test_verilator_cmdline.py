@@ -27,7 +27,7 @@ class CmdlineRunner(unittest.TestCase):
 
     def write(self, extra=""):
         self.test.write_text(
-            "/*\n:uvm: 2020.3.1\n:uvm_dpi: yes\n:uvm_cmdline_backend: vpi\n"
+            "/*\n:uvm: 2020.3.2\n:uvm_dpi: yes\n:uvm_cmdline_backend: vpi\n"
             ":uvm_cmdline_oracle: verilator@5.054\n"
             ":fourstate: no\n:uvm_defines: UVM_HDL_NO_DPI\n"
             f":dpi_c: @{cmdline.BACKEND}\n:files: {cmdline.REGEX} {cmdline.COMPAT}\n:expected_stdout: UT: done\n{extra}*/\n"
@@ -100,7 +100,7 @@ class CmdlineRunner(unittest.TestCase):
     def test_unrecognized_condition_oracle_is_rejected_by_metadata_lint(self):
         self.test.write_text(self.test.read_text().replace(
             "verilator@5.054", "verilator@9.999"))
-        errors = lint_metadata.problems(self.test, "2020.3.1")
+        errors = lint_metadata.problems(self.test, "2020.3.2")
         self.assertTrue(any(e.startswith("field: :uvm_cmdline_oracle:") for e in errors))
 
     def test_a_condition_oracle_without_backend_opt_in_is_rejected(self):
@@ -109,7 +109,7 @@ class CmdlineRunner(unittest.TestCase):
             self.write()
             self.test.write_text(self.test.read_text().replace(old, new))
             with self.subTest(new=new):
-                errors = lint_metadata.problems(self.test, "2020.3.1")
+                errors = lint_metadata.problems(self.test, "2020.3.2")
                 self.assertTrue(any("requires the explicit VPI command-line backend" in e
                                     for e in errors))
 

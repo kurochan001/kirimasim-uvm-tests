@@ -1,10 +1,11 @@
 name: Fetch a locked UVM release
 description: >
-  Fetches the UVM release that a lock other than third_party/uvm.lock names
-  (such as third_party/uvm-2020.3.2.lock) into third_party/uvm/<version>/ and
-  checks it. The checked tree is kept in the Actions cache by its content
-  digest, so the release host is asked once and not by every job; a failed
-  download is tried three times. Used by the Nightly workflow.
+  Fetches the UVM release that a lock names (third_party/uvm.lock for the
+  pinned release) into third_party/uvm/<version>/ and checks it. The pinned
+  UVM 2020.3.2 comes from accellera.org, which is not a code host, so the
+  checked tree is kept in the Actions cache by its content digest and the
+  release host is asked once and not by every job; a failed download is tried
+  three times. Used by every job that needs the library.
 
 inputs:
   lock:

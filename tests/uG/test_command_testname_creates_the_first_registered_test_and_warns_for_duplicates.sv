@@ -4,7 +4,7 @@
 :tags: uG uvm
 :type: simulation
 :lrm: 1800.2-2020 G.2.1 F.7.3.1 B.2.1.3 6.6.5 6.6.3.2 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :uvm_dpi: yes
 :uvm_cmdline_backend: vpi
 :uvm_cmdline_oracle: verilator@5.054

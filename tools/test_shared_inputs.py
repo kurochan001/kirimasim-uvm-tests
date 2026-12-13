@@ -69,7 +69,7 @@ class LibraryLock(unittest.TestCase):
 
     def test_the_lock_names_the_library_the_runners_build_with(self):
         lock = uvm_common.lock()
-        self.assertEqual(lock["version"], "2020.3.1")
+        self.assertEqual(lock["version"], "2020.3.2")
         target = uvm_common.ROOT / "third_party" / "uvm" / lock["version"]
         self.assertTrue(target.is_dir(), "fetch_uvm places the library where uvm_common reads it")
         package = target / "src" / "uvm_pkg.sv"

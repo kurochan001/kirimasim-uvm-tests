@@ -215,7 +215,7 @@ def main() -> int:
         ap.error(f"cannot read regex-DPI inputs: {exc}")
     statuses = {}
     configuration = {"seeds": args.seeds, "uvm": uvm_common.lock()["version"],
-                     "regex_dpi": "pinned-uvm-2020.3.1", "hdl_dpi": False,
+                     "regex_dpi": "pinned-uvm-2020.3.2", "hdl_dpi": False,
                      "uvm_cmdline_backend": "original-vpi-process-arguments",
                      "dpi_backend_sha256": backend,
                      "uvm_reports": declarations_sha}

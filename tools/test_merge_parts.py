@@ -16,7 +16,7 @@ def record(tests, generated_at="2026-12-12T17:00:00+00:00", **changes):
     data = {"simulator": "verilator", "name": "Verilator", "version": "Verilator 5.054",
             "tests": tests, "generated_at": generated_at, "runner_sha256": "r" * 64,
             "runner_changed": False,
-            "configuration": {"seeds": [1, 73], "uvm": "2020.3.1", "uvm_reports": "d" * 64}}
+            "configuration": {"seeds": [1, 73], "uvm": "2020.3.2", "uvm_reports": "d" * 64}}
     data.update(changes)
     return data
 
@@ -37,7 +37,7 @@ class Merge(unittest.TestCase):
     def test_parts_of_different_runs_are_refused(self):
         a = record({"u05/test_a": {"status": "pass"}})
         for change in ({"version": "Verilator 5.052"}, {"runner_sha256": "s" * 64},
-                       {"configuration": {"seeds": [1], "uvm": "2020.3.1", "uvm_reports": "d" * 64}}):
+                       {"configuration": {"seeds": [1], "uvm": "2020.3.2", "uvm_reports": "d" * 64}}):
             with self.assertRaises(merge_parts.MergeError):
                 merge_parts.merge([a, record({"u01/test_b": {"status": "pass"}}, **change)])
 

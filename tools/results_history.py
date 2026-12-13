@@ -1331,7 +1331,7 @@ def reader_note(run: dict, language: str = "en") -> str:
         f"not pass (in parentheses). A difference caused by the pinned library (in parentheses after "
         f"the differences) is one whose test has the cause library or interpretation in "
         f"[the cause record]({doc_link(run, 'known-differences.md', 'causes-of-the-known-differences', language)}): "
-        f"the pinned UVM 2020.3.1 itself keeps it from its expectation on any simulator, so it "
+        f"the pinned UVM {pinned_uvm()} itself keeps it from its expectation on any simulator, so it "
         f"does not measure the simulator. The other differences do.",
         f"workflowが緑でも全テストが一致したわけではありません。また一致は、規格から導いた期待値との照合であり、"
         f"規格適合の証明ではありません。件数を比べる前に[結果の読み方]({guide})と"
@@ -1340,7 +1340,7 @@ def reader_note(run: dict, language: str = "en") -> str:
         f"未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト"
         f"（括弧内）を数えます。不一致の括弧内は固定版ライブラリが原因の不一致で、"
         f"[原因の記録]({doc_link(run, 'known-differences.md', '既知差分の原因', language)})で原因がlibraryまたは"
-        f"interpretationのテストです。固定版UVM 2020.3.1そのものが、どのシミュレータでも期待値に届かないようにしている"
+        f"interpretationのテストです。固定版UVM {pinned_uvm()}そのものが、どのシミュレータでも期待値に届かないようにしている"
         f"ため、シミュレータの測定にはなりません。残りの不一致がシミュレータを測ります。")
 
 
@@ -1374,12 +1374,12 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
         "",
         tr(f"The [Nightly workflow]({workflow}) of [kirimasim-uvm-tests]({SERVER}/{REPOSITORY}) "
            "writes this branch. Each night it builds the latest kirimasim, the latest "
-           "iverilog-uvm and the latest Xezim from source, runs every test on `main` with the pinned UVM 2020.3.1 "
+           f"iverilog-uvm and the latest Xezim from source, runs every test on `main` with the pinned UVM {pinned_uvm()} "
            "library and DPI disabled, adds the results to `history.json` and draws the charts "
            "below. Local runs can also be imported and are marked `local`.",
            f"[kirimasim-uvm-tests]({SERVER}/{REPOSITORY}) の[夜間ワークフロー]({workflow})が"
            "このブランチを更新します。毎晩、最新の kirimasim、iverilog-uvm、Xezim をソースからビルドし、"
-           "`main` の全テストを固定版の UVM 2020.3.1 ライブラリで、DPI を使わずに実行して、"
+           f"`main` の全テストを固定版の UVM {pinned_uvm()} ライブラリで、DPI を使わずに実行して、"
            "結果を `history.json` に追加し、以下の図を描きます。"
            "ローカル実行の結果も取り込むことができ、`local` と表示します。"),
         "",

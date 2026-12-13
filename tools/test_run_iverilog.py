@@ -26,7 +26,7 @@ class IverilogRunner(unittest.TestCase):
         self.iverilog = str(self.root / "install/bin/iverilog")
 
     def write(self, extra=""):
-        self.test.write_text("/*\n:uvm: 2020.3.1\n:expected_stdout: UT: done\n"
+        self.test.write_text("/*\n:uvm: 2020.3.2\n:expected_stdout: UT: done\n"
                              + extra + "\n*/\nmodule test_sample; endmodule\n")
 
     def execute(self, compiled=None, ran=None, *, seed=None, timeout_seconds=300):

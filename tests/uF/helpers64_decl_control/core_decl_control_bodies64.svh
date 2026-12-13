@@ -175,7 +175,15 @@ virtual function void set_uvm_seeding(bit enable);
 endfunction
 `endif
 // Pinned-release declaration setup only; no IEEE algorithm depends on it.
-// This additional hook is not one of the standard's twenty-six pure methods.
+// These additional hooks are not among the standard's twenty-six pure methods;
+// the pinned uvm_coreservice_t declares them pure.
 virtual function uvm_phase_hopper get_phase_hopper();
   return null;
+endfunction
+virtual function uvm_test_runner get_test_runner();
+  return null;
+endfunction
+virtual function void set_core_state(uvm_core_state state);
+endfunction
+virtual function void initialize();
 endfunction

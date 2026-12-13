@@ -4,7 +4,7 @@
 :tags: uF uvm
 :type: simulation
 :lrm: 1800.2-2020 F.3.3.1 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :uvm_dpi: yes
 :uvm_cmdline_backend: vpi
 :uvm_defines: UVM_HDL_NO_DPI

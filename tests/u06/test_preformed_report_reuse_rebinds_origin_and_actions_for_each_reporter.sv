@@ -4,7 +4,7 @@
 :tags: u06 uvm
 :type: simulation
 :lrm: 1800.2-2020 6.3.3.4 6.6.3.10 6.6.3.1 6.6.3.7 6.2.3.1 6.3.5.2 6.2.4.10 D.4.4 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :spec_check: ai
 :fourstate: no

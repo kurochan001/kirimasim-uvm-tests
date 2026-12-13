@@ -4,7 +4,7 @@
 :tags: uG uvm
 :type: simulation
 :lrm: 1800.2-2020 G.2.6 6.5.1.2.2 6.5.1.2.3 6.5.1.2.18 6.6.3.2 6.6.5 B.2.1.3 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :uvm_dpi: yes
 :uvm_cmdline_backend: vpi
 :uvm_defines: UVM_HDL_NO_DPI

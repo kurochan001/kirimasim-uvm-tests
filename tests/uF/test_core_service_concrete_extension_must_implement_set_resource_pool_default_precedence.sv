@@ -4,7 +4,7 @@
 :tags: uF uvm
 :type: elaboration
 :lrm: 1800.2-2020 F.4.1.4.23 F.4.1.1 1800-2023 6.21 8.20 8.21 13.5.2 18.13.3 18.13.4
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no
@@ -21,7 +21,7 @@
 // 1800.2-2020 F.4.1.4.23
 // (UVM-CORE-DECL-AUDIT-SET-RESOURCE-POOL-DEFAULT-PRECEDENCE-PURE) gives the
 // rule above. Setup: An original extension implements the other twenty-five
-// printed pure methods and the pinned release extra phase-hopper hook,
+// printed pure methods and the pinned release extra hooks,
 // omitting only this selected printed method. Expected: Compilation rejects
 // the concrete extension and identifies this input and
 // set_resource_pool_default_precedence; no runtime binary is executed.

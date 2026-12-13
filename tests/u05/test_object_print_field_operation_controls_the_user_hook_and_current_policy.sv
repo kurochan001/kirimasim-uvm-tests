@@ -4,7 +4,7 @@
 :tags: u05 uvm
 :type: simulation
 :lrm: 1800.2-2020 5.3.13 5.3.6 5.3.6.1 5.3.6.2 5.3.6.3 5.7.2.7 5.7.2.8 16.2.3.9 1800-2023 6.21 8.20 8.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "library": "2020.3.1",
+  "library": "2020.3.2",
   "purpose": {
     "en": "The declarations that the pinned library marks with a clause of 1800.2-2020 and that no test uses. unused: functions, tasks and macros whose name occurs in no test. name_only: functions and tasks whose name occurs in a test although no call or override in a test resolves to them. The marks are the library's claim; a clause is confirmed against the standard before a declaration is treated as a gap, and a test added for one removes it from the list.",
     "ja": "固定版libraryが1800.2-2020の条項を注記した宣言のうち、どのテストも使っていないもの。unusedは、名前がどのテストにも出てこないfunction、task、macro。name_onlyは、名前はテストに出てくるが、テストの中の呼出しやoverrideがその宣言に解決されないfunctionとtask。注記はlibraryの主張であり、宣言を穴として扱う前に条項を規格で確かめる。テストを足すと、その宣言は一覧から外れる。"

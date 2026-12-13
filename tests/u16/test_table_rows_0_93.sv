@@ -4,7 +4,7 @@
 :tags: u16 uvm
 :type: simulation
 :lrm: 1800.2-2020 16.2.10 16.2.3.1 16.2.3.4 16.2.4.1 16.2.5.1 16.2.5.2 16.2.5.3 5.3.6.2 5.3.6.3 1800-2023 6.16 6.19 6.21 8.20 8.21 21.2.1.1 21.2.1.2 21.2.1.3 21.2.2 21.3.3 21.3.4.3
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers93_table/table_fixture93.svh
 :incdirs: helpers93_table
 :oracle: spec verilator@5.054

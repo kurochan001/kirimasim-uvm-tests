@@ -4,7 +4,7 @@
 :tags: u18 uvm
 :type: simulation
 :lrm: 1800.2-2020 18.9.1.3.5 18.9.1.3.1 18.9.1.3.2 18.9.1.1.2 18.10.2.2 18.6.9.1 18.6.9.2 18.6.7.2 19.5.2.6 19.5.2.7 18.2.3.4 18.2.4.18 1800-2023 6.21 8.20 9.3.2 9.7
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers87/killed_access_fixture87.svh
 :incdirs: helpers87
 :oracle: spec verilator@5.054

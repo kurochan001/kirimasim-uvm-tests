@@ -4,7 +4,7 @@
 :tags: uB uvm
 :type: elaboration
 :lrm: 1800.2-2020 B.7.2  1800-2023 6.21 6.20 6.16 7.4 13.5.2
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no

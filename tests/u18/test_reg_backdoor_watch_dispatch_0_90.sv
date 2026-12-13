@@ -4,7 +4,7 @@
 :tags: u18 uvm
 :type: simulation
 :lrm: 1800.2-2020 18.4.6.12 18.4.1 1800-2023 6.21 8.20 9.2 9.4
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers90_watch/watch_fixture90.svh
 :incdirs: helpers90_watch
 :oracle: spec verilator@5.054

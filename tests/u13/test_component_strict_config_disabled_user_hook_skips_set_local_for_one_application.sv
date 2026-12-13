@@ -4,7 +4,7 @@
 :tags: u13 uvm
 :type: simulation
 :lrm: 1800.2-2020 13.1.5.1 5.3.12 5.7.2.7 5.7.2.8 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :uvm_defines: UVM_COMPONENT_CONFIG_MODE_DEFAULT=CONFIG_STRICT
 :spec_check: ai

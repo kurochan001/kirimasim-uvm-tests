@@ -21,7 +21,7 @@ HEADER = """/*
 :tags: {tags}
 :type: simulation
 :lrm: {lrm}
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :spec_check: ai
 :fourstate: no
@@ -188,7 +188,7 @@ class RunnerFingerprint(Sample):
 
 class Metadata(Sample):
     def check(self, path):
-        return lint_metadata.problems(path, "2020.3.1")
+        return lint_metadata.problems(path, "2020.3.2")
 
     def test_the_suite_has_no_problems(self):
         for test in suite_results.find_tests():

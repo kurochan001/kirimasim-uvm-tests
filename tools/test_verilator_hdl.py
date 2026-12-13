@@ -26,7 +26,7 @@ class HdlRunner(unittest.TestCase):
 
     def write(self, extra=""):
         self.test.write_text(
-            "/*\n:uvm: 2020.3.1\n:uvm_dpi: yes\n:uvm_hdl_backend: vpi\n"
+            "/*\n:uvm: 2020.3.2\n:uvm_dpi: yes\n:uvm_hdl_backend: vpi\n"
             ":fourstate: no\n:uvm_defines: UVM_REGEX_NO_DPI UVM_CMDLINE_NO_DPI\n"
             f":dpi_c: @{hdl.BACKEND}\n:expected_stdout: UT: done\n{extra}*/\n"
             "module test_sample; endmodule\n")

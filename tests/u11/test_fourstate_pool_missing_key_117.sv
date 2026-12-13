@@ -4,7 +4,7 @@
 :tags: u11 uvm
 :type: simulation
 :lrm: 1800.2-2020 11.2.2.4 11.2.2.1 11.2.2.5 11.2.2.6 11.2.2.8 1800-2023 7.4.5 5.7.1 6.3.1 6.11 11.4.5 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec
 :spec_check: ai
 :fourstate: yes

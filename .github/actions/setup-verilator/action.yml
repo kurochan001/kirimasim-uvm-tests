@@ -92,5 +92,6 @@ runs:
         esac
 
     - name: Fetch the UVM library
-      shell: bash
-      run: python3 tools/fetch_uvm.py
+      uses: ./.github/actions/fetch-uvm-release
+      with:
+        lock: third_party/uvm.lock

@@ -4,7 +4,7 @@
 :tags: u09 uvm
 :type: simulation
 :lrm: 1800.2-2020 9.3.3 9.3.3.2.2 9.3.1.1.3 10.7.2.3.1 9.4.2.2 9.3.1.4.4 9.3.1.7.2 9.3.1.7.3 F.2.5.2 1800-2023 6.21 8.20 8.21 13.4
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no

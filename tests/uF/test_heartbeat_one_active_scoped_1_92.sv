@@ -4,7 +4,7 @@
 :tags: uF uvm
 :type: simulation
 :lrm: 1800.2-2020 F.2.11 10.6 10.6.2.1 10.6.2.2 10.6.2.3 10.6.2.7 10.5.1.3.3 10.5.1.3.4 10.5.1.5.3 6.6.3 1800-2023 6.21 8.20 8.21 9.2 9.4 18.5 18.4.2
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers92_heartbeat_scoped/heartbeat_fixture92.svh
 :incdirs: helpers92_heartbeat_scoped
 :oracle: spec verilator@5.054

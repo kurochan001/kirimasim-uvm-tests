@@ -4,7 +4,7 @@
 :tags: uE uvm
 :type: simulation
 :lrm: 1800.2-2020 E.7 E.7.2 18.1.2.1 18.1.2.2 18.1.2.6 18.1.6.9 18.4.2.1 18.4.2.2 18.5.3.2 19.6.2.1 6.6.3.2 D.4.4 1800-2023 6.21
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :uvm_dpi: yes
 :uvm_hdl_backend: vpi
 :uvm_defines: UVM_REGEX_NO_DPI UVM_CMDLINE_NO_DPI

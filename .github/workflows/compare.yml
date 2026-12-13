@@ -55,7 +55,9 @@ jobs:
           dpkg-query -W libz3-dev libffi-dev
 
       - name: Fetch the UVM library
-        run: python3 tools/fetch_uvm.py
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm.lock
 
       - name: Representatives (seeds 1 and 73)
         run: |

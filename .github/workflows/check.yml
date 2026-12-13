@@ -44,7 +44,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Fetch and check the UVM library
-        run: python3 tools/fetch_uvm.py
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm.lock
 
       - name: Unit tests of the tools
         run: python3 -m unittest discover -s tools -p 'test_*.py'
@@ -76,7 +78,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Fetch and check the UVM library
-        run: python3 tools/fetch_uvm.py
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/uvm.lock
 
       - name: Install the pinned pyslang
         run: |

@@ -4,7 +4,7 @@
 :tags: u18 uvm
 :type: simulation
 :lrm: 1800.2-2020 18.9.1.3.4 18.9.1.1.2 18.10.2.1 18.10.2.2 18.6.5.6 18.6.7.2 19.1.1.2.4 19.1.1.2.5 1800-2023 6.21 8.20
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :files: helpers85/vreg_backdoor_fixture85.svh
 :incdirs: helpers85
 :oracle: spec verilator@5.054
