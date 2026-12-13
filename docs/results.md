@@ -27,24 +27,27 @@ Backend rows revisit inputs already included in the ordinary row under different
 
 A runtime match at seeds 1/73 still counts as one fixture, while a seed requested in configuration may be skipped after a first mismatch; [the seed-count explanation](faq.md#q201-did-all-2778-tests-run-at-two-seeds) explains how to read the execution scope column.
 
+Each row names the UVM release it was measured with; every row but the first used UVM 2020.3.1, the release pinned until December 13, 2026, when [UVM 2020.3.2 became the pinned release](history.md#2026-12-13-the-pinned-uvm-moves-to-202032).
+
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
-| Verilator 5.054, pinned UVM | 2345 `pass`: 2250 runtime (two of them untagged) + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
-| Verilator 5.054, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
-| Verilator 5.054, original command-line VPI bridge and pinned regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
+| Verilator 5.054, UVM 2020.3.2, before the switch | 2349 `pass`: 2254 runtime + 95 compile rejection; 466 `known`; 3 `fail`. On the switched suite, 2347 of the `pass` are tagged and 3 untagged; two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run | WSL2 run of December 12–13 on the inputs of `ad860155`, before the switch, with seeds 1/73. No full Regression has run with 2020.3.2 yet |
+| Verilator 5.054, UVM 2020.3.1 (pinned until December 13) | 2345 `pass`: 2250 runtime (two of them untagged) + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
+| Verilator 5.054, UVM 2020.3.1, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
+| Verilator 5.054, UVM 2020.3.1, original command-line VPI bridge and its regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
 | Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
-| kirimasim 0.4.0 (commit 4133d0dffc11), pinned UVM | 99 expected compiler rejections, 2649 unsupported, 76 failures | December 2 frozen suite plus seven targeted measurements, including the revised FIFO fixture |
-| kirimasim development build `5fc42115`, pinned UVM | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 6 source run on all 2826 inputs at `e80f62d1`, default seed, DPI disabled and 900 seconds per input |
-| kirimasim 0.5.0 release (commit `f4013f2c`), pinned UVM | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 5 source run on all 2826 inputs at `761b6441`, default seed, DPI disabled and 900 seconds per input |
-| kirimasim 0.4.1 development build `56bf484f`, pinned UVM | 2158 runtime matches, 99 expected compiler rejections, 384 failures, 185 unsupported | December 4 source run on all 2826 inputs at `e8b18aee`, default seed, DPI disabled and 900 seconds per input |
-| kirimasim 0.4.1 development build `10d5be86`, pinned UVM | 2157 runtime matches, 99 expected compiler rejections, 384 failures, 186 unsupported | December 4 source run on all 2826 inputs at `e3b168b0`, default seed, DPI disabled and 900 seconds per input |
-| kirimasim development build `f4010fe9`, pinned UVM | 2156 runtime matches, 99 expected compiler rejections, 385 failures, 186 unsupported | December 4 source run on all 2826 inputs at `6c078ee7`, default seed, DPI disabled and 900 seconds per input |
-| iverilog-uvm `ab8fcba0`, pinned UVM | 2244 runtime matches; 2 expected compiler rejections; 519 failures; 61 unsupported | December 5 run of the 2826 inputs at `761b6441` on seeds 1 and 73; a test counts as a match only when both seeds match. DPI disabled; 900 seconds per input |
-| Icarus Verilog master `df626f7b`, pinned UVM | 2826 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at an unsupported construct |
-| Icarus Verilog 13.0 (`v13_0`), pinned UVM | 2765 failures; 61 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The pinned UVM package stops at a syntax error |
-| Lyra `3bdf49ae`, pinned UVM | 2260 runtime matches; 99 expected compiler rejections; 400 failures; 67 unsupported | December 5 run of the same 2826 inputs, once with the default seed, with a build made by `bazel build -c opt //:lyra`. DPI disabled; 3600 seconds per input |
+| kirimasim 0.4.0 (commit 4133d0dffc11), UVM 2020.3.1 | 99 expected compiler rejections, 2649 unsupported, 76 failures | December 2 frozen suite plus seven targeted measurements, including the revised FIFO fixture |
+| kirimasim development build `5fc42115`, UVM 2020.3.1 | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 6 source run on all 2826 inputs at `e80f62d1`, default seed, DPI disabled and 900 seconds per input |
+| kirimasim 0.5.0 release (commit `f4013f2c`), UVM 2020.3.1 | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 5 source run on all 2826 inputs at `761b6441`, default seed, DPI disabled and 900 seconds per input |
+| kirimasim 0.4.1 development build `56bf484f`, UVM 2020.3.1 | 2158 runtime matches, 99 expected compiler rejections, 384 failures, 185 unsupported | December 4 source run on all 2826 inputs at `e8b18aee`, default seed, DPI disabled and 900 seconds per input |
+| kirimasim 0.4.1 development build `10d5be86`, UVM 2020.3.1 | 2157 runtime matches, 99 expected compiler rejections, 384 failures, 186 unsupported | December 4 source run on all 2826 inputs at `e3b168b0`, default seed, DPI disabled and 900 seconds per input |
+| kirimasim development build `f4010fe9`, UVM 2020.3.1 | 2156 runtime matches, 99 expected compiler rejections, 385 failures, 186 unsupported | December 4 source run on all 2826 inputs at `6c078ee7`, default seed, DPI disabled and 900 seconds per input |
+| iverilog-uvm `ab8fcba0`, UVM 2020.3.1 | 2244 runtime matches; 2 expected compiler rejections; 519 failures; 61 unsupported | December 5 run of the 2826 inputs at `761b6441` on seeds 1 and 73; a test counts as a match only when both seeds match. DPI disabled; 900 seconds per input |
+| Icarus Verilog master `df626f7b`, UVM 2020.3.1 | 2826 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The UVM 2020.3.1 package stops at an unsupported construct |
+| Icarus Verilog 13.0 (`v13_0`), UVM 2020.3.1 | 2765 failures; 61 unsupported | December 5 run of the same 2826 inputs, once with the default seed. The UVM 2020.3.1 package stops at a syntax error |
+| Lyra `3bdf49ae`, UVM 2020.3.1 | 2260 runtime matches; 99 expected compiler rejections; 400 failures; 67 unsupported | December 5 run of the same 2826 inputs, once with the default seed, with a build made by `bazel build -c opt //:lyra`. DPI disabled; 3600 seconds per input |
 | Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1749 inputs unmeasured |
-| Ghost, pinned UVM | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for 2826 current inputs at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
+| Ghost, UVM 2020.3.1 | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for 2826 current inputs at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 
 Since December 6, the kirimasim row of the README figure is the development build `5fc42115`, which was the head of `main` when it was measured after the 0.5.0 release. On the 2,822 inputs of the figure it has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported, the same counts as the 0.5.0 release commit `f4013f2c`. The test inputs of `e80f62d1`, which the run used, are those of `e8b18aee`. [5fc42115 full run](kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
 
@@ -52,8 +55,9 @@ From December 5, the row was the 0.5.0 release. On the 2,822 inputs of the figur
 
 Before that, the figure joined 2,822 matching input fingerprints across `56bf484f` and the archived simulator runs. The `56bf484f` source run also covers the 48-bit predictor, the RTL field-write fixture, and the two revised macro diagnostic fixtures. The only change in the full-run counts from `10d5be86` is one `randc` fixture that moved from unsupported to a match; the other 2,825 inputs kept their verdicts and saved observation lines. Before that, the only change from `f4010fe9` to `10d5be86` was the newly declared root-extension fatal. Targeted reruns on `f4010fe9` established the verdicts for the revised expectations. Those verdicts and all available observation lines match `10d5be86` across the suite. The 31-test short set used four tier and seed settings separately. [56bf484f full source run](kirimasim-stages.md#kirimasim-56bf484f-full-source-run) · [Short-set evidence](kirimasim-stages.md#december-4-development-short-sets)
 
-The pinned library is Accellera UVM 2020.3.1, commit `78c06547a2a0`, with
-326 files checked against [the lock](../third_party/uvm.lock). A Ghost bundled
+The pinned library is Accellera UVM 2020.3.2, which Accellera publishes only as an
+archive, with 339 files checked against [the lock](../third_party/uvm.lock). Until
+December 13, 2026, it was UVM 2020.3.1, commit `78c06547a2a0`, with 326 files. A Ghost bundled
 run uses the supplied library rather than that lock's package. Private
 simulator identity, version, paths, profile contents and diagnostics are
 not published. [Ghost setup](testing.md#ghost) describes the public interface.
@@ -61,7 +65,7 @@ The next section holds the results of the official Icarus Verilog, the UVM fork 
 
 ### Icarus Verilog and Lyra comparison
 
-On December 5, the three Icarus Verilog builds and Lyra ran all 2,826 inputs of suite `761b6441`. The test inputs are those of `e8b18aee`, which the `56bf484f` run used. The conditions were pinned UVM 2020.3.1, `UVM_NO_DPI` and the time scale `1ns/1ps`, and for Icarus Verilog also the language generation `-g2012`. Every build was made from source on Ubuntu 24.04 (x86-64), and no implementation source of Icarus Verilog was read. [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilog runner](testing.md#icarus-verilog) · [Lyra runner](testing.md#lyra)
+On December 5, the three Icarus Verilog builds and Lyra ran all 2,826 inputs of suite `761b6441`. The test inputs are those of `e8b18aee`, which the `56bf484f` run used. The conditions were UVM 2020.3.1, the release pinned then, `UVM_NO_DPI` and the time scale `1ns/1ps`, and for Icarus Verilog also the language generation `-g2012`. Every build was made from source on Ubuntu 24.04 (x86-64), and no implementation source of Icarus Verilog was read. [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1) · [Icarus Verilog runner](testing.md#icarus-verilog) · [Lyra runner](testing.md#lyra)
 
 | Build | Origin | Reported version | Result over all 2,826 inputs |
 | --- | --- | --- | --- |
@@ -211,11 +215,11 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 332 library, 65 interpretation,
+differences separately from the symptom categories below: 328 library, 65 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 475 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 470 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
+The 471 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 466 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
 Of these, 313 first differ at runtime seed 1 without seed 73. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
@@ -331,7 +335,7 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-With the two December 4 additions, the Verilator measurements cover the 2826 tests (2726 simulation/100 elaboration) except the eight four-state inputs. Ordinary results
+With the two December 4 additions, the Verilator measurements with UVM 2020.3.1 cover the 2826 tests (2726 simulation/100 elaboration) except the eight four-state inputs. Ordinary results
 are 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
 two untagged runtime inputs also match.
 Known inputs total 473: 327 runtime differences, 141 simulation builds
@@ -467,7 +471,7 @@ inputs, a different runner, executable, profile or library is a separate conditi
 
 ![Every day, kirimasim, iverilog-uvm and Xezim, each built from its latest main, run every test. The kirimasim job fails when a match of the previous night is lost. The publish job merges the two seeds, so that a test matches only when it matches on both, adds the newest full Regression record of Verilator once, and results_history.py draws the report on the results branch, whose summary chart the README of main shows. Local runs of Lyra and Ghost are imported by hand.](images/nightly-flow.svg)
 
-[Nightly](../.github/workflows/nightly.yml) runs every night at 16:47 UTC (01:47 JST), and on manual dispatch, on `main`. It follows the Nightly of kirimasim-tests: it builds the latest `main` of kirimasim, of the UVM fork iverilog-uvm and of [Xezim](https://github.com/aionhw/xezim) from source, at commits resolved for the run, runs all tests with the pinned UVM 2020.3.1 library and DPI disabled, and adds the results to the history on the `results` branch. The conditions are those of the full local runs above: 900 seconds per test, kirimasim with its default seed, iverilog-uvm with seeds 1 and 73 in two jobs and Xezim with the same seeds in one job; [`tools/merge_seeds.py`](../tools/merge_seeds.py) merges each pair so that a test matches only when it matches on both. Xezim joined on December 12; it is built as its own CI builds it, and [the testing guide](testing.md#xezim) describes its runner and what was checked before. The official Icarus Verilog stops in the pinned UVM package, Lyra takes hours to build and to run, and Ghost is private, so Nightly does not run them; the fixed-release Verilator 5.054 checks stay in Check and Regression.
+[Nightly](../.github/workflows/nightly.yml) runs every night at 16:47 UTC (01:47 JST), and on manual dispatch, on `main`. It follows the Nightly of kirimasim-tests: it builds the latest `main` of kirimasim, of the UVM fork iverilog-uvm and of [Xezim](https://github.com/aionhw/xezim) from source, at commits resolved for the run, runs all tests with the pinned UVM 2020.3.2 library and DPI disabled, and adds the results to the history on the `results` branch. The conditions are those of the full local runs above: 900 seconds per test, kirimasim with its default seed, iverilog-uvm with seeds 1 and 73 in two jobs and Xezim with the same seeds in one job; [`tools/merge_seeds.py`](../tools/merge_seeds.py) merges each pair so that a test matches only when it matches on both. Xezim joined on December 12; it is built as its own CI builds it, and [the testing guide](testing.md#xezim) describes its runner and what was checked before. The official Icarus Verilog stops in the pinned UVM package, Lyra takes hours to build and to run, and Ghost is private, so Nightly does not run them; the fixed-release Verilator 5.054 checks stay in Check and Regression.
 
 [`tools/results_history.py`](../tools/results_history.py) keeps the history and writes [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) ([日本語](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)) and its charts on the `results` branch. The README of `main` shows its summary chart, `charts/summary.svg`, so the README shows the latest night without a commit to `main`. The report has, for each simulator's latest result:
 
@@ -491,7 +495,7 @@ A newer local run replaces the row in the same way.
 
 Verilator 5.054 comes from the weekly [Regression](#continuous-integration): before each night, the Nightly adds the newest merged record of a full run on `main` (the artifact `verilator-regression`) that the history does not hold yet, at the time of that record and counted in a checkout of the commit that Regression ran; its row keeps that date and links that run. A failure of this step leaves Verilator out of the night without stopping it. The tests tagged `verilator@5.054` are those that matched with Verilator 5.054, so its matches are a reference, not an independent measurement; a spec-only test that differs is a known difference, and the eight four-state tests are not run.
 
-Nightly also runs kirimasim and iverilog-uvm on every test with UVM 2020.3.2, the newer Accellera release ([its lock](../third_party/uvm-2020.3.2.lock)), fetched from accellera.org once and then kept in the Actions cache by its digest ([`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)), through [`tools/run_with_uvm.py`](../tools/run_with_uvm.py), which makes the runner use that release and leaves the runner and its fingerprint unchanged. The records name the release in their configuration, the report shows them as rows marked (UVM 2020.3.2), and a section compares each simulator's two results test by test: tests that match on both, only on one, on neither, and how many of the differences that the cause record gives to the pinned library match with 2020.3.2. The expectations and the cause record stay those of the pinned release, so the 2020.3.2 rows are not split by cause, and these runs do not decide whether the workflow succeeds. Until its build `33170598`, which the Nightly of December 12 ran, kirimasim could not compile UVM 2020.3.2, and every kirimasim test with that release was unsupported: its `uvm_reg_bus_op` gives a member a default value, and `uvm_reg_map` keeps a queue of it, which [kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203) asked for. In the Nightly of December 12, with that build, kirimasim matched 2274 tests with 2020.3.2.
+Until December 13, 2026, when UVM 2020.3.2 became the pinned release, Nightly also ran kirimasim and iverilog-uvm on every test with 2020.3.2 beside the pinned 2020.3.1, through [`tools/run_with_uvm.py`](../tools/run_with_uvm.py), which makes the runner use another release and leaves the runner and its fingerprint unchanged. The history keeps those runs as `kirimasim@2020.3.2` and `iverilog-uvm@2020.3.2`; the report no longer shows them, and it names the release in a row measured with a release other than the pinned one, such as those of Lyra and Ghost until they are measured again. The pinned release comes from accellera.org once and is then kept in the Actions cache by its digest ([`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)). Until its build `33170598`, which the Nightly of December 12 ran, kirimasim could not compile UVM 2020.3.2, and every kirimasim test with that release was unsupported: its `uvm_reg_bus_op` gives a member a default value, and `uvm_reg_map` keeps a queue of it, which [kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203) asked for. In the Nightly of December 12, with that build, kirimasim matched 2274 tests with 2020.3.2.
 
 The kirimasim job fails when a test that matched in the previous night no longer matches or becomes unsupported ([`tools/results_ratchet.py`](../tools/results_ratchet.py), copied from kirimasim-tests); the results are published all the same. A test that does not match does not fail a job by itself, so a green Nightly does not mean that every test matched. A simulator whose job ends without results is left out of that night, and the report keeps its older results with their own dates. `latest/<simulator>.json` on the branch holds the status of every test, and the job log of the workflow run holds every reason.
 
@@ -522,9 +526,9 @@ the initial comparison point. Another warning names changed files that only a se
 record's ten reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2343 tagged ordinary checks (2248
+weekly (Saturdays 17:23 UTC). It runs all 2347 tagged ordinary checks (2252
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-and the 475 two-state spec-only tests in 20 disjoint shards (eighteen of 141 and two of 140), at most 4 concurrent so
+and the 471 two-state spec-only tests in 20 disjoint shards (eighteen of 141 and two of 140), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be

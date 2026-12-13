@@ -7,7 +7,7 @@ To locate a result's source, search this page for the filename portion of its te
 A difference belongs to a particular simulator/library/input condition, and [the status definitions](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) explain how it appears in runner output.
 
 This describes the current 2826-test suite and the pinned Accellera UVM
-2020.3.1 library. A mismatch is a test result; it does not by itself assign
+2020.3.2 library. A mismatch is a test result; it does not by itself assign
 the cause to the simulator, the library or the expectation; [the cause
 record](#causes-of-the-known-differences) assigns causes separately, with AI review.
 
@@ -180,9 +180,9 @@ independent bugs. See [macro conditions](faq.md#recording-and-scalar-macro-condi
 and one call of the protected `create_item` from module scope, added on November 24.
 95 match. Subscriber/visitor/proxy/adapter omissions and direct construction
 of the printed virtual builtin dispatcher remain accepted and spec-only without
-runtime. The five compiler acceptances, 468 simulation differences and the two packer
+runtime. The five compiler acceptances, 464 simulation differences and the two packer
 capacity tests that Verilator matches only through its own difference from IEEE 1800-2023 account
-for all 475 known differences. Legal derived controls do not replace a required rejection.
+for all 471 known differences. Legal derived controls do not replace a required rejection.
 
 Field-access auditing retains 5 new runtime differences at seed 1 without
 seed 73. Register write/read pre hooks observe FDRC instead of the preserved
@@ -573,6 +573,8 @@ explain the limits.
 - [test_case_sensitive_sequence_0_101](../tests/u01/test_case_sensitive_sequence_0_101.sv).
 - [test_case_sensitive_sequence_1_101](../tests/u01/test_case_sensitive_sequence_1_101.sv).
 
+With UVM 2020.3.2, pinned since December 13, 2026, the two register profiles match and are tagged; [the pinned-library limitations](#pinned-library-limitations) list the six differences that 2020.3.2 removed.
+
 Two supporting callback-registry type controls retain simulation-build
 failures at the typed assignment, without runtime. They select only a conditional
 registry-below-callback interpretation; 1.4.3 permits intermediate classes in the
@@ -641,7 +643,7 @@ A cause explains why a known difference does not reach its expectation; it never
 
 | Cause | Meaning | Evidence | Entries |
 | --- | --- | --- | --- |
-| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 332 |
+| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 328 |
 | interpretation | The cited text admits another reading, which the library follows | Cited clauses; the test's reading and the other one; the basis of the readings | 65 |
 | simulator | Verilator differs from IEEE 1800-2023 | A reproducer without UVM, for kirimasim-tests | 21 |
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
@@ -663,9 +665,13 @@ An entry may also carry `verilator_match`, the name of a reproducer. It is for a
 
 `python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. With `--results`, the known records of a combined runner JSON must match the entries without `verilator_match`, and the entries with it must be pass records. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded; Check runs both.
 
-For kirimasim, `summary` separates 2428 inputs that measure a simulator against the standard from 398 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2343 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 419 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
+For kirimasim, `summary` separates 2432 inputs that measure a simulator against the standard from 394 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2347 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 415 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
 
 ## Pinned-library limitations
+
+The pinned library has been UVM 2020.3.2 since December 13, 2026 ([the switch](history.md#2026-12-13-the-pinned-uvm-moves-to-202032)). Six differences that UVM 2020.3.1 caused do not occur with 2020.3.2, whose fixes the cause record no longer needs, and their tests are tagged: the [first](../tests/u01/test_case_sensitive_register_0_101.sv) and [second](../tests/u01/test_case_sensitive_register_1_101.sv) case-sensitive register lookups and the [block register lookup](../tests/u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants.sv), which 2020.3.2's `get_reg_by_name` searches before the model is locked; the [descendant block lookup](../tests/u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots.sv), which `get_block_by_name` now also finds below the children; and the [first](../tests/uF/test_run_test_callbacks_bracket_real_phasing_and_observe_core_lifecycle_states.sv) and [second](../tests/uF/test_run_test_callbacks_without_deletion_observe_each_registered_hook_and_core_states.sv) run-test callback tests, which 2020.3.2's callback deletion and core states satisfy. Descriptions below that name the earlier release describe 2020.3.1.
+
+Two tests differ with 2020.3.2 alone and carry its library cause. [Combined pack and unpack flags](../tests/u05/test_field_op_rejects_combined_pack_unpack_flags.sv): `uvm_field_op::set` must report an error when more than one operation flag is set (5.7.2.2 a)), but 2020.3.2 tests `flag_check & !$onehot(flag_check)`, where `!` yields one bit and `&` keeps only bit 0 of the flags (1800-2023 11.4.7, 11.4.8, 11.6.1), so the error is missed when bit 0 is clear. [The pre-abort order](../tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv): F.7.3.2 orders the core state, then the components' `pre_abort`, then the callbacks, but 2020.3.2's runner sets the state `UVM_CORE_PRE_ABORT`, whose change calls the callbacks before the components. The extra pure methods `get_test_runner`, `set_core_state` and `initialize` of 2020.3.2's `uvm_coreservice_t`, which the standard does not declare, are recorded on the existing core-service entry.
 
 Reconfigured THRIFTY and NEARBY settings appear in the current configuration,
 while the pinned manager chooses a start by randomizing its policy with the new
@@ -1350,7 +1356,7 @@ cannot build because the pinned library also declares unlisted pure helpers.
 The missing-standard-hook negative supplies original compatibility bodies only
 to isolate the specified rejection. It does not repair that legal extension.
 
-Across the suite, 2343 tests have the `verilator@5.054` oracle tag and 483
+Across the suite, 2347 tests have the `verilator@5.054` oracle tag and 479
 cases are spec-only, eight of them four-state. The 9.6 child-task kill fixture was a known
 difference on the pinned combination of Verilator 5.052, where the child performed its
 delayed write during a later phase; the 146th expansion's 5.054 measurement
@@ -1361,8 +1367,8 @@ waiter before calling `reset(1)`. Clause 10.1.1.2.8 requires both to wake
 without callbacks. The pinned Verilator run reaches the blocked-state
 observation, then its watchdog expires. The cause record classifies this as a simulator difference. Its reproducer `class-event-trigger-then-reassign` triggers a class-member event and reassigns it in the same function.
 
-The 483 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
-The ordinary runner selects 2343 tagged checks (2248 runtime and 95 compile rejections); the full Regression also runs the 475 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 475 two-state spec-only cases and records mismatches or build failures as `known`.
+The 479 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
+The ordinary runner selects 2347 tagged checks (2252 runtime and 95 compile rejections); the full Regression also runs the 471 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 471 two-state spec-only cases and records mismatches or build failures as `known`.
 The ordinary runtime records for 313 cases establish their first difference
 at seed 1, without seed 73 results. The report-handler action reset, unbound
 sequence library, repeated byte enables, empty byte enables, read length,
@@ -1467,9 +1473,7 @@ Spec-only cases retain standard-derived expectations even without a fixed-releas
 
 A control exercises a separate premise to help interpret a difference, and [the requirement-link guide](requirements.md#citations-requirements-and-execution-evidence) explains how its result relates to the original case.
 
-The explanatory notes and grouped list below link 463 of the 475 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 475. Several cases exercise the same limitation.
-
-
+The explanatory notes and grouped list below link 459 of the 471 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 471. Several cases exercise the same limitation.
 
 - [test_memory_explicit_access_policy_0_104](../tests/u18/test_memory_explicit_access_policy_0_104.sv).
 - [test_memory_explicit_access_policy_1_104](../tests/u18/test_memory_explicit_access_policy_1_104.sv).
@@ -1486,8 +1490,6 @@ The explanatory notes and grouped list below link 463 of the 475 two-state spec-
 
 - [test_case_sensitive_field_0_101](../tests/u01/test_case_sensitive_field_0_101.sv).
 - [test_case_sensitive_field_1_101](../tests/u01/test_case_sensitive_field_1_101.sv).
-- [test_case_sensitive_register_0_101](../tests/u01/test_case_sensitive_register_0_101.sv).
-- [test_case_sensitive_register_1_101](../tests/u01/test_case_sensitive_register_1_101.sv).
 - [test_case_sensitive_sequence_0_101](../tests/u01/test_case_sensitive_sequence_0_101.sv).
 - [test_case_sensitive_sequence_1_101](../tests/u01/test_case_sensitive_sequence_1_101.sv).
 
@@ -1635,7 +1637,6 @@ The explanatory notes and grouped list below link 463 of the 475 two-state spec-
 
 - [Disabled event callback dispatch](../tests/u10/test_event_disabled_callback_is_skipped_and_can_be_reenabled_for_later_triggers.sv).
 - [Wakeup reset with both event wait styles](../tests/u10/test_event_reset_with_wakeup_releases_both_wait_styles_without_callback_dispatch.sv).
-- [Block register simple-name lookup before/after model locking](../tests/u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants.sv).
 
 - Required HDL concat APIs:
   [set/readback](../tests/u17/test_hdl_concat_standard_set_slices_initializes_a_split_register_description.sv)
@@ -1801,7 +1802,6 @@ Additional abstract-registry and depth cases:
 Additional model descendant-name cases:
 
 - [child-block map search](../tests/u18/test_block_map_name_lookup_selects_local_maps_then_unique_descendants.sv)
-- [simple descendant block search](../tests/u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots.sv)
 
 Additional register-file abstraction cases:
 
@@ -1875,8 +1875,6 @@ not a new guest failure, pass or simulator improvement.
 
 - [package generic report defaults preserve severity specific verbosity and message fields](../tests/uF/test_package_generic_report_defaults_preserve_severity_specific_verbosity_and_message_fields.sv).
 - [package report helpers forward default verbosity and explicit debug context](../tests/uF/test_package_report_helpers_forward_default_verbosity_and_explicit_debug_context.sv).
-- [run test callbacks bracket real phasing and observe core lifecycle states](../tests/uF/test_run_test_callbacks_bracket_real_phasing_and_observe_core_lifecycle_states.sv).
-- [run test callbacks without deletion observe each registered hook and core states](../tests/uF/test_run_test_callbacks_without_deletion_observe_each_registered_hook_and_core_states.sv).
 
 - [resource base legal extensions preserve default explicit names virtual type handles](../tests/uC/test_resource_base_legal_extensions_preserve_default_explicit_names_virtual_type_handles.sv).
 - [resource pool name lookup filters type and scope and respects missing report controls](../tests/uC/test_resource_pool_name_lookup_filters_type_and_scope_and_respects_missing_report_controls.sv).

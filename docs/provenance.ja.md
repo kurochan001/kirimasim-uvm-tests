@@ -112,8 +112,8 @@ memory-walkのoracleは、[公式UVM 1.2 class referenceの27.7](https://accelle
 UVM APIの動作はIEEE 1800.2、その前提となるSystemVerilog言語の規則はIEEE 1800で確認し、両規格をテストで引用する方法は[メタデータの案内](testing.ja.md#メタデータ)で説明しています。
 
 外部のAccellera UVMライブラリは[uvm.lock](../third_party/uvm.lock)で取得・検査し、コミットしません。
-Nightlyはスイートを UVM 2020.3.2 でも実行します。このリリースは Accellera の[ダウンロードページ](https://www.accellera.org/downloads/standards/uvm)でアーカイブとしてだけ公開されています（2026年8月）。
-[uvm-2020.3.2.lock](../third_party/uvm-2020.3.2.lock)がそのアーカイブと339ファイルのダイジェストを指定し、`tools/fetch_uvm.py --lock`が同じ方法で検査します。
+2026年12月13日から、lockはUVM 2020.3.2を固定しています。このリリースは Accellera の[ダウンロードページ](https://www.accellera.org/downloads/standards/uvm)でアーカイブとしてだけ公開されています（2026年8月）。lockはそのアーカイブと339ファイルのダイジェストを指定します。
+[uvm-2020.3.1.lock](../third_party/uvm-2020.3.1.lock)は、それまでの固定版（[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)のタグ`2020.3.1`、コミット`78c06547a2a0`）を指定し、`tools/fetch_uvm.py --lock`が同じ方法で検査します。
 どちらのリリースもライセンスはApache-2.0で、コミットする場合はライブラリ自身の`LICENSE.txt`と`NOTICE.txt`を一緒に置きます。
 リポジトリのライセンス原文は[LICENSE](../LICENSE)で、全文の[日本語参考訳](../LICENSE.ja.md)を用意します。
 

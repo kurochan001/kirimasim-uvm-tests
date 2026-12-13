@@ -4,74 +4,15 @@
 
 2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
 
-## 2026-12-12 Verilator 5.054とUVM 2020.3.2の全件測定（WSL2への依頼）
+## 2026-12-12 Verilator 5.054とUVM 2020.3.2の全件測定（WSL2）
 
-所有者は、固定版のUVMを2020.3.1から2020.3.2へ移すことを決めました。その最初の段階として、`main`を変える前に、Verilator 5.054でUVM 2020.3.2を使って2値のテスト2,818件をシード1と73で測り、2020.3.1の結果と比べます。所有者の判断で、この測定はWSL2のマシンで行います。Macでの11件の試行では、Verilator 5.054は2020.3.2をコンパイルでき、結果の変わるテストがありました。期待値、タグ、原因の記録は変えません。この測定の記録は、タグの根拠にはなりません。
+所有者は、固定版のUVMを2020.3.1から2020.3.2へ移すことを決めました。その最初の段階として、所有者の判断で、WSL2のマシンでVerilator 5.054とUVM 2020.3.2を使い、2値のテスト2,818件をシード1と73で測りました。依頼の手順は[`ad860155`の時点のこのファイル](https://github.com/kurochan001/kirimasim-uvm-tests/blob/ad860155194f7786c3206bc92fc6f506a072fa2b/HANDOFF.md)にあります。この記録はタグの根拠にはしていません。
 
-WSL2では、次のとおりにしてください。`main`にはcommitもpushもしないでください。PRも作らないでください。
-
-1. 測定に使うチェックアウトで`git pull --ff-only origin main`を実行し、`tools/run_with_uvm.py`が`run_verilator.py`を受け付けることを確かめます（`--help`の一覧に出ます）。
-2. `python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock`でUVM 2020.3.2を取得します。
-3. `verilator --version`が`Verilator 5.054`を出すことを確かめます。ない場合は、[`.github/actions/setup-verilator/action.yml`](.github/actions/setup-verilator/action.yml)と同じ手順（タグ`v5.054`のcommitを確かめ、`./configure --prefix=<任意のディレクトリ>`、`make`、`make install`）でビルドし、その`bin`を`PATH`の先頭に置きます。システムのVerilatorは変えないでください。
-4. 20個に分けて測ります。分けた1個の記録がすでにあれば飛ばすので、中断しても同じコマンドで続きから再開できます。`-j`は、1件あたり4 GB以上のメモリが残る数にしてください。
-
-```sh
-out=out/uvm-2020.3.2; mkdir -p "$out"
-for i in $(seq 0 19); do
-  [ -f "$out/verilator-$i.json" ] && continue
-  python3 tools/ci_select.py --shard "$i/20" --all --output "$out/verilator-$i.paths"
-  mapfile -t cases < "$out/verilator-$i.paths"
-  python3 tools/run_with_uvm.py --lock third_party/uvm-2020.3.2.lock tools/run_verilator.py \
-    --seeds 1 73 --build-jobs 2 -j 6 --json "$out/verilator-$i.json.part" "${cases[@]}" \
-    > "$out/verilator-$i.log" 2>&1
-  [ -f "$out/verilator-$i.json.part" ] && mv "$out/verilator-$i.json.part" "$out/verilator-$i.json"
-done
-python3 tools/merge_parts.py --expect 2818 --output "$out/verilator-5.054-uvm-2020.3.2.json" "$out"/verilator-{0..19}.json
-```
-
-5. まとめた記録に、ホームのパス、ユーザー名、ホスト名、`/mnt/c/Users`が含まれていないことを確かめます。1件でも含まれていたら、pushせずに止め、そのことだけをこの節に書いて所有者に伝えてください（含まれていた文字列は書かないでください）。
-6. 記録は書き換えずに、まとめた記録と`SHA256SUMS`、かかった時間と`-j`の値だけを書いた`RUN.txt`を持つ孤立したブランチ`transfer/uvm-2020.3.2-verilator`をpushします。このリポジトリは公開なので、ブランチがある間は記録も公開されます。どのworkflowもこのブランチでは動きません。
-
-```sh
-grep -l -e "$HOME" -e "$(whoami)" -e "$(hostname)" -e /mnt/c/Users "$out/verilator-5.054-uvm-2020.3.2.json"   # 何か出たら止める
-tmp=$(mktemp -d)/transfer
-git worktree add --orphan -b transfer/uvm-2020.3.2-verilator "$tmp"
-cp "$out/verilator-5.054-uvm-2020.3.2.json" "$tmp/"
-(cd "$tmp" && sha256sum verilator-5.054-uvm-2020.3.2.json > SHA256SUMS \
-  && printf 'elapsed: <時間>\njobs: -j <値> --build-jobs 2\n' > RUN.txt \
-  && git add . && git commit -m "Verilator 5.054 with UVM 2020.3.2 for the Mac" \
-  && git push origin transfer/uvm-2020.3.2-verilator)
-git worktree remove "$tmp"
-```
-
-### 実行中のメモリ（12月12日の追記）
-
-測定は`-j 12`で始まりました。測定しているチェックアウトでは、終わるまで`git pull`をしないでください。テストのファイルが途中で変わると、記録の入力の指紋が合わなくなります。この追記は`git fetch origin && git show origin/main:HANDOFF.md`で読んでください。
-
-1. 実行中は、`free -g`で空きメモリを時々確かめます。また、`sudo dmesg -T | grep -i -E 'out of memory|oom-kill|killed process'`で、OOM killerが動いていないかを確かめます。
-2. OOM killerの記録が出たり、空きがほとんどなくなったりしたら、ループを止めて（Ctrl-C）、`-j`を下げて（例：`-j 6`）同じループを実行し直します。記録のあるパートは飛ばすので、止めたときのパートから続きます。
-3. まとめる前に、各パートの記録と`.log`に、メモリ不足や時間切れの跡がないかを確かめます。runnerはシミュレーションの実行を1シード300秒で打ち切り、`timed out`と記録します。並列が多すぎてCPUが足りないと、本来は一致するテストが時間切れになることがあります。
-
-```sh
-grep -l -i -E 'Killed|signal 9|out of memory|virtual memory exhausted|bad_alloc|cannot allocate memory|timed out' \
-  "$out"/verilator-{0..19}.json "$out"/verilator-{0..19}.log
-```
-
-出たファイルがあれば、そのパートの記録（`verilator-$i.json`）を消して、`-j 4`でループを実行し直します。測り直しになるのは、そのパートだけです。何も出なくなるまで繰り返してから、`merge_parts.py`でまとめます。出た理由がメモリ不足や並列による時間切れかどうか判断できないときは、消さずに、パートの番号だけを`RUN.txt`に書いてください。
-4. `RUN.txt`には、かかった時間と最初の`-j`に加えて、途中で`-j`を変えたこと（12から16など）、測り直したパートの番号とそのときの`-j`を書きます。
-
-Mac側では、ブランチを取得して`SHA256SUMS`を照合し、テストごとに2020.3.1の結果と比べて、移行計画の第1段階（結果が変わったテストを規格と照らす）に進みます。その後でブランチを削除し、この節を消します。WSL2の`out/uvm-2020.3.2/`は消さないでください。GhostとLyraは、固定版を2020.3.2へ移した後に測り直します。
-
-### WSL2での測定の完了（12月13日の追記）
-
-WSL2での測定が終わり、`transfer/uvm-2020.3.2-verilator`（`ab578432`）をpushしました。
-
-- 2,818件のうち、一致は2,349件、`known`は466件、失敗は3件でした。失敗したのはタグのある3件で、どれも2020.3.2で結果が変わったテストです。`u05/test_field_op_rejects_combined_pack_unpack_flags`と`uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state`はシード1の出力が違い、`uF/test_pinned_core_extra_hook_control_dispatches_all_twenty_six_standard_methods`は`get_test_runner`がないためにビルドに失敗しました。
-- 測定にかかった時間は8時間45分です。`-j`は、パート0が12、パート1〜19が16です。12月13日の02:15から06:05までは、Windows Updateによる再起動で止まりました。途中だったパート9の記録は残さず、同じループでパート9から続けました。
-- 記録とログには、メモリ不足や時間切れの跡はありませんでした。測り直したパートもありません。上の`grep`に一致したのは、名前に`killed`を含むテストだけでした。
-- まとめた記録では、24件の`known`の理由にローカルのチェックアウトの絶対パスが入っていました。手順5のとおりpushを止め、所有者の承認を得てから、`tests/`と`third_party/`の前の部分だけを削りました。判定と入力の指紋は変えていません。書き換えたことは`RUN.txt`に書きました。書き換える前の記録は、WSL2の`out/uvm-2020.3.2/`に残しています。
-- runnerは、ビルドエラーの場所がincludeされたファイル（テストの補助ファイルやUVMのソース）にあると、そのファイルの絶対パスを理由に記録します。どのマシンでローカルに測っても同じです。
-- `known`のビルド失敗141件のうち61件は、UVMのDPIの関数が見つからないリンクのエラーです。理由には、このホストのリンカーの名前（`mold`）が入っています。2020.3.1の記録と理由を比べるときは、この文言の違いに注意してください。
+- WSL2は測定を終え、`transfer/uvm-2020.3.2-verilator`（`ab578432`）をpushしました。2,818件のうち、一致は2,349件、`known`は466件、失敗は3件でした。失敗したのはタグのある3件で、`u05/test_field_op_rejects_combined_pack_unpack_flags`と`uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state`はシード1の出力が違い、`uF/test_pinned_core_extra_hook_control_dispatches_all_twenty_six_standard_methods`は`get_test_runner`がないためにビルドに失敗しました。
+- 測定にかかった時間は8時間45分です。`-j`は、パート0が12、パート1〜19が16です。12月13日の02:15から06:05までは、Windows Updateによる再起動で止まりました。途中だったパート9の記録は残さず、同じループでパート9から続けました。記録とログには、メモリ不足や時間切れの跡はなく、測り直したパートもありません。
+- まとめた記録では、24件の`known`の理由にローカルのチェックアウトの絶対パスが入っていました。WSL2はpushを止め、所有者の承認を得てから、`tests/`と`third_party/`の前の部分だけを削りました。判定と入力の指紋は変えていません。書き換える前の記録は、WSL2の`out/uvm-2020.3.2/`に残しています。12月13日から、runnerは理由からチェックアウトのパスを除いて記録します。
+- `known`のビルド失敗141件のうち61件は、UVMのDPIの関数が見つからないリンクのエラーで、理由にはこのホストのリンカーの名前（`mold`）が入っています。
+- Macで2020.3.1の結果と比べると、10件の結果が変わりました。9件は版の違いによるもので、6件は2020.3.2で直った差分、3件は上の失敗です。残る1件（MAMの`u18/test_mam_greedy_fresh_low_history_89`）は、どちらの版でも同じシードで一致し、別のシードで違うテストです。これを受けて、12月13日に固定版を2020.3.2に移しました（[履歴](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)）。GhostとLyraは、2020.3.2で測り直します。
 
 ## 2026-12-06 kirimasim 5fc42115の全件測定
 
@@ -213,7 +154,7 @@ Ghostの調査を再開する場合はライブラリ方式を使います。Gho
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
-2026-11-27 更新。Ghost のライブラリ方式と通常の SystemVerilog で見つかった不具合の調査を、ここから再開できます。UVM は固定版 Accellera UVM 2020.3.1 を使います。ほかの開発作業の再開手順もあります。 [日本語の開発ハンドオフ](docs/handoff.ja.md#再開と基本確認) · [English development handoff](docs/handoff.md#resume-and-verify)
+2026-11-27 更新。Ghost のライブラリ方式と通常の SystemVerilog で見つかった不具合の調査を、ここから再開できます。UVM は固定版の Accellera UVM を使います（2026年12月13日から2020.3.2、それまでは2020.3.1）。ほかの開発作業の再開手順もあります。 [日本語の開発ハンドオフ](docs/handoff.ja.md#再開と基本確認) · [English development handoff](docs/handoff.md#resume-and-verify)
 
 ## 最初に確認すること
 
@@ -246,7 +187,7 @@ tail -n 10 "$run/full.err"
 
 ## English
 
-**Verilator 5.054 with UVM 2020.3.2 (request to WSL2, December 12).** The owner decided to move the pinned UVM from 2020.3.1 to 2020.3.2. As its first stage, before `main` changes, Verilator 5.054 runs the 2,818 two-state tests with UVM 2020.3.2 at seeds 1 and 73, to be compared with the 2020.3.1 results; the owner chose the WSL2 machine for it. In a trial of 11 tests on the Mac, Verilator 5.054 compiled 2020.3.2 and some results changed. The expectations, tags and cause record stay as they are, and this record is not evidence for a tag. On WSL2, without committing to or pushing `main` and without a pull request: pull `main` and check that `tools/run_with_uvm.py --help` lists `run_verilator.py`; fetch the release with `python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.2.lock`; check that `verilator --version` prints `Verilator 5.054`, or build it as [`.github/actions/setup-verilator/action.yml`](.github/actions/setup-verilator/action.yml) does into a directory of its own and put its `bin` first on `PATH`, leaving the system's Verilator alone; run the 20 parts with the loop of the Japanese section, which skips a part whose record exists so that it resumes after an interruption, with a `-j` that leaves at least 4 GB of memory per test, and merge them with `merge_parts.py --expect 2818`; check that the merged record contains no home path, user name, host name or `/mnt/c/Users`, and if it does, stop without pushing and say only that here; then, without changing the record, push an orphan branch `transfer/uvm-2020.3.2-verilator` that holds the merged record, a `SHA256SUMS` and a `RUN.txt` with only the elapsed time and the `-j` used. The repository is public, so the record is public while the branch exists; no workflow runs on that branch. On the Mac, the branch is fetched, `SHA256SUMS` is checked and each test is compared with its 2020.3.1 result for the first stage of the plan (checking the tests whose result changed against the standard); then the branch is deleted and this request is removed. Keep `out/uvm-2020.3.2/` on WSL2. Ghost and Lyra are measured again after the pinned release has moved. *Memory (added December 12):* the run started with `-j 12`. Do not `git pull` in the checkout that is measuring until it ends, as changed test files would no longer match the input fingerprints of the record; read this addition with `git fetch origin && git show origin/main:HANDOFF.md`. While it runs, check the free memory with `free -g` now and then, and whether the OOM killer acted with `sudo dmesg -T | grep -i -E 'out of memory|oom-kill|killed process'`; if it did, or memory runs out, stop the loop (Ctrl-C) and run the same loop again with a lower `-j`, such as `-j 6`: parts with a record are skipped. Before merging, look for signs of a lack of memory or of time in the records and logs of the parts with the `grep` of the Japanese section (`Killed`, `signal 9`, `out of memory`, `virtual memory exhausted`, `bad_alloc`, `cannot allocate memory`, `timed out`): the runner stops a simulation after 300 seconds per seed and records `timed out`, which too many tests at once for the CPUs can cause in a test that would match; delete the record `verilator-$i.json` of each part where one appears and run the loop again with `-j 4`, which measures only those parts, until none appears; when it is unclear whether a match comes from a lack of memory or from a timeout caused by the parallelism, keep the record and write only the part's number in `RUN.txt`. `RUN.txt` then also says when `-j` was changed during the run (such as from 12 to 16) and names the parts measured again and their `-j`. *Done (added December 13):* the run on WSL2 ended and `transfer/uvm-2020.3.2-verilator` (`ab578432`) is pushed. Of the 2,818 tests, 2,349 match, 466 are `known` and 3 fail. The three are tagged tests whose result changed with 2020.3.2: `u05/test_field_op_rejects_combined_pack_unpack_flags` and `uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state` differ in their output on seed 1, and `uF/test_pinned_core_extra_hook_control_dispatches_all_twenty_six_standard_methods` fails to build because `get_test_runner` is missing. The measurement took 8 hours 45 minutes, with `-j 12` for part 0 and `-j 16` for parts 1 to 19. A restart by Windows Update stopped it from 02:15 to 06:05 on December 13; the record of the unfinished part 9 was not kept, and the same loop went on from part 9. No record or log shows a lack of memory or time, and no part was measured again: the `grep` matched only tests with `killed` in their names. The reasons of 24 `known` tests contained the absolute path of the local checkout, so the push was stopped as step 5 asks. With the owner's approval, only the part before `tests/` or `third_party/` was then removed, leaving the verdicts and input fingerprints unchanged. `RUN.txt` says so, and the record as merged stays in `out/uvm-2020.3.2/` on WSL2. The runner records that absolute path whenever a build error is in an included file, such as a helper of a test or a UVM source, so any local run does the same. 61 of the 141 `known` build failures are link errors on UVM DPI functions, and their reasons name this host's linker, `mold`; mind that wording when comparing reasons with the 2020.3.1 record.
+**Verilator 5.054 with UVM 2020.3.2 on WSL2 (December 12).** The owner decided to move the pinned UVM from 2020.3.1 to 2020.3.2. As its first stage, the WSL2 machine, which the owner chose, ran the 2,818 two-state tests with Verilator 5.054 and UVM 2020.3.2 at seeds 1 and 73; the steps of the request are in [this file at `ad860155`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/ad860155194f7786c3206bc92fc6f506a072fa2b/HANDOFF.md). The record is not evidence for a tag. WSL2 pushed `transfer/uvm-2020.3.2-verilator` (`ab578432`): of the 2,818 tests, 2,349 match, 466 are `known` and 3 fail. The three are tagged tests whose result changed with 2020.3.2: `u05/test_field_op_rejects_combined_pack_unpack_flags` and `uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state` differ in their output on seed 1, and `uF/test_pinned_core_extra_hook_control_dispatches_all_twenty_six_standard_methods` fails to build because `get_test_runner` is missing. The measurement took 8 hours 45 minutes, with `-j 12` for part 0 and `-j 16` for parts 1 to 19; a restart by Windows Update stopped it from 02:15 to 06:05 on December 13, the record of the unfinished part 9 was not kept, and the same loop went on from part 9. No record or log shows a lack of memory or time, and no part was measured again. The reasons of 24 `known` tests contained the absolute path of the local checkout, so WSL2 stopped the push; with the owner's approval, only the part before `tests/` or `third_party/` was removed, leaving the verdicts and input fingerprints unchanged, and the record as merged stays in `out/uvm-2020.3.2/` on WSL2. Since December 13 the runners record reasons without the path of the checkout. 61 of the 141 `known` build failures are link errors on UVM DPI functions, whose reasons name this host's linker, `mold`. Compared on the Mac with the 2020.3.1 results, 10 results changed: 9 come from the release, 6 differences that 2020.3.2 fixes and the 3 failures above, and the MAM test `u18/test_mam_greedy_fresh_low_history_89` matches at the same seeds with either release and differs at others. On December 13 the pinned release moved to 2020.3.2 ([history](docs/history.md#2026-12-13-the-pinned-uvm-moves-to-202032)); Ghost and Lyra are measured again with it.
 
 **kirimasim 5fc42115 (December 6).** The head of kirimasim `main`, `5fc42115`, was built on the Mac with the `release` preset and ran all 2,826 inputs of `e80f62d1` under the conditions of the 0.5.0 run: 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of 0.5.0 in every stage, in 16 minutes with 4 at a time. Its row replaces that of 0.5.0 in the README figure with the same counts. `out/issue1/figure.py` (local, on WSL2) still draws the 0.5.0 row, so name the row `5fc42115` when you redraw the figure. The build is in `out/kirimasim-main-5fc42115/` and the run in `out/kirimasim-targeted-5fc42115/` (both local). [5fc42115 full run](docs/kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
 
@@ -282,7 +223,7 @@ The [December 4 checkpoint and restart commands](#2026-12-04の再開) follow th
 
 The notes below cover the November 26 library-mode retest.
 
-Updated November 27, 2026. Resume the Ghost investigation here for both ordinary SystemVerilog and library mode with pinned Accellera UVM 2020.3.1. For other work, see the [development handoff](docs/handoff.md#resume-and-verify).
+Updated November 27, 2026. Resume the Ghost investigation here for both ordinary SystemVerilog and library mode with the pinned Accellera UVM (2020.3.2 since December 13, 2026, and 2020.3.1 before). For other work, see the [development handoff](docs/handoff.md#resume-and-verify).
 
 1. On the same workstation, start at the top of `out/library-retest-20261126/STATUS.ja.md`. The same directory's `triage-index.json` records issue URLs, reproducers, captures and findings. Links under `out/` refer to artifacts saved in that local workspace.
 2. Snapshot `candidate-2158` completed all 5,588 trials across 2,794 tests on seeds 1 and 73. Each seed had 2,311 passes and 483 failures. Every input hash matched round 7 from November 25, and there were no changes in verdict or reason. Full comparison (local, `out/library-retest-20261126/candidate-2158/baseline-comparison.json`)

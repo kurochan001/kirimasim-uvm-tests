@@ -31,8 +31,8 @@ Each of the stages 2 to 6 lists markers, regular expressions that find a use of 
 | 3 | config_db | `uvm_config_db`, `uvm_resource*`, `apply_config_settings` | 114 | 95 | 5 |
 | 4 | sequence | `uvm_sequence`, `uvm_sequencer`, `uvm_driver`, `start_item`, the sequence macros such as `` `uvm_do `` | 340 | 277 | 5 |
 | 5 | TLM | ports, exports and imps, `uvm_analysis_*`, `uvm_tlm_*`, `` `uvm_*_imp_decl ``, `uvm_subscriber` | 252 | 226 | 5 |
-| 6 | register layer | `uvm_reg*`, `uvm_mem*`, `uvm_vreg*`, `uvm_hdl_*`, the register-layer enumerations | 981 | 774 | 5 |
-| Total | | | 2826 | 2343 | 31 |
+| 6 | register layer | `uvm_reg*`, `uvm_mem*`, `uvm_vreg*`, `uvm_hdl_*`, the register-layer enumerations | 981 | 778 | 5 |
+| Total | | | 2826 | 2347 | 31 |
 
 A few lookalikes are left out on purpose: a sequence item alone (`uvm_sequence_item`) does not place a test at stage 4, typedefs such as `uvm_reg_data_t` do not place it at stage 6, and `` `uvm_do_callbacks `` is a callback macro, not a sequence macro. The unit tests of the tool check these cases on short snippets.
 
@@ -249,7 +249,7 @@ kirimasim --timescale=1ns/1ps docs/repro/2026-12-02/module_scope_associative_arr
 
 ## SystemVerilog features by stage
 
-Each stage needs the features of the earlier stages; the tables list what a stage adds. The third column names a place where [the pinned library](provenance.md#library-and-standards) uses the feature, linked at the locked commit. The last column links tests of [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests/tree/829671c22f7dcbcaced78b59b7fe14f721206c5b) at commit `829671c2` whose first 1800-2023 clause is the feature's clause; their oracles are in kirimasim-tests. Running them with kirimasim shows which language feature keeps a stage from passing.
+Each stage needs the features of the earlier stages; the tables list what a stage adds. The third column names a place where [the pinned library](provenance.md#library-and-standards) uses the feature, linked at the commit of UVM 2020.3.1, the release pinned when the tables were written. The pinned UVM 2020.3.2 is published only as an archive; it has the same text in the same files, except that its `run_test` moved to `src/base/uvm_test_runner.svh`, which holds the `$cast` and the `#0` that the tables find in `uvm_root.svh`. The last column links tests of [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests/tree/829671c22f7dcbcaced78b59b7fe14f721206c5b) at commit `829671c2` whose first 1800-2023 clause is the feature's clause; their oracles are in kirimasim-tests. Running them with kirimasim shows which language feature keeps a stage from passing.
 
 ### Stage 0: uvm_pkg only
 

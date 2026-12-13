@@ -71,7 +71,9 @@ Canonical files are the versioned inputs maintained in Git, while generated repo
   [ledger](../coverage/requirements.json), [assessments](../coverage/assessments.json) and [test index](../coverage/test_index.json):
   canonical M4 state. Generated inventories are review aids, not replacements
   for these versioned inputs.
-- [Library lock](../third_party/uvm.lock): Accellera UVM 2020.3.1 at
+- [Library lock](../third_party/uvm.lock): Accellera UVM 2020.3.2, an archive
+  from accellera.org, 339 files, since December 13, 2026;
+  [the earlier lock](../third_party/uvm-2020.3.1.lock) names UVM 2020.3.1 at
   `78c06547a2a0`, 326 files. Fetch with the tracked tool; the library itself
   is not committed. 2765 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
 - The user supplied `IEEE_Std_1800.2-2020.pdf` and
@@ -138,7 +140,8 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 
 | Simulator / library | Recorded result |
 | --- | --- |
-| Verilator 5.054 / pinned UVM | 2250 runtime passes at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known |
+| Verilator 5.054 / UVM 2020.3.2, before the switch (WSL2, December 12–13) | 2254 runtime passes at seeds 1/73; 95 expected compile rejections; 466 known; 3 failures, which the switch turned into two library causes and one completed helper. No full Regression with 2020.3.2 yet |
+| Verilator 5.054 / UVM 2020.3.1 (pinned until December 13) | 2250 runtime passes at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known |
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
@@ -237,11 +240,12 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2826 tests (2726 simulation/100 elaboration). Ordinary results
-are 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
+The suite has 2826 tests (2726 simulation/100 elaboration); 2347 are tagged and 479 spec-only, eight of them
+four-state. With UVM 2020.3.1, pinned until December 13, ordinary results
+were 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
 two untagged runtime inputs also match.
-Known inputs total 473: 327 runtime differences, 141 simulation builds
-and five accepted illegal designs without runtime; spec-only cases total 483
+Known inputs totalled 473: 327 runtime differences, 141 simulation builds
+and five accepted illegal designs without runtime; spec-only cases totalled 483
 with the two untagged matches and the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
@@ -253,14 +257,14 @@ approval remain open; [the progress guide](reading-guide.md#read-coverage-and-pr
 explains why matching conditions do not supply completion.
 
 Totals are 2826 (2726 simulation/100 elaboration): M1 1207 (1126/81), M2 649
-(641/8), M3 970 (959/11). Ordinary pass is 2345 (2250 runtime, two of them untagged/95 rejections),
+(641/8), M3 970 (959/11). With UVM 2020.3.1, ordinary pass was 2345 (2250 runtime, two of them untagged/95 rejections),
 with 473 known (327 runtime/141 builds/5 illegal acceptances). Ghost retains 1077 compatible records across the two seeds.
 
 The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
 not superseded by a newer push reached the 150-minute limit on all eight
 shards. Check now runs the changed tagged inputs and a canary, and
-[Regression](../.github/workflows/regression.yml) runs all 2343 tagged checks and the 475
+[Regression](../.github/workflows/regression.yml) runs all 2347 tagged checks and the 471
 two-state spec-only tests in 20 disjoint shards with the 20 command-line checks and 26 regex-DPI variants; [the CI section](results.md#continuous-integration)
 gives the limits. Seeds 1/73, compiler-rejection judgment and pinned dependencies
 are unchanged. The 146th migration changed the runner fingerprints: the runner keeps

@@ -19,8 +19,9 @@ The simulator runs the language and the UVM library supplies the tested classes;
 - **Ground of an expected result:** a clause of 1800.2-2020, cited in `:lrm:`.
   A comment at the top of each test says, in our own words, what it checks; no
   text of the standard is copied.
-- **Library:** the Accellera UVM library, release 2020.3.1, pinned by
-  `third_party/uvm.lock` (see "The UVM library"). Its `DEVIATIONS.md` lists
+- **Library:** the Accellera UVM library, release 2020.3.2, pinned by
+  `third_party/uvm.lock` (see "The UVM library"); until December 13, 2026, it
+  was release 2020.3.1. Its `DEVIATIONS.md` lists
   three places where the library differs from the standard (18.2.3.4,
   18.4.3.6 and 13.1.5.1). No expected result depends on them; a test that has
   to touch one records the difference.
@@ -101,7 +102,7 @@ An override lets a test subtype supply a callback or observation method; [the co
 :tags: u09 uvm
 :type: simulation
 :lrm: 1800.2-2020 9.8.1 9.5 9.6 9.7 10.5.1
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no
@@ -478,7 +479,7 @@ The header tells the runner how to build and judge a case; [Q76](faq.md#q76-does
 
 The metadata follows kirimasim-tests and sv-tests; the fields below cover UVM settings and common build and judgment settings:
 
-The `2020.3.1` in `:uvm:` identifies an implementation release, while `1800.2-2020` in `:lrm:` identifies the standard it is checked against; [library and standards provenance](provenance.md#library-and-standards) explains the two version schemes.
+The `2020.3.2` in `:uvm:` identifies an implementation release, while `1800.2-2020` in `:lrm:` identifies the standard it is checked against; [library and standards provenance](provenance.md#library-and-standards) explains the two version schemes.
 
 | Field | Meaning |
 | --- | --- |
@@ -627,11 +628,19 @@ The simulator and UVM library are separate prerequisites, so check [Before the f
 A lock file fixes the library version and content used for a run; [the library provenance](provenance.md#library-and-standards) explains why the downloaded tree is kept separate from the suite's sources.
 
 `python3 tools/fetch_uvm.py` fetches the release that `third_party/uvm.lock`
-names from [accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)
-(tag `2020.3.1`, commit `78c06547a2a0`) into `third_party/uvm/2020.3.1/` and
-checks the digest of its extracted files (the path and SHA-256 of each of its
-326 files). The archive itself is not hashed, as the host may compress it
-again. `--check` checks the copy that is there. The library is not committed.
+names, UVM 2020.3.2, which Accellera publishes only as an archive on
+[accellera.org](https://www.accellera.org/downloads/standards/uvm), into
+`third_party/uvm/2020.3.2/` and checks the digest of its extracted files (the
+path and SHA-256 of each of its 339 files). The archive itself is not hashed,
+as the host may compress it again. `--check` checks the copy that is there.
+The library is not committed. In CI, [`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)
+fetches it once and keeps it in the Actions cache under that digest.
+[`third_party/uvm-2020.3.1.lock`](../third_party/uvm-2020.3.1.lock) names the
+release pinned until December 13, 2026 (tag `2020.3.1` of
+[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core),
+commit `78c06547a2a0`, 326 files); `--lock` fetches it, and
+[`tools/run_with_uvm.py`](../tools/run_with_uvm.py) runs a runner with it for
+a comparison.
 
 ### Compiling
 
@@ -817,9 +826,9 @@ For runtime cases, `--seeds 1 73` builds once and runs a fresh process for
 each seed. All requested runtime seeds must match. `--seed N` remains available for a single seed.
 The JSON configuration records either `seed` or `seeds` accordingly.
 
-By default, Verilator selects 2343 tagged two-state checks: 2248 runtime
+By default, Verilator selects 2347 tagged two-state checks: 2252 runtime
 cases and 95 expected compiler rejections. To include
-the 475 two-state spec-only cases as well, add `--all`. A mismatch in an untagged case
+the 471 two-state spec-only cases as well, add `--all`. A mismatch in an untagged case
 is `known` and does not fail the command; a tagged mismatch does.
 Explicit test paths select only those tests. For a single smoke test:
 
@@ -1022,7 +1031,7 @@ and a review of the change. Each short set must keep tagged simulation tests of 
 
 Check runs the tagged checks whose recorded inputs changed, plus a canary, and
 falls back to the canary alone with a warning when it cannot cover a change.
-Regression runs all 2343 tagged checks and the 475 two-state spec-only tests in 20 disjoint shards, the 20
+Regression runs all 2347 tagged checks and the 471 two-state spec-only tests in 20 disjoint shards, the 20
 command-line checks and the 26 regex-DPI variants, manually and weekly. [The CI section](results.md#continuous-integration)
 gives the fallbacks and limits, and why the earlier 8-shard Check never finished.
 After a change to the runner, the library lock or many inputs, dispatch

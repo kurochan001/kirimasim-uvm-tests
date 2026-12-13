@@ -148,7 +148,7 @@ These are suggestions, not approved scope. Regenerate the backlog before choosin
 
 Before each increment, regenerate the backlog, review a real remaining duty against the standards, freeze the independent oracle, measure the final inputs, update compatible evidence and both languages, then publish. Do not declare the goal complete until actual remaining duties and original milestone targets have been audited. Claude Code does not inherit a conversation's native goal state automatically.
 
-Use Python 3.10 or later. Native reproduction uses Verilator 5.054, a C++ toolchain, make and the z3 solver on the path. Fetch the pinned Accellera UVM 2020.3.1 library if absent. A restart checklist:
+Use Python 3.10 or later. Native reproduction uses Verilator 5.054, a C++ toolchain, make and the z3 solver on the path. Fetch the pinned Accellera UVM 2020.3.2 library if absent. A restart checklist:
 
 ```sh
 git status --short --branch

@@ -16,8 +16,8 @@
   シーケンスとシーケンサ、TLMの接続、レジスタ層などです。
 - **期待値の根拠**：1800.2-2020の条項。`:lrm:`に記録し、テストの冒頭のコメントで、何を確かめるかを
   自分の言葉で説明します。規格本文は転載しません。
-- **ライブラリ**：Accellera版UVMライブラリのリリース2020.3.1を、`third_party/uvm.lock`で固定して使います
-  （「UVMライブラリ」を参照）。配布物の`DEVIATIONS.md`には、ライブラリが規格と異なる箇所が3件あります
+- **ライブラリ**：Accellera版UVMライブラリのリリース2020.3.2を、`third_party/uvm.lock`で固定して使います
+  （「UVMライブラリ」を参照。2026年12月13日まではリリース2020.3.1でした）。配布物の`DEVIATIONS.md`には、ライブラリが規格と異なる箇所が3件あります
   （18.2.3.4、18.4.3.6、13.1.5.1）。期待値はこれらに依存させず、触れざるをえないテストは差異として記録します。
 - **範囲外**：SystemVerilogの言語そのもの（kirimasim-testsで扱う）、UVMの教材、性能、
   レジスタモデルの生成ツール、ベンダー固有の拡張。
@@ -95,7 +95,7 @@ overrideはテスト用の派生クラスがcallbackや観測メソッドを提�
 :tags: u09 uvm
 :type: simulation
 :lrm: 1800.2-2020 9.8.1 9.5 9.6 9.7 10.5.1
-:uvm: 2020.3.1
+:uvm: 2020.3.2
 :oracle: spec verilator@5.054
 :spec_check: ai
 :fourstate: no
@@ -340,7 +340,7 @@ driverとmonitorはclocking blockだけでdesignに触れ、期待値はhelper�
 
 kirimasim-testsとsv-testsの形式を引き継ぎ、UVMの設定と共通のビルド・判定設定を以下に説明します。
 
-`:uvm:`の`2020.3.1`は実装のリリース、`:lrm:`の`1800.2-2020`は照合先の規格を表し、2つの版の付け方の違いは[ライブラリと規格の出典](provenance.ja.md#ライブラリと規格)で説明しています。
+`:uvm:`の`2020.3.2`は実装のリリース、`:lrm:`の`1800.2-2020`は照合先の規格を表し、2つの版の付け方の違いは[ライブラリと規格の出典](provenance.ja.md#ライブラリと規格)で説明しています。
 
 | フィールド | 意味 |
 | --- | --- |
@@ -459,12 +459,15 @@ Ghostの同梱モードでは供給されたUVMを使います。ステータス
 
 lockファイルは実行に使うライブラリの版と内容を固定するもので、取得した本体をスイートのソースと分ける理由は[ライブラリの出典](provenance.ja.md#ライブラリと規格)で確認できます。
 
-`python3 tools/fetch_uvm.py`は、`third_party/uvm.lock`が名指すリリースを
-[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)
-（タグ`2020.3.1`、コミット`78c06547a2a0`）から取得して`third_party/uvm/2020.3.1/`に置き、
-展開したファイルの指紋（326ファイルそれぞれのパスとSHA-256）を確かめます。
+`python3 tools/fetch_uvm.py`は、`third_party/uvm.lock`が名指すリリースUVM 2020.3.2を、
+Accelleraがアーカイブだけで公開している[accellera.org](https://www.accellera.org/downloads/standards/uvm)から取得して
+`third_party/uvm/2020.3.2/`に置き、展開したファイルの指紋（339ファイルそれぞれのパスとSHA-256）を確かめます。
 取得先が圧縮し直すことがあるので、アーカイブ自体の指紋は使いません。
 `--check`は、置いてあるコピーだけを確かめます。ライブラリはコミットしません。
+CIでは[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)が一度だけ取得し、その指紋をキーにActionsのキャッシュに保ちます。
+[`third_party/uvm-2020.3.1.lock`](../third_party/uvm-2020.3.1.lock)は、2026年12月13日までの固定版
+（[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)のタグ`2020.3.1`、コミット`78c06547a2a0`、326ファイル）を名指します。
+`--lock`でそれを取得し、[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)でrunnerをその版で実行して比べることができます。
 
 ### コンパイル
 
@@ -606,7 +609,7 @@ runtimeでは`--seeds 1 73`で各モデルを一度だけビルドし、seedご�
 要求した全runtime seedで一致した場合だけ成功です。従来の`--seed N`も使えます。
 結果JSONのconfigurationには、指定に応じて`seed`か`seeds`を記録します。
 
-Verilatorの既定の対象はoracle付き・2値の2343件（runtime 2248・期待compiler拒否95）です。`--all`を付けると2値でspecのみの475件も含めます。
+Verilatorの既定の対象はoracle付き・2値の2347件（runtime 2252・期待compiler拒否95）です。`--all`を付けると2値でspecのみの471件も含めます。
 oracleのないテストの不一致は`known`で、コマンドを失敗させません。oracle付きの不一致は失敗です。
 テストのパスを明示した場合は、そのテストだけが対象です。スモークテスト1件の実行例です。
 
@@ -795,7 +798,7 @@ UVMの全要求や全シミュレータの成功を示すものではありま�
 [段階の検査](kirimasim-stages.ja.md#段階を最新に保つ)は、各テストが`coverage/kirimasim_stages.json`のmarkerとoverrideの与えるkirimasimの立ち上げ段階を持つことを確かめます。そのため、テストの追加や変更、helperの変更の後は`python3 tools/kirimasim_stages.py update`を実行し、変更を見直す必要があります。各短いセットは、自分の段階のtag付きの実行テストを保つ必要があります。
 
 Checkは記録入力が変わったタグ付き検査とcanaryを実行し、変更を網羅できない場合は警告を出してcanaryだけに戻ります。
-Regressionは手動と毎週、タグ付き2343件と2値でspecのみの475件を重複しない20 shardで、command-line 20件、regex-DPI変種26件と合わせて実行します。
+Regressionは手動と毎週、タグ付き2347件と2値でspecのみの471件を重複しない20 shardで、command-line 20件、regex-DPI変種26件と合わせて実行します。
 戻る条件と上限、以前の8 shard版Checkが完了しなかった理由は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
 runner、library lock、多数の入力を変えた後は、Checkに頼らずRegressionを手動実行します。手動のRegressionは`tests/`の下のdirectory（入力`directories`、たとえば`u17 uG`）に絞れます。そのときは、それらのdirectoryのfileを集める検査を、115件ごとに1 shardで実行します。
 

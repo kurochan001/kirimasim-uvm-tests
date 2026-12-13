@@ -31,8 +31,8 @@ kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_
 | 3 | config_db | `uvm_config_db`、`uvm_resource*`、`apply_config_settings` | 114 | 95 | 5 |
 | 4 | sequence | `uvm_sequence`、`uvm_sequencer`、`uvm_driver`、`start_item`、`` `uvm_do ``などのsequenceのmacro | 340 | 277 | 5 |
 | 5 | TLM | port・export・imp、`uvm_analysis_*`、`uvm_tlm_*`、`` `uvm_*_imp_decl ``、`uvm_subscriber` | 252 | 226 | 5 |
-| 6 | register層 | `uvm_reg*`、`uvm_mem*`、`uvm_vreg*`、`uvm_hdl_*`、register層のenum | 981 | 774 | 5 |
-| 計 | | | 2826 | 2343 | 31 |
+| 6 | register層 | `uvm_reg*`、`uvm_mem*`、`uvm_vreg*`、`uvm_hdl_*`、register層のenum | 981 | 778 | 5 |
+| 計 | | | 2826 | 2347 | 31 |
 
 紛らわしいものは意図して除いています。sequence item（`uvm_sequence_item`）だけではテストは段階4にならず、`uvm_reg_data_t`などのtypedefだけでは段階6にならず、`` `uvm_do_callbacks ``はcallbackのmacroでsequenceのmacroではありません。toolの単体テストが、短いcodeの断片でこれらを確かめます。
 
@@ -249,7 +249,7 @@ kirimasim --timescale=1ns/1ps docs/repro/2026-12-02/module_scope_associative_arr
 
 ## 段階ごとのSystemVerilogの機能
 
-各段階は、それより前の段階の機能も必要とします。表には、その段階で新たに加わるものを載せています。3列目は[固定版library](provenance.ja.md#ライブラリと規格)でその機能を使う箇所で、lockしたcommitへlinkしています。最後の列は、最初の1800-2023の条項がその機能の条項である[kirimasim-tests](https://github.com/kurochan001/kirimasim-tests/tree/829671c22f7dcbcaced78b59b7fe14f721206c5b)のテストで、commit `829671c2`へlinkしています。それらのoracleはkirimasim-testsにあります。これらをkirimasimで実行すれば、どの言語機能が段階の通過を妨げているかが分かります。
+各段階は、それより前の段階の機能も必要とします。表には、その段階で新たに加わるものを載せています。3列目は[固定版library](provenance.ja.md#ライブラリと規格)でその機能を使う箇所で、表を書いた時点の固定版、UVM 2020.3.1のcommitへlinkしています。固定版のUVM 2020.3.2はアーカイブだけで公開されています。同じファイルに同じ記述がありますが、`run_test`は`src/base/uvm_test_runner.svh`へ移ったので、表が`uvm_root.svh`に挙げる`$cast`と`#0`はそちらにあります。最後の列は、最初の1800-2023の条項がその機能の条項である[kirimasim-tests](https://github.com/kurochan001/kirimasim-tests/tree/829671c22f7dcbcaced78b59b7fe14f721206c5b)のテストで、commit `829671c2`へlinkしています。それらのoracleはkirimasim-testsにあります。これらをkirimasimで実行すれば、どの言語機能が段階の通過を妨げているかが分かります。
 
 ### 段階0：uvm_pkgだけ
 

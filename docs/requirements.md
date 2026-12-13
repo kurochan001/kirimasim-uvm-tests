@@ -317,7 +317,7 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The full measurement snapshot has 2826 tests (2726 simulation/100 elaboration). Ordinary results
+The full measurement snapshot with UVM 2020.3.1, pinned until December 13, 2026, has 2826 tests (2726 simulation/100 elaboration). Ordinary results
 are 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
 two untagged runtime inputs also match.
 Known inputs total 473: 327 runtime differences, 141 simulation builds

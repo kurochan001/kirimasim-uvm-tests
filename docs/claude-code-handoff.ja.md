@@ -148,7 +148,7 @@ out/thin-one-hundred-twenty-fourth-stage-summary.json
 
 各拡充の前にbacklogを再生成し、実際に残る義務を規格で確認して、独立したoracleを凍結し、最終入力を測定し、互換な証拠と両言語を更新してから公開します。実際の残る義務と元のmilestone目標の監査が終わるまでgoalを完了扱いにしません。Claude Codeは会話のnative goal状態を自動継承しません。
 
-Python 3.10以降を使います。native再現にはVerilator 5.054、C++ toolchain、make、path上のz3 solverが必要です。固定Accellera UVM 2020.3.1 libraryがなければ取得します。再開時の確認手順です。
+Python 3.10以降を使います。native再現にはVerilator 5.054、C++ toolchain、make、path上のz3 solverが必要です。固定Accellera UVM 2020.3.2 libraryがなければ取得します。再開時の確認手順です。
 
 ```sh
 git status --short --branch

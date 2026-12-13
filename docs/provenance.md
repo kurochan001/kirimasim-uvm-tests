@@ -139,11 +139,14 @@ The dependency, standard and original suite code have distinct origins, and [Rig
 Use IEEE 1800.2 for UVM API behavior and IEEE 1800 for the SystemVerilog language rules it relies on; [the metadata guide](testing.md#metadata) shows how a test cites both standards.
 
 The external Accellera UVM library is fetched and checked using
-[uvm.lock](../third_party/uvm.lock), not committed. Nightly also runs the suite
-with UVM 2020.3.2, which Accellera publishes only as an archive on its
+[uvm.lock](../third_party/uvm.lock), not committed. Since December 13, 2026, it
+pins UVM 2020.3.2, which Accellera publishes only as an archive on its
 [download page](https://www.accellera.org/downloads/standards/uvm) (August 2026);
-[uvm-2020.3.2.lock](../third_party/uvm-2020.3.2.lock) names that archive and
-the digest of its 339 files, and `tools/fetch_uvm.py --lock` checks it the same
+the lock names that archive and the digest of its 339 files.
+[uvm-2020.3.1.lock](../third_party/uvm-2020.3.1.lock) names the release pinned
+until then, tag `2020.3.1` of
+[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)
+at commit `78c06547a2a0`, and `tools/fetch_uvm.py --lock` checks it the same
 way. Both releases are licensed under Apache-2.0;
 its own `LICENSE.txt` and `NOTICE.txt` accompany it if the library is ever
 committed. The repository's original license text is [LICENSE](../LICENSE),

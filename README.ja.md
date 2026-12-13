@@ -18,7 +18,7 @@ oracleは期待値の根拠を記録し、`spec`は規格、`verilator@5.054`は
 specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md#規格と期待値)で説明しています。
 
 > **状態：M4を進行中。** 22の章・付録directoryに全2826件（simulation 2726件・elaboration 100件）があります。
-> oracle付きが2343件、specのみが483件で、うち8件は4値です。
+> oracle付きが2347件、specのみが479件で、うち8件は4値です。
 > 全件が`:spec_check: ai`で、AIによる照合を記録する意味は[照合の用語](docs/glossary.ja.md#規格と期待値)で説明しています。人による照合は未記録で、M1〜M3の目標は未達です。
 > M4はAIが照合した[観測可能な義務の案](docs/requirements.ja.md#計数単位と対象範囲の案)4217件、直接対応テスト2770件と全2826件の索引があります。
 > 未対応テスト0件、直接テストのない要求案0件で、[memory-walkの歴史的解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)は照合が必要です。
@@ -26,19 +26,19 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 ## 夜間実行の結果
 
-[Nightlyワークフロー](.github/workflows/nightly.yml)は毎晩、[kirimasim](https://github.com/kurochan001/kirimasim)、UVM対応フォーク[iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm)、[Xezim](https://github.com/aionhw/xezim)の最新の`main`をソースからビルドし、`main`の全テストを固定版UVM 2020.3.1ライブラリ・DPI無効で実行します。kirimasimは既定のシードで、iverilog-uvmとXezimはシード1と73で実行し、この2つは両方で一致したテストだけを一致と数えます。Xezimは12月12日に加えました。下の図は実行のたびに描き直すので、常に最新の夜の結果を示します。
+[Nightlyワークフロー](.github/workflows/nightly.yml)は毎晩、[kirimasim](https://github.com/kurochan001/kirimasim)、UVM対応フォーク[iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm)、[Xezim](https://github.com/aionhw/xezim)の最新の`main`をソースからビルドし、`main`の全テストを固定版UVM 2020.3.2ライブラリ・DPI無効で実行します。kirimasimは既定のシードで、iverilog-uvmとXezimはシード1と73で実行し、この2つは両方で一致したテストだけを一致と数えます。Xezimは12月12日に加えました。下の図は実行のたびに描き直すので、常に最新の夜の結果を示します。
 
 [![最新の夜間実行の結果：各シミュレータの一致・不一致・未対応のテスト数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
-固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。（UVM 2020.3.2）と付いた行は、同じテストを新しいAccellera版のUVM 2020.3.2で実行した結果で、レポートで固定版と比べています。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Lyraは12月5日、Ghostは12月4日）を付けて載せます。Verilator 5.054は、毎週のRegressionの最新の全体実行の日付を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
+固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。固定版ライブラリは、2026年12月13日からUVM 2020.3.2です（[理由と手順](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)）。それまでは2020.3.1で、Nightlyはkirimasimとiverilog-uvmを2020.3.2でも実行していました。別の版で測った行には、その版を記します。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Lyraは12月5日、Ghostは12月4日。測り直すまではどちらも2020.3.1）を付けて載せます。Verilator 5.054は、毎週のRegressionの最新の全体実行の日付を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
 
 ## UVM対応の進捗
 
-![kirimasimのパッケージ読み込みテストの推移と、固定版UVMでのVerilator、Ghost、kirimasim、iverilog-uvm、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
+![kirimasimのパッケージ読み込みテストの推移と、UVM 2020.3.1でのVerilator、Ghost、kirimasim、iverilog-uvm、Lyraの結果を示す積み上げ棒グラフ](docs/images/uvm-bringup-progress.ja.svg)
 
 上段は同じ段階0のテストを使った2026年12月3〜4日の推移です。12月4日の開発版 `56bf484f`（0.4.1）では、代表31件がシード1・73と `vm`・`native` の全設定で通過しました。全124試行を固定版UVM・DPI無効でソースから実行し、前の `10d5be86` と観測行が一致しました。 [段階0のテスト](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) · [短いセットの測定記録](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)
 
-下段は固定版UVM 2020.3.1で、入力指紋が一致する2,822件の比較です。kirimasimの開発版 `5fc42115`（リリース版0.5.0の後、12月6日の測定時点で `main` の先頭だったcommit）では、リリース版0.4.0と同数の97件がコンパイル時に期待どおり拒否され、実行時観測2,170件が一致し、385件が失敗し、170件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。この行は、リリース版0.5.0のcommit `f4013f2c` の行を置き換えたもので、件数は同じです。全2,826入力でも、2つの測定は段階ごとの件数まで同じでした。同じ入力で12月4日の開発版 `56bf484f` と比べると、virtual interface型のクラスのプロパティのために未対応だった13件が一致に、1件が失敗に変わりました。kirimasimの測定はいずれもDPI無効です。 [結果と測定方法](docs/results.ja.md#現在のスナップショット) · [5fc42115の全件測定](docs/kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
+下段は、当時の固定版のUVM 2020.3.1で、入力指紋が一致する2,822件の比較です。kirimasimの開発版 `5fc42115`（リリース版0.5.0の後、12月6日の測定時点で `main` の先頭だったcommit）では、リリース版0.4.0と同数の97件がコンパイル時に期待どおり拒否され、実行時観測2,170件が一致し、385件が失敗し、170件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。この行は、リリース版0.5.0のcommit `f4013f2c` の行を置き換えたもので、件数は同じです。全2,826入力でも、2つの測定は段階ごとの件数まで同じでした。同じ入力で12月4日の開発版 `56bf484f` と比べると、virtual interface型のクラスのプロパティのために未対応だった13件が一致に、1件が失敗に変わりました。kirimasimの測定はいずれもDPI無効です。 [結果と測定方法](docs/results.ja.md#現在のスナップショット) · [5fc42115の全件測定](docs/kirimasim-stages.ja.md#kirimasim-5fc42115のソースからの全件測定)
 
 12月5日に、同じ2,822件でiverilog-uvmとLyraの行を加えました。UVM対応フォークのiverilog-uvm `ab8fcba0` は、シード1・73の両方で実行時観測2,243件が一致し、期待したコンパイル拒否は2件でした。拒否を期待するほかのテストのうち80件は、テストのファイルの中で期待した語を含むエラーを出しましたが、診断に列番号がないため期待の書式に一致しません。公式のIcarus Verilogは、master `df626f7b` が固定版UVMのパッケージを未対応の構文として、13.0が構文エラーとして止め、どちらもテストのコードに達しないため、図には載せていません。`bazel build -c opt //:lyra` でビルドしたLyra `3bdf49ae` は、既定シードの1回の実行で実行時観測2,259件が一致し、kirimasim 0.5.0と同じ97件をコンパイル時に期待どおり拒否し、399件が失敗し、67件が未対応でした。未対応のうち61件は、runnerがDPIを渡さないためです。 [比較測定の詳細](docs/results.ja.md#icarus-verilogとlyraの比較測定) · [Issue #1](https://github.com/kurochan001/kirimasim-uvm-tests/issues/1)
 
@@ -101,18 +101,18 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
   --json out/verilator-smoke.json tests/u09/test_common_phases_run_in_order.sv
 ```
 
-fetcherは固定したAccellera UVM 2020.3.1を取得して検査するもので、シミュレータとビルド用ツールは[環境のFAQ](docs/faq.ja.md#q2-必要な環境とuvmの取得元は何ですか)に従って別途用意します。スモークのコマンドは1件だけを選びます。
+fetcherは固定したAccellera UVM 2020.3.2をaccellera.orgから取得して検査するもので、シミュレータとビルド用ツールは[環境のFAQ](docs/faq.ja.md#q2-必要な環境とuvmの取得元は何ですか)に従って別途用意します。スモークのコマンドは1件だけを選びます。
 その1件が何を確かめるかは、ソースから期待出力、要求へ辿る[具体例](docs/reading-guide.ja.md#1件のテストをファイルで辿る)で確認できます。
 保存したJSONにはケースごとの判定があり、読み方は[ファイルを開く具体例](docs/reading-guide.ja.md#結果jsonを開く)で確認できます。差分を報告した場合は、[差分を調べる](docs/reading-guide.ja.md#差分を調べる)の手順で、検査した期待値と実行条件を確認できます。
 
-oracle付き2343件（runtime 2248・compile拒否95）をすべて実行する場合は、次のコマンドを使います。
+oracle付き2347件（runtime 2252・compile拒否95）をすべて実行する場合は、次のコマンドを使います。
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-`--all`を付けると、specのみの475件を含め、すべての2値テストを実行します。
+`--all`を付けると、specのみの471件を含め、すべての2値テストを実行します。
 `known`ではコマンドを失敗させず、oracleタグ付きの回帰では失敗させます。
 `-j`は並行するテスト数、`--build-jobs`は各ビルド内のC++ジョブ数で、ビルドに時間がかかる理由は[Q13](docs/faq.ja.md#q13-ビルドが重い理由と2種類の並列数の違いは何ですか)で説明しています。
 runtimeの各モデルは一度ビルドし、seedごとに新しいプロセスで実行します。
@@ -143,31 +143,34 @@ simulation一致とcompiler拒否は別の検査なので、以下のラベル�
 
 RTLのフィールド書き込みでは、両シミュレータで固定版UVMのマスク差分を確認しました。ライブラリ側のマスクを変えた対照では隣のバイトが保持されました。 [RTLのバイトマスク検証](docs/history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク)
 
+各行には、測ったUVMの版を記します。最初の行のほかは、2026年12月13日までの固定版のUVM 2020.3.1で測りました。
+
 | シミュレータとライブラリ | 観測結果 |
 | --- | --- |
-| Verilator 5.054・固定版UVM・通常runner | runtime 2250件がseed 1／73一致（うち2件はタグなし）、期待compile拒否95件、既知差分473件 |
-| Verilator 5.054・独自VPI HDL backend | 別条件の部分集合38件で、37件が両seed一致、1件が差分 |
-| Verilator 5.054・VPI command-line bridge・固定regex DPI | 別条件の23件で20件が両seed一致、3件は既知差分 |
-| Verilator 5.054・regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の26件ですべて両seed一致 |
-| kirimasim 開発ビルド `da750929`（0.6.1以降）・固定版UVM・[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253)（12月11日、ubuntu-24.04） | スイート `43d790df` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
-| kirimasim 開発ビルド `5fc42115`（0.5.0以降）・固定版UVM・ソースからの全件測定 | スイート `e80f62d1` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
-| kirimasim リリース版0.5.0 `f4013f2c`（コミット「Release kirimasim 0.5.0」。タグ `v0.5.0` はその子孫の `ec31382c` を指す）・固定版UVM・ソースからの全件測定 | スイート `761b6441` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
-| kirimasim 0.4.1 開発ビルド `56bf484f`・固定版UVM・ソースからの全件測定 | スイート `e8b18aee` の2,826入力で、実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件 |
-| kirimasim リリース版0.4.0・固定版UVM・全体測定 | 全2824件の合算記録で、期待したコンパイル拒否99件、`unsupported` 2649件、`fail` 76件 |
-| iverilog-uvm `a5c63134`・固定版UVM・[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253)（12月11日、ubuntu-24.04） | スイート `43d790df` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
-| iverilog-uvm `ab8fcba0`・固定版UVM・全件測定 | スイート `761b6441` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
-| Icarus Verilog master `df626f7b`・固定版UVM・全件測定 | 同じ2,826入力で、未対応2,826件。固定版UVMのパッケージが未対応の構文で止まる |
-| Icarus Verilog 13.0（`v13_0`）・固定版UVM・全件測定 | 同じ2,826入力で、失敗2,765件、未対応61件。固定版UVMのパッケージが構文エラーで止まる |
-| Lyra `3bdf49ae`・固定版UVM・全件測定 | `bazel build -c opt //:lyra` で作ったビルドで、同じ2,826入力を既定シードで1回測定し、実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
+| Verilator 5.054・UVM 2020.3.2・通常runner・切り替えの前（WSL2、12月12〜13日、スイート`ad860155`の入力） | runtime 2254件がseed 1／73一致（切り替えた後のスイートでは、うち3件はタグなし）、期待compile拒否95件、既知差分466件、失敗3件。切り替えで、失敗のうち2件は2020.3.2の規格との違いとして記録し、残る1件は、2020.3.2が加えた3つのpure methodがhelperになかったもので、helperを補った後はローカル実行でseed 1／73とも一致しました。2020.3.2での全体のRegressionはまだ実行していません。[切り替え](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す) |
+| Verilator 5.054・UVM 2020.3.1（12月13日までの固定版）・通常runner | runtime 2250件がseed 1／73一致（うち2件はタグなし）、期待compile拒否95件、既知差分473件 |
+| Verilator 5.054・UVM 2020.3.1・独自VPI HDL backend | 別条件の部分集合38件で、37件が両seed一致、1件が差分 |
+| Verilator 5.054・UVM 2020.3.1・VPI command-line bridge・そのregex DPI | 別条件の23件で20件が両seed一致、3件は既知差分 |
+| Verilator 5.054・UVM 2020.3.1・regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の26件ですべて両seed一致 |
+| kirimasim 開発ビルド `da750929`（0.6.1以降）・UVM 2020.3.1・[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253)（12月11日、ubuntu-24.04） | スイート `43d790df` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
+| kirimasim 開発ビルド `5fc42115`（0.5.0以降）・UVM 2020.3.1・ソースからの全件測定 | スイート `e80f62d1` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
+| kirimasim リリース版0.5.0 `f4013f2c`（コミット「Release kirimasim 0.5.0」。タグ `v0.5.0` はその子孫の `ec31382c` を指す）・UVM 2020.3.1・ソースからの全件測定 | スイート `761b6441` の2,826入力で、実行時一致2,171件、期待したコンパイル拒否99件、失敗386件、未対応170件 |
+| kirimasim 0.4.1 開発ビルド `56bf484f`・UVM 2020.3.1・ソースからの全件測定 | スイート `e8b18aee` の2,826入力で、実行時一致2,158件、期待したコンパイル拒否99件、失敗384件、未対応185件 |
+| kirimasim リリース版0.4.0・UVM 2020.3.1・全体測定 | 全2824件の合算記録で、期待したコンパイル拒否99件、`unsupported` 2649件、`fail` 76件 |
+| iverilog-uvm `a5c63134`・UVM 2020.3.1・[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253)（12月11日、ubuntu-24.04） | スイート `43d790df` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
+| iverilog-uvm `ab8fcba0`・UVM 2020.3.1・全件測定 | スイート `761b6441` の2,826入力をシード1・73で測定し、両シードで実行時一致2,244件、期待したコンパイル拒否2件、失敗519件、未対応61件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
+| Icarus Verilog master `df626f7b`・UVM 2020.3.1・全件測定 | 同じ2,826入力で、未対応2,826件。UVM 2020.3.1のパッケージが未対応の構文で止まる |
+| Icarus Verilog 13.0（`v13_0`）・UVM 2020.3.1・全件測定 | 同じ2,826入力で、失敗2,765件、未対応61件。UVM 2020.3.1のパッケージが構文エラーで止まる |
+| Lyra `3bdf49ae`・UVM 2020.3.1・全件測定 | `bazel build -c opt //:lyra` で作ったビルドで、同じ2,826入力を既定シードで1回測定し、実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
 | Ghost・同梱UVMの過去の記録 | 1077件で各seed一致205件・不一致872件、1749入力は未測定 |
-| Ghost・固定版UVM | 現行2,826入力で、各シード2,334件通過、492件失敗。診断の期待を更新した1件は個別再測定を反映。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
+| Ghost・UVM 2020.3.1 | 現行2,826入力で、各シード2,334件通過、492件失敗。診断の期待を更新した1件は個別再測定を反映。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
 
 iverilog-uvmと13.0の行の未対応61件は `:uvm_dpi: yes` のテストで、masterの2,826件にも含まれます。`run_iverilog.py` はこれらを実行せず、未対応と報告します。
 
 通常条件での測定では、実行時差分327件（seed 1で326件、追加シードで1件）、simulation build 141件、実行せずに不正な設計が受理されたケース5件を記録しています。
 API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](docs/results.ja.md#結果の解釈)で説明し、VPIの行は通常条件にも含まれるケースを別条件で測定したもので、スイート総数へ加算しない理由は[測定範囲](docs/results.ja.md#現在のスナップショット)で確認できます。
 
-既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 332件、interpretation 65件、simulator 21件、DPIの実行条件57件です。そのうちpackerの容量の2件は、VerilatorがIEEE 1800-2023と異なる動作によってだけ一致するため、タグを付けていません。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、54件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2428入力が規格の期待値でsimulatorを測る入力で、398入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
+既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 328件、interpretation 65件、simulator 21件、DPIの実行条件57件です。そのうちpackerの容量の2件は、VerilatorがIEEE 1800-2023と異なる動作によってだけ一致するため、タグを付けていません。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、54件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2428入力が規格の期待値でsimulatorを測る入力で、398入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
 
 各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が981件です。リリース版0.4.0の全体測定では、すべての段階で`uvm_object_wrapper`が未対応で、実行に達したsimulationテストは0件でした。現在の段階別の結果は[段階別の内訳](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)と、毎晩の[Nightlyのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirimasimの立ち上げ段階別)にあります。
 
@@ -182,7 +185,7 @@ Checkは固定した `pyslang` リリースで全テストをelaborateします�
 詳しい実行条件と記録の範囲は[実行結果と測定方法](docs/results.ja.md)、ライブラリの制約とspecのみのケースは
 [既知差分](docs/known-differences.ja.md)にあります。[Check](.github/workflows/check.yml)はツール・metadata・ライブラリ・台帳・原因の記録・reportの宣言・立ち上げ段階の検査と、slangでのelaborationとAPIの集計を行い、
 pushとpull requestごとに入力が変わった通常oracle付きVerilator検査と固定canary 1件を実行します。
-[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2343件と2値でspecのみの475件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
+[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2347件と2値でspecのみの471件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
 両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。Ghost、HDL、公式のIcarus Verilog、Lyraのrunnerはローカルで測定します。kirimasimとiverilog-uvmはローカルでも測定し、毎晩[Nightly](.github/workflows/nightly.yml)でも実行します。NightlyはXezimも実行し、結果を`results`ブランチに公開します。CheckやRegressionとは別の手動のworkflowである[Compare](.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。
 
 ## ドキュメント
