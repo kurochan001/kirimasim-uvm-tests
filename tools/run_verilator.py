@@ -70,6 +70,15 @@ REPORT = re.compile(r"^(UVM_ERROR|UVM_FATAL)(?! :) ")
 # standard has $error report the error and the run go on (1800-2023 20.10).
 ERROR_LIMIT = 1000000
 
+def without_checkout(reason: str) -> str:
+    """The reason without the path of this checkout, which Verilator prints
+    for an error in an included file, so that a local record holds no
+    home directory."""
+    for root in dict.fromkeys((str(uvm_common.ROOT), str(uvm_common.ROOT.resolve()))):
+        reason = reason.replace(root + os.sep, "")
+    return reason
+
+
 
 def load_declarations() -> dict:
     """The tests that may print a default-server error or fatal, or {}."""
@@ -203,6 +212,7 @@ def main() -> int:
                                         seeds=tuple(args.seeds) if args.seeds else None,
                                         declarations=declarations), tests)
         for t, (ok, why) in zip(tests, results):
+            why = without_checkout(why)
             name = suite_results.test_id(t)
             recorded = ORACLE in suite_results.header(t).get("oracle", "").split()
             if not recorded:

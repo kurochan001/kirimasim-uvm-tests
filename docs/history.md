@@ -7578,3 +7578,7 @@ The owner decided to move the pinned UVM library from 2020.3.1 to UVM 2020.3.2. 
 ## 2026-12-13 Local records are named instead of linked
 
 In 11 documents, 270 Markdown links pointed to local records under `out/`. As `out/` is ignored by Git, none of them could be opened on GitHub or in a fresh clone. Each now names its path as text, such as `out/issue1/iverilog-uvm-full-seed-1.json`, and keeps its label and the word local; [`HANDOFF.md`](../HANDOFF.md) says that these paths are not on GitHub. The records, results and counts are unchanged. Every other relative link points to a tracked file and anchor, and every link to this repository on GitHub opens.
+
+## 2026-12-13 Verilator reasons without the path of the checkout
+
+When a build error is in an included file, such as a helper of a test or a UVM source, Verilator names the file by the path it was found under, which begins with the path of the checkout; the runners recorded that path in the reason. A local record of the WSL2 machine held it in 24 reasons, which were trimmed by hand with the owner's approval before the record was pushed. The four Verilator runners ([`run_verilator.py`](../tools/run_verilator.py), [`run_verilator_cmdline.py`](../tools/run_verilator_cmdline.py), [`run_verilator_hdl.py`](../tools/run_verilator_hdl.py) and [`run_verilator_regex.py`](../tools/run_verilator_regex.py)) now remove the path of the checkout from each reason, so that such an error reads `tests/u18/helpers79/hdl_views79.svh:12:8: …` on any machine. Verdicts are unchanged; the runner fingerprint changes.

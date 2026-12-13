@@ -4863,3 +4863,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 ## 2026-12-13 ローカルの記録をリンクではなくパスで示す
 
 11の文書で、Markdownのリンク270個が`out/`の下のローカルの記録を指していました。`out/`はGitの対象外なので、どれもGitHubや新しいcloneでは開けませんでした。いまは、`out/issue1/iverilog-uvm-full-seed-1.json`のようにパスを文字で示し、リンクの語と「ローカル」はそのまま残しています。[`HANDOFF.md`](../HANDOFF.md)には、これらのパスはGitHubにないと書きました。記録、結果、件数は変わりません。ほかの相対リンクはすべて追跡されたファイルと見出しを指し、このリポジトリのGitHubのURLもすべて開けます。
+
+## 2026-12-13 Verilatorの理由からチェックアウトのパスを除く
+
+ビルドエラーが、テストの補助ファイルやUVMのソースのようにincludeされたファイルにあると、Verilatorはそのファイルを見つけたパスで示します。そのパスはチェックアウトのパスで始まり、runnerはそれを理由に記録していました。WSL2のマシンのローカルの記録では24件の理由に入っており、所有者の承認を得て、pushの前に手で削りました。Verilatorの4つのrunner（[`run_verilator.py`](../tools/run_verilator.py)、[`run_verilator_cmdline.py`](../tools/run_verilator_cmdline.py)、[`run_verilator_hdl.py`](../tools/run_verilator_hdl.py)、[`run_verilator_regex.py`](../tools/run_verilator_regex.py)）は、各理由からチェックアウトのパスを除くようになりました。どのマシンでも、このようなエラーは`tests/u18/helpers79/hdl_views79.svh:12:8: …`のように記録されます。判定は変わりません。runnerの指紋は変わります。
