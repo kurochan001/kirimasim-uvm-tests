@@ -497,7 +497,7 @@ Nightly results are evidence for the commits they name, like the local runs in [
 
 ## Continuous integration
 
-![Check runs on pushes, pull requests, or manually. Regression runs weekly or manually and covers the tagged and separate DPI checks. Measure runs named tests on demand.](images/ci-workflows.svg)
+![Check runs on pushes, pull requests, or manually. Regression runs weekly or manually, covers the tagged and separate DPI checks and, in a full run, the spec-only tests, whose record it keeps. Nightly runs daily or manually on kirimasim, iverilog-uvm and Xezim and publishes the results branch. Measure and Compare run on demand.](images/ci-workflows.svg)
 
 A commit identifies a repository revision, so check the revision on a linked workflow run before comparing it with your files; [the handoff snapshot guide](handoff.md#snapshot-and-objective) explains how to establish the workspace's starting point.
 

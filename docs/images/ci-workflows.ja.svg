@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="862" height="344"
-     viewBox="0 0 862 344" role="img" aria-labelledby="title desc" xml:lang="ja">
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="506"
+     viewBox="0 0 862 506" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">GitHub Actionsの実行条件と検査範囲</title>
-  <desc id="desc">Checkはmainへのpush、プルリクエスト、手動で動き、ツール検証、slangによる全件elaboration、変更されたタグ付き検査とcanaryのVerilator実行を担当します。Regressionは週次または手動でタグ付き検査、コマンドライン検査、regex-DPI変種を実行します。Measureは手動で指定したテストをタグの有無にかかわらず実行します。</desc>
+  <desc id="desc">Checkはmainへのpush、プルリクエスト、手動で動き、ツール検証、slangによる全件elaboration、変更されたタグ付き検査とcanaryのVerilator実行を担当します。Regressionは週次または手動でタグ付き検査を実行し、全体の実行ではspecのみの2値テストも実行して記録を保存します。コマンドライン検査とregex-DPI変種も実行します。Nightlyは毎日または手動でkirimasim、iverilog-uvm、Xezimの全テストを実行し、resultsブランチに結果を公開します。Measureは手動で指定したテストをタグの有無にかかわらず実行します。Compareは手動でiverilog-uvmの段階の代表31件をシード1・73で実行し、記録は変えません。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -12,7 +12,7 @@
     .body { font-size: 17px; fill: #2d4157; }
     .divider { fill: none; stroke: #a0afbf; }
   </style>
-  <rect width="862" height="344" fill="#ffffff"/>
+  <rect width="862" height="506" fill="#ffffff"/>
   <text x="25" y="37" class="heading">GitHub Actionsのワークフロー</text>
   <text x="45" y="73" class="column">実行条件</text>
   <text x="236" y="73" class="column">ワークフロー</text>
@@ -32,15 +32,32 @@
     <text x="45" y="199" class="body">週次</text>
     <text x="45" y="222" class="body">手動</text>
     <text x="236" y="211" class="label">Regression</text>
-    <text x="393" y="199" class="body">Verilatorのタグ付き検査・コマンドライン検査</text>
-    <text x="393" y="222" class="body">regex-DPI変種</text>
+    <text x="393" y="199" class="body">Verilatorのタグ付き検査（全体ではspecのみも）</text>
+    <text x="393" y="222" class="body">コマンドライン検査・regex-DPI変種・記録を保存</text>
   </g>
   <g>
-    <rect x="25" y="250" width="812" height="70" rx="9" fill="#f4f6f8" stroke="#8797aa"/>
+    <rect x="25" y="250" width="812" height="70" rx="9" fill="#fdf3e7" stroke="#8797aa"/>
     <path class="divider" d="M 215 261 V 309 M 371 261 V 309"/>
-    <text x="45" y="292" class="body">手動</text>
-    <text x="236" y="292" class="label">Measure</text>
-    <text x="393" y="280" class="body">指定テストをVerilatorで実行（タグの有無を問わず）</text>
-    <text x="393" y="303" class="body">判定と理由を出力</text>
+    <text x="45" y="280" class="body">毎日</text>
+    <text x="45" y="303" class="body">手動</text>
+    <text x="236" y="292" class="label">Nightly</text>
+    <text x="393" y="280" class="body">kirimasim・iverilog-uvm・Xezimで全テスト</text>
+    <text x="393" y="303" class="body">resultsブランチに結果を公開</text>
+  </g>
+  <g>
+    <rect x="25" y="331" width="812" height="70" rx="9" fill="#f4f6f8" stroke="#8797aa"/>
+    <path class="divider" d="M 215 342 V 390 M 371 342 V 390"/>
+    <text x="45" y="373" class="body">手動</text>
+    <text x="236" y="373" class="label">Measure</text>
+    <text x="393" y="361" class="body">指定テストをVerilatorで実行（タグの有無を問わず）</text>
+    <text x="393" y="384" class="body">判定と理由を出力</text>
+  </g>
+  <g>
+    <rect x="25" y="412" width="812" height="70" rx="9" fill="#f4f6f8" stroke="#8797aa"/>
+    <path class="divider" d="M 215 423 V 471 M 371 423 V 471"/>
+    <text x="45" y="454" class="body">手動</text>
+    <text x="236" y="454" class="label">Compare</text>
+    <text x="393" y="442" class="body">iverilog-uvmで段階の代表31件</text>
+    <text x="393" y="465" class="body">シード1・73、記録は変えない</text>
   </g>
 </svg>

@@ -407,7 +407,7 @@ kirimasimのjobは、前の夜に一致したテストが一致しなくなっ�
 
 ## 継続的インテグレーション
 
-![Checkはpush・PR・手動、Regressionは週次・手動、Measureは指定テストの手動実行を担当し、それぞれの検査範囲を示す。](images/ci-workflows.ja.svg)
+![Checkはpush・PR・手動、Regressionは週次・手動でタグ付き検査とDPI条件の検査を、全体の実行ではspecのみのテストも実行して記録を残す。Nightlyは毎日・手動でkirimasim、iverilog-uvm、Xezimを実行してresultsブランチに公開し、MeasureとCompareは手動で動く。](images/ci-workflows.ja.svg)
 
 コミットはリポジトリの版を識別するため、リンク先のworkflow実行を手元のファイルと比べる前に対象コミットを確認し、作業の基点を確かめる方法は[引継ぎ時点の説明](handoff.ja.md#引継ぎ時点と目的)を参照してください。
 
