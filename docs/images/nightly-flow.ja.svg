@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="862" height="602"
-     viewBox="0 0 862 602" role="img" aria-labelledby="title desc" xml:lang="ja">
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="582"
+     viewBox="0 0 862 582" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">夜間実行の流れ</title>
-  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.1で実行します。kirimasimとiverilog-uvmはUVM 2020.3.2でも全テストを実行します。kirimasimは既定のシードで1回実行し、前夜に一致したテストが一致しなくなるとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyra・Ghostのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
+  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは既定のシードで1回実行し、前夜に一致したテストが一致しなくなるとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyra・Ghostのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -14,7 +14,7 @@
     .edge { fill: none; stroke: #52647a; stroke-width: 2; marker-end: url(#arrow); }
     .dashed { stroke-dasharray: 6 4; }
   </style>
-  <rect width="862" height="602" fill="#ffffff"/>
+  <rect width="862" height="582" fill="#ffffff"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
             markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -70,6 +70,5 @@
   <path class="edge dashed" d="M 140 448 V 412"/>
   <path class="edge" d="M 445 408 V 444"/>
   <path class="edge" d="M 590 490 H 633"/>
-  <text x="25" y="562" class="foot">各シミュレータは最新のmainからビルドし、全テストを固定版UVM 2020.3.1で、DPIなし、1件900秒までで実行します。</text>
-  <text x="25" y="582" class="foot">kirimasimとiverilog-uvmは、UVM 2020.3.2でも全テストを実行します。</text>
+  <text x="25" y="562" class="foot">各シミュレータは最新のmainからビルドし、全テストを固定版UVM 2020.3.2で、DPIなし、1件900秒までで実行します。</text>
 </svg>

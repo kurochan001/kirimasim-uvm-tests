@@ -499,7 +499,7 @@ event deltaの6入力は最終tag付きで両seedに一致しますが、既知4
 | condition | テストが通常の実行ではlinkしないDPIの実行条件を必要とし、その条件では一致する | 実行条件とそのrunner | 57 |
 | unassigned | まだ診断していない | なし | 0 |
 
-![3本の帯。Verilator 5.054の記録では、2826件はタグ付き2343件、specのみの2値475件、4値8件に分かれる。475件の原因はlibrary 332件、interpretation 65件、simulator 21件、condition 57件。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2428件（タグ付き、原因がsimulatorとconditionのもの、4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは398件（原因がlibraryとinterpretationのもの、4値1件）。](images/test-partition.ja.svg)
+![3本の帯。Verilator 5.054の記録では、2826件はタグ付き2347件、specのみの2値471件、4値8件に分かれる。471件の原因はlibrary 328件、interpretation 65件、simulator 21件、condition 57件。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、原因がsimulatorとconditionのもの、4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは394件（原因がlibraryとinterpretationのもの、4値1件）。](images/test-partition.ja.svg)
 
 最初のbatchでは、build差分140件と不正designの受理5件を分類しました。buildのうち61件はHDLまたはcommand lineのDPIの実行条件を必要とし、そのうち57件はその条件で一致します。残る84入力の原因はlibrary、interpretation、simulatorのいずれかです。2番目のbatchではruntime差分54件を分類しました。u01、u06〜u11、u13、uD、uGのすべてと、uCとuEの3件ずつです。3番目のbatchでは、残るruntime差分264件（u05、u12、u14〜u16、u18、u19、uB、uC、uE、uF）と、DPIの実行条件の下でも違いが残る4件を分類しました。後者の原因はどれもlibraryで、未分類の記録はなくなりました。このbatchで加えたのはlibrary 214件、interpretation 41件、simulator 13件です。通常の検査系のうち2件はcommand lineを読み、1件は正規表現で照合しますが、どれもDPIの実行条件を選んでいません。通常の実行のUVM_NO_DPIの構成では、固定版libraryは引数を返さず、globだけで照合するため、DPIの条件なら測れるlibraryの原因として数えます。[結果の内訳](results.ja.md#結果の解釈)のbuildの分類は、APIの名前がないといった症状でまとめたものなので、件数はここでの原因とは一致しません。libraryが原因のもののうち、固定版libraryのDEVIATIONS.mdに載っているのは3入力です。apply_config_settingsの既定のmodeの2入力（3番目、13.1.5.1）と、nullのmapを渡すget_local_mapの1入力（2番目、18.4.3.6）です。1番目の18.2.3.4は、どの既知入力にも関わりません。
 

@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="634"
      viewBox="0 0 862 634" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">What the 2826 tests measure</title>
-  <desc id="desc">By the record of Verilator 5.054, the 2826 tests split into 2343 tagged with verilator@5.054, 475 spec-only two-state tests and 8 four-state tests. The causes of the 475 spec-only tests are library 332, interpretation 65, simulator 21 and condition 57. By what a simulator's result measures, 2428 measure the simulator against the standard (the tagged tests, the simulator and condition causes and 7 four-state tests without an entry), and the pinned library keeps 398 from their expectation on any simulator (the library and interpretation causes and 1 four-state test).</desc>
+  <desc id="desc">By the record of Verilator 5.054, the 2826 tests split into 2347 tagged with verilator@5.054, 471 spec-only two-state tests and 8 four-state tests. The causes of the 471 spec-only tests are library 328, interpretation 65, simulator 21 and condition 57. By what a simulator's result measures, 2432 measure the simulator against the standard (the tagged tests, the simulator and condition causes and 7 four-state tests without an entry), and the pinned library keeps 394 from their expectation on any simulator (the library and interpretation causes and 1 four-state test).</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -19,29 +19,29 @@
   <rect width="862" height="634" fill="#ffffff"/>
   <text x="25" y="37" class="heading">What the 2826 tests measure</text>
   <text x="25" y="72" class="column">By the record of Verilator 5.054</text>
-  <rect x="25.0" y="84" width="664.9" height="28" rx="4.0" fill="#257de0"/>
-  <text x="33" y="103.5" class="inbar">2343</text>
-  <rect x="691.9" y="84" width="94.2" height="28" rx="4.0" fill="#f47230"/>
-  <text x="699.928" y="103.5" class="inbar">332</text>
+  <rect x="25.0" y="84" width="666.1" height="28" rx="4.0" fill="#257de0"/>
+  <text x="33" y="103.5" class="inbar">2347</text>
+  <rect x="693.1" y="84" width="93.1" height="28" rx="4.0" fill="#f47230"/>
+  <text x="701.063" y="103.5" class="inbar">328</text>
   <rect x="788.1" y="84" width="18.4" height="28" rx="4.0" fill="#6a4ce2"/>
   <rect x="808.6" y="84" width="6.0" height="28" rx="3.0" fill="#00b894"/>
   <rect x="816.6" y="84" width="16.2" height="28" rx="4.0" fill="#008a17"/>
   <rect x="834.7" y="84" width="2.3" height="28" rx="1.1" fill="#a0afbf"/>
   <text x="837" y="72" class="note" text-anchor="end">Four-state, not run by Verilator: 8</text>
   <path class="bracket" d="M 835.9 77 V 82"/>
-  <path class="bracket" d="M 25.0 118 V 122 H 689.9 V 118"/>
-  <path class="bracket" d="M 691.9 118 V 122 H 832.7 V 118 M 762.3 122 V 150"/>
-  <text x="25" y="144" class="note">Tagged verilator@5.054: 2343 (2248 runtime matches, 95 expected rejections)</text>
-  <text x="837" y="168" class="note" text-anchor="end">Spec-only, two-state: 475 (causes below)</text>
-  <text x="25" y="206" class="column">The 475 spec-only two-state tests by cause</text>
-  <rect x="25.0" y="218" width="563.4" height="28" rx="4.0" fill="#f47230"/>
-  <text x="33" y="237.5" class="inbar">332</text>
-  <rect x="590.4" y="218" width="110.3" height="28" rx="4.0" fill="#6a4ce2"/>
-  <text x="598.352" y="237.5" class="inbar">65</text>
-  <rect x="702.6" y="218" width="35.6" height="28" rx="4.0" fill="#00b894"/>
-  <text x="710.646" y="237.5" class="inbar">21</text>
-  <rect x="740.3" y="218" width="96.7" height="28" rx="4.0" fill="#008a17"/>
-  <text x="748.28" y="237.5" class="inbar">57</text>
+  <path class="bracket" d="M 25.0 118 V 122 H 691.1 V 118"/>
+  <path class="bracket" d="M 693.1 118 V 122 H 832.7 V 118 M 762.9 122 V 150"/>
+  <text x="25" y="144" class="note">Tagged verilator@5.054: 2347 (2252 runtime matches, 95 expected rejections)</text>
+  <text x="837" y="168" class="note" text-anchor="end">Spec-only, two-state: 471 (causes below)</text>
+  <text x="25" y="206" class="column">The 471 spec-only two-state tests by cause</text>
+  <rect x="25.0" y="218" width="561.3" height="28" rx="4.0" fill="#f47230"/>
+  <text x="33" y="237.5" class="inbar">328</text>
+  <rect x="588.3" y="218" width="111.2" height="28" rx="4.0" fill="#6a4ce2"/>
+  <text x="596.291" y="237.5" class="inbar">65</text>
+  <rect x="701.5" y="218" width="35.9" height="28" rx="4.0" fill="#00b894"/>
+  <text x="709.522" y="237.5" class="inbar">21</text>
+  <rect x="739.5" y="218" width="97.5" height="28" rx="4.0" fill="#008a17"/>
+  <text x="747.459" y="237.5" class="inbar">57</text>
   <rect x="25" y="264" width="14" height="14" rx="3" fill="#f47230"/>
   <text x="47" y="276" class="legendname">library</text>
   <text x="170" y="276" class="note">the pinned library differs from the cited clauses</text>
@@ -55,22 +55,22 @@
   <text x="47" y="348" class="legendname">condition</text>
   <text x="170" y="348" class="note">needs a DPI condition that the ordinary run does not link, and matches under it</text>
   <text x="25" y="392" class="column">By what the result of a simulator measures</text>
-  <rect x="25.0" y="404" width="657.5" height="28" rx="4.0" fill="#257de0"/>
-  <text x="33" y="423.5" class="inbar">2343</text>
-  <rect x="684.5" y="404" width="5.9" height="28" rx="2.9" fill="#00b894"/>
-  <rect x="692.4" y="404" width="16.0" height="28" rx="4.0" fill="#008a17"/>
-  <rect x="710.4" y="404" width="2.0" height="28" rx="1.0" fill="#a0afbf"/>
-  <rect x="724.3" y="404" width="90.6" height="28" rx="4.0" fill="#f47230"/>
-  <text x="732.332" y="423.5" class="inbar">332</text>
+  <rect x="25.0" y="404" width="658.6" height="28" rx="4.0" fill="#257de0"/>
+  <text x="33" y="423.5" class="inbar">2347</text>
+  <rect x="685.6" y="404" width="5.9" height="28" rx="2.9" fill="#00b894"/>
+  <rect x="693.5" y="404" width="16.0" height="28" rx="4.0" fill="#008a17"/>
+  <rect x="711.5" y="404" width="2.0" height="28" rx="1.0" fill="#a0afbf"/>
+  <rect x="725.5" y="404" width="89.5" height="28" rx="4.0" fill="#f47230"/>
+  <text x="733.464" y="423.5" class="inbar">328</text>
   <rect x="817.0" y="404" width="17.7" height="28" rx="4.0" fill="#6a4ce2"/>
   <rect x="836.7" y="404" width="0.3" height="28" rx="0.1" fill="#a0afbf"/>
-  <path class="bracket" d="M 25.0 438 V 442 H 712.3 V 438"/>
-  <path class="bracket" d="M 724.3 438 V 442 H 837.0 V 438 M 780.7 442 V 504"/>
-  <text x="25" y="466" class="strong">Measures the simulator against the standard: 2428</text>
-  <text x="25" y="488" class="note">2343 tagged + 21 simulator + 57 condition + 7 four-state without an entry</text>
-  <text x="837" y="524" class="strong" text-anchor="end">Kept from the expectation on any simulator by the pinned library: 398</text>
-  <text x="837" y="546" class="note" text-anchor="end">332 library + 65 interpretation + 1 four-state (library)</text>
+  <path class="bracket" d="M 25.0 438 V 442 H 713.5 V 438"/>
+  <path class="bracket" d="M 725.5 438 V 442 H 837.0 V 438 M 781.2 442 V 504"/>
+  <text x="25" y="466" class="strong">Measures the simulator against the standard: 2432</text>
+  <text x="25" y="488" class="note">2347 tagged + 21 simulator + 57 condition + 7 four-state without an entry</text>
+  <text x="837" y="524" class="strong" text-anchor="end">Kept from the expectation on any simulator by the pinned library: 394</text>
+  <text x="837" y="546" class="note" text-anchor="end">328 library + 65 interpretation + 1 four-state (library)</text>
   <path class="divider" d="M 25 568 H 837"/>
   <text x="25" y="592" class="foot">Differences in the second group do not measure the simulator; the Nightly report shows them in parentheses.</text>
-  <text x="25" y="614" class="foot">Counts of tools/known_causes.py summary with the pinned UVM 2020.3.1.</text>
+  <text x="25" y="614" class="foot">Counts of tools/known_causes.py summary with the pinned UVM 2020.3.2.</text>
 </svg>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="862" height="602"
-     viewBox="0 0 862 602" role="img" aria-labelledby="title desc" xml:lang="en">
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="582"
+     viewBox="0 0 862 582" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">The Nightly workflow</title>
-  <desc id="desc">Daily at 16:47 UTC or on manual dispatch, every test of main runs with the pinned UVM 2020.3.1 on kirimasim, iverilog-uvm and Xezim, each built from its latest main. kirimasim and iverilog-uvm also run every test with UVM 2020.3.2. kirimasim runs once with its default seed, and its job fails when a test that matched the previous night no longer does; iverilog-uvm runs seeds 1 and 73 in two jobs, Xezim in one. The publish job merges the seeds with merge_seeds.py, so that a test matches only when it matches on both, and results_history.py adds the results to the history and draws the report. The record of the newest full Regression on main (Verilator 5.054) is added once. Local runs of Lyra and Ghost are imported by hand. The results branch holds history.json, latest, charts and the README; the README of main shows charts/summary.svg.</desc>
+  <desc id="desc">Daily at 16:47 UTC or on manual dispatch, every test of main runs with the pinned UVM 2020.3.2 on kirimasim, iverilog-uvm and Xezim, each built from its latest main. kirimasim runs once with its default seed, and its job fails when a test that matched the previous night no longer does; iverilog-uvm runs seeds 1 and 73 in two jobs, Xezim in one. The publish job merges the seeds with merge_seeds.py, so that a test matches only when it matches on both, and results_history.py adds the results to the history and draws the report. The record of the newest full Regression on main (Verilator 5.054) is added once. Local runs of Lyra and Ghost are imported by hand. The results branch holds history.json, latest, charts and the README; the README of main shows charts/summary.svg.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -14,7 +14,7 @@
     .edge { fill: none; stroke: #52647a; stroke-width: 2; marker-end: url(#arrow); }
     .dashed { stroke-dasharray: 6 4; }
   </style>
-  <rect width="862" height="602" fill="#ffffff"/>
+  <rect width="862" height="582" fill="#ffffff"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
             markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -70,6 +70,5 @@
   <path class="edge dashed" d="M 140 448 V 412"/>
   <path class="edge" d="M 445 408 V 444"/>
   <path class="edge" d="M 590 490 H 633"/>
-  <text x="25" y="562" class="foot">Each simulator is built from its latest main; every test runs with the pinned UVM 2020.3.1, no DPI, 900 s per test.</text>
-  <text x="25" y="582" class="foot">kirimasim and iverilog-uvm also run every test with UVM 2020.3.2.</text>
+  <text x="25" y="562" class="foot">Each simulator is built from its latest main; every test runs with the pinned UVM 2020.3.2, no DPI, 900 s per test.</text>
 </svg>
