@@ -402,7 +402,7 @@ python3 tools/results_history.py update --history ../results --source local \
 
 新しいローカル実行も、同じ方法で行を置き換えます。
 
-Verilator 5.054の行は毎週の[Regression](#継続的インテグレーション)から作ります。Nightlyは毎晩、その夜の結果の前に、`main`での全体の実行がまとめた記録（成果物`verilator-regression`）のうち、履歴にまだない最新のものを加えます。時刻はその記録のもので、テストはRegressionが実行したcommitのcheckoutで数えます。行はその日付を保ち、その実行へリンクします。この手順が失敗しても、その夜はVerilatorを載せないだけで、止まりません。`verilator@5.054`のタグは、Verilator 5.054で一致したテストに付けているので、その一致数は独立した測定ではなく基準です。一致しないspecのみのテストは既知の差異とし、4値のテスト8件は実行しません。
+Verilator 5.054の行は毎週の[Regression](#継続的インテグレーション)から作ります。Nightlyは毎晩、その夜の結果の前に、`main`での全体の実行がまとめた記録（成果物`verilator-regression`）のうち、履歴にまだない最新のものを加えます。時刻はその記録のもので、テストはRegressionが実行したcommitのcheckoutで数えます。行はその日付を保ち、その実行へリンクします。固定版の移行前の実行など、固定版と違うUVMの版で作った記録は加えないので、固定版で全体のRegressionが実行されるまでVerilatorは載りません。この手順が失敗しても、その夜はVerilatorを載せないだけで、止まりません。`verilator@5.054`のタグは、Verilator 5.054で一致したテストに付けているので、その一致数は独立した測定ではなく基準です。一致しないspecのみのテストは既知の差異とし、4値のテスト8件は実行しません。
 
 2026年12月13日にUVM 2020.3.2が固定版になるまで、Nightlyは、kirimasimとiverilog-uvmで全テストを、固定版の2020.3.1に加えて2020.3.2でも実行していました。[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)がrunnerに別の版を使わせ、runnerとその指紋は変えません。履歴はそれらの実行を`kirimasim@2020.3.2`と`iverilog-uvm@2020.3.2`として保ちますが、レポートはもう表示しません。また、固定版と違う版で測った行には、測り直すまでのLyraとGhostの行のように、その版を記します。固定版は、accellera.orgから一度だけ取得し、その後はダイジェストをキーにActionsのキャッシュに保ちます（[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)）。12月12日のNightlyが実行したビルド`33170598`より前のkirimasimはUVM 2020.3.2をコンパイルできず、2020.3.2でのkirimasimの全テストが未対応でした。2020.3.2の`uvm_reg_bus_op`はメンバーに既定値を持ち、`uvm_reg_map`がそのキューを持つためで、これは[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)で依頼した機能です。そのビルドで実行した12月12日のNightlyでは、kirimasimは2020.3.2で2274件のテストに一致しました。
 

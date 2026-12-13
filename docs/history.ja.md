@@ -4894,3 +4894,7 @@ WSL2で、Verilator 5.054と2020.3.2により2値のテスト2,818件を測り�
 ## 2026-12-13 新しい固定版の最初の夜
 
 Nightlyのratchetは、前の夜に一致したテストが一致しなくなるとkirimasimのjobを失敗にし、レポートは前回の実行から結果が変わったテストを挙げます。2020.3.2を固定版にした最初の夜は、前の夜のkirimasimの結果が2020.3.1のものなので、版の変化をkirimasimの変化と数え、jobを失敗にするおそれがありました。前の夜が新しい固定版も実行し、同じ実行で`kirimasim@2020.3.2`として残していたときは、ratchetと[`results_history.py`](../tools/results_history.py)はその結果と比べるようにしました。次の夜からは、固定版の行とまた比べます。
+
+## 2026-12-13 別の版のRegressionの記録は加えない
+
+所有者は、2020.3.2への移行を、ブランチで全体のRegressionを実行した後ではなく、その前に`main`へ取り込むことにしました。12月13日の毎週のRegressionは`main`で2020.3.1を使って動いているので、Nightlyはその記録を`verilator@2020.3.1`として残すところでした。[`results_history.py`](../tools/results_history.py)をローカルで試すと、その行は固定版の結果と並んでレポートに残り続けました。そこで[Nightly](../.github/workflows/nightly.yml)は、固定版と違うUVMの版で実行した全体のRegressionの記録を加えないようにしました。レポートには、`main`で2020.3.2を使った最初の全体のRegressionからVerilator 5.054が載ります。[夜間実行](results.ja.md#夜間実行)
