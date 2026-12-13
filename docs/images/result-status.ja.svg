@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="610"
+     viewBox="0 0 862 610" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">テストのステータスが決まる流れ</title>
+  <desc id="desc">DPIが必要なテスト（:uvm_dpi: yes）は、DPIをリンクしないkirimasim、Icarus Verilog、Lyra、Xezimのrunnerではunsupportedになります。最初のエラーが未対応機能を示し、UT:の行を出す前に止まったものもunsupportedです（kirimasim、Icarus Verilog、Lyra）。不正な設計のテストは、エラーで拒否し、その行が:expected_stderr_regex:に合うかを検査します。それ以外のテストは各シードでビルドして実行し、UT:の行が.expectedと同じで、終了コードとメッセージが宣言どおりで、宣言のないUVM_ERROR・UVM_FATALがない（Ghost以外）かを検査します。検査がすべて成り立てばpass、成り立たないかビルド・実行に失敗すればfailです。ただしVerilatorの通常・command-line・regex runnerは、その実行条件のタグがないテストではknownとします。シード1と73では、両方で一致したテストだけを一致と数えます。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .label { font-size: 18px; font-weight: 700; }
+    .body { font-size: 15px; fill: #2d4157; }
+    .foot { font-size: 13.5px; fill: #52647a; }
+    .status { font-size: 17px; font-weight: 700; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .edgelabel { font-size: 14px; font-weight: 700; fill: #52647a; }
+    .edge { fill: none; stroke: #52647a; stroke-width: 2; marker-end: url(#arrow); }
+    .line { fill: none; stroke: #52647a; stroke-width: 2; }
+    .divider { fill: none; stroke: #d5dce4; }
+  </style>
+  <rect width="862" height="610" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#52647a"/>
+    </marker>
+  </defs>
+  <text x="25" y="37" class="heading">runnerがテストのステータスを決める流れ</text>
+  <rect x="25" y="60" width="480" height="66" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="41" y="87" class="label">DPIが必要で、runnerがリンクしない</text>
+  <text x="41" y="110" class="body">:uvm_dpi: yes。kirimasim・Icarus Verilog・Lyra・Xezimのrunner</text>
+  <rect x="25" y="154" width="480" height="96" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="41" y="181" class="label">最初のエラーが未対応機能を示す</text>
+  <text x="41" y="204" class="body">UT:の行より前に。kirimasim unsupported:、</text>
+  <text x="41" y="225" class="body">Icarus Verilog sorry:、Lyra is not yet supported</text>
+  <rect x="25" y="278" width="480" height="96" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="41" y="305" class="label">不正な設計（:should_fail_because:）</text>
+  <text x="41" y="328" class="body">検査：エラーで拒否し、その行が</text>
+  <text x="41" y="349" class="body">:expected_stderr_regex:に合う</text>
+  <rect x="25" y="402" width="480" height="118" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="41" y="429" class="label">それ以外：各シードでビルドして実行</text>
+  <text x="41" y="452" class="body">検査：UT:の行が.expectedと同じ、終了コードと</text>
+  <text x="41" y="473" class="body">メッセージが宣言どおり、宣言のない</text>
+  <text x="41" y="494" class="body">UVM_ERROR・UVM_FATALがない（Ghost以外）</text>
+  <path class="edge" d="M 110 126 V 150"/>
+  <text x="120" y="145" class="edgelabel">いいえ</text>
+  <path class="edge" d="M 110 250 V 274"/>
+  <text x="120" y="269" class="edgelabel">いいえ</text>
+  <path class="edge" d="M 110 374 V 398"/>
+  <text x="120" y="393" class="edgelabel">いいえ</text>
+  <rect x="637" y="140" width="200" height="34" rx="17" fill="#f4f6f8" stroke="#8797aa" stroke-width="2"/>
+  <text x="737" y="163" class="status" text-anchor="middle">unsupported</text>
+  <path class="edge" d="M 505 93 H 580 V 151 H 633"/>
+  <path class="edge" d="M 505 202 H 580 V 163 H 633"/>
+  <text x="517" y="87" class="edgelabel">はい</text>
+  <text x="517" y="196" class="edgelabel">はい</text>
+  <text x="517" y="320" class="edgelabel">はい</text>
+  <path class="line" d="M 505 326 H 560 V 461 H 505"/>
+  <path class="line" d="M 560 394 H 590"/>
+  <path class="edge" d="M 590 394 V 318 H 633"/>
+  <path class="edge" d="M 590 394 V 430 H 633"/>
+  <path class="edge" d="M 590 394 V 482 H 633"/>
+  <text x="637" y="290" class="edgelabel">検査がすべて成り立つ</text>
+  <rect x="637" y="301" width="120" height="34" rx="17" fill="#e7f6ea" stroke="#0aac23" stroke-width="2"/>
+  <text x="697" y="324" class="status" text-anchor="middle">pass</text>
+  <text x="637" y="370" class="edgelabel">検査が成り立たない、</text>
+  <text x="637" y="388" class="edgelabel">またはビルド・実行の失敗</text>
+  <rect x="637" y="413" width="120" height="34" rx="17" fill="#fdeaea" stroke="#dc3c3d" stroke-width="2"/>
+  <text x="697" y="436" class="status" text-anchor="middle">fail</text>
+  <rect x="637" y="465" width="120" height="34" rx="17" fill="#fff6dd" stroke="#fbb315" stroke-width="2"/>
+  <text x="697" y="488" class="status" text-anchor="middle">known</text>
+  <text x="765" y="487" class="status">*</text>
+  <path class="divider" d="M 25 544 H 837"/>
+  <text x="25" y="568" class="foot">* Verilatorの通常・command-line・regex runnerは、その実行条件のタグがないテストの不一致をfailでなくknownとします。</text>
+  <text x="25" y="590" class="foot">シード1と73では、両方で一致したテストだけを一致と数えます。別々の実行はmerge_seeds.pyで合わせます。</text>
+</svg>

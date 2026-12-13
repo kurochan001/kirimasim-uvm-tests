@@ -112,6 +112,8 @@ Other compilation failures of kirimasim, Icarus Verilog and Lyra can still be `f
 Xezim has no documented form for an unsupported feature, so each of its compilation failures is `fail`.
 Do not interpret the number of failed tests as the number of distinct bugs.
 
+![A test that needs DPI is unsupported on the kirimasim, Icarus Verilog, Lyra and Xezim runners, and so is one whose first error reports an unsupported feature before any UT: line. An illegal design is checked for a rejection on a line that matches its regular expression; any other test is built and run at each seed and checked for its UT: lines, exit code, messages and declared reports. When every check holds the status is pass; otherwise it is fail, or known on the ordinary, command-line and regex Verilator runners for a test without the tag of their condition.](images/result-status.svg)
+
 ### Q6. Why can Verilator exit successfully with KNOWN results?
 
 The command's exit code summarizes the run, while each JSON entry records a case's judgment; [Open the result JSON](reading-guide.md#open-the-result-json) shows how to list those entries before interpreting the summary.

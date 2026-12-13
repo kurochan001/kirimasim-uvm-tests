@@ -109,6 +109,8 @@ kirimasim、Icarus Verilog、Lyraでも、それ以外のコンパイル失敗�
 Xezimは未対応機能を報告する形を文書化していないため、コンパイル失敗はどれも`fail`です。
 失敗したテスト数を、そのまま異なる不具合の個数と解釈しないでください。
 
+![DPIが必要なテストはkirimasim、Icarus Verilog、Lyra、Xezimのrunnerではunsupportedで、最初のエラーがUT:の行より前に未対応機能を示したものもunsupportedになる。不正な設計は正規表現に合う行での拒否を、それ以外のテストは各シードでビルドして実行し、UT:の行、終了コード、メッセージ、宣言した報告を検査する。検査がすべて成り立てばpass、そうでなければfailで、Verilatorの通常・command-line・regex runnerではその実行条件のタグがないテストならknownになる。](images/result-status.ja.svg)
+
 ### Q6. KNOWNがあるのにVerilatorコマンドが成功するのはなぜですか
 
 コマンドの終了コードは実行全体の要約、JSONの各項目はケースごとの判定であり、要約を解釈する前に各項目を一覧する方法は[結果JSONを開く](reading-guide.ja.md#結果jsonを開く)で確認できます。
