@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="602"
+     viewBox="0 0 862 602" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">夜間実行の流れ</title>
+  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.1で実行します。kirimasimとiverilog-uvmはUVM 2020.3.2でも全テストを実行します。kirimasimは既定のシードで1回実行し、前夜に一致したテストが一致しなくなるとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyra・Ghostのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
+    .heading { font-size: 24px; font-weight: 700; }
+    .column { font-size: 16px; font-weight: 700; fill: #405269; }
+    .label { font-size: 18px; font-weight: 700; }
+    .body { font-size: 15px; fill: #2d4157; }
+    .foot { font-size: 14px; fill: #52647a; }
+    .edge { fill: none; stroke: #52647a; stroke-width: 2; marker-end: url(#arrow); }
+    .dashed { stroke-dasharray: 6 4; }
+  </style>
+  <rect width="862" height="602" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#52647a"/>
+    </marker>
+  </defs>
+  <text x="25" y="37" class="heading">夜間実行：ビルドからレポートまで</text>
+  <text x="25" y="72" class="column">夜間実行のジョブ（毎日16:47 UTC・手動、main）</text>
+  <text x="661" y="72" class="column">別のワークフロー</text>
+  <rect x="25" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="39" y="112" class="label">kirimasim</text>
+  <text x="39" y="135" class="body">既定のシード</text>
+  <text x="39" y="155" class="body">前夜の一致を失うと</text>
+  <text x="39" y="175" class="body">ジョブが失敗</text>
+  <rect x="232" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="246" y="112" class="label">iverilog-uvm</text>
+  <text x="246" y="135" class="body">シード1と73を</text>
+  <text x="246" y="155" class="body">別のジョブで</text>
+  <rect x="439" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
+  <text x="453" y="112" class="label">Xezim</text>
+  <text x="453" y="135" class="body">シード1と73を</text>
+  <text x="453" y="155" class="body">1つのジョブで</text>
+  <rect x="647" y="86" width="190" height="104" rx="9" fill="#f4f6f8" stroke="#8797aa"/>
+  <text x="661" y="112" class="label">Regression</text>
+  <text x="661" y="135" class="body">mainでの最新の全体</text>
+  <text x="661" y="155" class="body">実行の記録</text>
+  <text x="661" y="175" class="body">（Verilator 5.054）</text>
+  <rect x="25" y="214" width="812" height="210" rx="12" fill="#f7f9fb" stroke="#c3ccd6"/>
+  <text x="41" y="240" class="column">publishジョブ</text>
+  <rect x="232" y="252" width="397" height="64" rx="9" fill="#e8f5f3" stroke="#8797aa"/>
+  <text x="246" y="278" class="label">merge_seeds.py</text>
+  <text x="246" y="301" class="body">両方のシードで一致したテストだけを一致と数える</text>
+  <rect x="41" y="344" width="780" height="64" rx="9" fill="#e8f5f3" stroke="#8797aa"/>
+  <text x="55" y="370" class="label">results_history.py</text>
+  <text x="55" y="393" class="body">結果を履歴に加え、レポートと図を描く。Regressionの記録は1回だけ加える</text>
+  <rect x="25" y="448" width="230" height="84" rx="9" fill="#f4f6f8" stroke="#8797aa" stroke-dasharray="6 4"/>
+  <text x="39" y="474" class="label">ローカル実行</text>
+  <text x="39" y="497" class="body">Lyra・Ghostを手で</text>
+  <text x="39" y="517" class="body">取り込み、localと表示</text>
+  <rect x="300" y="448" width="290" height="84" rx="9" fill="#fdf3e7" stroke="#8797aa"/>
+  <text x="314" y="474" class="label">resultsブランチ</text>
+  <text x="314" y="497" class="body">history.json・latest/*.json</text>
+  <text x="314" y="517" class="body">charts/*.svg・README</text>
+  <rect x="637" y="448" width="200" height="84" rx="9" fill="#f4f6f8" stroke="#8797aa"/>
+  <text x="651" y="474" class="label">mainのREADME</text>
+  <text x="651" y="497" class="body">charts/summary.svg</text>
+  <text x="651" y="517" class="body">を表示</text>
+  <path class="edge" d="M 191 190 V 340"/>
+  <path class="edge" d="M 327.0 190 V 248"/>
+  <path class="edge" d="M 534.0 190 V 248"/>
+  <path class="edge" d="M 430.5 316 V 340"/>
+  <path class="edge" d="M 742.0 190 V 340"/>
+  <path class="edge dashed" d="M 140 448 V 412"/>
+  <path class="edge" d="M 445 408 V 444"/>
+  <path class="edge" d="M 590 490 H 633"/>
+  <text x="25" y="562" class="foot">各シミュレータは最新のmainからビルドし、全テストを固定版UVM 2020.3.1で、DPIなし、1件900秒までで実行します。</text>
+  <text x="25" y="582" class="foot">kirimasimとiverilog-uvmは、UVM 2020.3.2でも全テストを実行します。</text>
+</svg>

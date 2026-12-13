@@ -375,6 +375,8 @@ JSON出力は選択した実行のローカル記録であり、公開されるC
 
 ## 夜間実行
 
+![毎日、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで全テストを実行する。kirimasimのジョブは前夜の一致を失うと失敗する。publishジョブは2つのシードを合わせて両方で一致したテストだけを一致とし、Verilatorの最新の全体のRegressionの記録を1回だけ加え、results_history.pyがresultsブランチにレポートを描く。mainのREADMEはその要約の図を表示する。Lyra・Ghostのローカル実行は手で取り込む。](images/nightly-flow.ja.svg)
+
 [Nightly](../.github/workflows/nightly.yml)は毎晩16:47 UTC（日本時間1:47）と手動の実行で、`main`に対して動きます。kirimasim-testsのNightlyにならい、kirimasim、UVM対応フォークiverilog-uvm、[Xezim](https://github.com/aionhw/xezim)の最新の`main`を、その実行で決めたcommitでソースからビルドし、全テストを固定版UVM 2020.3.1ライブラリ・DPI無効で実行して、結果を`results`ブランチの履歴に加えます。条件は上のローカルの全件測定と同じで、テストごとの制限時間は900秒、kirimasimは既定のシード、iverilog-uvmはシード1と73の2つのjob、Xezimは同じシードを1つのjobで実行します。2つのシードの結果は[`tools/merge_seeds.py`](../tools/merge_seeds.py)がまとめ、両方で一致したテストだけを一致とします。Xezimは12月12日に加え、Xezim自身のCIと同じ方法でビルドします。runnerと事前に確かめた内容は[テストのガイド](testing.ja.md#xezim)で説明しています。公式のIcarus Verilogは固定版UVMのパッケージで止まり、Lyraはビルドと実行に何時間もかかり、Ghostは非公開のため、Nightlyでは実行しません。固定リリースVerilator 5.054の検査はCheckとRegressionで行います。
 
 [`tools/results_history.py`](../tools/results_history.py)が履歴を保ち、`results`ブランチに[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）と図を書きます。`main`のREADMEはその要約図`charts/summary.ja.svg`を表示するので、`main`にcommitしなくても最新の夜の結果がREADMEに出ます。レポートには、各シミュレータの最新結果について次の内容があります。
