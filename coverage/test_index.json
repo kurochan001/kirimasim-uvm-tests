@@ -76,7 +76,7 @@
     },
     "u05/test_field_op_rejects_combined_pack_unpack_flags": {
       "primary_clause": "5.7.2.2",
-      "inputs_sha256": "8bb57f98ccf034e4adc0db1ac8d1b969bb6016315eec7b9d7d44beeb07f4ff5d"
+      "inputs_sha256": "ccf5720e766d4b01a6be7edbe2522ba18a4af1650c9eb2015d4f26060c5907f6"
     },
     "u05/test_field_op_repeated_set_rejects_different_operation": {
       "primary_clause": "5.7.2.2",
@@ -7976,7 +7976,7 @@
     },
     "uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state": {
       "primary_clause": "F.6.2.4",
-      "inputs_sha256": "2a6b7cfb125c6e5b7bf7502870a2352b4d2543ff3edd86d0189d9fa03c16b673"
+      "inputs_sha256": "50e449466a1cf253b5cdc9381fd772b8478fc97181cf7ddcccadb1deafe9820b"
     },
     "uF/test_run_timeout_default_overridable_argument_allows_a_later_absolute_limit": {
       "primary_clause": "F.7.3.3",

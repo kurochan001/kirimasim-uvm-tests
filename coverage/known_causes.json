@@ -752,6 +752,32 @@
       }
     },
     {
+      "test": "u05/test_field_op_rejects_combined_pack_unpack_flags",
+      "inputs_sha256": "ccf5720e766d4b01a6be7edbe2522ba18a4af1650c9eb2015d4f26060c5907f6",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "5.7.2.2"
+        ],
+        "library": [
+          {
+            "file": "src/base/uvm_field_op.svh",
+            "text": "if (flag_check & !$onehot(flag_check)) begin"
+          }
+        ]
+      },
+      "note": {
+        "en": "5.7.2.2 makes it an error when the reserved bits of op_type match more than one operation. The pinned set tests flag_check & !$onehot(flag_check); the 1-bit result of ! is extended to the width of flag_check (IEEE 1800-2023 Table 11-21), so only bit 0, UVM_COPY, can make the condition true, and UVM_PACK | UVM_UNPACK is accepted without an error.",
+        "ja": "5.7.2.2は、op_typeの予約ビットが複数の操作に一致することをエラーとする。固定版のsetはflag_check & !$onehot(flag_check)を判定する。!の1ビットの結果はflag_checkの幅に拡張される（IEEE 1800-2023 Table 11-21）ため、条件を真にできるのはbit 0のUVM_COPYだけであり、UVM_PACK | UVM_UNPACKはエラーなしで受け付けられる。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "u05/test_field_operation_hook_enabled_after_flush_before_next_set",
       "inputs_sha256": "fdb78bb29af04406454908b579dd909c82c799a7c615cd6f94ad5f47ea89144a",
       "kind": "runtime",
@@ -12110,12 +12136,24 @@
           {
             "file": "src/base/uvm_coreservice.svh",
             "text": "pure virtual function uvm_phase_hopper get_phase_hopper();"
+          },
+          {
+            "file": "src/base/uvm_coreservice.svh",
+            "text": "pure virtual function uvm_test_runner get_test_runner();"
+          },
+          {
+            "file": "src/base/uvm_coreservice.svh",
+            "text": "pure virtual function void set_core_state(uvm_core_state state);"
+          },
+          {
+            "file": "src/base/uvm_coreservice.svh",
+            "text": "pure virtual function void initialize();"
           }
         ]
       },
       "note": {
-        "en": "The pinned uvm_coreservice_t adds the pure virtual get_phase_hopper, which F.4.1 does not declare, so an extension that implements every declared method does not compile.",
-        "ja": "固定版のuvm_coreservice_tは、F.4.1が宣言していないpure virtualのget_phase_hopperを加えているため、宣言されたすべてのmethodを実装した拡張がcompileできない。"
+        "en": "The pinned uvm_coreservice_t adds the pure virtual methods get_phase_hopper, get_test_runner, set_core_state and initialize, which F.4.1 does not declare, so an extension that implements every declared method does not compile.",
+        "ja": "固定版のuvm_coreservice_tは、F.4.1が宣言しない純粋仮想メソッドget_phase_hopper、get_test_runner、set_core_state、initializeを加えるため、宣言されたメソッドをすべて実装した拡張がcompileできない。"
       },
       "review": {
         "status": "ai",
@@ -13018,6 +13056,41 @@
       "note": {
         "en": "F.7.3.6 checks the error count in the root's end_of_elaboration_phase, which runs after the other components' in this bottom-up phase; the pinned root checks it when the phase starts, so the fatal comes before end_of_elaboration and misses errors reported during it.",
         "ja": "F.7.3.6は、rootのend_of_elaboration_phaseでerrorの数を調べると定め、この下から上へのphaseでは、それはほかのcomponentの後に動く。固定版のrootはphaseの開始時に調べるため、fatalはend_of_elaborationの前に出て、その間に報告されたerrorを見落とす。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state",
+      "inputs_sha256": "50e449466a1cf253b5cdc9381fd772b8478fc97181cf7ddcccadb1deafe9820b",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "F.7.3.2",
+          "F.6.2.4"
+        ],
+        "library": [
+          {
+            "file": "src/base/uvm_test_runner.svh",
+            "text": "cs.set_core_state(UVM_CORE_PRE_ABORT);"
+          },
+          {
+            "file": "src/base/uvm_test_runner.svh",
+            "text": "top.m_do_pre_abort();"
+          },
+          {
+            "file": "src/base/uvm_run_test_callback.svh",
+            "text": "UVM_CORE_PRE_ABORT: pre_abort();"
+          }
+        ]
+      },
+      "note": {
+        "en": "F.7.3.2 sets the core state to UVM_CORE_PRE_ABORT in a), calls uvm_component::pre_abort on the hierarchy in b) and then the pre_abort of the registered run-test callbacks in c). The pinned die calls the callbacks from the state change of a), through core_state_change, so they run before the component hooks.",
+        "ja": "F.7.3.2は、a)でcore stateをUVM_CORE_PRE_ABORTにし、b)で階層のuvm_component::pre_abortを呼び、c)で登録されたrun-testのcallbackのpre_abortを呼ぶ。固定版のdieは、a)の状態変更からcore_state_changeを通してcallbackを呼ぶため、callbackがcomponentのhookより先に動く。"
       },
       "review": {
         "status": "ai",
