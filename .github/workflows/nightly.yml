@@ -143,6 +143,18 @@ jobs:
               echo "No results of kirimasim before this run: the comparison is skipped."
               exit 0
             fi
+            # The first night after the pinned release moved: the night before
+            # also ran the newly pinned release, kept as kirimasim@<release>,
+            # and those are the results to compare with, so that a change of
+            # the release does not fail the job (tools/results_history.py
+            # compares the same way).
+            pinned=$(python3 -c 'import json; print(json.load(open("third_party/uvm.lock"))["version"])')
+            if git show "FETCH_HEAD:latest/kirimasim@$pinned.json" > same-release.json 2>/dev/null &&
+               python3 -c 'import json, sys; a, b = (json.load(open(p)).get("run_url") for p in sys.argv[1:]); sys.exit(not a or a != b)' \
+                 previous-kirimasim.json same-release.json; then
+              echo "The previous night also ran UVM $pinned; kirimasim is compared with those results."
+              mv same-release.json previous-kirimasim.json
+            fi
             python3 tools/results_ratchet.py previous-kirimasim.json results/kirimasim.json \
               | tee ratchet.log
             status=${PIPESTATUS[0]}

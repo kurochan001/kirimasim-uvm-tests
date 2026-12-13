@@ -400,6 +400,21 @@ def prune(directory: Path) -> list[dict]:
     return runs
 
 
+def same_release_base(directory: Path, sim: str, base: dict | None) -> dict | None:
+    """The results to compare sim with: base, or, in the first run after the
+    pinned release moved, the results of the newly pinned release that the
+    run of base kept under sim@<release> at the same time, so that a change of
+    the release is not reported as a change of the simulator."""
+    if base is None or "@" in sim or not base.get("run_url"):
+        return base
+    same = directory / "latest" / f"{sim}@{pinned_uvm()}.json"
+    if same.is_file():
+        kept_release = json.loads(same.read_text(encoding="utf-8"))
+        if kept_release.get("run_url") == base["run_url"]:
+            return kept_release
+    return base
+
+
 def save_json(path: Path, data) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -561,6 +576,7 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
         base = newest
         if again:
             base = json.loads(previous.read_text(encoding="utf-8")) if previous.is_file() else None
+        base = same_release_base(directory, sim, base)
         if newest and not again and newest.get("time") and \
                 parse_time(time) < parse_time(newest["time"]):
             # An earlier run than the latest recorded one. The results of the

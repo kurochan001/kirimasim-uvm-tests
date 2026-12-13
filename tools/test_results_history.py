@@ -345,6 +345,27 @@ class Update(unittest.TestCase):
         self.assertIn("kirimasim (UVM 2020.3.1)",
                       (self.directory / "charts" / "summary.svg").read_text(encoding="utf-8"))
 
+    def test_the_first_run_after_the_release_moved_is_compared_with_that_release(self):
+        before = self.kirimasim(["pass", "pass", "fail", "fail"])
+        newer = result("kirimasim", "kirimasim", dict(zip(
+            ["u05/test_a", "u05/test_b", "u18/test_c", "uB/test_d"],
+            ["pass", "fail", "pass", "fail"])), {"uvm": "2020.3.2"})
+        with mock.patch.object(history, "pinned_uvm", return_value="2020.3.1"):
+            self.add("2026-12-12T17:00:00Z", "https://example.test/runs/3", before, newer)
+        moved = result("kirimasim", "kirimasim", dict(zip(
+            ["u05/test_a", "u05/test_b", "u18/test_c", "uB/test_d"],
+            ["pass", "fail", "pass", "pass"])), {"uvm": "2020.3.2"})
+        with mock.patch.object(history, "pinned_uvm", return_value="2020.3.2"):
+            run = self.add("2026-12-13T17:00:00Z", "https://example.test/runs/4", moved)
+            changes = run["simulators"]["kirimasim"]["changes"]
+            # Compared with 2020.3.2 of the run before: only uB/test_d changed.
+            self.assertEqual((changes["passing"], changes["failing"]), (1, 0))
+            # A later run is compared with the pinned track again.
+            later = self.add("2026-12-14T17:00:00Z", "https://example.test/runs/5",
+                             self.kirimasim(["pass", "pass", "pass", "pass"]))
+            changes = later["simulators"]["kirimasim"]["changes"]
+            self.assertEqual((changes["passing"], changes["failing"]), (1, 0))
+
     def test_the_job_summary_lists_the_run(self):
         run = self.add("2026-12-11T17:00:00Z", "https://example.test/runs/2",
                        self.kirimasim(["pass", "fail", "pass", "unsupported"]))
