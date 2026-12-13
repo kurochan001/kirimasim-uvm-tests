@@ -4,6 +4,39 @@
 
 2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
 
+## 2026-12-14 Lyra 3bdf49aeとUVM 2020.3.2の全件測定（WSL2への依頼）
+
+12月13日に、固定版のUVMは2020.3.2になりました（`main`の`6f72b998`）。Nightlyのレポートにある Lyra の行は、12月5日に2020.3.1で測ったもので、`lyra (UVM 2020.3.1)`と表示されています。版の違いだけを見るため、12月5日と同じ実行ファイル（Lyra `3bdf49ae`を`bazel build -c opt //:lyra`でビルドしたもの、`version`は`build 118168e2a235`）で、全2,826入力を2020.3.2で測り直してください。条件は12月5日と同じで、既定のシードで1回、`--timeout 3600`、16並列です。期待値、タグ、原因の記録は変えません。
+
+WSL2では、次のとおりにしてください。`main`にはcommitもpushもしないでください。PRも作らないでください。
+
+1. 測定に使うチェックアウトで`git pull --ff-only origin main`を実行し、`third_party/uvm.lock`の`version`が`2020.3.2`であることを確かめてから、`python3 tools/fetch_uvm.py`でUVM 2020.3.2を取得します。測定が終わるまで、このチェックアウトでは`git pull`をしないでください。
+2. `sha256sum <Lyraの実行ファイル>`が`118168e2a235`で始まることを確かめます。違う場合や実行ファイルがない場合は、Lyraの`3bdf49ae`を`bazel build -c opt //:lyra`でビルドし直し、そのことと新しいSHA-256を`RUN.txt`に書きます。
+3. 次のコマンドで測ります。12月5日は4時間40分かかりました。実行中は、`free -g`と`sudo dmesg -T | grep -i -E 'out of memory|oom-kill|killed process'`でメモリを時々確かめます。OOM killerの記録が出たら止めて、`-j 8`でやり直します。
+
+```sh
+out=out/uvm-2020.3.2; mkdir -p "$out"
+python3 tools/run_lyra.py --lyra <Lyraの実行ファイル> --revision 3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d \
+  -j 16 --timeout 3600 --json "$out/lyra-3bdf49ae-uvm-2020.3.2.json" > "$out/lyra.log" 2>&1
+python3 -c 'import json, re, sys; p = re.compile(r"Killed|signal 9|out of memory|cannot allocate memory|timed out", re.I); print(sum(bool(p.search(r.get("reason", ""))) for r in json.load(open(sys.argv[1]))["tests"].values()))' \
+  "$out/lyra-3bdf49ae-uvm-2020.3.2.json"
+```
+
+4. 最後のコマンドが出す件数（理由がメモリ不足か時間切れを示すテストの数）を`RUN.txt`に書きます。12月5日の記録は0件でした。記録に、ホームのパス、ユーザー名、ホスト名、`/mnt/c/Users`が含まれていないことを確かめます。1件でも含まれていたら、pushせずに止め、そのことだけを所有者に伝えてください（含まれていた文字列は書かないでください）。
+5. 記録は書き換えずに、記録と`SHA256SUMS`、かかった時間と`-j`の値を書いた`RUN.txt`を持つ孤立したブランチ`transfer/uvm-2020.3.2-lyra`をpushします。このリポジトリは公開なので、ブランチがある間は記録も公開されます。どのworkflowもこのブランチでは動きません。Macで記録を取り込んだら、ブランチは消します。
+
+```sh
+grep -l -e "$HOME" -e "$(whoami)" -e "$(hostname)" -e /mnt/c/Users "$out/lyra-3bdf49ae-uvm-2020.3.2.json"   # 何か出たら止める
+tmp=$(mktemp -d)/transfer
+git worktree add --orphan -b transfer/uvm-2020.3.2-lyra "$tmp"
+cp "$out/lyra-3bdf49ae-uvm-2020.3.2.json" "$tmp/"
+(cd "$tmp" && sha256sum lyra-3bdf49ae-uvm-2020.3.2.json > SHA256SUMS \
+  && printf 'elapsed: <時間>\njobs: -j <値>\nmemory or time-outs: <件数>\n' > RUN.txt \
+  && git add . && git commit -m "Lyra 3bdf49ae with UVM 2020.3.2 for the Mac" \
+  && git push origin transfer/uvm-2020.3.2-lyra)
+git worktree remove "$tmp"
+```
+
 ## 2026-12-12 Verilator 5.054とUVM 2020.3.2の全件測定（WSL2）
 
 所有者は、固定版のUVMを2020.3.1から2020.3.2へ移すことを決めました。その最初の段階として、所有者の判断で、WSL2のマシンでVerilator 5.054とUVM 2020.3.2を使い、2値のテスト2,818件をシード1と73で測りました。依頼の手順は[`ad860155`の時点のこのファイル](https://github.com/kurochan001/kirimasim-uvm-tests/blob/ad860155194f7786c3206bc92fc6f506a072fa2b/HANDOFF.md)にあります。この記録はタグの根拠にはしていません。
@@ -186,6 +219,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+**Request to WSL2: Lyra 3bdf49ae with UVM 2020.3.2 (December 14).** Since December 13 the pinned UVM is 2020.3.2 (`main` at `6f72b998`). The Lyra row of the Nightly report is the December 5 run with 2020.3.1, shown as `lyra (UVM 2020.3.1)`. To see the change of the release alone, the request is to run all 2,826 inputs again with 2020.3.2 and the executable of December 5 (Lyra `3bdf49ae` built with `bazel build -c opt //:lyra`, version `build 118168e2a235`), under the conditions of that run: the default seed once, `--timeout 3600` and 16 tests at a time. The expectations, tags and cause record stay unchanged. The steps are in the Japanese section above: update the checkout and fetch 2020.3.2, check the SHA-256 of the executable, run `tools/run_lyra.py` while watching memory, check the record for memory errors, time-outs and local paths, and push it unchanged on the orphan branch `transfer/uvm-2020.3.2-lyra` with `SHA256SUMS` and `RUN.txt`, without committing to `main`. The Mac imports it and then deletes the branch.
 
 **Verilator 5.054 with UVM 2020.3.2 on WSL2 (December 12).** The owner decided to move the pinned UVM from 2020.3.1 to 2020.3.2. As its first stage, the WSL2 machine, which the owner chose, ran the 2,818 two-state tests with Verilator 5.054 and UVM 2020.3.2 at seeds 1 and 73; the steps of the request are in [this file at `ad860155`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/ad860155194f7786c3206bc92fc6f506a072fa2b/HANDOFF.md). The record is not evidence for a tag. WSL2 pushed `transfer/uvm-2020.3.2-verilator` (`ab578432`): of the 2,818 tests, 2,349 match, 466 are `known` and 3 fail. The three are tagged tests whose result changed with 2020.3.2: `u05/test_field_op_rejects_combined_pack_unpack_flags` and `uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state` differ in their output on seed 1, and `uF/test_pinned_core_extra_hook_control_dispatches_all_twenty_six_standard_methods` fails to build because `get_test_runner` is missing. The measurement took 8 hours 45 minutes, with `-j 12` for part 0 and `-j 16` for parts 1 to 19; a restart by Windows Update stopped it from 02:15 to 06:05 on December 13, the record of the unfinished part 9 was not kept, and the same loop went on from part 9. No record or log shows a lack of memory or time, and no part was measured again. The reasons of 24 `known` tests contained the absolute path of the local checkout, so WSL2 stopped the push; with the owner's approval, only the part before `tests/` or `third_party/` was removed, leaving the verdicts and input fingerprints unchanged, and the record as merged stays in `out/uvm-2020.3.2/` on WSL2. Since December 13 the runners record reasons without the path of the checkout. 61 of the 141 `known` build failures are link errors on UVM DPI functions, whose reasons name this host's linker, `mold`. Compared on the Mac with the 2020.3.1 results, 10 results changed: 9 come from the release, 6 differences that 2020.3.2 fixes and the 3 failures above, and the MAM test `u18/test_mam_greedy_fresh_low_history_89` matches at the same seeds with either release and differs at others. On December 13 the pinned release moved to 2020.3.2 ([history](docs/history.md#2026-12-13-the-pinned-uvm-moves-to-202032)); Ghost and Lyra are measured again with it.
 
