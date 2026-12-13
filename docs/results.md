@@ -27,15 +27,15 @@ Backend rows revisit inputs already included in the ordinary row under different
 
 A runtime match at seeds 1/73 still counts as one fixture, while a seed requested in configuration may be skipped after a first mismatch; [the seed-count explanation](faq.md#q201-did-all-2778-tests-run-at-two-seeds) explains how to read the execution scope column.
 
-Each row names the UVM release it was measured with; every row but the first used UVM 2020.3.1, the release pinned until December 13, 2026, when [UVM 2020.3.2 became the pinned release](history.md#2026-12-13-the-pinned-uvm-moves-to-202032).
+Each row names the UVM release it was measured with; every row but the first used UVM 2020.3.1, the release pinned until December 13, 2026, when [UVM 2020.3.2 became the pinned release](history.md#2026-12-13-the-pinned-uvm-moves-to-202032). The three rows of separate conditions had the same results with 2020.3.2, the same tests matching and differing, in a local run on the Mac on December 13.
 
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
 | Verilator 5.054, UVM 2020.3.2, before the switch | 2349 `pass`: 2254 runtime + 95 compile rejection; 466 `known`; 3 `fail`. On the switched suite, 2347 of the `pass` are tagged and 3 untagged; two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run | WSL2 run of December 12–13 on the inputs of `ad860155`, before the switch, with seeds 1/73. No full Regression has run with 2020.3.2 yet |
 | Verilator 5.054, UVM 2020.3.1 (pinned until December 13) | 2345 `pass`: 2250 runtime (two of them untagged) + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
-| Verilator 5.054, UVM 2020.3.1, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
-| Verilator 5.054, UVM 2020.3.1, original command-line VPI bridge and its regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
-| Verilator 5.054, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original command-line VPI bridge and its regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
 | kirimasim 0.4.0 (commit 4133d0dffc11), UVM 2020.3.1 | 99 expected compiler rejections, 2649 unsupported, 76 failures | December 2 frozen suite plus seven targeted measurements, including the revised FIFO fixture |
 | kirimasim development build `5fc42115`, UVM 2020.3.1 | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 6 source run on all 2826 inputs at `e80f62d1`, default seed, DPI disabled and 900 seconds per input |
 | kirimasim 0.5.0 release (commit `f4013f2c`), UVM 2020.3.1 | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 5 source run on all 2826 inputs at `761b6441`, default seed, DPI disabled and 900 seconds per input |

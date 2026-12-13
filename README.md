@@ -149,15 +149,15 @@ The new 48-bit register predictor test matched at seeds 1 and 73 in separate Ver
 
 The RTL field-write test exposed a pinned-library mask difference in both simulators. The isolated UVM control preserved the adjacent byte. [RTL byte-mask verification](docs/history.md#2026-12-04-a-frontdoor-byte-mask-on-a-real-rtl-word)
 
-Each row names the UVM release it was measured with; every row but the first used UVM 2020.3.1, the release pinned until December 13, 2026.
+Each row names the UVM release it was measured with; every row but the first used UVM 2020.3.1, the release pinned until December 13, 2026. The three rows of separate conditions had the same results with 2020.3.2, the same tests matching and differing, in a local run on the Mac on December 13.
 
 | Simulator and library | Observed result |
 | --- | --- |
 | Verilator 5.054, UVM 2020.3.2, ordinary runner, before the switch (WSL2, December 12–13, the inputs of suite `ad860155`) | 2254 runtime matches at seeds 1/73 (on the switched suite, three of them are untagged); 95 expected compile rejections; 466 known differences; 3 failures. After the switch, two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run. No full Regression has run with 2020.3.2 yet. [The switch](docs/history.md#2026-12-13-the-pinned-uvm-moves-to-202032) |
 | Verilator 5.054, UVM 2020.3.1 (pinned until December 13), ordinary runner | 2250 runtime matches at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known differences |
-| Verilator 5.054, UVM 2020.3.1, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
-| Verilator 5.054, UVM 2020.3.1, VPI command-line bridge and its regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
-| Verilator 5.054, UVM 2020.3.1, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, VPI command-line bridge and its regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, listed ordinary fixtures with regex and command-line DPI | Separate 26-case subset: 26 match both seeds |
 | kirimasim development build `da750929` (after 0.6.1), UVM 2020.3.1, [Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253) (December 11, ubuntu-24.04) | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `43d790df` |
 | kirimasim development build `5fc42115` (after 0.5.0), UVM 2020.3.1, full source run | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `e80f62d1` |
 | kirimasim 0.5.0 release `f4013f2c` (the commit "Release kirimasim 0.5.0"; the tag `v0.5.0` points to its descendant `ec31382c`), UVM 2020.3.1, full source run | 2,171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported across 2,826 inputs at suite revision `761b6441` |

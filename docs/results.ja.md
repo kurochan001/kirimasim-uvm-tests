@@ -17,15 +17,15 @@ backendの行は通常条件にも含まれる入力を条件を変えて測定�
 
 seed 1／73で一致しても検査系は1件と数え、設定で指定したseedも最初の不一致後には実行されない場合があるため、実行範囲の列の読み方は[seed件数の説明](faq.ja.md#q201-全2778テストを2-seedで実行しましたか)で確認できます。
 
-各行には、測ったUVMの版を記します。最初の行のほかは、2026年12月13日に[固定版がUVM 2020.3.2になる](history.ja.md#2026-12-13-固定版のuvmを202032へ移す)までの固定版、UVM 2020.3.1で測りました。
+各行には、測ったUVMの版を記します。最初の行のほかは、2026年12月13日に[固定版がUVM 2020.3.2になる](history.ja.md#2026-12-13-固定版のuvmを202032へ移す)までの固定版、UVM 2020.3.1で測りました。別条件の3行は、12月13日にMacのローカル実行で2020.3.2でも測り、一致したテストも違ったテストも同じでした。
 
 | シミュレータとライブラリ | 観測結果 | 実行範囲 |
 | --- | --- | --- |
 | Verilator 5.054・UVM 2020.3.2・切り替えの前 | `pass` 2349件：runtime 2254＋compile拒否95、`known` 466件、`fail` 3件。切り替えた後のスイートでは、`pass`のうち2347件がタグ付き、3件がタグなし。失敗のうち2件は2020.3.2の規格との違いとして記録し、残る1件は、2020.3.2が加えた3つのpure methodがhelperになかったもので、補った後はローカル実行でseed 1／73とも一致 | 12月12〜13日にWSL2で、切り替えの前の`ad860155`の入力をseed 1／73で測定。2020.3.2での全体のRegressionはまだ実行していない |
 | Verilator 5.054・UVM 2020.3.1（12月13日までの固定版） | `pass` 2345件：runtime 2250（うち2件はタグなし）＋compile拒否95、`known` 473件 | runtime一致はseed 1／73。期待compiler拒否は実行時seedを実行しない |
-| Verilator 5.054・UVM 2020.3.1・独自VPI HDL backend | `pass` 37件、`fail` 1件 | 重複する38件の別条件。一致はseed 1／73、差分はseed 1 |
-| Verilator 5.054・UVM 2020.3.1・独自command-line VPI bridge・そのregex DPI | `pass` 20件、`known` 3件 | 重複する23件の別条件。一致はseed 1／73、差分はseed 1 |
-| Verilator 5.054・UVM 2020.3.1・regex DPIとcommand-line DPIで再実行する通常検査系 | `pass` 26件 | `coverage/regex_dpi_variants.txt`による重複する26件の別条件。一致はseed 1／73 |
+| Verilator 5.054・UVM 2020.3.1と2020.3.2・独自VPI HDL backend | `pass` 37件、`fail` 1件 | 重複する38件の別条件。一致はseed 1／73、差分はseed 1 |
+| Verilator 5.054・UVM 2020.3.1と2020.3.2・独自command-line VPI bridge・そのregex DPI | `pass` 20件、`known` 3件 | 重複する23件の別条件。一致はseed 1／73、差分はseed 1 |
+| Verilator 5.054・UVM 2020.3.1と2020.3.2・regex DPIとcommand-line DPIで再実行する通常検査系 | `pass` 26件 | `coverage/regex_dpi_variants.txt`による重複する26件の別条件。一致はseed 1／73 |
 | kirimasim 0.4.0（commit 4133d0dffc11）・UVM 2020.3.1 | 期待したコンパイル拒否99件、unsupported 2649件、fail 76件 | 12月2日の固定スナップショットと、変更後のFIFOテストを含む個別測定7件 |
 | kirimasim 開発ビルド `5fc42115`・UVM 2020.3.1 | 実行時一致2171件、期待したコンパイル拒否99件、失敗386件、未対応170件 | 12月6日に `e80f62d1` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
 | kirimasim リリース版0.5.0（commit `f4013f2c`）・UVM 2020.3.1 | 実行時一致2171件、期待したコンパイル拒否99件、失敗386件、未対応170件 | 12月5日に `761b6441` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
