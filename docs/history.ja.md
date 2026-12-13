@@ -4830,7 +4830,7 @@ Lyra `3bdf49ae` で `761b6441` の全2,826入力を測りました。条件は�
 
 ## 2026-12-12 NightlyでUVM 2020.3.2も実行する
 
-所有者の依頼で、Nightlyは固定版の2020.3.1に加えて、Accelleraが2026年8月にアーカイブで公開したUVM 2020.3.2でも、kirimasimとiverilog-uvmで全テストを実行するようにしました。所有者は、スイートを2020.3.2へ移すのではなく、2020.3.1を固定版のまま残して2020.3.2をNightlyに加える方を選びました。全テストの入力の指紋がlockを含むため、移行にはVerilatorのタグと原因の記録474件の測り直しが必要で、kirimasimもまだ2020.3.2をコンパイルできないためです（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。[`third_party/uvm-2020.3.2.lock`](../third_party/uvm-2020.3.2.lock)がアーカイブと339ファイルを指定し、`tools/fetch_uvm.py --lock`が取得します。[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)は、runnerも指紋の対象のファイルも変えずに、runnerをその版で動かします。履歴はこれらの結果を`kirimasim@2020.3.2`と`iverilog-uvm@2020.3.2`として保ち、レポートで固定版と比べます。最初の実行の前に2020.3.2のソースを確かめたところ、原因の記録のlibrary 333件のうち、引用しているライブラリの記述が変わったのは2件でした。リリースノートには直った正誤21件があり、その中のMantis 8599（`lock_model()`の後でないと名前で検索できない）は、引用した記述は変わっていないものの、記録済みの差の一部の原因です。どの結果が変わるかは、実行して初めて分かります。[夜間実行](results.ja.md#夜間実行)
+所有者の依頼で、Nightlyは固定版の2020.3.1に加えて、Accelleraが2026年8月にアーカイブで公開したUVM 2020.3.2でも、kirimasimとiverilog-uvmで全テストを実行するようにしました。所有者は、スイートを2020.3.2へ移すのではなく、2020.3.1を固定版のまま残して2020.3.2をNightlyに加える方を選びました。全テストの入力の指紋がlockを含むため、移行にはVerilatorのタグと原因の記録474件の測り直しが必要で、kirimasimもまだ2020.3.2をコンパイルできないためです（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。[`third_party/uvm-2020.3.2.lock`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/69202e8ead5ca5eac90b30481bd1e756230bbadd/third_party/uvm-2020.3.2.lock)がアーカイブと339ファイルを指定し、`tools/fetch_uvm.py --lock`が取得します。[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)は、runnerも指紋の対象のファイルも変えずに、runnerをその版で動かします。履歴はこれらの結果を`kirimasim@2020.3.2`と`iverilog-uvm@2020.3.2`として保ち、レポートで固定版と比べます。最初の実行の前に2020.3.2のソースを確かめたところ、原因の記録のlibrary 333件のうち、引用しているライブラリの記述が変わったのは2件でした。リリースノートには直った正誤21件があり、その中のMantis 8599（`lock_model()`の後でないと名前で検索できない）は、引用した記述は変わっていないものの、記録済みの差の一部の原因です。どの結果が変わるかは、実行して初めて分かります。[夜間実行](results.ja.md#夜間実行)
 
 ## 2026-12-12 NightlyでXezimも実行する
 
@@ -4882,3 +4882,7 @@ WSL2で、Verilator 5.054と2020.3.2により2値のテスト2,818件を測り�
 - [componentのhookの後のpre-abortのcallback](../tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv)：F.7.3.2は、状態`UVM_CORE_PRE_ABORT`（a）、階層の`uvm_component::pre_abort`（b）、run-testのcallbackの`pre_abort`（c）をこの順に定めます。2020.3.2の`die`は、a)の状態変更から`core_state_change`を通してcallbackを呼ぶため、componentのhookより先になります。
 
 [宣言されたcore serviceのメソッドをすべて実装するテスト](../tests/uF/test_core_service_all_declared_methods_dispatch_through_the_abstract_base_view.sv)の記録は、固定版の`uvm_coreservice_t`がF.4.1に加える4つの純粋メソッド（`get_phase_hopper`、`get_test_runner`、`set_core_state`、`initialize`）をすべて引用するようにしました。2020.3.2のAccelleraの`DEVIATIONS.md`は、これらの違いをどれも挙げていません。upstreamへ報告するかどうかは、所有者が決めます。
+
+## 2026-12-13 Nightlyは固定版だけを実行する
+
+2020.3.2を固定版にしたので、所有者の決めたとおり、Nightlyはkirimasimとiverilog-uvmを別の版でもう一度実行することをやめました。固定版と並べて実行していた版が固定版になり、2020.3.1は残さないためです。履歴はそれまでの実行を保ちます。レポート（[`results_history.py`](../tools/results_history.py)）は、その後で固定版になった版の行（`kirimasim@2020.3.2`と`iverilog-uvm@2020.3.2`）を表示しなくなりました。また、別の版で測った行には、`Lyra (UVM 2020.3.1)`のように版を記します（Lyraを測り直すまで）。固定版がどの実行から適用されるかも書きます。Ghostの記録は版を`test_uvm`に記すので、履歴はそれも読むようになりました。2020.3.2のlockは[`uvm.lock`](../third_party/uvm.lock)になったので、代わりに[`third_party/uvm-2020.3.1.lock`](../third_party/uvm-2020.3.1.lock)を置きました。[`run_with_uvm.py`](../tools/run_with_uvm.py)で、以前の版とローカルで比べることはできます。

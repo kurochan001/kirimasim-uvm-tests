@@ -179,6 +179,28 @@ class Helpers(unittest.TestCase):
         self.assertEqual(history.suite_commit(history.ROOT, head[:12]), head)
         self.assertEqual(history.suite_commit(history.ROOT, "no-such-revision"), "")
 
+    def test_a_track_of_the_release_now_pinned_is_superseded(self):
+        with mock.patch.object(history, "pinned_uvm", return_value="2020.3.2"):
+            self.assertTrue(history.superseded("kirimasim@2020.3.2"))
+            self.assertFalse(history.superseded("kirimasim@2020.3.1"))
+            self.assertFalse(history.superseded("kirimasim"))
+            other = history.shown_name({"name": "Lyra", "uvm": "2020.3.1"})
+            self.assertEqual(other["name"], "Lyra (UVM 2020.3.1)")
+            for info in ({"name": "Lyra", "uvm": "2020.3.2"}, {"name": "Ghost"},
+                         {"name": "kirimasim (UVM 2020.3.1)", "uvm": "2020.3.1"}):
+                self.assertEqual(history.shown_name(info), info)
+
+    def test_the_run_since_which_the_release_is_pinned(self):
+        runs = [{"time": "2026-12-11T17:00:00Z", "simulators": {
+                    "kirimasim": {"uvm": "2020.3.1"}, "kirimasim@2020.3.2": {"uvm": "2020.3.2"}}},
+                {"time": "2026-12-12T17:00:00Z", "simulators": {"ghost": {}}},
+                {"time": "2026-12-13T17:00:00Z", "simulators": {"kirimasim": {"uvm": "2020.3.2"}}}]
+        with mock.patch.object(history, "pinned_uvm", return_value="2020.3.2"):
+            since = history.pinned_since(runs)
+            self.assertEqual((since[0]["time"], since[1]), ("2026-12-13T17:00:00Z", "2020.3.1"))
+            self.assertIsNone(history.pinned_since(runs[:2]))
+            self.assertIsNone(history.pinned_since(runs[2:]))
+
     def test_local_simulators_have_notes(self):
         for sim in ("lyra", "ghost"):
             self.assertIn("local", history.note(sim))

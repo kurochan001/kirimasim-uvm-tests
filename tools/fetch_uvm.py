@@ -8,16 +8,17 @@ Usage:
     python3 tools/fetch_uvm.py --lock FILE  the same for another locked release
 
 third_party/uvm.lock names the release (version), where it comes from
-(repository, tag and commit) and content_sha256, a digest of every file of
-the release: its path below the top directory and the SHA-256 of its bytes.
-The archive is fetched by commit, and the check is made on the extracted
-files rather than on the archive, whose compressed bytes the host may change.
-The library goes to third_party/uvm/<version>/, which is not committed.
+(repository, tag and commit, or the archive and its archive_sha256) and
+content_sha256, a digest of every file of the release: its path below the
+top directory and the SHA-256 of its bytes. The pinned UVM 2020.3.2 is
+published only as an archive on accellera.org, so its commit is empty. The
+check is made on the extracted files rather than on the archive, whose
+compressed bytes the host may change. The library goes to
+third_party/uvm/<version>/, which is not committed.
 
 --lock names another lock of the same form, such as
-third_party/uvm-2020.3.2.lock, which Nightly uses to run the suite with a
-second release (tools/run_with_uvm.py). Its commit may be empty when the
-release is published only as an archive; the check is the same.
+third_party/uvm-2020.3.1.lock, the release pinned until December 13, 2026,
+which tools/run_with_uvm.py can run the suite with for a comparison.
 """
 
 import argparse

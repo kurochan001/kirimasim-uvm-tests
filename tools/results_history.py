@@ -182,8 +182,8 @@ NOTES = {
             "default seed.",
     "ghost": "Ghost is an unreleased simulator that takes part under an alias; its executable "
              "cannot run on the Nightly's runners. Its results are those of a local run with the "
-             "pinned library, marked local; a test matches only when it matches on both "
-             "seeds 1 and 73.",
+             "library pinned at the time of the run, marked local; a test matches only when it "
+             "matches on both seeds 1 and 73.",
 }
 NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
@@ -198,8 +198,8 @@ NOTES_JA = {
             "表示します。Lyra にはシードを指定するオプションがないため、各テストを既定のシードで"
             "1 回実行しました。",
     "ghost": "Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは"
-             "夜間実行の runner では動かせません。結果は固定版ライブラリを使ったローカル実行の"
-             "もので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と"
+             "夜間実行の runner では動かせません。結果は、実行の時点の固定版ライブラリを使った"
+             "ローカル実行のもので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と"
              "数えます。",
 }
 
@@ -260,6 +260,38 @@ def has_runner(sim: str) -> bool:
     or for iverilog-uvm and icarus tools/run_iverilog.py."""
     base = base_of(sim)
     return (ROOT / "tools" / f"run_{RUNNERS.get(base, base)}.py").is_file()
+
+
+def superseded(sim: str) -> bool:
+    """Whether sim is kept for a release that has since become the pinned one,
+    such as kirimasim@2020.3.2 once 2020.3.2 is pinned: the results of that
+    release are then kept under the simulator's own id."""
+    return "@" in sim and sim.split("@", 1)[1] == pinned_uvm()
+
+
+def shown_name(info: dict) -> dict:
+    """info, with the release in its name when it was measured with a UVM
+    release other than the pinned one and its name does not say so."""
+    uvm = info.get("uvm")
+    if uvm and uvm != pinned_uvm() and "(UVM " not in info["name"]:
+        return {**info, "name": f"{info['name']} (UVM {uvm})"}
+    return info
+
+
+def pinned_since(runs: list[dict]) -> tuple[dict, str] | None:
+    """The first run that recorded the pinned release for a simulator of its
+    own id after an earlier run had recorded another release, with that
+    release, or None."""
+    pinned, before = pinned_uvm(), None
+    for run in runs:
+        releases = {info.get("uvm") for sim, info in run["simulators"].items()
+                    if "@" not in sim and info.get("uvm")}
+        if pinned in releases and before:
+            return run, before
+        other = sorted(releases - {pinned})
+        if other:
+            before = other[-1]
+    return None
 
 
 def kept(sim: str) -> bool:
@@ -446,8 +478,8 @@ def summarize(result: dict, before: dict[str, str] | None, illegal: set[str] = f
     return {
         "name": f"{result['name']} (UVM {release})" if release else result["name"],
         "version": result["version"],
-        **({"uvm": result["configuration"]["uvm"]}
-           if result.get("configuration", {}).get("uvm") else {}),
+        **({"uvm": uvm} if (uvm := result.get("configuration", {}).get("uvm")
+                              or result.get("configuration", {}).get("test_uvm")) else {}),
         "counts": counts,
         "rejections": rejections,
         "unsupported_dpi": dpi,
@@ -1053,7 +1085,8 @@ def heatmap(runs: list[dict], key: str, title: str, row_title, language: str = "
 
 
 def render(directory: Path, runs: list[dict]) -> None:
-    runs = [{**r, "simulators": {s: v for s, v in r["simulators"].items() if has_runner(s)}}
+    runs = [{**r, "simulators": {s: shown_name(v) for s, v in r["simulators"].items()
+                                 if has_runner(s) and not superseded(s)}}
             for r in runs]
     if not runs:
         return
@@ -1233,14 +1266,15 @@ def changes_section(run: dict, language: str = "en") -> str:
 def releases_section(runs: list[dict], language: str = "en") -> str:
     """The comparison of each other UVM release with the pinned one, from the
     latest run that has one, or "" when no run has one."""
-    run = next((r for r in reversed(runs) if r.get("releases")), None)
+    current = lambda r: {s: c for s, c in r.get("releases", {}).items() if not superseded(s)}
+    run = next((r for r in reversed(runs) if current(r)), None)
     if run is None:
         return ""
     tr = lambda en, ja: localized(language, en, ja)
     pinned = pinned_uvm()
     out = []
     by_release: dict[str, list[tuple[str, dict]]] = {}
-    for sim, cmp in sorted(run["releases"].items(), key=lambda kv: sim_order(kv[0])):
+    for sim, cmp in sorted(current(run).items(), key=lambda kv: sim_order(kv[0])):
         by_release.setdefault(sim.split("@", 1)[1], []).append((sim, cmp))
     for release, rows in sorted(by_release.items()):
         out += [tr(f"## UVM {release} compared with the pinned release",
@@ -1383,6 +1417,13 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
            "結果を `history.json` に追加し、以下の図を描きます。"
            "ローカル実行の結果も取り込むことができ、`local` と表示します。"),
         "",
+        *([tr(f"The pinned library has been UVM {pinned_uvm()} since the run of "
+              f"{parse_time(since[0]['time']):%Y-%m-%d}; earlier runs used UVM {since[1]}, and a "
+              "row measured with another release names it.",
+              f"固定版ライブラリは、{parse_time(since[0]['time']):%Y-%m-%d} の実行から UVM "
+              f"{pinned_uvm()} です。それより前の実行は UVM {since[1]} を使いました。"
+              "固定版と違う版で測った行には、その版を記します。"), ""]
+          if (since := pinned_since(runs)) else []),
         tr(f"Latest run: {when:%Y-%m-%d %H:%M} UTC, suite commit {commit_link(run['suite_commit'])}, "
            f"{run['tests']} tests{run_link}.",
            f"最新の実行: {when:%Y-%m-%d %H:%M} UTC、スイートのコミット {commit_link(run['suite_commit'])}、"

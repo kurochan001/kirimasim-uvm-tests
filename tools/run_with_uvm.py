@@ -2,7 +2,7 @@
 """Runs a runner of this suite with another locked UVM release.
 
 Usage:
-    python3 tools/run_with_uvm.py --lock third_party/uvm-2020.3.2.lock \\
+    python3 tools/run_with_uvm.py --lock third_party/uvm-2020.3.1.lock \\
         tools/run_kirimasim.py [arguments of the runner ...]
 
 The tests are written for the pinned release (third_party/uvm.lock), and
@@ -15,17 +15,18 @@ uvm_commit and uvm_content_sha256), which is how a record of another release
 is told apart; its runner fingerprint and the input fingerprints of its tests
 are those of an ordinary run, which the files they cover are.
 
-The Nightly workflow (.github/workflows/nightly.yml) runs kirimasim and
-iverilog-uvm this way with UVM 2020.3.2 beside the pinned 2020.3.1, to see
-which results the newer release changes. The expectations and the cause
-record (coverage/known_causes.json) stay those of the pinned release.
+Until December 13, 2026, the Nightly workflow ran kirimasim and
+iverilog-uvm this way with UVM 2020.3.2 beside the pinned 2020.3.1, and the
+WSL2 machine ran Verilator this way before 2020.3.2 became the pinned
+release. third_party/uvm-2020.3.1.lock keeps the earlier release for a local
+comparison. The expectations and the cause record (coverage/known_causes.json)
+stay those of the pinned release.
 
 tools/run_verilator.py is accepted too, for the measurement before a move of
 the pinned release: its record names the release in "uvm", and it is not
 evidence for an oracle tag, which names the pinned release. tools/run_lyra.py
 and tools/run_ghost.py are not accepted: Ghost checks the :uvm: of a test
-against the lock itself, and both are measured again once the pinned release
-has moved.
+against the lock itself, and both are measured with the pinned release.
 """
 
 import argparse

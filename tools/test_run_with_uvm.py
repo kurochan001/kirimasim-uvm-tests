@@ -59,13 +59,17 @@ class UseLock(unittest.TestCase):
             self.assertIn("must be one of run_kirimasim.py, run_iverilog.py, run_verilator.py",
                           r.stderr)
 
-    def test_the_lock_of_2020_3_2(self):
-        lock = json.loads((uvm_common.ROOT / "third_party" / "uvm-2020.3.2.lock")
-                          .read_text(encoding="utf-8"))
-        self.assertEqual(lock["version"], "2020.3.2")
-        self.assertEqual(lock["license"], "Apache-2.0")
-        self.assertRegex(lock["content_sha256"], r"^[0-9a-f]{64}$")
-        self.assertTrue(lock["archive"].startswith("https://www.accellera.org/"))
+    def test_the_locks_of_2020_3_2_and_2020_3_1(self):
+        pinned = uvm_common.lock()
+        self.assertEqual(pinned["version"], "2020.3.2")
+        self.assertEqual(pinned["license"], "Apache-2.0")
+        self.assertRegex(pinned["content_sha256"], r"^[0-9a-f]{64}$")
+        self.assertTrue(pinned["archive"].startswith("https://www.accellera.org/"))
+        earlier = json.loads((uvm_common.ROOT / "third_party" / "uvm-2020.3.1.lock")
+                             .read_text(encoding="utf-8"))
+        self.assertEqual(earlier["version"], "2020.3.1")
+        self.assertEqual(earlier["commit"], "78c06547a2a0a29b3dc9dcafae62b75b2ff61544")
+        self.assertRegex(earlier["content_sha256"], r"^[0-9a-f]{64}$")
 
 
 class Fetch(unittest.TestCase):
