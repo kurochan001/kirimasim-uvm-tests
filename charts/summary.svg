@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="394" viewBox="0 0 880 394" role="img">
-<title>Nightly results of the UVM suite: Latest run 2026-12-14 01:18 UTC · suite 6f72b99 · 2826 tests · pinned UVM 2020.3.2</title>
+<title>Nightly results of the UVM suite: Latest run 2026-12-14 09:00 UTC · suite 244d3d8 · 2826 tests · pinned UVM 2020.3.2</title>
 <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-pass{stroke:#1a7f37;fill:#1a7f37}.c-fail{stroke:#cf222e;fill:#cf222e}.c-known{stroke:#8c959f;fill:#8c959f}.c-unsupported{stroke:#bf8700;fill:#bf8700}.c-rejection{stroke:#4ac26b;fill:#4ac26b}.c-library{stroke:#ffaba8;fill:#ffaba8}.c-dpi{stroke:#eac54f;fill:#eac54f}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-pass{stroke:#3fb950;fill:#3fb950}.c-fail{stroke:#f85149;fill:#f85149}.c-known{stroke:#6e7681;fill:#6e7681}.c-unsupported{stroke:#d29922;fill:#d29922}.c-rejection{stroke:#196c2e;fill:#196c2e}.c-library{stroke:#6e2a2c;fill:#6e2a2c}.c-dpi{stroke:#845306;fill:#845306}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
 <rect class="bg" width="880" height="394" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">Nightly results of the UVM suite</text>
-<text x="20.0" y="48.0" class="muted" text-anchor="start">Latest run 2026-12-14 01:18 UTC · suite 6f72b99 · 2826 tests · pinned UVM 2020.3.2</text>
+<text x="20.0" y="48.0" class="muted" text-anchor="start">Latest run 2026-12-14 09:00 UTC · suite 244d3d8 · 2826 tests · pinned UVM 2020.3.2</text>
 <rect class="c-pass" x="20" y="66" width="12" height="12" rx="2"/>
 <text x="38.0" y="76.0" text-anchor="start">runtime match</text>
 <rect class="c-rejection" x="138.39999999999998" y="66" width="12" height="12" rx="2"/>
@@ -16,46 +16,43 @@
 <text x="559.2" y="76.0" text-anchor="start">unsupported</text>
 <rect class="c-dpi" x="645.9999999999999" y="66" width="12" height="12" rx="2"/>
 <text x="664.0" y="76.0" text-anchor="start">unsupported: needs DPI</text>
-<text x="20.0" y="112.0" class="strong" text-anchor="start">kirimasim (UVM 2020.3.1)</text>
-<text x="20.0" y="128.0" class="muted small" text-anchor="start">2772e55f5</text>
-<text x="20.0" y="143.0" class="muted small" text-anchor="start">recorded 2026-12-13</text>
+<text x="20.0" y="112.0" class="strong" text-anchor="start">kirimasim</text>
+<text x="20.0" y="128.0" class="muted small" text-anchor="start">b88a32a61</text>
 <rect class="track" x="230" y="100" width="410" height="20" rx="3"/>
-<rect class="c-pass" x="230.0" y="100" width="315.0" height="20"/>
-<rect class="c-rejection" x="545.0" y="100" width="14.4" height="20"/>
-<rect class="c-fail" x="559.3" y="100" width="0.6" height="20"/>
-<rect class="c-library" x="559.9" y="100" width="55.4" height="20"/>
+<rect class="c-pass" x="230.0" y="100" width="315.7" height="20"/>
+<rect class="c-rejection" x="545.7" y="100" width="14.4" height="20"/>
+<rect class="c-fail" x="560.1" y="100" width="0.6" height="20"/>
+<rect class="c-library" x="560.6" y="100" width="54.7" height="20"/>
 <rect class="c-unsupported" x="615.3" y="100" width="15.8" height="20"/>
 <rect class="c-dpi" x="631.2" y="100" width="8.8" height="20"/>
-<text x="654.0" y="115.0" class="strong" text-anchor="start">2270 match (80.3%)</text>
-<text x="654.0" y="130.0" class="muted small" text-anchor="start">386 differ (382 by the pinned library)</text>
+<text x="654.0" y="115.0" class="strong" text-anchor="start">2275 match (80.5%)</text>
+<text x="654.0" y="130.0" class="muted small" text-anchor="start">381 differ (377 by the pinned library)</text>
 <text x="654.0" y="144.0" class="muted small" text-anchor="start">170 unsupported</text>
-<text x="230.0" y="136.0" class="muted small" text-anchor="start">2171 runtime + 99 rejections · since the previous run: +0 −0</text>
-<text x="20.0" y="170.0" class="strong" text-anchor="start">iverilog-uvm (UVM 2020.3.1)</text>
+<text x="230.0" y="136.0" class="muted small" text-anchor="start">2176 runtime + 99 rejections · since the previous run: +1 −0</text>
+<text x="20.0" y="170.0" class="strong" text-anchor="start">iverilog-uvm</text>
 <text x="20.0" y="186.0" class="muted small" text-anchor="start">a5c63134f · seeds 1, 73</text>
-<text x="20.0" y="201.0" class="muted small" text-anchor="start">recorded 2026-12-13</text>
 <rect class="track" x="230" y="158" width="410" height="20" rx="3"/>
-<rect class="c-pass" x="230.0" y="158" width="325.6" height="20"/>
-<rect class="c-rejection" x="555.6" y="158" width="0.3" height="20"/>
-<rect class="c-fail" x="555.9" y="158" width="19.7" height="20"/>
-<rect class="c-library" x="575.6" y="158" width="55.6" height="20"/>
+<rect class="c-pass" x="230.0" y="158" width="326.1" height="20"/>
+<rect class="c-rejection" x="556.1" y="158" width="0.3" height="20"/>
+<rect class="c-fail" x="556.4" y="158" width="19.7" height="20"/>
+<rect class="c-library" x="576.2" y="158" width="55.0" height="20"/>
 <rect class="c-dpi" x="631.2" y="158" width="8.8" height="20"/>
-<text x="654.0" y="173.0" class="strong" text-anchor="start">2246 match (79.5%)</text>
-<text x="654.0" y="188.0" class="muted small" text-anchor="start">519 differ (383 by the pinned library)</text>
+<text x="654.0" y="173.0" class="strong" text-anchor="start">2250 match (79.6%)</text>
+<text x="654.0" y="188.0" class="muted small" text-anchor="start">515 differ (379 by the pinned library)</text>
 <text x="654.0" y="202.0" class="muted small" text-anchor="start">61 unsupported</text>
-<text x="230.0" y="194.0" class="muted small" text-anchor="start">2244 runtime + 2 rejections · since the previous run: +0 −0</text>
-<text x="20.0" y="228.0" class="strong" text-anchor="start">xezim (UVM 2020.3.1)</text>
-<text x="20.0" y="244.0" class="muted small" text-anchor="start">22a8ad2f6 · seeds 1, 73</text>
-<text x="20.0" y="259.0" class="muted small" text-anchor="start">recorded 2026-12-13</text>
+<text x="230.0" y="194.0" class="muted small" text-anchor="start">2248 runtime + 2 rejections · since the previous run: +1 −0</text>
+<text x="20.0" y="228.0" class="strong" text-anchor="start">xezim</text>
+<text x="20.0" y="244.0" class="muted small" text-anchor="start">207f8d1f2 · seeds 1, 73</text>
 <rect class="track" x="230" y="216" width="410" height="20" rx="3"/>
-<rect class="c-pass" x="230.0" y="216" width="318.9" height="20"/>
-<rect class="c-rejection" x="548.9" y="216" width="2.9" height="20"/>
-<rect class="c-fail" x="551.8" y="216" width="25.5" height="20"/>
-<rect class="c-library" x="577.3" y="216" width="53.8" height="20"/>
+<rect class="c-pass" x="230.0" y="216" width="319.6" height="20"/>
+<rect class="c-rejection" x="549.6" y="216" width="2.9" height="20"/>
+<rect class="c-fail" x="552.5" y="216" width="25.4" height="20"/>
+<rect class="c-library" x="577.9" y="216" width="53.2" height="20"/>
 <rect class="c-dpi" x="631.2" y="216" width="8.8" height="20"/>
-<text x="654.0" y="231.0" class="strong" text-anchor="start">2218 match (78.5%)</text>
-<text x="654.0" y="246.0" class="muted small" text-anchor="start">547 differ (371 by the pinned library)</text>
+<text x="654.0" y="231.0" class="strong" text-anchor="start">2223 match (78.7%)</text>
+<text x="654.0" y="246.0" class="muted small" text-anchor="start">542 differ (367 by the pinned library)</text>
 <text x="654.0" y="260.0" class="muted small" text-anchor="start">61 unsupported</text>
-<text x="230.0" y="252.0" class="muted small" text-anchor="start">2198 runtime + 20 rejections · since the previous run: +7 −0</text>
+<text x="230.0" y="252.0" class="muted small" text-anchor="start">2203 runtime + 20 rejections · since the previous run: +7 −2</text>
 <text x="20.0" y="286.0" class="strong" text-anchor="start">lyra (UVM 2020.3.1)</text>
 <text x="20.0" y="302.0" class="muted small" text-anchor="start">3bdf49ae8</text>
 <text x="20.0" y="317.0" class="muted small" text-anchor="start">recorded 2026-12-05 (local)</text>
@@ -72,6 +69,7 @@
 <text x="230.0" y="310.0" class="muted small" text-anchor="start">2260 runtime + 99 rejections · first run</text>
 <text x="20.0" y="344.0" class="strong" text-anchor="start">Ghost</text>
 <text x="20.0" y="360.0" class="muted small" text-anchor="start">private build bab5ba40edd9 · seeds 1, 73</text>
+<text x="20.0" y="375.0" class="muted small" text-anchor="start">recorded 2026-12-14 (local)</text>
 <rect class="track" x="230" y="332" width="410" height="20" rx="3"/>
 <rect class="c-pass" x="230.0" y="332" width="331.9" height="20"/>
 <rect class="c-rejection" x="561.9" y="332" width="7.4" height="20"/>
