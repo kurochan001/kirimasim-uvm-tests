@@ -145,12 +145,13 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
-| kirimasim `5fc42115` (after 0.5.0) / pinned UVM | December 6 source run of all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of the 0.5.0 release commit `f4013f2c` |
+| kirimasim `5fc42115` (after 0.5.0) / UVM 2020.3.1 | December 6 source run of all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of the 0.5.0 release commit `f4013f2c` |
 | Ghost / bundled UVM | 1077 unchanged cases: 205 pass and 872 fail at each seed; 1749 inputs unmeasured |
-| Ghost / pinned UVM | December 4 sweep of all 2826 inputs: 2334 pass and 492 fail at each seed |
-| iverilog-uvm `ab8fcba0` / pinned UVM | December 5 run of all 2826 inputs on seeds 1 and 73: 2244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported |
-| Icarus Verilog master `df626f7b` and 13.0 / pinned UVM | December 5 runs of all 2826 inputs: master has 2826 unsupported and 13.0 has 2765 failures and 61 unsupported; neither reaches the code of a test |
-| Lyra `3bdf49ae` / pinned UVM | December 5 run of all 2826 inputs, once with the default seed: 2260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported |
+| Ghost / UVM 2020.3.2 | December 14 sweep of all 2826 inputs: 2339 pass and 487 fail at each seed |
+| Ghost / UVM 2020.3.1 (pinned until December 13) | December 4 sweep of all 2826 inputs: 2334 pass and 492 fail at each seed |
+| iverilog-uvm `ab8fcba0` / UVM 2020.3.1 | December 5 run of all 2826 inputs on seeds 1 and 73: 2244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported |
+| Icarus Verilog master `df626f7b` and 13.0 / UVM 2020.3.1 | December 5 runs of all 2826 inputs: master has 2826 unsupported and 13.0 has 2765 failures and 61 unsupported; neither reaches the code of a test |
+| Lyra `3bdf49ae` / UVM 2020.3.1 | December 5 run of all 2826 inputs, once with the default seed: 2260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported |
 
 The 472 ordinary known differences comprise 326 runtime mismatches (325 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 
