@@ -30,7 +30,7 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 [![最新の夜間実行の結果：各シミュレータの一致・不一致・未対応のテスト数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
-固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。固定版ライブラリは、2026年12月13日からUVM 2020.3.2です（[理由と手順](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)）。それまでは2020.3.1で、Nightlyはkirimasimとiverilog-uvmを2020.3.2でも実行していました。別の版で測った行には、その版を記します。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Lyraは12月5日、Ghostは12月4日。測り直すまではどちらも2020.3.1）を付けて載せます。Verilator 5.054は、毎週のRegressionの最新の全体実行の日付を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
+固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。固定版ライブラリは、2026年12月13日からUVM 2020.3.2です（[理由と手順](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)）。それまでは2020.3.1で、Nightlyはkirimasimとiverilog-uvmを2020.3.2でも実行していました。別の版で測った行には、その版を記します。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Ghostは12月14日で2020.3.2、Lyraは12月5日で、測り直すまでは2020.3.1）を付けて載せます。Verilator 5.054は、毎週のRegressionの最新の全体実行の日付を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
 
 ## UVM対応の進捗
 
@@ -69,7 +69,7 @@ factoryはオブジェクトの生成、phaseは実行段階、TLMはcomponent�
 主引用でM1〜M3に数えるRTL結合テスト14件は、小さな独自のRTL設計でUVMコンポーネントを動かします。5件はレジスタファイルにclocking block、設定データベースの仮想インターフェース、アダプタと予測器付きのレジスタモデル、analysis FIFO経由のscoreboardを接続します。ほかの5件は、activeとpassiveのエージェント、パラメーター付きの仮想インターフェース、独立したクロック、リセットとフェーズジャンプ、組み込みレジスタシーケンスを検査します。 [レジスタファイルの検査](docs/faq.ja.md#q434-rtl結合profileは何を検査しますか) · [テストベンチ構成の検査](docs/faq.ja.md#q455-3回目のレビューのtestbench形のテストは何を検査しますか)
 
 残る4件は、不要な書き込みの抑制、ミラー比較の再有効化、逆順のRTL応答と再試行、フィールド書き込み時にモデル化していないバイトが保持されるかを検査します。 [11月24日の追加テスト](docs/history.ja.md#2026-11-24-状態変更と未完了要求) · [RTLフロントドアのバイトマスク](docs/history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク)
-4値のテスト8件（`:fourstate: yes`）は、型付きイベント、configuration、resource、TLM FIFO、pool、queue、記録、field macroのcopyでXとZの値を検査します。2値のoracleはXやZを表せないためspecのみで、規格が定めていない経路は[4値の節](docs/testing.ja.md#4値の経路)に一覧しています。Ghostのライブラリ方式では両シードで7件が一致し、範囲外のキュー参照で固定版UVMの既知差分を確認しました。
+4値のテスト8件（`:fourstate: yes`）は、型付きイベント、configuration、resource、TLM FIFO、pool、queue、記録、field macroのcopyでXとZの値を検査します。2値のoracleはXやZを表せないためspecのみで、規格が定めていない経路は[4値の節](docs/testing.ja.md#4値の経路)に一覧しています。Ghostのライブラリ方式では、12月4日の2020.3.1でも12月14日の2020.3.2でも両シードで7件が一致し、範囲外のキュー参照ではどちらの版でも固定版UVMの既知差分を確認しました。
 乱数化のテスト5件は、作成後のconstraint_modeとrand_mode、inline制約とその名前の範囲、呼出し順、randcの周期という性質で、macroによる乱数化を判定します。[Q438](docs/faq.ja.md#q438-乱数化の性質profileは何を検査しますか)で説明しています。
 ユーザーpackageのテスト5件は、agent、sequence、environment、extensionのclassを別ファイルからcompileする4 packageに置き、factoryの静的登録、名前による生成、type_id::create、overrideがpackageの境界を越えて働くことを確かめます。[Q442](docs/faq.ja.md#q442-ユーザーpackageのprofileは何を検査しますか)で説明しています。
 段階0のテスト1件は、uvm_pkgをimportして1つのenum値を名指しするだけで、UVM objectを作らず、run_testも呼びません。各テストに0（uvm_pkgだけ）から6（register層）までの段階を与える[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)の最初の段階です。
@@ -143,7 +143,7 @@ simulation一致とcompiler拒否は別の検査なので、以下のラベル�
 
 RTLのフィールド書き込みでは、両シミュレータで固定版UVMのマスク差分を確認しました。ライブラリ側のマスクを変えた対照では隣のバイトが保持されました。 [RTLのバイトマスク検証](docs/history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク)
 
-各行には、測ったUVMの版を記します。最初の行のほかは、2026年12月13日までの固定版のUVM 2020.3.1で測りました。別条件の3行は、12月13日にMacのローカル実行で2020.3.2でも測り、一致したテストも違ったテストも同じでした。
+各行には、測ったUVMの版を記します。最初と最後の行はUVM 2020.3.2、Ghostの同梱UVMの行はその同梱ライブラリで、ほかの行は2026年12月13日までの固定版のUVM 2020.3.1で測りました。別条件の3行は、12月13日にMacのローカル実行で2020.3.2でも測り、一致したテストも違ったテストも同じでした。
 
 | シミュレータとライブラリ | 観測結果 |
 | --- | --- |
@@ -163,7 +163,8 @@ RTLのフィールド書き込みでは、両シミュレータで固定版UVM�
 | Icarus Verilog 13.0（`v13_0`）・UVM 2020.3.1・全件測定 | 同じ2,826入力で、失敗2,765件、未対応61件。UVM 2020.3.1のパッケージが構文エラーで止まる |
 | Lyra `3bdf49ae`・UVM 2020.3.1・全件測定 | `bazel build -c opt //:lyra` で作ったビルドで、同じ2,826入力を既定シードで1回測定し、実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
 | Ghost・同梱UVMの過去の記録 | 1077件で各seed一致205件・不一致872件、1749入力は未測定 |
-| Ghost・UVM 2020.3.1 | 現行2,826入力で、各シード2,334件通過、492件失敗。診断の期待を更新した1件は個別再測定を反映。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
+| Ghost・UVM 2020.3.1（12月13日までの固定版） | 12月4日の2,826入力で、各シード2,334件通過、492件失敗。診断の期待を更新した1件は個別再測定を反映。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
+| Ghost・UVM 2020.3.2 | 12月14日に`6f72b998`の2,826入力で、各シード2,339件通過、487件失敗。失敗のうち391件は固定版ライブラリが原因。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月14日のuvm-202032での全件測定) |
 
 iverilog-uvmと13.0の行の未対応61件は `:uvm_dpi: yes` のテストで、masterの2,826件にも含まれます。`run_iverilog.py` はこれらを実行せず、未対応と報告します。
 
