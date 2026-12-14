@@ -4497,6 +4497,221 @@
      ]
     }
    }
+  },
+  {
+   "time": "2026-12-14T01:18:08Z",
+   "suite_commit": "6f72b998c47ec72f12b3a610c6ecf1c701f73450",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/722d75e758dc9a70b328c93043d358e4ec265239/docs/ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032",
+   "tests": 2826,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 73,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 245,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 214,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1036,
+    "2": 102,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "ghost": {
+     "name": "Ghost",
+     "version": "private build bab5ba40edd9",
+     "uvm": "2020.3.2",
+     "counts": {
+      "pass": 2339,
+      "fail": 487,
+      "known": 0,
+      "unsupported": 0
+     },
+     "rejections": 51,
+     "unsupported_dpi": 0,
+     "library_fails": 391,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       33,
+       39
+      ],
+      "u05": [
+       74,
+       100
+      ],
+      "u06": [
+       64,
+       73
+      ],
+      "u07": [
+       24,
+       35
+      ],
+      "u08": [
+       63,
+       72
+      ],
+      "u09": [
+       57,
+       64
+      ],
+      "u10": [
+       134,
+       145
+      ],
+      "u11": [
+       19,
+       22
+      ],
+      "u12": [
+       190,
+       208
+      ],
+      "u13": [
+       51,
+       59
+      ],
+      "u14": [
+       127,
+       155
+      ],
+      "u15": [
+       116,
+       131
+      ],
+      "u16": [
+       152,
+       189
+      ],
+      "u17": [
+       7,
+       11
+      ],
+      "u18": [
+       528,
+       667
+      ],
+      "u19": [
+       148,
+       179
+      ],
+      "uB": [
+       218,
+       245
+      ],
+      "uC": [
+       65,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       150,
+       214
+      ],
+      "uG": [
+       17,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       874,
+       1036
+      ],
+      "2": [
+       94,
+       102
+      ],
+      "3": [
+       70,
+       114
+      ],
+      "4": [
+       280,
+       340
+      ],
+      "5": [
+       229,
+       252
+      ],
+      "6": [
+       791,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "exit code 2, expected 0",
+        33
+       ],
+       [
+        "output differs",
+        15
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 7,
+      "failing": 1,
+      "passing_tests": [
+       "u01/test_case_sensitive_register_0_101",
+       "u01/test_case_sensitive_register_1_101",
+       "u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots",
+       "u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants",
+       "uB/test_field_macro_constant_property_is_not_a_legal_data_operation_argument",
+       "uF/test_run_test_callbacks_bracket_real_phasing_and_observe_core_lifecycle_states",
+       "uF/test_run_test_callbacks_without_deletion_observe_each_registered_hook_and_core_states"
+      ],
+      "failing_tests": [
+       [
+        "uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state",
+        "fail",
+        "output differs"
+       ]
+      ],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     }
+    }
+   },
+   "source": "local"
   }
  ]
 }
