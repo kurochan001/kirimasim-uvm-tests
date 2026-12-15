@@ -123970,8 +123970,8 @@
         "ja": "base型のregex lookupは正確な引数で独自overrideへ委譲する。"
       },
       "conditions": {
-        "en": "An original pool extension implements the printed virtual signatures with identical formal names and returns its own live queue.",
-        "ja": "独自pool拡張は同じformal名で印刷virtual signatureを実装し、自身のlive queueを返す。"
+        "en": "The pool extension matches the base signature, including formal names, omits the optional virtual qualifier, and returns its own queue.",
+        "ja": "派生クラスは仮引数名を含めて基底側の宣言に合わせ、省略可能なvirtualを付けずに自身のキューを返す。"
       },
       "expected": {
         "en": "One call, exact argument strings and the original returned queue are observed.",
@@ -124004,8 +124004,8 @@
         "ja": "base型のscope lookupは正確な引数で独自overrideへ委譲する。"
       },
       "conditions": {
-        "en": "An original pool extension implements the printed virtual signatures with identical formal names and returns its own live queue.",
-        "ja": "独自pool拡張は同じformal名で印刷virtual signatureを実装し、自身のlive queueを返す。"
+        "en": "The pool extension matches the base signature, including formal names, omits the optional virtual qualifier, and returns its own queue.",
+        "ja": "派生クラスは仮引数名を含めて基底側の宣言に合わせ、省略可能なvirtualを付けずに自身のキューを返す。"
       },
       "expected": {
         "en": "One call, exact argument strings and the original returned queue are observed.",

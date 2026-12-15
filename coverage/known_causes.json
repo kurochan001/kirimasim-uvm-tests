@@ -11622,6 +11622,37 @@
       }
     },
     {
+      "test": "uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle",
+      "inputs_sha256": "7e31fc92b7532fffda8d87f726450f6beb3ce150ac7652467722feefa61eac96",
+      "kind": "runtime",
+      "cause": "library",
+      "evidence": {
+        "clauses": [
+          "C.2.4.4.7",
+          "C.2.4.4.8"
+        ],
+        "library": [
+          {
+            "file": "src/base/uvm_resource_pool.svh",
+            "text": "\n  function uvm_resource_types::rsrc_q_t lookup_regex(string re, scope);"
+          },
+          {
+            "file": "src/base/uvm_resource_pool.svh",
+            "text": "\n  function uvm_resource_types::rsrc_q_t lookup_scope(string scope);"
+          }
+        ]
+      },
+      "note": {
+        "en": "C.2.4.4.7 and C.2.4.4.8 declare lookup_regex and lookup_scope virtual. The pinned uvm_resource_pool omits virtual on both. The derived methods omit the optional qualifier (IEEE 1800-2023 8.20), so calls through the base handle reach the base methods. Adding virtual to just the two base declarations restores both overrides.",
+        "ja": "C.2.4.4.7とC.2.4.4.8はlookup_regexとlookup_scopeをvirtualと定める。固定版のuvm_resource_poolはどちらもvirtualを省いている。派生側で省略可能なvirtual（IEEE 1800-2023 8.20）を付けずに基底型ハンドルから呼ぶと、両方とも基底側のメソッドが実行される。基底側の2宣言だけにvirtualを加えると、どちらも派生側が呼ばれる。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
       "test": "uC/test_resource_pool_sort_equal_precedence_uses_the_printed_recent_set_rule",
       "inputs_sha256": "fe180fd3e797a99e3f9ef878f06660de89245efcf07158f90506c0f8a3ae1297",
       "kind": "runtime",

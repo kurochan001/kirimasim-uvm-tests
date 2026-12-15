@@ -27,11 +27,12 @@ Backend rows revisit inputs already included in the ordinary row under different
 
 A runtime match at seeds 1/73 still counts as one fixture, while a seed requested in configuration may be skipped after a first mismatch; [the seed-count explanation](faq.md#q201-did-all-2778-tests-run-at-two-seeds) explains how to read the execution scope column.
 
-Each row names the UVM release it was measured with; the first and the last rows used UVM 2020.3.2, the row of Ghost's bundled archive its own library, and every other row UVM 2020.3.1, the release pinned until December 13, 2026, when [UVM 2020.3.2 became the pinned release](history.md#2026-12-13-the-pinned-uvm-moves-to-202032). The three rows of separate conditions had the same results with 2020.3.2, the same tests matching and differing, in a local run on the Mac on December 13.
+Each row names the UVM release it was measured with; the first two rows and the last row used UVM 2020.3.2, the row of Ghost's bundled archive its own library, and every other row UVM 2020.3.1, the release pinned until December 13, 2026, when [UVM 2020.3.2 became the pinned release](history.md#2026-12-13-the-pinned-uvm-moves-to-202032). The three rows of separate conditions had the same results with 2020.3.2, the same tests matching and differing, in a local run on the Mac on December 13.
 
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
-| Verilator 5.054, UVM 2020.3.2, before the switch | 2349 `pass`: 2254 runtime + 95 compile rejection; 466 `known`; 3 `fail`. On the switched suite, 2347 of the `pass` are tagged and 3 untagged; two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run | WSL2 run of December 12–13 on the inputs of `ad860155`, before the switch, with seeds 1/73. No full Regression has run with 2020.3.2 yet |
+| Verilator 5.054, UVM 2020.3.2, [December 14 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | 2,350 `pass` (2,255 runtime matches and 95 expected compiler rejections), 468 `known`, 0 `fail` | 2,818 two-state inputs at `6f72b998`, seeds 1 and 73, before the [resource pool test change](known-differences.md#virtual-methods-of-the-resource-pool) |
+| Verilator 5.054, UVM 2020.3.2, before the switch | 2349 `pass`: 2254 runtime + 95 compile rejection; 466 `known`; 3 `fail`. Two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run | WSL2 run of December 12–13 on the inputs of `ad860155`, before the switch, with seeds 1/73. |
 | Verilator 5.054, UVM 2020.3.1 (pinned until December 13) | 2345 `pass`: 2250 runtime (two of them untagged) + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
 | Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
 | Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original command-line VPI bridge and its regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
@@ -227,12 +228,12 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 328 library, 65 interpretation,
+differences separately from the symptom categories below: 329 library, 65 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 471 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 466 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
-Of these, 313 first differ at runtime seed 1 without seed 73. The report-handler
+The 472 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 467 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
+The simulation cases comprise 326 runtime checks and 141 build failures. The [revised resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) differs at both seeds with the pinned library. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
 virtual-register region release differ at both seeds. Reconfigured THRIFTY
@@ -538,9 +539,9 @@ the initial comparison point. Another warning names changed files that only a se
 record's ten reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2347 tagged ordinary checks (2252
+weekly (Saturdays 17:23 UTC). It runs all 2346 tagged ordinary checks (2251
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-and the 471 two-state spec-only tests in 20 disjoint shards (eighteen of 141 and two of 140), at most 4 concurrent so
+and the 472 two-state spec-only tests in 20 disjoint shards (eighteen of 141 and two of 140), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be

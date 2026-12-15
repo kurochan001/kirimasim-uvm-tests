@@ -180,9 +180,9 @@ independent bugs. See [macro conditions](faq.md#recording-and-scalar-macro-condi
 and one call of the protected `create_item` from module scope, added on November 24.
 95 match. Subscriber/visitor/proxy/adapter omissions and direct construction
 of the printed virtual builtin dispatcher remain accepted and spec-only without
-runtime. The five compiler acceptances, 464 simulation differences and the two packer
+runtime. The five compiler acceptances, 465 simulation differences and the two packer
 capacity tests that Verilator matches only through its own difference from IEEE 1800-2023 account
-for all 471 known differences. Legal derived controls do not replace a required rejection.
+for all 472 known differences. Legal derived controls do not replace a required rejection.
 
 Field-access auditing retains 5 new runtime differences at seed 1 without
 seed 73. Register write/read pre hooks observe FDRC instead of the preserved
@@ -279,21 +279,14 @@ calls cannot find the printed typed resource-DB maximum helper. No runtime is
 executed. Two runtime inputs stop at seed 1: the qualified recent-set sort
 order and anchored regex alternation under no-DPI differ. These are conditions, not five proven independent
 defects. The probed equal-key list retains its original oldest-first order.
-The printed virtual regex/scope base calls matched in the 146th expansion's
-5.054 measurement and are tagged now. The pinned library declares
-`lookup_regex` and `lookup_scope` non-virtual (C.2.4.4.7/C.2.4.4.8 declare
-them virtual); 5.052 called the base method through the base handle, while
-5.054 calls the derived `virtual` re-declaration. Read literally, IEEE
-1800-2023 8.20 ("a virtual method overrides all methods in its base class")
-gives the 5.054 behavior, but the text admits both readings, so this stays a
-reading note rather than a proven defect. Matching literal names, named/anonymous scope sets and distinct sorting
+The [resource pool dispatch test](#virtual-methods-of-the-resource-pool) changed its derived declarations on December 16. Matching literal names, named/anonymous scope sets and distinct sorting
 are separate fixtures; original overrides do not replace builtin algorithms.
 
-On December 4, kirimasim `d9d77154` and Ghost with pinned UVM reached the base methods in this fixture. Adding `virtual` to just the two base declarations in an isolated UVM copy made both simulators reach the overrides and match the expected output. The Ghost control passed at seeds 1 and 73. [UVM fixture](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · Control results (local, `out/resource-pool-virtual-dispatch/summary.json`)
+On December 4, kirimasim `d9d77154` and Ghost with pinned UVM reached the base methods in the original fixture. Adding `virtual` to just the two base declarations in an isolated UVM copy made both simulators reach the overrides and match the expected output. The Ghost control passed at seeds 1 and 73. [UVM fixture](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · Control results (local, `out/resource-pool-virtual-dispatch/summary.json`)
 
 A standalone SystemVerilog example produced `base hidden 11` in kirimasim and `base hidden 21` in Verilator 5.054 at both seeds. Both reported `derived hidden 21` and `base virtual 22`. The first observation isolates the disputed dispatch from the resource lookup algorithms. [Standalone example](repro/2026-12-04/resource_pool_dispatch.sv)
 
-On December 12, a second standalone example showed that Verilator 5.054 does not choose the method consistently (macOS build, seeds 1 and 73). A package declares a base class with a non-virtual method and a derived class that re-declares it `virtual`, and the call goes through a base handle. Verilator printed `base handle 11`, the base method. When the module also declares a class that extends the same base with its own `virtual` re-declaration, and never constructs or calls it, the same call printed `base handle 21`, the derived method. The match of this fixture on 5.054 therefore does not show that 5.054 follows the literal reading of 8.20 in general. This is recorded only and has not been reported upstream. [Standalone example](repro/2026-12-12/virtual_override_of_a_non_virtual_method.sv) · [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2)
+On December 12, a second standalone example showed that Verilator 5.054 does not choose the method consistently (macOS build, seeds 1 and 73). A package declares a base class with a non-virtual method and a derived class that re-declares it `virtual`, and the call goes through a base handle. Verilator printed `base handle 11`, the base method. When the module also declares a class that extends the same base with its own `virtual` re-declaration, and never constructs or calls it, the same call printed `base handle 21`, the derived method. The match of the original fixture on 5.054 therefore does not show that 5.054 follows the literal reading of 8.20 in general. This is recorded only and has not been reported upstream. [Standalone example](repro/2026-12-12/virtual_override_of_a_non_virtual_method.sv) · [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2)
 
 - [typed maximum, mixed types](../tests/uC/test_resource_db_typed_highest_precedence_filters_higher_values_of_other_types.sv).
 - [typed maximum, first tie](../tests/uC/test_resource_db_typed_highest_precedence_returns_the_first_matching_maximum.sv).
@@ -643,13 +636,13 @@ A cause explains why a known difference does not reach its expectation; it never
 
 | Cause | Meaning | Evidence | Entries |
 | --- | --- | --- | --- |
-| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 328 |
+| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 329 |
 | interpretation | The cited text admits another reading, which the library follows | Cited clauses; the test's reading and the other one; the basis of the readings | 65 |
 | simulator | Verilator differs from IEEE 1800-2023 | A reproducer without UVM, for kirimasim-tests | 21 |
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
 | unassigned | Not diagnosed yet | None | 0 |
 
-![Three bars. By the Verilator 5.054 record, the 2826 tests are 2347 tagged, 471 spec-only two-state tests and 8 four-state tests. The 471 have the causes library 328, interpretation 65, simulator 21 and condition 57. By what a simulator's result measures, 2432 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 394 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
+![Three bars. By the Verilator 5.054 record, the 2826 tests are 2346 tagged, 472 spec-only two-state tests and 8 four-state tests. The 472 have the causes library 329, interpretation 65, simulator 21 and condition 57. By what a simulator's result measures, 2431 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 395 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
 
 The first batch classifies the 140 build differences and the five accepted illegal designs. Sixty-one builds need the HDL or command-line DPI condition, and 57 of them match there; the other 84 inputs have library, interpretation or simulator causes. The second batch classifies 54 runtime differences: all of those in u01, u06 to u11, u13, uD and uG, and three each in uC and uE. The third batch classifies the other 264 runtime differences, in u05, u12, u14 to u16, u18, u19, uB, uC, uE and uF, and the four DPI-condition inputs that still differ under their runner, which all have library causes; no entry is unassigned now. It adds 214 library, 41 interpretation and 13 simulator causes. Two ordinary fixtures read the command line and one matches a regular expression without selecting a DPI condition; in the UVM_NO_DPI configuration of the ordinary run, the pinned library returns no arguments and matches only globs, so they count as library causes that a DPI condition could measure. The build categories in [the result breakdown](results.md#interpretation) group symptoms, such as a missing API name, so their counts differ from these causes. Of the library causes, three are listed in the pinned library's DEVIATIONS.md: the two inputs of the default apply_config_settings mode (issue 3, 13.1.5.1) and the get_local_map input with a null map (issue 2, 18.4.3.6); its first issue, 18.2.3.4, concerns no known input.
 
@@ -665,7 +658,7 @@ An entry may also carry `verilator_match`, the name of a reproducer. It is for a
 
 `python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. With `--results`, the known records of a combined runner JSON must match the entries without `verilator_match`, and the entries with it must be pass records. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded; Check runs both.
 
-For kirimasim, `summary` separates 2432 inputs that measure a simulator against the standard from 394 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2347 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 415 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
+For kirimasim, `summary` separates 2431 inputs that measure a simulator against the standard from 395 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2346 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 416 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
 
 ## Pinned-library limitations
 
@@ -1356,7 +1349,7 @@ cannot build because the pinned library also declares unlisted pure helpers.
 The missing-standard-hook negative supplies original compatibility bodies only
 to isolate the specified rejection. It does not repair that legal extension.
 
-Across the suite, 2347 tests have the `verilator@5.054` oracle tag and 479
+Across the suite, 2346 tests have the `verilator@5.054` oracle tag and 480
 cases are spec-only, eight of them four-state. The 9.6 child-task kill fixture was a known
 difference on the pinned combination of Verilator 5.052, where the child performed its
 delayed write during a later phase; the 146th expansion's 5.054 measurement
@@ -1367,10 +1360,9 @@ waiter before calling `reset(1)`. Clause 10.1.1.2.8 requires both to wake
 without callbacks. The pinned Verilator run reaches the blocked-state
 observation, then its watchdog expires. The cause record classifies this as a simulator difference. Its reproducer `class-event-trigger-then-reassign` triggers a class-member event and reassigns it in the same function.
 
-The 479 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
-The ordinary runner selects 2347 tagged checks (2252 runtime and 95 compile rejections); the full Regression also runs the 471 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 471 two-state spec-only cases and records mismatches or build failures as `known`.
-The ordinary runtime records for 313 cases establish their first difference
-at seed 1, without seed 73 results. The report-handler action reset, unbound
+The 480 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
+The ordinary runner selects 2346 tagged checks (2251 runtime and 95 compile rejections); the full Regression also runs the 472 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 472 two-state spec-only cases and records mismatches or build failures as `known`.
+Of the 326 runtime checks, the two packer capacity tests match on Verilator and 324 have recorded runtime differences. The ordinary runner stops at the first mismatch. Separate runs confirmed the [resource pool dispatch difference](#virtual-methods-of-the-resource-pool) at both seeds. The report-handler action reset, unbound
 sequence library, repeated byte enables, empty byte enables, read length,
 polling after cancellation, wide-register byte enables and active virtual-register
 region release differ at both seeds. Both-seed differences also include
@@ -1415,6 +1407,22 @@ under the qualified literal-wait reading. Immediate try and override semantics
 remain partial, and no confirmed defect cause is assigned. Seventeen new
 runtime cases and the corrected rerandomization case match both seeds; two
 abstract constructions reject without runtime execution.
+
+## Virtual methods of the resource pool
+
+The [dispatch test](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) calls `lookup_regex` and `lookup_scope` through a base handle and checks the arguments, call counts and identity of the returned queue. IEEE 1800.2-2020 C.2.4.4.7 and C.2.4.4.8 declare both methods `virtual`. UVM 2020.3.2 omits that qualifier on both declarations in `src/base/uvm_resource_pool.svh` (lines 859 and 898). The recorded cause is `library`.
+
+In the original test from [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2), Verilator 5.054 matched the expectation when the derived class explicitly declared both methods `virtual`. IEEE 1800-2023 8.20 allows an override to omit that qualifier when the base method is virtual. The revised test omits it on both derived declarations to probe the base declarations directly. This leaves the case where only the derived method is virtual outside the test.
+
+On December 16, 2026, both seeds 1 and 73 gave the following observations with DPI disabled. Each pair lists `regex` then `scope`. The control added `virtual` to just the two base declarations in a separate copy of the pinned library.
+
+| Derived declarations | Base declarations | Verilator 5.054 | kirimasim 0.6.1 (`44f5b255a96b`) |
+| --- | --- | --- | --- |
+| Original, explicit `virtual` | Pinned | 1 / 1 | 0 / 0 |
+| Revised, qualifier omitted | Pinned | 0 / 0 | 0 / 0 |
+| Revised, qualifier omitted | Control, both `virtual` | 1 / 1 | 1 / 1 |
+
+In kirimasim, changing only the base `lookup_regex` gave 1 / 0 and changing only `lookup_scope` gave 0 / 1. Both expectations remain 1. The revised test carries `:oracle: spec`. The ordinary Verilator runner reports `known` when it runs the test, and Nightly counts the kirimasim mismatch among those caused by the pinned library.
 
 ## Printed report callback alias
 
@@ -1473,7 +1481,7 @@ Spec-only cases retain standard-derived expectations even without a fixed-releas
 
 A control exercises a separate premise to help interpret a difference, and [the requirement-link guide](requirements.md#citations-requirements-and-execution-evidence) explains how its result relates to the original case.
 
-The explanatory notes and grouped list below link 459 of the 471 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 471. Several cases exercise the same limitation.
+The explanatory notes and grouped list below link 460 of the 472 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 472. Several cases exercise the same limitation.
 
 - [test_memory_explicit_access_policy_0_104](../tests/u18/test_memory_explicit_access_policy_0_104.sv).
 - [test_memory_explicit_access_policy_1_104](../tests/u18/test_memory_explicit_access_policy_1_104.sv).

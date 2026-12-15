@@ -20,7 +20,7 @@ An oracle records the expectation's basis: `spec` cites the standard and `verila
 [Standards and expectations](docs/glossary.md#standards-and-expectations) explains spec-only cases.
 
 > **Status: M4 in progress.** 2826 tests: 2726 simulation and 100 elaboration,
-> in 22 chapter/annex directories; 2347 tagged oracles and 479 spec-only cases, eight of them four-state.
+> in 22 chapter/annex directories; 2346 tagged oracles and 480 spec-only cases, eight of them four-state.
 > All use `:spec_check: ai`, recording AI review as explained in [review terms](docs/glossary.md#standards-and-expectations); none records human review. M1–M3 targets remain open.
 > M4 has 4217 [observable-duty drafts](docs/requirements.md#counting-unit-and-scope-proposal) reviewed by AI, 2770 directly linked tests and an index of all 2826.
 > 0 tests lack requirement links and 0 drafts lack direct tests; the historical
@@ -108,14 +108,14 @@ The fetcher downloads the pinned Accellera UVM 2020.3.2 library from accellera.o
 To see what that case checks, [follow the worked example](docs/reading-guide.md#follow-one-test-through-the-files) from its source to its expected output and requirement.
 The saved JSON lists each case's judgment; [an example for opening it](docs/reading-guide.md#open-the-result-json) shows how to read it. If it reports a difference, [Trace a difference](docs/reading-guide.md#trace-a-difference) shows how to locate the checked expectation and execution conditions.
 
-To run all 2347 tagged checks (2252 runtime, 95 compile rejection):
+To run all 2346 tagged checks (2251 runtime, 95 compile rejection):
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-Add `--all` to include all two-state cases, including the 471 spec-only cases.
+Add `--all` to include all two-state cases, including the 472 spec-only cases.
 `known` results do not fail that command; tagged regressions do. `-j` controls concurrent tests and `--build-jobs` controls C++ jobs within each build; [Q13](docs/faq.md#q13-why-is-compilation-heavy-and-what-do-the-two-job-options-control) explains the build cost.
 Each runtime model is built once and run in a fresh process for each seed.
 All Verilator models use `--timescale 1ns/1ps`; [Time unit and report declarations](docs/testing.md#time-unit-and-report-declarations) explains the permitted default-server `UVM_ERROR`/`UVM_FATAL` lines and their clause basis.
@@ -172,11 +172,10 @@ Each row names the UVM release it was measured with; the first and the last rows
 
 The 61 unsupported in the iverilog-uvm and 13.0 rows are the tests with `:uvm_dpi: yes`, which are also among the 2,826 of master. `run_iverilog.py` does not run them and reports them as unsupported.
 
-The ordinary evidence includes 327 runtime differences (326 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures
-and five accepted illegal designs without runtime; [the detailed breakdown](docs/results.md#interpretation) explains API/declaration, macro and DPI categories and qualified premises.
+The 472 untagged two-state tests comprise 326 runtime checks, 141 build failures and five accepted illegal designs. The runtime checks include the [resource pool dispatch test](docs/known-differences.md#virtual-methods-of-the-resource-pool) and the two packer cases discussed below. [The detailed breakdown](docs/results.md#interpretation) explains API/declaration, macro and DPI categories and qualified premises.
 The VPI rows measure cases already included in the ordinary row under different conditions, so do not add them to the suite total; see [the measurement scope](docs/results.md#current-snapshot).
 
-Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 328 library, 65 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Verilator matches two of them, the packer capacity tests, only through its own difference from IEEE 1800-2023, so they stay untagged. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 54 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2428 inputs measure a simulator against the standard and 398 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
+Each known difference has one entry in [the cause record](coverage/known_causes.json), checked by `tools/known_causes.py`: 329 library, 65 interpretation, 21 simulator and 57 DPI-condition causes are assigned, and no entry is unclassified. Verilator matches two of them, the packer capacity tests, only through its own difference from IEEE 1800-2023, so they stay untagged. Each interpretation names the basis of its readings: 10 follow a declaration or a name as printed where another part of the standard indicates a misprint, one has the library following the printed text, and 54 are ambiguities of the text. One four-state test has an entry because the pinned library cannot satisfy it. For kirimasim, 2431 inputs measure a simulator against the standard and 395 have a pinned-library or interpretation difference; see [the causes of the known differences](docs/known-differences.md#causes-of-the-known-differences).
 
 Every test also has a [kirimasim bring-up stage](docs/kirimasim-stages.md), recorded in `coverage/kirimasim_stages.json`: 1 test at stage 0, 1036 at stage 1 (minimal run_test), 102 at stage 2 (factory), 114 at stage 3 (config_db), 340 at stage 4 (sequence), 252 at stage 5 (TLM) and 981 at stage 6 (register layer). The 0.4.0 release encountered the unsupported `uvm_object_wrapper` construct at every stage, and no simulation fixture reached runtime in that release measurement. The current results by stage are in the [stage breakdown](docs/kirimasim-stages.md#current-kirimasim-records-by-stage) and, each night, in the [Nightly report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#by-kirimasim-bring-up-stage).
 
@@ -194,8 +193,8 @@ and evidence scope. [Known differences](docs/known-differences.md) lists the
 library limitations and spec-only tests. [Check](.github/workflows/check.yml)
 runs tool, metadata, library, ledger, cause-record, report-declaration and bring-up-stage checks, the slang elaboration and the API census, and, for each push or pull request,
 the tagged ordinary Verilator checks whose inputs changed plus one canary.
-[Regression](.github/workflows/regression.yml) runs all 2347 tagged ordinary
-checks and the 471 two-state spec-only tests in 20 shards, the twenty explicit command-line checks and the twenty-six
+[Regression](.github/workflows/regression.yml) runs all 2346 tagged ordinary
+checks and the 472 two-state spec-only tests in 20 shards, the twenty explicit command-line checks and the twenty-six
 regex-DPI variants, manually and weekly; a manual run can be narrowed to directories under `tests/`. Check's ordinary Verilator job selects tagged tests; Regression records a spec-only test that differs as known, without failing, and keeps the merged record of a full run. Check also elaborates spec-only fixtures with slang. Ghost, the HDL runner, the official Icarus Verilog builds and Lyra are measured locally; kirimasim and iverilog-uvm are measured locally and every night by [Nightly](.github/workflows/nightly.yml), which also runs Xezim and publishes its results on the `results` branch. [Compare](.github/workflows/compare.yml), a manual workflow separate from Check and Regression, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives on seeds 1 and 73.
 
 ## Documentation

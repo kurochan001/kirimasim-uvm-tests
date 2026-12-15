@@ -28,11 +28,11 @@ Each of the stages 2 to 6 lists markers, regular expressions that find a use of 
 | 0 | uvm_pkg only | None; set by an override | 1 | 1 | 1 |
 | 1 | minimal run_test | None; the default stage | 1036 | 877 | 5 |
 | 2 | factory | `::type_id`, `uvm_factory`, `uvm_object_wrapper`, overrides, `create_*_by_name`, `get_type()` | 102 | 93 | 5 |
-| 3 | config_db | `uvm_config_db`, `uvm_resource*`, `apply_config_settings` | 114 | 95 | 5 |
+| 3 | config_db | `uvm_config_db`, `uvm_resource*`, `apply_config_settings` | 114 | 94 | 5 |
 | 4 | sequence | `uvm_sequence`, `uvm_sequencer`, `uvm_driver`, `start_item`, the sequence macros such as `` `uvm_do `` | 340 | 277 | 5 |
 | 5 | TLM | ports, exports and imps, `uvm_analysis_*`, `uvm_tlm_*`, `` `uvm_*_imp_decl ``, `uvm_subscriber` | 252 | 226 | 5 |
 | 6 | register layer | `uvm_reg*`, `uvm_mem*`, `uvm_vreg*`, `uvm_hdl_*`, the register-layer enumerations | 981 | 778 | 5 |
-| Total | | | 2826 | 2347 | 31 |
+| Total | | | 2826 | 2346 | 31 |
 
 A few lookalikes are left out on purpose: a sequence item alone (`uvm_sequence_item`) does not place a test at stage 4, typedefs such as `uvm_reg_data_t` do not place it at stage 6, and `` `uvm_do_callbacks `` is a callback macro, not a sequence macro. The unit tests of the tool check these cases on short snippets.
 

@@ -118,7 +118,8 @@ Checkはtool、metadata、台帳、library、原因の記録、reportの宣言�
 
 | シミュレータ／library | 記録した結果 |
 | --- | --- |
-| Verilator 5.054／UVM 2020.3.2・切り替えの前（WSL2、12月12〜13日） | runtime pass 2254件（seed 1／73）・期待compile拒否95件・known 466件・fail 3件。切り替えで、2件はlibraryの原因、1件はhelperを補って解消。2020.3.2での全体のRegressionはまだ |
+| Verilator 5.054／UVM 2020.3.2・[12月14日の全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | `6f72b998` で2,350件一致、既知差分468件、失敗0件。リソースプールの検査を変更する前の測定。 |
+| Verilator 5.054／UVM 2020.3.2・切り替えの前（WSL2、12月12〜13日） | runtime pass 2254件（seed 1／73）・期待compile拒否95件・known 466件・fail 3件。切り替えで、2件はlibraryの原因、1件はhelperを補って解消。 |
 | Verilator 5.054／UVM 2020.3.1（12月13日までの固定版） | runtime pass 2250件（seed 1／73、うち2件はタグなし）・期待compile拒否95件・known 473件 |
 | Verilator 5.054／独自VPI HDL backend | 別条件の38件：37件が両seed pass、1件はseed 1でfail |
 | Verilator 5.054／command-line VPI・固定regex DPI | 別条件の23件で20件は両seed一致、3件はseed 1の既知差分 |
@@ -131,7 +132,7 @@ Checkはtool、metadata、台帳、library、原因の記録、reportの宣言�
 | Icarus Verilog master `df626f7b`・13.0／UVM 2020.3.1 | 12月5日に全2826入力を測定し、masterは未対応2826件、13.0は失敗2765件・未対応61件。どちらもテストのコードに達しない |
 | Lyra `3bdf49ae`／UVM 2020.3.1 | 12月5日に全2826入力を既定シードで1回測定し、実行時一致2260件、期待したコンパイル拒否99件、失敗400件、未対応67件 |
 
-通常条件の既知差分472件の内訳は、実行時不一致326件（seed 1で325件、追加シードで1件）、simulationテストのビルド失敗141件、不正設計の受理5件です。ビルド失敗には、未登録のpacket型を使うpredictorの4件と `UVM_PACKER_MIN_BITS` の未定義1件が含まれます。field flagのenum拡張は5.054で一致しました。 [実行条件別の内訳](results.ja.md#結果の解釈) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
+2値の既知差分472件の内訳は、実行時の検査326件（[リソースプールの検査](known-differences.ja.md#リソースプールの仮想メソッド)とVerilatorで一致するpackerの2件を含む）、simulationテストのビルド失敗141件、不正設計の受理5件です。ビルド失敗には、未登録のpacket型を使うpredictorの4件と `UVM_PACKER_MIN_BITS` の未定義1件が含まれます。field flagのenum拡張は5.054で一致しました。 [実行条件別の内訳](results.ja.md#結果の解釈) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴)
 
 129〜137回目は、0da235aを対象とし、2026-11-20に示された3回目のレビューを実装しました。kirimasimのrunnerは`--timescale=1ns/1ps`を渡し、書かれた終了codeを求め、`:uvm_dpi: yes`の61件をunsupportedと報告します。simulationテストはすべて`:expected_exit:`を書きます（129回目）。Checkは、全テストをslangでelaborateして[`coverage/slang_frontend.json`](../coverage/slang_frontend.json)（記録91件）と照合し（130回目）、[`coverage/api_census.json`](../coverage/api_census.json)をテストと照合します（131回目）。どのテストも使っていなかった宣言を10件のテストが使い（132回目）、小さな参照先を直し（133回目）、testbench形のテスト5件がRTLの上で動きます（134〜137回目）。そのうちreset sequenceの1件は、libraryの新しい差分です。新しい15件に、義務31件が対応します。未実施のものは次のとおりです。`run_verilator.py`、`suite_results.py`、`uvm_common.py`のdocstringに残る古いREADMEへの参照は、次に指紋を動かす変更まで待ちます。kirimasim-testsにない構文へのテストの追加は、ユーザーの判断を待っています。[`tools/full_output.py`](../tools/full_output.py)は、判定とは別に、出力の全体を保存して比べます（140回目）。各回の内容は[履歴](history.ja.md#129回目の拡充kirimasimのrunnerと終了code3回目の外部レビュー項目1)にあります。
 
@@ -172,7 +173,7 @@ Checkはtool、metadata、台帳、library、原因の記録、reportの宣言�
 u01の新しい段階0の入力1件は、uvm_pkgをimportし、UVM_LOWをimportとpackage名の両方から名指しするだけで、UVM objectを作らず、run_testも呼びません。最初の凍結のまま、tag付けの前後でseed 1／73が一致し、新しい義務1件で扱います。
 AI義務は4151件で、旧要求4150件と分類445件はすべて同一です。直接対応は2707テスト、control対応は158テスト、controlのみは56テストです。元の通常2755記録と旧既知463入力は全て維持します。新しい入力はM1に数えます。
 
-全体は2826テスト（simulation 2726／elaboration 100）で、タグ付きは2347件、specのみは479件（うち4値8件）です。12月13日までの固定版UVM 2020.3.1では、タグ付きの通常一致は2343件で、runtime両seed 2248入力とcompiler拒否95件です。タグのないruntime 2入力も一致します。
+全体は2826テスト（simulation 2726／elaboration 100）で、タグ付きは2346件、specのみは480件（うち4値8件）です。12月13日までの固定版UVM 2020.3.1では、タグ付きの通常一致は2343件で、runtime両seed 2248入力とcompiler拒否95件です。タグのないruntime 2入力も一致します。
 既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは、一致するタグなしの2入力と4値の8入力を含めて483件です。
 command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。
 
@@ -184,7 +185,7 @@ UVM 2020.3.1では、通常passは2345（runtime 2250（うち2件はタグな�
 Ghostは両seedで互換な1077入力の記録を保持しています。
 
 以前の単一Checkは、2026-10-31より後に全選択を完了していません。新しいpushで置き換えられなかった唯一の[実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)では、8 shardすべてが150分の上限に達しました。
-現在のCheckは入力が変わったタグ付き検査とcanaryを実行し、[Regression](../.github/workflows/regression.yml)は全タグ付き2347検査と2値でspecのみの471件を重複しない20 shardで、command-line 20検査、regex-DPI変種26件と合わせて実行します。上限は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
+現在のCheckは入力が変わったタグ付き検査とcanaryを実行し、[Regression](../.github/workflows/regression.yml)は全タグ付き2346検査と2値でspecのみの472件を重複しない20 shardで、command-line 20検査、regex-DPI変種26件と合わせて実行します。上限は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
 seed 1／73とcompiler拒否の判定規則は未変更です。146回目の移行でrunner指紋は変わりました。runnerは`RELEASE`定数に固定版のリリースを持ち、`verilator --version`を確かめます。別リリースでの調査測定は`--any-release`で明示します。Checkがcanaryだけと報告した変更の後はRegressionを手動実行し、現在のcommitの結果を確認します。local検証でhosted workflowの成功は立証しません。
 最初の起動でhostedのimageに制約solverがないことが分かり、取り消したrunと修正は[CIの節](results.ja.md#継続的インテグレーション)に記録しています。修正後のdb06513でのRegression run 42372122368は、タグ付き検査とcommand-line検査がすべて一致しました。
 

@@ -3833,13 +3833,13 @@ A shard is one partition of the workflow's selected tests; [the CI guide](result
 
 No. Check now runs only the tagged checks whose inputs changed, plus a canary,
 and falls back to the canary with a warning when it cannot cover a change; it
-never stands in for the full selection. Regression runs all 2347 tagged checks
-and the 471 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
+never stands in for the full selection. Regression runs all 2346 tagged checks
+and the 472 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
 separate jobs. The earlier 8-shard Check never finished: its one uninterrupted
 run reached the 150-minute limit on every shard. Runtime seeds 1/73 and
 95 expected compiler rejections keep their original judgment. Partition
 validation proves neither hosted CI success nor conformance; use the workflow
-pages for the current results. The 471 known cases remain outside the ordinary default CI selection.
+pages for the current results. The 472 known cases remain outside the ordinary default CI selection.
 
 ## Recording and scalar-macro conditions
 

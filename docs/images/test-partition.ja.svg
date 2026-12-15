@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="634"
      viewBox="0 0 862 634" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">2826件のテストが測るもの</title>
-  <desc id="desc">Verilator 5.054の記録では、2826件はverilator@5.054のタグ付き2347件、specのみの2値471件、4値8件に分かれます。specのみの471件の原因はlibrary 328件、interpretation 65件、simulator 21件、condition 57件です。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、simulator、condition、記録のない4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは394件（library、interpretation、4値1件）です。</desc>
+  <desc id="desc">Verilator 5.054の記録では、2826件はverilator@5.054のタグ付き2346件、specのみの2値472件、4値8件に分かれます。specのみの472件の原因はlibrary 329件、interpretation 65件、simulator 21件、condition 57件です。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2431件（タグ付き、simulator、condition、記録のない4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは395件（library、interpretation、4値1件）です。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -19,29 +19,29 @@
   <rect width="862" height="634" fill="#ffffff"/>
   <text x="25" y="37" class="heading">2826件のテストが測るもの</text>
   <text x="25" y="72" class="column">Verilator 5.054の記録による分類</text>
-  <rect x="25.0" y="84" width="666.1" height="28" rx="4.0" fill="#257de0"/>
-  <text x="33" y="103.5" class="inbar">2347</text>
-  <rect x="693.1" y="84" width="93.1" height="28" rx="4.0" fill="#f47230"/>
-  <text x="701.063" y="103.5" class="inbar">328</text>
+  <rect x="25.0" y="84" width="665.8" height="28" rx="4.0" fill="#257de0"/>
+  <text x="33" y="103.5" class="inbar">2346</text>
+  <rect x="692.8" y="84" width="93.4" height="28" rx="4.0" fill="#f47230"/>
+  <text x="700.779" y="103.5" class="inbar">329</text>
   <rect x="788.1" y="84" width="18.4" height="28" rx="4.0" fill="#6a4ce2"/>
   <rect x="808.6" y="84" width="6.0" height="28" rx="3.0" fill="#00b894"/>
   <rect x="816.6" y="84" width="16.2" height="28" rx="4.0" fill="#008a17"/>
   <rect x="834.7" y="84" width="2.3" height="28" rx="1.1" fill="#a0afbf"/>
   <text x="837" y="72" class="note" text-anchor="end">4値（Verilatorで実行しない）：8</text>
   <path class="bracket" d="M 835.9 77 V 82"/>
-  <path class="bracket" d="M 25.0 118 V 122 H 691.1 V 118"/>
-  <path class="bracket" d="M 693.1 118 V 122 H 832.7 V 118 M 762.9 122 V 150"/>
-  <text x="25" y="144" class="note">verilator@5.054のタグ付き：2347（実行時の一致2252、期待したコンパイル拒否95）</text>
-  <text x="837" y="168" class="note" text-anchor="end">specのみの2値：471（原因は下）</text>
-  <text x="25" y="206" class="column">specのみの2値テスト471件の原因</text>
-  <rect x="25.0" y="218" width="561.3" height="28" rx="4.0" fill="#f47230"/>
-  <text x="33" y="237.5" class="inbar">328</text>
-  <rect x="588.3" y="218" width="111.2" height="28" rx="4.0" fill="#6a4ce2"/>
-  <text x="596.291" y="237.5" class="inbar">65</text>
-  <rect x="701.5" y="218" width="35.9" height="28" rx="4.0" fill="#00b894"/>
-  <text x="709.522" y="237.5" class="inbar">21</text>
-  <rect x="739.5" y="218" width="97.5" height="28" rx="4.0" fill="#008a17"/>
-  <text x="747.459" y="237.5" class="inbar">57</text>
+  <path class="bracket" d="M 25.0 118 V 122 H 690.8 V 118"/>
+  <path class="bracket" d="M 692.8 118 V 122 H 832.7 V 118 M 762.8 122 V 150"/>
+  <text x="25" y="144" class="note">verilator@5.054のタグ付き：2346（実行時の一致2251、期待したコンパイル拒否95）</text>
+  <text x="837" y="168" class="note" text-anchor="end">specのみの2値：472（原因は下）</text>
+  <text x="25" y="206" class="column">specのみの2値テスト472件の原因</text>
+  <rect x="25.0" y="218" width="561.8" height="28" rx="4.0" fill="#f47230"/>
+  <text x="33" y="237.5" class="inbar">329</text>
+  <rect x="588.8" y="218" width="111.0" height="28" rx="4.0" fill="#6a4ce2"/>
+  <text x="596.809" y="237.5" class="inbar">65</text>
+  <rect x="701.8" y="218" width="35.9" height="28" rx="4.0" fill="#00b894"/>
+  <text x="709.805" y="237.5" class="inbar">21</text>
+  <rect x="739.7" y="218" width="97.3" height="28" rx="4.0" fill="#008a17"/>
+  <text x="747.665" y="237.5" class="inbar">57</text>
   <rect x="25" y="264" width="14" height="14" rx="3" fill="#f47230"/>
   <text x="47" y="276" class="legendname">library</text>
   <text x="170" y="276" class="note">固定版ライブラリが、引用した条項と異なる</text>
@@ -55,21 +55,21 @@
   <text x="47" y="348" class="legendname">condition</text>
   <text x="170" y="348" class="note">通常の実行ではリンクしないDPIの実行条件を必要とし、その条件では一致する</text>
   <text x="25" y="392" class="column">シミュレータの結果が測るもの</text>
-  <rect x="25.0" y="404" width="658.6" height="28" rx="4.0" fill="#257de0"/>
-  <text x="33" y="423.5" class="inbar">2347</text>
-  <rect x="685.6" y="404" width="5.9" height="28" rx="2.9" fill="#00b894"/>
-  <rect x="693.5" y="404" width="16.0" height="28" rx="4.0" fill="#008a17"/>
-  <rect x="711.5" y="404" width="2.0" height="28" rx="1.0" fill="#a0afbf"/>
-  <rect x="725.5" y="404" width="89.5" height="28" rx="4.0" fill="#f47230"/>
-  <text x="733.464" y="423.5" class="inbar">328</text>
+  <rect x="25.0" y="404" width="658.3" height="28" rx="4.0" fill="#257de0"/>
+  <text x="33" y="423.5" class="inbar">2346</text>
+  <rect x="685.3" y="404" width="5.9" height="28" rx="2.9" fill="#00b894"/>
+  <rect x="693.2" y="404" width="16.0" height="28" rx="4.0" fill="#008a17"/>
+  <rect x="711.2" y="404" width="2.0" height="28" rx="1.0" fill="#a0afbf"/>
+  <rect x="725.2" y="404" width="89.8" height="28" rx="4.0" fill="#f47230"/>
+  <text x="733.181" y="423.5" class="inbar">329</text>
   <rect x="817.0" y="404" width="17.7" height="28" rx="4.0" fill="#6a4ce2"/>
   <rect x="836.7" y="404" width="0.3" height="28" rx="0.1" fill="#a0afbf"/>
-  <path class="bracket" d="M 25.0 438 V 442 H 713.5 V 438"/>
-  <path class="bracket" d="M 725.5 438 V 442 H 837.0 V 438 M 781.2 442 V 504"/>
-  <text x="25" y="466" class="strong">規格の期待値でシミュレータを測れる：2432</text>
-  <text x="25" y="488" class="note">タグ付き2347 + simulator 21 + condition 57 + 記録のない4値7</text>
-  <text x="837" y="524" class="strong" text-anchor="end">固定版ライブラリのため、どのシミュレータでも期待値に届かない：394</text>
-  <text x="837" y="546" class="note" text-anchor="end">library 328 + interpretation 65 + 4値1（library）</text>
+  <path class="bracket" d="M 25.0 438 V 442 H 713.2 V 438"/>
+  <path class="bracket" d="M 725.2 438 V 442 H 837.0 V 438 M 781.1 442 V 504"/>
+  <text x="25" y="466" class="strong">規格の期待値でシミュレータを測れる：2431</text>
+  <text x="25" y="488" class="note">タグ付き2346 + simulator 21 + condition 57 + 記録のない4値7</text>
+  <text x="837" y="524" class="strong" text-anchor="end">固定版ライブラリのため、どのシミュレータでも期待値に届かない：395</text>
+  <text x="837" y="546" class="note" text-anchor="end">library 329 + interpretation 65 + 4値1（library）</text>
   <path class="divider" d="M 25 568 H 837"/>
   <text x="25" y="592" class="foot">2つ目の組の不一致はシミュレータを測りません。夜間実行のレポートは、これを不一致の括弧内に示します。</text>
   <text x="25" y="614" class="foot">件数は固定版UVM 2020.3.2での tools/known_causes.py summary の値です。</text>

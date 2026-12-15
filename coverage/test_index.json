@@ -7124,7 +7124,7 @@
     },
     "uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle": {
       "primary_clause": "C.2.4.4.7",
-      "inputs_sha256": "67c5cc3485a01e019a1a5bec9a80af01c5a3edf55eb106e5a59375de1e541f1f"
+      "inputs_sha256": "7e31fc92b7532fffda8d87f726450f6beb3ce150ac7652467722feefa61eac96"
     },
     "uC/test_resource_pool_regex_literal_combines_exact_names_and_scope_visibility": {
       "primary_clause": "C.2.4.4.7",

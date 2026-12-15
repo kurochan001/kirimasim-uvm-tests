@@ -5,7 +5,7 @@
 :type: simulation
 :lrm: 1800.2-2020 C.2.4.4.7 C.2.4.4.8 C.2.4.1 1800-2023 6.21 8.20 8.21
 :uvm: 2020.3.2
-:oracle: spec verilator@5.054
+:oracle: spec
 :spec_check: ai
 :fourstate: no
 :nondeterministic: no
@@ -20,29 +20,30 @@
 //
 // How the expected output follows from the standard:
 // 1. 1800.2-2020 C.2.4.4.7 (UVM-RESOURCE-COLLECTION-VIRTUAL-REGEX) gives rule
-//    1 above. Setup: An original pool extension implements the printed virtual
-//    signatures with identical formal names and returns its own live queue.
+//    1 above. The extension matches the signature, including formal names,
+//    and returns its own live queue.
 //    Expected: One call, exact argument strings and the original returned
 //    queue are observed.
 // 2. 1800.2-2020 C.2.4.4.8 (UVM-RESOURCE-COLLECTION-VIRTUAL-SCOPE) gives rule
-//    2 above. Setup: An original pool extension implements the printed virtual
-//    signatures with identical formal names and returns its own live queue.
+//    2 above. The extension matches the signature, including formal names,
+//    and returns its own live queue.
 //    Expected: One call, exact argument strings and the original returned
 //    queue are observed.
 // These expectations come from the cited clauses, not from the output of a
 // simulator.
 module test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle;
   import uvm_pkg::*;
-  // Original overrides observe dispatch, not collection algorithms.
+  // IEEE 1800-2023 8.20 makes virtual optional on an override. Omit it
+  // here so only the base declarations can supply virtual dispatch.
   class original_pool extends uvm_resource_pool;
     int regex_calls=0,scope_calls=0;
     string seen_re,seen_scope;
     uvm_resource_types::rsrc_q_t result;
     function new(); super.new(); result=new(); endfunction
-    virtual function uvm_resource_types::rsrc_q_t lookup_regex(string re,string scope);
+    function uvm_resource_types::rsrc_q_t lookup_regex(string re,string scope);
       regex_calls++; seen_re=re; seen_scope=scope; return result;
     endfunction
-    virtual function uvm_resource_types::rsrc_q_t lookup_scope(string scope);
+    function uvm_resource_types::rsrc_q_t lookup_scope(string scope);
       scope_calls++; seen_scope=scope; return result;
     endfunction
   endclass

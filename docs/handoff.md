@@ -140,7 +140,8 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 
 | Simulator / library | Recorded result |
 | --- | --- |
-| Verilator 5.054 / UVM 2020.3.2, before the switch (WSL2, December 12–13) | 2254 runtime passes at seeds 1/73; 95 expected compile rejections; 466 known; 3 failures, which the switch turned into two library causes and one completed helper. No full Regression with 2020.3.2 yet |
+| Verilator 5.054 / UVM 2020.3.2, [December 14 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | 2,350 matches, 468 known differences and no failures at `6f72b998`, before the resource pool test change |
+| Verilator 5.054 / UVM 2020.3.2, before the switch (WSL2, December 12–13) | 2254 runtime passes at seeds 1/73; 95 expected compile rejections; 466 known; 3 failures, which the switch turned into two library causes and one completed helper. |
 | Verilator 5.054 / UVM 2020.3.1 (pinned until December 13) | 2250 runtime passes at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known |
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
@@ -153,7 +154,7 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 | Icarus Verilog master `df626f7b` and 13.0 / UVM 2020.3.1 | December 5 runs of all 2826 inputs: master has 2826 unsupported and 13.0 has 2765 failures and 61 unsupported; neither reaches the code of a test |
 | Lyra `3bdf49ae` / UVM 2020.3.1 | December 5 run of all 2826 inputs, once with the default seed: 2260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported |
 
-The 472 ordinary known differences comprise 326 runtime mismatches (325 first found at seed 1 and one found in a wider seed sweep), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
+The 472 two-state entries comprise 326 runtime checks (including the [resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) and two packer cases that match on Verilator), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 
 The 129th to 137th expansions implement the third review, made at 0da235a and supplied on 2026-11-20. The kirimasim runner passes `--timescale=1ns/1ps`, requires the stated exit code and reports the 61 `:uvm_dpi: yes` tests as unsupported, and every simulation test states `:expected_exit:` (129th). Check elaborates every test with slang against [`coverage/slang_frontend.json`](../coverage/slang_frontend.json), 91 entries (130th), and compares [`coverage/api_census.json`](../coverage/api_census.json) with the tests (131st). Ten tests use the declarations that no test used (132nd), small references were corrected (133rd), and five testbench-shaped tests run on RTL (134th to 137th); one of them, the reset sequence, is a new library difference. Thirty-one duties link to the fifteen new tests. Not done: the stale README references in the docstrings of `run_verilator.py`, `suite_results.py` and `uvm_common.py`, which wait for the next fingerprint change; tests in kirimasim-tests for the constructs that it lacks, which wait for the user. [`tools/full_output.py`](../tools/full_output.py) saves and compares whole outputs apart from the verdicts (140th). [History](history.md#129th-expansion-the-kirimasim-runner-and-the-exit-code-third-external-review-item-1) has each expansion.
 
@@ -241,7 +242,7 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2826 tests (2726 simulation/100 elaboration); 2347 are tagged and 479 spec-only, eight of them
+The suite has 2826 tests (2726 simulation/100 elaboration); 2346 are tagged and 480 spec-only, eight of them
 four-state. With UVM 2020.3.1, pinned until December 13, ordinary results
 were 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
 two untagged runtime inputs also match.
@@ -265,7 +266,7 @@ The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
 not superseded by a newer push reached the 150-minute limit on all eight
 shards. Check now runs the changed tagged inputs and a canary, and
-[Regression](../.github/workflows/regression.yml) runs all 2347 tagged checks and the 471
+[Regression](../.github/workflows/regression.yml) runs all 2346 tagged checks and the 472
 two-state spec-only tests in 20 disjoint shards with the 20 command-line checks and 26 regex-DPI variants; [the CI section](results.md#continuous-integration)
 gives the limits. Seeds 1/73, compiler-rejection judgment and pinned dependencies
 are unchanged. The 146th migration changed the runner fingerprints: the runner keeps

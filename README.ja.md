@@ -20,7 +20,7 @@ oracleは期待値の根拠を記録し、`spec`は規格、`verilator@5.054`は
 specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md#規格と期待値)で説明しています。
 
 > **状態：M4を進行中。** 22の章・付録directoryに全2826件（simulation 2726件・elaboration 100件）があります。
-> oracle付きが2347件、specのみが479件で、うち8件は4値です。
+> oracle付きが2346件、specのみが480件で、うち8件は4値です。
 > 全件が`:spec_check: ai`で、AIによる照合を記録する意味は[照合の用語](docs/glossary.ja.md#規格と期待値)で説明しています。人による照合は未記録で、M1〜M3の目標は未達です。
 > M4はAIが照合した[観測可能な義務の案](docs/requirements.ja.md#計数単位と対象範囲の案)4217件、直接対応テスト2770件と全2826件の索引があります。
 > 未対応テスト0件、直接テストのない要求案0件で、[memory-walkの歴史的解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)は照合が必要です。
@@ -103,14 +103,14 @@ fetcherは固定したAccellera UVM 2020.3.2をaccellera.orgから取得して�
 その1件が何を確かめるかは、ソースから期待出力、要求へ辿る[具体例](docs/reading-guide.ja.md#1件のテストをファイルで辿る)で確認できます。
 保存したJSONにはケースごとの判定があり、読み方は[ファイルを開く具体例](docs/reading-guide.ja.md#結果jsonを開く)で確認できます。差分を報告した場合は、[差分を調べる](docs/reading-guide.ja.md#差分を調べる)の手順で、検査した期待値と実行条件を確認できます。
 
-oracle付き2347件（runtime 2252・compile拒否95）をすべて実行する場合は、次のコマンドを使います。
+oracle付き2346件（runtime 2251・compile拒否95）をすべて実行する場合は、次のコマンドを使います。
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-`--all`を付けると、specのみの471件を含め、すべての2値テストを実行します。
+`--all`を付けると、specのみの472件を含め、すべての2値テストを実行します。
 `known`ではコマンドを失敗させず、oracleタグ付きの回帰では失敗させます。
 `-j`は並行するテスト数、`--build-jobs`は各ビルド内のC++ジョブ数で、ビルドに時間がかかる理由は[Q13](docs/faq.ja.md#q13-ビルドが重い理由と2種類の並列数の違いは何ですか)で説明しています。
 runtimeの各モデルは一度ビルドし、seedごとに新しいプロセスで実行します。
@@ -166,10 +166,10 @@ RTLのフィールド書き込みでは、両シミュレータで固定版UVM�
 
 iverilog-uvmと13.0の行の未対応61件は `:uvm_dpi: yes` のテストで、masterの2,826件にも含まれます。`run_iverilog.py` はこれらを実行せず、未対応と報告します。
 
-通常条件での測定では、実行時差分327件（seed 1で326件、追加シードで1件）、simulation build 141件、実行せずに不正な設計が受理されたケース5件を記録しています。
+現在の2値のテストでタグのない472件の内訳は、実行時の検査326件、ビルド失敗141件、不正な設計の受理5件です。実行時の検査には、[リソースプールの呼び出し先を確認するテスト](docs/known-differences.ja.md#リソースプールの仮想メソッド)と、下記のpackerの2件が含まれます。
 API／宣言、macro、DPIの内訳と限定した前提は[詳しい内訳](docs/results.ja.md#結果の解釈)で説明し、VPIの行は通常条件にも含まれるケースを別条件で測定したもので、スイート総数へ加算しない理由は[測定範囲](docs/results.ja.md#現在のスナップショット)で確認できます。
 
-既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 328件、interpretation 65件、simulator 21件、DPIの実行条件57件です。そのうちpackerの容量の2件は、VerilatorがIEEE 1800-2023と異なる動作によってだけ一致するため、タグを付けていません。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、54件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2428入力が規格の期待値でsimulatorを測る入力で、398入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
+既知差分にはそれぞれ1件ずつ[原因の記録](coverage/known_causes.json)があり、`tools/known_causes.py`で検査します。すべての記録に原因があり、library 329件、interpretation 65件、simulator 21件、DPIの実行条件57件です。そのうちpackerの容量の2件は、VerilatorがIEEE 1800-2023と異なる動作によってだけ一致するため、タグを付けていません。interpretationの記録は読み方の根拠も持ちます。10件は、規格の別の箇所が誤植と示す宣言や名前を印刷どおりに読むもの、1件はlibraryが印刷に従うもの、54件は文言が二通りに読めるものです。4値のテスト1件にも、固定版libraryでは満たせないため記録があります。kirimasimについては、2431入力が規格の期待値でsimulatorを測る入力で、395入力は固定版libraryのためにどのsimulatorでも期待値に届きません。詳しくは[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)を参照してください。
 
 各テストには`coverage/kirimasim_stages.json`に記録した[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)もあり、段階0が1件、段階1（最小のrun_test）が1036件、段階2（factory）が102件、段階3（config_db）が114件、段階4（sequence）が340件、段階5（TLM）が252件、段階6（register層）が981件です。リリース版0.4.0の全体測定では、すべての段階で`uvm_object_wrapper`が未対応で、実行に達したsimulationテストは0件でした。現在の段階別の結果は[段階別の内訳](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)と、毎晩の[Nightlyのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirimasimの立ち上げ段階別)にあります。
 
@@ -184,7 +184,7 @@ Checkは固定した `pyslang` リリースで全テストをelaborateします�
 詳しい実行条件と記録の範囲は[実行結果と測定方法](docs/results.ja.md)、ライブラリの制約とspecのみのケースは
 [既知差分](docs/known-differences.ja.md)にあります。[Check](.github/workflows/check.yml)はツール・metadata・ライブラリ・台帳・原因の記録・reportの宣言・立ち上げ段階の検査と、slangでのelaborationとAPIの集計を行い、
 pushとpull requestごとに入力が変わった通常oracle付きVerilator検査と固定canary 1件を実行します。
-[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2347件と2値でspecのみの471件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
+[Regression](.github/workflows/regression.yml)は手動と毎週、タグ付き通常検査2346件と2値でspecのみの472件を20 shardで、明示command-line 20件とregex-DPI変種26件を別jobで実行します。手動の実行は`tests/`の下のdirectoryに絞れます。
 両workflowの通常Verilator jobはタグ付きテストを選びます。Checkのslang jobはspecのみのテストもelaborateします。Ghost、HDL、公式のIcarus Verilog、Lyraのrunnerはローカルで測定します。kirimasimとiverilog-uvmはローカルでも測定し、毎晩[Nightly](.github/workflows/nightly.yml)でも実行します。NightlyはXezimも実行し、結果を`results`ブランチに公開します。CheckやRegressionとは別の手動のworkflowである[Compare](.github/workflows/compare.yml)は、iverilog-uvm `ab8fcba0` をソースからビルドし、代表31件をシード1・73で実行します。
 
 ## ドキュメント
