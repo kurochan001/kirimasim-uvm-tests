@@ -12,6 +12,8 @@ A simulator conformance test suite for IEEE 1800.2-2020, the Universal Verificat
 [kirimasim](https://github.com/kurochan001/kirimasim) and complements
 [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests), which tests the IEEE 1800-2023 SystemVerilog language.
 
+The suite supports **Accellera UVM 2020.3.2**. Local runs and CI use this release by default, as pinned in [`third_party/uvm.lock`](third_party/uvm.lock).
+
 If UVM is new to you, [the reading guide](docs/reading-guide.md#what-this-repository-tests) connects the simulator, library and test before you interpret the counts below.
 
 An oracle records the expectation's basis: `spec` cites the standard and `verilator@5.054` adds reproduction;
@@ -139,7 +141,7 @@ by Git; local results are not published automatically, while
 
 Simulation matches and compiler rejections are different checks; [the result guide](docs/reading-guide.md#read-a-result) explains the labels and counts below.
 
-The weekly hosted Regression that started on December 5, 2026 (UTC) at `2454c4c2` passed all 24 jobs. It covered 2,345 tagged ordinary checks, 20 command-line DPI checks and 26 regex-DPI variants with Verilator 5.054, using seeds 1 and 73 for runtime tests. The eight four-state cases are spec-only and were measured with pinned UVM in Ghost library mode. [Hosted Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47581926426) · [Evidence assembly](docs/results.md#evidence-assembly)
+The [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) at `6f72b998` completed on December 14, 2026 with Verilator 5.054 and UVM 2020.3.2. All 24 jobs passed. The 2,818 two-state tests yielded 2,350 matches, 468 known differences and no failures. Runtime tests used seeds 1 and 73. The eight four-state tests ran separately in Ghost library mode. [Evidence assembly](docs/results.md#evidence-assembly)
 
 The new 48-bit register predictor test matched at seeds 1 and 73 in separate Verilator 5.054 and Ghost library-mode runs. [Three-word read verification](docs/history.md#2026-12-04-three-word-register-reads-in-different-arrival-orders)
 
@@ -149,7 +151,7 @@ Each row names the UVM release it was measured with; the first and the last rows
 
 | Simulator and library | Observed result |
 | --- | --- |
-| Verilator 5.054, UVM 2020.3.2, ordinary runner, before the switch (WSL2, December 12–13, the inputs of suite `ad860155`) | 2254 runtime matches at seeds 1/73 (on the switched suite, three of them are untagged); 95 expected compile rejections; 466 known differences; 3 failures. After the switch, two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run. No full Regression has run with 2020.3.2 yet. [The switch](docs/history.md#2026-12-13-the-pinned-uvm-moves-to-202032) |
+| Verilator 5.054, UVM 2020.3.2, ordinary runner, before the switch (WSL2, December 12–13, the inputs of suite `ad860155`) | 2254 runtime matches at seeds 1/73 (on the switched suite, three of them are untagged); 95 expected compile rejections; 466 known differences; 3 failures. After the switch, two of the failures are recorded as differences of 2020.3.2 from the standard, and the third, whose helper lacked the three pure methods that 2020.3.2 adds, matches at seeds 1/73 in a local run. [The switch](docs/history.md#2026-12-13-the-pinned-uvm-moves-to-202032) |
 | Verilator 5.054, UVM 2020.3.1 (pinned until December 13), ordinary runner | 2250 runtime matches at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known differences |
 | Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original VPI HDL backend | Separate 38-case subset: 37 match both seeds; 1 differs |
 | Verilator 5.054, UVM 2020.3.1 and 2020.3.2, VPI command-line bridge and its regex DPI | Separate 23-case subset: 20 match both seeds; 3 known differences |

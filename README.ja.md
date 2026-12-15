@@ -12,6 +12,8 @@ IEEE 1800.2-2020のUniversal Verification Methodology（UVM）を対象にした
 [kirimasim](https://github.com/kurochan001/kirimasim)を対象とし、IEEE 1800-2023のSystemVerilog言語を検査する
 [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests)と対になります。
 
+本テストスイートは **Accellera UVM 2020.3.2** に対応しています。ローカル実行とCIで使う既定のバージョンは [`third_party/uvm.lock`](third_party/uvm.lock) で 2020.3.2 に固定しています。
+
 UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド](docs/reading-guide.ja.md#このリポジトリが検査すること)でシミュレータ・ライブラリ・テストの関係を確認できます。
 
 oracleは期待値の根拠を記録し、`spec`は規格、`verilator@5.054`は固定リリースでの再現も示します。
@@ -133,7 +135,7 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 
 simulation一致とcompiler拒否は別の検査なので、以下のラベルと件数は[結果の読み方](docs/reading-guide.ja.md#結果を読む)を参照してください。
 
-2026年12月5日（UTC）に始まった毎週の全体Regression（`2454c4c2`）は24ジョブすべて成功しました。Verilator 5.054でタグ付きの通常検査2,345件、コマンドラインDPI 20件、regex-DPI変種26件を確認しました。実行時のシードは1・73です。4値の8件はspecのみで、Ghostのライブラリ方式で測定しています。[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47581926426) · [記録の合算](docs/results.ja.md#記録の合算)
+2026年12月14日に完了した[全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743)（`6f72b998`）では、Verilator 5.054とUVM 2020.3.2を使い、全24ジョブが成功しました。2値のテスト2,818件のうち、2,350件が期待どおりで、既知差分は468件、失敗は0件でした。実行時のシードは1・73です。4値の8件はGhostのライブラリ方式で別途測定しています。[記録の合算](docs/results.ja.md#記録の合算)
 
 追加した48ビットレジスタ予測器の検査は、Verilator 5.054とGhostのライブラリ方式でシード1・73とも通過しました。 [3ワード読み出しの検証](docs/history.ja.md#2026-12-04-到着順を変えた3ワードのレジスタ読み出し)
 
@@ -143,7 +145,7 @@ RTLのフィールド書き込みでは、両シミュレータで固定版UVM�
 
 | シミュレータとライブラリ | 観測結果 |
 | --- | --- |
-| Verilator 5.054・UVM 2020.3.2・通常runner・切り替えの前（WSL2、12月12〜13日、スイート`ad860155`の入力） | runtime 2254件がseed 1／73一致（切り替えた後のスイートでは、うち3件はタグなし）、期待compile拒否95件、既知差分466件、失敗3件。切り替えで、失敗のうち2件は2020.3.2の規格との違いとして記録し、残る1件は、2020.3.2が加えた3つのpure methodがhelperになかったもので、helperを補った後はローカル実行でseed 1／73とも一致しました。2020.3.2での全体のRegressionはまだ実行していません。[切り替え](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す) |
+| Verilator 5.054・UVM 2020.3.2・通常runner・切り替えの前（WSL2、12月12〜13日、スイート`ad860155`の入力） | runtime 2254件がseed 1／73一致（切り替えた後のスイートでは、うち3件はタグなし）、期待compile拒否95件、既知差分466件、失敗3件。切り替えで、失敗のうち2件は2020.3.2の規格との違いとして記録し、残る1件は、2020.3.2が加えた3つのpure methodがhelperになかったもので、helperを補った後はローカル実行でseed 1／73とも一致しました。[切り替え](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す) |
 | Verilator 5.054・UVM 2020.3.1（12月13日までの固定版）・通常runner | runtime 2250件がseed 1／73一致（うち2件はタグなし）、期待compile拒否95件、既知差分473件 |
 | Verilator 5.054・UVM 2020.3.1と2020.3.2・独自VPI HDL backend | 別条件の部分集合38件で、37件が両seed一致、1件が差分 |
 | Verilator 5.054・UVM 2020.3.1と2020.3.2・VPI command-line bridge・そのregex DPI | 別条件の23件で20件が両seed一致、3件は既知差分 |
