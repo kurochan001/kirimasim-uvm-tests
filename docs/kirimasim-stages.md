@@ -175,7 +175,7 @@ The December 4 run completed all 2,826 inputs at suite revision `e3b168b0` with 
 
 The stage-1 runtime count rose from 822 to 823 after the expected root-extension fatal was declared in the suite. The other stage counts match the `f4010fe9` run. The callback and constant-field macro diagnostics use the revised test fingerprints. Targeted `f4010fe9` reruns on those inputs and with the root fatal declaration gave the basis for comparing all 2,826 current records. The resulting verdicts and available observation lines all agree. Comparison with the earlier build (local, `out/kirimasim-targeted-10d5be86/comparison.json`)
 
-On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `10d5be86` yielded 2,156 runtime matches and 97 expected compiler rejections. The Ghost bar uses the December 4 library-mode sweep. [README figure](../README.md#uvm-progress) · Matched inputs and stage counts (local, `out/kirimasim-targeted-10d5be86/shared-input-comparison.json`)
+On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `10d5be86` yielded 2,156 runtime matches and 97 expected compiler rejections. [Shared inputs](results.md#comparison-on-2822-shared-inputs) · Matched inputs and stage counts (local, `out/kirimasim-targeted-10d5be86/shared-input-comparison.json`)
 
 ### kirimasim 56bf484f full source run
 
@@ -183,7 +183,7 @@ The December 4 run completed all 2,826 inputs at suite revision `e8b18aee`, whos
 
 Compared with `10d5be86` across all inputs, the only verdict change was the stage-4 `randc` fixture. It moved from unsupported to a match: one item sent eight times cycled its two-bit value through every value twice. The other 2,825 inputs kept their verdicts and saved observation lines. The fixture also passed at seeds 1 and 73, and the standalone two-cycle example printed both cycles at seeds 0, 1 and 73. [UVM fixture](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [Standalone example](repro/2026-12-04/randc_two_cycles.sv) · Full comparison (local, `out/kirimasim-targeted-56bf484f/comparison.json`) · Standalone trials (local, `out/kirimasim-targeted-56bf484f/randc-standalone.json`)
 
-On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `56bf484f` yielded 2,157 runtime matches and 97 expected compiler rejections. [README figure](../README.md#uvm-progress) · Matched inputs and stage counts (local, `out/kirimasim-targeted-56bf484f/shared-input-comparison.json`)
+On the 2,822 matching inputs across the kirimasim release, Verilator and Ghost records, `56bf484f` yielded 2,157 runtime matches and 97 expected compiler rejections. [Shared inputs](results.md#comparison-on-2822-shared-inputs) · Matched inputs and stage counts (local, `out/kirimasim-targeted-56bf484f/shared-input-comparison.json`)
 
 ### kirimasim 0.5.0 release full run
 
@@ -202,7 +202,7 @@ The December 5 run completed all 2,826 inputs of suite revision `761b6441`, whos
 
 Of the 2,250 runtime tests recorded with Verilator 5.054, 2,151 match, 93 are unsupported and 6 fail. Three register tests in `tests/u18` that unregister maps or blocks stop with `null class handle access`, and three tests in `tests/uB` and `tests/uC` print other values. All 95 recorded compile rejections pass. Of the 476 spec-only runtime tests, 20 match: 7 of the 8 four-state tests and 13 whose difference the cause record attributes to Verilator. 379 fail, all with a recorded cause (316 library, 63 interpretation), and 77 are unsupported, 61 of them for DPI. Of the 5 spec-only rejection tests, 4 pass and 1 illegal design is accepted.
 
-On the 2,822 inputs of the README figure, 0.5.0 has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported. Compared with the counts of `56bf484f` over all inputs, runtime matches rose from 2,158 to 2,171 and failures from 384 to 386, and unsupported results fell from 185 to 170. The `56bf484f` record is not on the machine of this run, so the tests whose verdict changed are not listed. [README figure](../README.md#uvm-progress)
+On the 2,822 shared inputs, 0.5.0 has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported. Compared with the counts of `56bf484f` over all inputs, runtime matches rose from 2,158 to 2,171 and failures from 384 to 386, and unsupported results fell from 185 to 170. The `56bf484f` record is not on the machine of this run, so the tests whose verdict changed are not listed. [Shared inputs](results.md#comparison-on-2822-shared-inputs)
 
 ### kirimasim 5fc42115 full source run
 
@@ -213,7 +213,7 @@ Compared with `56bf484f`, which ran on the same Mac, 15 tests changed verdict. A
 - [`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) prints `mask 3` where `mask 2` is expected.
 - [`uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134`](../tests/uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134.sv) prints `first reads 3 writes 0 by_address 1 1 0 1` where `first reads 4 writes 0 by_address 1 1 1 1` is expected.
 
-The other 2,811 inputs kept their verdicts and observation lines. On the 2,822 inputs of the README figure, `5fc42115` has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported, and its row replaces that of 0.5.0. Of the 15 changes, only the first failure above is outside those inputs. Comparison with 56bf484f (local, `out/kirimasim-targeted-5fc42115/comparison.json`) · Figure inputs (local, `out/kirimasim-targeted-5fc42115/shared-input-comparison.json`) · [README figure](../README.md#uvm-progress)
+The other 2,811 inputs kept their verdicts and observation lines. On the 2,822 shared inputs, `5fc42115` has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported, matching the counts for 0.5.0. Of the 15 changes, only the first failure above is outside those inputs. Comparison with 56bf484f (local, `out/kirimasim-targeted-5fc42115/comparison.json`) · Shared inputs (local, `out/kirimasim-targeted-5fc42115/shared-input-comparison.json`) · [Shared inputs](results.md#comparison-on-2822-shared-inputs)
 
 ### Full suite on the 0.4.0 release
 

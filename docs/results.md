@@ -50,19 +50,30 @@ Each row names the UVM release it was measured with; the first and the last rows
 | Ghost, UVM 2020.3.1 (pinned until December 13) | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for the 2826 inputs of that day at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
 | Ghost, UVM 2020.3.2 | 2339 `pass`; 487 `fail` at each seed | December 14 full sweep of the 2826 inputs at `6f72b998` at seeds 1 and 73; identical failing sets; 391 of the failures have a pinned-library cause. [Library-mode results](ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032) |
 
-Since December 6, the kirimasim row of the README figure is the development build `5fc42115`, which was the head of `main` when it was measured after the 0.5.0 release. On the 2,822 inputs of the figure it has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported, the same counts as the 0.5.0 release commit `f4013f2c`. The test inputs of `e80f62d1`, which the run used, are those of `e8b18aee`. [5fc42115 full run](kirimasim-stages.md#kirimasim-5fc42115-full-source-run)
-
-From December 5, the row was the 0.5.0 release. On the 2,822 inputs of the figure it has 2,170 runtime matches, 97 expected compiler rejections, 385 failures and 170 unsupported. The test inputs of `761b6441`, which the 0.5.0 run used, are those of `e8b18aee`, which the `56bf484f` run used. [0.5.0 full run](kirimasim-stages.md#kirimasim-050-release-full-run)
-
-Before that, the figure joined 2,822 matching input fingerprints across `56bf484f` and the archived simulator runs. The `56bf484f` source run also covers the 48-bit predictor, the RTL field-write fixture, and the two revised macro diagnostic fixtures. The only change in the full-run counts from `10d5be86` is one `randc` fixture that moved from unsupported to a match; the other 2,825 inputs kept their verdicts and saved observation lines. Before that, the only change from `f4010fe9` to `10d5be86` was the newly declared root-extension fatal. Targeted reruns on `f4010fe9` established the verdicts for the revised expectations. Those verdicts and all available observation lines match `10d5be86` across the suite. The 31-test short set used four tier and seed settings separately. [56bf484f full source run](kirimasim-stages.md#kirimasim-56bf484f-full-source-run) · [Short-set evidence](kirimasim-stages.md#december-4-development-short-sets)
-
 The pinned library is Accellera UVM 2020.3.2, which Accellera publishes only as an
 archive, with 339 files checked against [the lock](../third_party/uvm.lock). Until
 December 13, 2026, it was UVM 2020.3.1, commit `78c06547a2a0`, with 326 files. A Ghost bundled
 run uses the supplied library rather than that lock's package. Private
 simulator identity, version, paths, profile contents and diagnostics are
 not published. [Ghost setup](testing.md#ghost) describes the public interface.
-The next section holds the results of the official Icarus Verilog, the UVM fork iverilog-uvm and Lyra.
+
+### Comparison on 2,822 shared inputs
+
+The December 4–6, 2026 comparison used UVM 2020.3.1, the release pinned at the time. Input fingerprints matched across runs for 2,822 of the 2,826 tests. The comparison excludes two new tests and two with revised diagnostic expectations. See [Nightly results](../README.md#nightly-results) for the latest full-suite comparison.
+
+| Simulator | Runtime matches | Expected rejections | Known differences | Failures | Unsupported | Unmeasured |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Verilator 5.054 | 2,249 | 93 | 472 | — | — | 8 |
+| Ghost library mode | 2,282 | 49 | — | 491 | — | — |
+| kirimasim `5fc42115` | 2,170 | 97 | — | 385 | 170 | — |
+| iverilog-uvm `ab8fcba0` | 2,243 | 2 | — | 516 | 61 | — |
+| Lyra `3bdf49ae` | 2,259 | 97 | — | 399 | 67 | — |
+
+Ghost counts are per seed from December 4. A match for iverilog-uvm required a match at both seeds 1 and 73. Lyra ran once with its default seed. kirimasim ran with DPI disabled.
+
+The December 6 kirimasim development build [`5fc42115`](kirimasim-stages.md#kirimasim-5fc42115-full-source-run) and the December 5 [0.5.0 release](kirimasim-stages.md#kirimasim-050-release-full-run) (`f4013f2c`) had identical counts on the shared inputs. Their suite revisions `e80f62d1` and `761b6441` had the same test inputs as `e8b18aee`, which the `56bf484f` run used.
+
+The `56bf484f` source run also covers the 48-bit predictor, the RTL field-write fixture, and the two revised macro diagnostic fixtures. The only change in the full-run counts from `10d5be86` is one `randc` fixture that moved from unsupported to a match. The other 2,825 inputs kept their verdicts and saved observation lines. Before that, the only change from `f4010fe9` to `10d5be86` was the newly declared root-extension fatal. Targeted reruns on `f4010fe9` established the verdicts for the revised expectations. Those verdicts and all available observation lines match `10d5be86` across the suite. The 31-test short set used four tier and seed settings separately. [56bf484f full source run](kirimasim-stages.md#kirimasim-56bf484f-full-source-run) · [Short-set evidence](kirimasim-stages.md#december-4-development-short-sets)
 
 ### Icarus Verilog and Lyra comparison
 
@@ -192,7 +203,7 @@ For the 393 spec-only runtime tests that fail, the [cause records](known-differe
 - [`uB/test_size_version_packer_minimum_capacity_64_83`](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv), [`uB/test_size_version_packer_minimum_capacity_8_83`](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv) and [`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) differ in observed lines. The recorded first difference is the same as for the kirimasim 0.5.0 release and for iverilog-uvm on both seeds.
 - [`uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write`](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) differs in observed lines, with the same recorded first difference as iverilog-uvm on both seeds. The kirimasim 0.5.0 release matches it.
 
-**README figure.** Over the 2,822 inputs of the other rows, iverilog-uvm has 2,243 runtime matches, 2 expected compiler rejections, 516 failures and 61 unsupported; Lyra has 2,259 runtime matches, 97 expected compiler rejections, 399 failures and 67 unsupported. On the same inputs the official Icarus Verilog master has 2,822 unsupported and 13.0 has 2,761 failures and 61 unsupported. Both stop in the pinned UVM package, so the figure leaves them out.
+On the [2,822 shared inputs](#comparison-on-2822-shared-inputs), official Icarus Verilog master has 2,822 unsupported and 13.0 has 2,761 failures and 61 unsupported. The comparison table omits both builds because they stop in the pinned UVM package.
 
 **Method.** The full runs were taken in parts, 150 tests each for Icarus Verilog and 48 for Lyra, and merged into one record. Before a merge, the runner fingerprint, the build fingerprint and the configuration were checked to be the same in every part, the inputs to be unchanged during the run, and all 2,826 inputs to appear exactly once. The Icarus Verilog full runs used 4 tests at once and 900 seconds per input. The Lyra full run used 16 tests at once, 3,600 seconds per input and a limit of 16 GB on the address space of each process, and took 4 hours 40 minutes. Stage 0 and the 31 representatives of iverilog-uvm and of Lyra were measured with the same runner before the full run, and all 31 matched, for iverilog-uvm on both seeds.
 
@@ -500,7 +511,7 @@ Until December 13, 2026, when UVM 2020.3.2 became the pinned release, Nightly al
 
 The kirimasim job fails when a test that matched in the previous night no longer matches or becomes unsupported ([`tools/results_ratchet.py`](../tools/results_ratchet.py), copied from kirimasim-tests); the results are published all the same. On the first night after the pinned release moves, the job and the report's changed tests compare with the previous night's results of the newly pinned release, kept as `kirimasim@<release>`, so that the change of the release is not counted as a change of kirimasim. A test that does not match does not fail a job by itself, so a green Nightly does not mean that every test matched. A simulator whose job ends without results is left out of that night, and the report keeps its older results with their own dates. `latest/<simulator>.json` on the branch holds the status of every test, and the job log of the workflow run holds every reason.
 
-Nightly results are evidence for the commits they name, like the local runs in [Current snapshot](#current-snapshot), whose records stay the basis of the tables of this page and of the README's progress figure until they are updated.
+Nightly results and the local runs in [Current snapshot](#current-snapshot) each describe the commits they name. Only the [Nightly chart](../README.md#nightly-results) in the README updates automatically. The [kirimasim timeline](../README.md#uvm-progress) records the December 3–4 checkpoints.
 
 ## Continuous integration
 

@@ -175,7 +175,7 @@ DPIを要求しない未対応125件のうち、次の3グループを最初の�
 
 ルート拡張に必要なfatalを台帳に登録したことで、段階1の実行時一致は822件から823件に増えました。他の段階の件数は `f4010fe9` と同じです。コールバックと定数フィールドのマクロ検査は診断の期待を更新した入力です。これら2件とルート拡張について `f4010fe9` の個別再実行も照合に用いると、現行スイートの全2,826件で判定と保存済みの観測行が一致しました。 以前のビルドとの照合（ローカル、`out/kirimasim-targeted-10d5be86/comparison.json`）
 
-リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,156件、期待したコンパイル拒否97件でした。図のGhostの棒は12月4日のライブラリ方式の全件測定を使っています。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · 入力指紋の照合と段階別結果（ローカル、`out/kirimasim-targeted-10d5be86/shared-input-comparison.json`）
+リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,156件、期待したコンパイル拒否97件でした。 [共通入力の比較](results.ja.md#共通2822入力の比較) · 入力指紋の照合と段階別結果（ローカル、`out/kirimasim-targeted-10d5be86/shared-input-comparison.json`）
 
 ### kirimasim 56bf484fのソースからの全件測定
 
@@ -183,7 +183,7 @@ DPIを要求しない未対応125件のうち、次の3グループを最初の�
 
 `10d5be86` と全件を照合すると、判定が変わったのは段階4の `randc` の検査1件だけでした。未対応から通過に変わり、同じアイテムを8回送って2ビットの値が全種類を2巡しました。ほかの2,825件は判定と保存済みの観測行が一致しました。この検査はシード1・73でも通過しました。UVMを使わない2巡の単独例も、シード0・1・73で2巡を出力しました。 [元のUVMテスト](../tests/uB/test_rand_send_randc_item_cycles_118.sv) · [単独例](repro/2026-12-04/randc_two_cycles.sv) · 全件の照合（ローカル、`out/kirimasim-targeted-56bf484f/comparison.json`） · 単独例の試行（ローカル、`out/kirimasim-targeted-56bf484f/randc-standalone.json`）
 
-リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,157件、期待したコンパイル拒否97件でした。 [READMEの比較図](../README.ja.md#uvm対応の進捗) · 入力指紋の照合と段階別結果（ローカル、`out/kirimasim-targeted-56bf484f/shared-input-comparison.json`）
+リリース版kirimasim、Verilator、Ghostの記録と入力指紋が一致する2,822件では、実行時一致2,157件、期待したコンパイル拒否97件でした。 [共通入力の比較](results.ja.md#共通2822入力の比較) · 入力指紋の照合と段階別結果（ローカル、`out/kirimasim-targeted-56bf484f/shared-input-comparison.json`）
 
 ### kirimasim 0.5.0リリース版の全件測定
 
@@ -202,7 +202,7 @@ DPIを要求しない未対応125件のうち、次の3グループを最初の�
 
 Verilator 5.054で記録済みの実行時テスト2,250件では、2,151件が一致し、93件が未対応、6件が失敗でした。`tests/u18` でmapやblockの登録を解除するregisterのテスト3件は `null class handle access` で止まり、`tests/uB` と `tests/uC` の3件は別の値を出力します。記録済みのコンパイル拒否95件はすべて通過しました。specのみの実行時テスト476件では、20件が一致しました。4値のテスト8件のうちの7件と、差分の原因をVerilator側と記録している13件です。379件が失敗し、すべてに原因の記録があります（library 316件、interpretation 63件）。77件が未対応で、うち61件はDPIのためです。specのみのコンパイル拒否5件では、4件が通過し、1件は不正な設計が受理されました。
 
-READMEの比較図の2,822入力では、0.5.0は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件です。`56bf484f` の全件の集計と比べると、実行時一致は2,158件から2,171件に、失敗は384件から386件に増え、未対応は185件から170件に減りました。`56bf484f` の記録はこの測定のマシンにないため、判定が変わったテストは挙げていません。 [READMEの比較図](../README.ja.md#uvm対応の進捗)
+共通の2,822入力では、0.5.0は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件です。`56bf484f` の全件の集計と比べると、実行時一致は2,158件から2,171件に、失敗は384件から386件に増え、未対応は185件から170件に減りました。`56bf484f` の記録はこの測定のマシンにないため、判定が変わったテストは挙げていません。 [共通入力の比較](results.ja.md#共通2822入力の比較)
 
 ### kirimasim 5fc42115のソースからの全件測定
 
@@ -213,7 +213,7 @@ READMEの比較図の2,822入力では、0.5.0は実行時一致2,170件、期�
 - [`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) は、`mask 2` を期待する箇所で `mask 3` を出力します。
 - [`uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134`](../tests/uE/test_rtl_hw_reset_sequence_reads_the_register_file_through_the_adapter_134.sv) は、`first reads 4 writes 0 by_address 1 1 1 1` を期待する箇所で `first reads 3 writes 0 by_address 1 1 0 1` を出力します。
 
-ほかの2,811入力は、判定と観測行が変わりませんでした。READMEの比較図の2,822入力では、`5fc42115` は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件で、この行が0.5.0の行を置き換えます。15件の変化のうち、図の入力に含まれないのは上の1件目だけです。 `56bf484f` との照合（ローカル、`out/kirimasim-targeted-5fc42115/comparison.json`） · 図の入力（ローカル、`out/kirimasim-targeted-5fc42115/shared-input-comparison.json`） · [READMEの比較図](../README.ja.md#uvm対応の進捗)
+ほかの2,811入力は、判定と観測行が変わりませんでした。共通の2,822入力では、`5fc42115` は実行時一致2,170件、期待したコンパイル拒否97件、失敗385件、未対応170件で、0.5.0と同じ件数です。15件の変化のうち、共通入力に含まれないのは上の1件目だけです。 `56bf484f` との照合（ローカル、`out/kirimasim-targeted-5fc42115/comparison.json`） · 共通入力（ローカル、`out/kirimasim-targeted-5fc42115/shared-input-comparison.json`） · [共通入力の比較](results.ja.md#共通2822入力の比較)
 
 ### リリース版0.4.0の全体測定
 
