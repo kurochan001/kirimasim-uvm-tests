@@ -1,18 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img">
 <title>期待結果に一致するテスト数: スイートの実行記録（ローカル取り込みはレポートに明記）</title>
-<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-total{stroke:#59636e;fill:#59636e}.c-kirimasim{stroke:#1a7f37;fill:#1a7f37}.c-iverilog-uvm{stroke:#0969da;fill:#0969da}.c-xezim{stroke:#7d4e00;fill:#7d4e00}.c-lyra{stroke:#bf3989;fill:#bf3989}.c-ghost{stroke:#bc4c00;fill:#bc4c00}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-total{stroke:#9198a1;fill:#9198a1}.c-kirimasim{stroke:#3fb950;fill:#3fb950}.c-iverilog-uvm{stroke:#4493f8;fill:#4493f8}.c-xezim{stroke:#d4a72c;fill:#d4a72c}.c-lyra{stroke:#db61a2;fill:#db61a2}.c-ghost{stroke:#f0883e;fill:#f0883e}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-total{stroke:#59636e;fill:#59636e}.c-kirimasim{stroke:#1a7f37;fill:#1a7f37}.c-iverilog-uvm{stroke:#0969da;fill:#0969da}.c-xezim{stroke:#7d4e00;fill:#7d4e00}.c-verilator{stroke:#8250df;fill:#8250df}.c-lyra{stroke:#bf3989;fill:#bf3989}.c-ghost{stroke:#bc4c00;fill:#bc4c00}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-total{stroke:#9198a1;fill:#9198a1}.c-kirimasim{stroke:#3fb950;fill:#3fb950}.c-iverilog-uvm{stroke:#4493f8;fill:#4493f8}.c-xezim{stroke:#d4a72c;fill:#d4a72c}.c-verilator{stroke:#ab7df8;fill:#ab7df8}.c-lyra{stroke:#db61a2;fill:#db61a2}.c-ghost{stroke:#f0883e;fill:#f0883e}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
 <rect class="bg" width="880" height="400" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">期待結果に一致するテスト数</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">スイートの実行記録（ローカル取り込みはレポートに明記）</text>
 <line class="line c-kirimasim" x1="20" x2="38" y1="70" y2="70"/>
 <polygon class="mk c-kirimasim" points="29.0,66.5 32.5,70.0 29.0,73.5 25.5,70.0"/>
-<text x="44.0" y="74.0" text-anchor="start">kirimasim b88a32a61: 2275</text>
+<text x="44.0" y="74.0" text-anchor="start">kirimasim 0ded42c6a: 2277</text>
 <line class="line c-iverilog-uvm" x1="231" x2="249" y1="70" y2="70"/>
 <circle class="mk c-iverilog-uvm" cx="240.0" cy="70.0" r="7.5"/>
-<text x="255.0" y="74.0" text-anchor="start">iverilog-uvm a5c63134f: 2250</text>
+<text x="255.0" y="74.0" text-anchor="start">iverilog-uvm 3573b1306: 2249</text>
 <line class="line c-xezim" x1="463" x2="481" y1="70" y2="70"/>
 <polygon class="mk c-xezim" points="472.0,66.5 475.2,72.5 468.8,72.5"/>
-<text x="487.0" y="74.0" text-anchor="start">xezim 207f8d1f2: 2223</text>
+<text x="487.0" y="74.0" text-anchor="start">xezim 8621a14fa: 2244</text>
+<line class="line c-verilator" x1="646" x2="664" y1="70" y2="70"/>
+<rect class="mk c-verilator" x="650.5" y="65.5" width="9" height="9"/>
+<text x="670.0" y="74.0" text-anchor="start">Verilator 5.054: 2350</text>
 <line class="line c-lyra" x1="20" x2="38" y1="90" y2="90"/>
 <polygon class="mk c-lyra" points="29.0,93.5 32.2,87.5 25.8,87.5"/>
 <text x="44.0" y="94.0" text-anchor="start">lyra (UVM 2020.3.1) 3bdf49ae8: 2359</text>
@@ -35,36 +38,42 @@
 <line class="grid" x1="64" x2="852" y1="112.0" y2="112.0"/>
 <text x="56.0" y="116.0" class="muted" text-anchor="end">3000</text>
 <line class="axis" x1="64" x2="852" y1="360" y2="360"/>
-<line class="axis" x1="77.2" x2="77.2" y1="360" y2="364"/>
-<text x="77.2" y="378.0" class="muted" text-anchor="middle">12-04</text>
-<line class="axis" x1="234.1" x2="234.1" y1="360" y2="364"/>
-<text x="234.1" y="378.0" class="muted" text-anchor="middle">12-06</text>
-<line class="axis" x1="391.0" x2="391.0" y1="360" y2="364"/>
-<text x="391.0" y="378.0" class="muted" text-anchor="middle">12-08</text>
-<line class="axis" x1="548.0" x2="548.0" y1="360" y2="364"/>
-<text x="548.0" y="378.0" class="muted" text-anchor="middle">12-10</text>
-<line class="axis" x1="704.9" x2="704.9" y1="360" y2="364"/>
-<text x="704.9" y="378.0" class="muted" text-anchor="middle">12-12</text>
-<polyline class="line c-kirimasim" points="634.0,172.3 661.7,172.3 667.2,172.3 698.4,172.3 770.4,172.3"/>
-<polyline class="line c-iverilog-uvm" points="634.0,174.3 661.7,174.3 667.2,174.3 698.4,174.3 770.4,174.3"/>
-<polyline class="line c-xezim" points="698.4,177.2 770.4,176.6"/>
-<polyline class="line dashed c-total" points="64.0,126.4 160.5,126.4 634.0,126.4 661.7,126.4 667.2,126.4 698.4,126.4 770.4,126.4 826.8,126.4 852.0,126.4"/>
-<polygon class="mk c-kirimasim" points="634.0,168.8 637.5,172.3 634.0,175.8 630.5,172.3"/>
-<polygon class="mk c-kirimasim" points="661.7,168.8 665.2,172.3 661.7,175.8 658.2,172.3"/>
-<polygon class="mk c-kirimasim" points="667.2,168.8 670.7,172.3 667.2,175.8 663.7,172.3"/>
-<polygon class="mk c-kirimasim" points="698.4,168.8 701.9,172.3 698.4,175.8 694.9,172.3"/>
-<polygon class="mk c-kirimasim" points="770.4,168.8 773.9,172.3 770.4,175.8 766.9,172.3"/>
-<polygon class="mk c-kirimasim" points="852.0,168.4 855.5,171.9 852.0,175.4 848.5,171.9"/>
-<circle class="mk c-iverilog-uvm" cx="634.0" cy="174.3" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="661.7" cy="174.3" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="667.2" cy="174.3" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="698.4" cy="174.3" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="770.4" cy="174.3" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="852.0" cy="174.0" r="7.5"/>
-<polygon class="mk c-xezim" points="698.4,173.7 701.6,179.7 695.2,179.7"/>
-<polygon class="mk c-xezim" points="770.4,173.1 773.6,179.1 767.2,179.1"/>
-<polygon class="mk c-xezim" points="852.0,172.7 855.2,178.7 848.8,178.7"/>
-<polygon class="mk c-lyra" points="160.5,168.5 163.7,162.5 157.3,162.5"/>
+<line class="axis" x1="75.8" x2="75.8" y1="360" y2="364"/>
+<text x="75.8" y="378.0" class="muted" text-anchor="middle">12-04</text>
+<line class="axis" x1="215.8" x2="215.8" y1="360" y2="364"/>
+<text x="215.8" y="378.0" class="muted" text-anchor="middle">12-06</text>
+<line class="axis" x1="355.7" x2="355.7" y1="360" y2="364"/>
+<text x="355.7" y="378.0" class="muted" text-anchor="middle">12-08</text>
+<line class="axis" x1="495.7" x2="495.7" y1="360" y2="364"/>
+<text x="495.7" y="378.0" class="muted" text-anchor="middle">12-10</text>
+<line class="axis" x1="635.6" x2="635.6" y1="360" y2="364"/>
+<text x="635.6" y="378.0" class="muted" text-anchor="middle">12-12</text>
+<line class="axis" x1="775.6" x2="775.6" y1="360" y2="364"/>
+<text x="775.6" y="378.0" class="muted" text-anchor="middle">12-14</text>
+<polyline class="line c-kirimasim" points="572.5,172.3 597.2,172.3 602.0,172.3 629.9,172.3 694.1,172.3"/>
+<polyline class="line c-iverilog-uvm" points="572.5,174.3 597.2,174.3 602.0,174.3 629.9,174.3 694.1,174.3"/>
+<polyline class="line c-xezim" points="629.9,177.2 694.1,176.6"/>
+<polyline class="line dashed c-total" points="64.0,126.4 150.0,126.4 572.5,126.4 597.2,126.4 602.0,126.4 629.9,126.4 694.1,126.4 744.4,126.4 766.9,126.4 775.8,126.4 852.0,126.4"/>
+<polygon class="mk c-kirimasim" points="572.5,168.8 576.0,172.3 572.5,175.8 569.0,172.3"/>
+<polygon class="mk c-kirimasim" points="597.2,168.8 600.7,172.3 597.2,175.8 593.7,172.3"/>
+<polygon class="mk c-kirimasim" points="602.0,168.8 605.5,172.3 602.0,175.8 598.5,172.3"/>
+<polygon class="mk c-kirimasim" points="629.9,168.8 633.4,172.3 629.9,175.8 626.4,172.3"/>
+<polygon class="mk c-kirimasim" points="694.1,168.8 697.6,172.3 694.1,175.8 690.6,172.3"/>
+<polygon class="mk c-kirimasim" points="766.9,168.4 770.4,171.9 766.9,175.4 763.4,171.9"/>
+<polygon class="mk c-kirimasim" points="852.0,168.3 855.5,171.8 852.0,175.3 848.5,171.8"/>
+<circle class="mk c-iverilog-uvm" cx="572.5" cy="174.3" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="597.2" cy="174.3" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="602.0" cy="174.3" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="629.9" cy="174.3" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="694.1" cy="174.3" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="766.9" cy="174.0" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="852.0" cy="174.1" r="7.5"/>
+<polygon class="mk c-xezim" points="629.9,173.7 633.1,179.7 626.7,179.7"/>
+<polygon class="mk c-xezim" points="694.1,173.1 697.3,179.1 690.9,179.1"/>
+<polygon class="mk c-xezim" points="766.9,172.7 770.1,178.7 763.7,178.7"/>
+<polygon class="mk c-xezim" points="852.0,171.0 855.2,177.0 848.8,177.0"/>
+<rect class="mk c-verilator" x="771.3" y="161.2" width="9" height="9"/>
+<polygon class="mk c-lyra" points="150.0,168.5 153.2,162.5 146.8,162.5"/>
 <polygon class="mk c-ghost" points="64.0,163.6 67.2,169.6 60.8,169.6"/>
-<polygon class="mk c-ghost" points="826.8,163.1 830.0,169.1 823.6,169.1"/>
+<polygon class="mk c-ghost" points="744.4,163.1 747.6,169.1 741.2,169.1"/>
 </svg>
