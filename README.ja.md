@@ -6,24 +6,26 @@
 
 固定版ライブラリは、2026-12-14 の実行から UVM 2020.3.2 です。それより前の実行は UVM 2020.3.1 を使いました。固定版と違う版で測った行には、その版を記します。
 
-最新の実行: 2026-12-15 14:12 UTC、スイートのコミット [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da)、テスト2826件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49546171914)。
+最新の実行: 2026-12-16 10:24 UTC、スイートのコミット [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa)、テスト2826件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49746903541)。
 
-![各シミュレータの最新結果](charts/summary.ja.svg?v=20261215T141230)
+![各シミュレータの最新結果](charts/summary.ja.svg?v=20261216T102448)
 
 ## シミュレータごとの最新結果
 
 各行には、そのシミュレータの最新の実行記録を使います。実行日時、スイートのコミット、テスト数は異なる場合があり、古い結果の日時はそのまま保持します。
 
-workflowが緑でも全テストが一致したわけではありません。また一致は、規格から導いた期待値との照合であり、規格適合の証明ではありません。件数を比べる前に[結果の読み方](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/reading-guide.ja.md#結果を読む)と[各ステータスの意味](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/faq.ja.md#q5-passfailknownunsupportedはどう違いますか)を読んでください。「実行」は設計を実行して期待どおりの行を出力した一致、「拒否」は不正な設計をコンパイラが期待どおりの診断で拒否した一致です。未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト（括弧内）を数えます。不一致の括弧内は固定版ライブラリが原因の不一致で、[原因の記録](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/known-differences.ja.md#既知差分の原因)で原因がlibraryまたはinterpretationのテストです。固定版UVM 2020.3.2そのものが、どのシミュレータでも期待値に届かないようにしているため、シミュレータの測定にはなりません。残りの不一致がシミュレータを測ります。
+workflowが緑でも全テストが一致したわけではありません。また一致は、規格から導いた期待値との照合であり、規格適合の証明ではありません。件数を比べる前に[結果の読み方](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/reading-guide.ja.md#結果を読む)と[各ステータスの意味](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/faq.ja.md#q5-passfailknownunsupportedはどう違いますか)を読んでください。「実行」は設計を実行して期待どおりの行を出力した一致、「拒否」は不正な設計をコンパイラが期待どおりの診断で拒否した一致です。未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト（括弧内）を数えます。
 
-| シミュレータ | ビルド | 実行 (UTC) | スイート | seed | 一致 | 実行 / 拒否 | 不一致（うち固定版ライブラリが原因） | 既知の差異 | 未対応（うちDPIが必要） |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.6.1 (commit 0ded42c6a7b4), built with GNU 13.3.0, [`0ded42c6a`](https://github.com/kurochan001/kirimasim/commit/0ded42c6a7b468a0ccd0b77f33947da126d08c56) | 2026-12-15 14:12 | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 既定 | 2277 (80.6%) | 2178 / 99 | 379 (378) | 0 | 170 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (3573b130), [`3573b1306`](https://github.com/dsellerbrock/iverilog-uvm/commit/3573b1306bc7074c67f22f496b6ed355ac856a69) | 2026-12-15 14:12 | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 (379) | 0 | 61 (61) |
-| xezim | xezim version 0.11.7 (git 8621a14), [`8621a14fa`](https://github.com/aionhw/xezim/commit/8621a14fadd8a2324b434f22b18bdb474b2edbc5) | 2026-12-15 14:12 | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 1, 73 | 2244 (79.4%) | 2224 / 20 | 521 (367) | 0 | 61 (61) |
-| Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-14 12:04 | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2350 (83.4%) | 2255 / 95 | 0 (0) | 468 | 0 (0) |
-| lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | 既定 | 2359 (83.5%) | 2260 / 99 | 400 (388) | 0 | 67 (61) |
-| Ghost | private build bab5ba40edd9 | 2026-12-14 01:18 (local) | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2339 (82.8%) | 2288 / 51 | 487 (391) | 0 | 0 (0) |
+**Fail 合計**には3区分すべてを含めます。各行の測定時点の[原因の記録](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/known-differences.ja.md#既知差分の原因)に従い、失敗したテストを「Accellera UVM 実装」（`library`）、「規格解釈」（`interpretation`）、「その他の不一致」に分けます。その他には未分類や実行条件に依存するものも含まれ、件数だけでシミュレータの不具合とは判断できません。旧集計で実装と規格解釈の合算値だけが残る場合はその値を示します。「—」は個別の集計がないことを示します。
+
+| シミュレータ | ビルド | 実行 (UTC) | スイート | seed | 一致 | 実行 / 拒否 | Fail 合計 | Accellera UVM 実装 | 規格解釈 | 実装＋解釈（旧集計） | その他の不一致 | 既知の差異 | 未対応（うちDPIが必要） |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| kirimasim | kirimasim 0.6.2 (commit dd31846ae547), built with GNU 13.3.0, [`dd31846ae`](https://github.com/kurochan001/kirimasim/commit/dd31846ae5478205726ec67747fafb3d396b7a4b) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 既定 | 2277 (80.6%) | 2178 / 99 | 379 | 314 | 65 | — | 0 | 0 | 170 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (284dde06), [`284dde06c`](https://github.com/dsellerbrock/iverilog-uvm/commit/284dde06c902d540049e35bc21b4ebd0a2d2d0db) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 | 319 | 61 | — | 136 | 0 | 61 (61) |
+| xezim | xezim version 0.11.7 (git 779fd16), [`779fd160c`](https://github.com/aionhw/xezim/commit/779fd160cc0eaf274872bfc22d5ddafd8c8d49bd) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2244 (79.4%) | 2224 / 20 | 521 | 311 | 57 | — | 153 | 0 | 61 (61) |
+| Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-14 12:04 | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2350 (83.4%) | 2255 / 95 | 0 | 0 | 0 | — | 0 | 468 | 0 (0) |
+| lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | 既定 | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
+| Ghost | private build bab5ba40edd9 | 2026-12-14 01:18 (local) | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2339 (82.8%) | 2288 / 51 | 487 | — | — | 391 | 96 | 0 | 0 (0) |
 
 iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
@@ -35,48 +37,32 @@ Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、�
 
 Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは夜間実行の runner では動かせません。結果は、実行の時点の固定版ライブラリを使ったローカル実行のもので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
-![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261215T141230)
+![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261216T102448)
 
-![一致したテストの割合](charts/rate.ja.svg?v=20261215T141230)
+![一致したテストの割合](charts/rate.ja.svg?v=20261216T102448)
 
 ## 最新の実行での変化
 
 同じシミュレータの前回の実行では一致せず今回は一致したテストと、前回は一致したものの今回は一致しなくなったテストです。スイートに追加されたテストは「最近の実行」の表で数えます。
 
-### kirimasim
-
-新たに一致（3件）: `u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map`, `u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory`, `u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer`
-
-一致しなくなったテスト（1件）:
-
-- `u18/test_mam_greedy_fresh_high_history_89`: 不一致 (fail) — output differs: line 3 is 'UT: mam89 mam_greedy_fresh_high_history trial 2 controls ...', expected 'UT: mam89 mam_greedy_fresh_high_history trial 2 controls ...'
-
-### iverilog-uvm
-
-一致しなくなったテスト（1件）:
-
-- `u06/test_report_server_used_severity_set_replaces_caller_queue_without_order_assumptions`: 不一致 (fail) — crashed (signal 11)
-
-### xezim
-
-新たに一致（21件）: `u05/test_object_default_type_lookup_tracks_the_current_registered_type_name`, `u16/test_comparer_disabled_user_hook_finishes_history_and_unwinds_the_active_object`, `u16/test_comparer_field_user_and_finished_stages_follow_the_declared_order`, `u16/test_copier_disabled_user_hook_finishes_history_and_unwinds_the_active_object`, `u16/test_copier_field_user_and_finished_stages_follow_the_declared_order`, `u16/test_packer_pack_object_honors_disabled_user_hook`, `u16/test_packer_pack_object_orders_hooks_inside_active_stack`, `u16/test_packer_unpack_object_honors_disabled_user_hook`, `u16/test_packer_unpack_object_orders_hooks_inside_active_stack`, `u16/test_policy_active_object_stacks_are_independent`, `u16/test_policy_active_objects_form_a_lifo_stack`, `u16/test_policy_null_active_push_preserves_two_existing_stack_entries`, `u16/test_policy_null_active_push_reports_error_without_creating_an_entry`, `u16/test_printer_disabled_user_hook_still_finishes_history_and_unwinds_active_stack`, `u16/test_printer_object_print_orders_field_and_user_hooks_inside_active_stack`, `u16/test_recorder_default_object_hook_orders_field_user_history_and_active_pop`, `u16/test_recorder_disabled_user_hook_finishes_history_and_unwinds_the_active_object`, `u18/test_block_wait_for_lock_blocks_before_locking_and_returns_for_a_locked_model`, `u18/test_fifo_builtin_factory_exception_preserves_a_legally_registered_extension`, `u18/test_indirect_builtin_factory_exception_preserves_a_legally_registered_extension`, `u18/test_memory_builtin_factory_exception_preserves_a_legally_registered_extension`
+前回の実行から結果が変わったテストはありません。
 
 
 ## kirimasimの立ち上げ段階別
 
-各テストには、使うUVMの部分に応じた[立ち上げ段階](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/kirimasim-stages.ja.md)（0：uvm_pkgだけ〜6：register層）があります。各セルは一致数／結果の件数です。
+各テストには、使うUVMの部分に応じた[立ち上げ段階](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/kirimasim-stages.ja.md)（0：uvm_pkgだけ〜6：register層）があります。各セルは一致数／結果の件数です。
 
-![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261215T141230)
+![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261216T102448)
 
 ## 章・附属書別
 
 テストのディレクトリは IEEE 1800.2-2020 の章または附属書ごとです（u05 は第5章、uB は附属書B）。各セルは一致数／結果の件数です。
 
-![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261215T141230)
+![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261216T102448)
 
 ## 多い理由
 
-各シミュレータの最新結果で、2件以上のテストに共通する理由を多い順に示します。全テストのステータスは `latest/<simulator>.json` に、全理由はワークフロー実行のジョブログにあります。
+各シミュレータの最新結果で、2件以上のテストに共通する理由を多い順に示します。実装と規格解釈の不一致は原因の記録で説明しているため、ここでは除きます。全テストのステータスは `latest/<simulator>.json` に、全理由はワークフロー実行のジョブログにあります。
 
 ### kirimasim
 
@@ -135,17 +121,17 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 ## シミュレータごとの推移
 
-![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261215T141230)
+![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261216T102448)
 
-![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261215T141230)
+![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261216T102448)
 
-![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261215T141230)
+![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261216T102448)
 
-![Verilator：ステータス別の結果](charts/status-verilator.ja.svg?v=20261215T141230)
+![Verilator：ステータス別の結果](charts/status-verilator.ja.svg?v=20261216T102448)
 
-![lyra (UVM 2020.3.1)：ステータス別の結果](charts/status-lyra.ja.svg?v=20261215T141230)
+![lyra (UVM 2020.3.1)：ステータス別の結果](charts/status-lyra.ja.svg?v=20261216T102448)
 
-![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261215T141230)
+![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261216T102448)
 
 ## 最近の実行
 
@@ -153,6 +139,7 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 | 実行 (UTC) | スイート | テスト数 | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-16 10:24](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49746903541) | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 2826 | 2277 `dd31846ae` | 2249 `284dde06c` | 2244 `779fd160c` | — | — | — |
 | [2026-12-15 14:12](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49546171914) | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 2826 | 2277 (+3 −1) `0ded42c6a` | 2249 (+0 −1) `3573b1306` | 2244 (+21 −0) `8621a14fa` | — | — | — |
 | [2026-12-14 12:04](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 2826 | — | — | — | 2350 `5.054` | — | — |
 | [2026-12-14 09:00](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49229760166) | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 2826 | 2275 (+1 −0) `b88a32a61` | 2250 (+1 −0) | 2223 (+7 −2) `207f8d1f2` | — | — | — |

@@ -5,17 +5,17 @@
 <text x="20.0" y="28.0" class="title" text-anchor="start">Matching tests by clause and annex</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Latest recorded result for each simulator; dates and suite commits can differ</text>
 <text x="237.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
-<text x="237.0" y="86.0" class="muted" text-anchor="middle">0ded42c6a</text>
-<text x="237.0" y="102.0" class="muted" text-anchor="middle">2026-12-15 14:12 UTC</text>
-<text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite 244d3d8 / nightly</text>
+<text x="237.0" y="86.0" class="muted" text-anchor="middle">dd31846ae</text>
+<text x="237.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 10:24 UTC</text>
+<text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite 6be5a23 / nightly</text>
 <text x="427.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
-<text x="427.0" y="86.0" class="muted" text-anchor="middle">3573b1306</text>
-<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-15 14:12 UTC</text>
-<text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite 244d3d8 / nightly</text>
+<text x="427.0" y="86.0" class="muted" text-anchor="middle">284dde06c</text>
+<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 10:24 UTC</text>
+<text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite 6be5a23 / nightly</text>
 <text x="617.0" y="70.0" text-anchor="middle" font-weight="600">xezim</text>
-<text x="617.0" y="86.0" class="muted" text-anchor="middle">8621a14fa</text>
-<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-15 14:12 UTC</text>
-<text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite 244d3d8 / nightly</text>
+<text x="617.0" y="86.0" class="muted" text-anchor="middle">779fd160c</text>
+<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 10:24 UTC</text>
+<text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite 6be5a23 / nightly</text>
 <text x="807.0" y="70.0" text-anchor="middle" font-weight="600">Verilator</text>
 <text x="807.0" y="86.0" class="muted" text-anchor="middle">5.054</text>
 <text x="807.0" y="102.0" class="muted" text-anchor="middle">2026-12-14 12:04 UTC</text>

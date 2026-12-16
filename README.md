@@ -6,24 +6,26 @@ The [Nightly workflow](https://github.com/kurochan001/kirimasim-uvm-tests/action
 
 The pinned library has been UVM 2020.3.2 since the run of 2026-12-14; earlier runs used UVM 2020.3.1, and a row measured with another release names it.
 
-Latest run: 2026-12-15 14:12 UTC, suite commit [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da), 2826 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49546171914).
+Latest run: 2026-12-16 10:24 UTC, suite commit [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa), 2826 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49746903541).
 
-![Latest results of each simulator](charts/summary.svg?v=20261215T141230)
+![Latest results of each simulator](charts/summary.svg?v=20261216T102448)
 
 ## Latest results per simulator
 
 Each row uses that simulator's most recent recorded run. Dates, suite commits and test counts can differ; older results keep their own dates.
 
-A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts the constructs the simulator reported as not supported, and the tests that need DPI, which the runners do not pass (in parentheses). A difference caused by the pinned library (in parentheses after the differences) is one whose test has the cause library or interpretation in [the cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/known-differences.md#causes-of-the-known-differences): the pinned UVM 2020.3.2 itself keeps it from its expectation on any simulator, so it does not measure the simulator. The other differences do.
+A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts the constructs the simulator reported as not supported, and the tests that need DPI, which the runners do not pass (in parentheses).
 
-| Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Differ (pinned library) | Known differences | Unsupported (needs DPI) |
-| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.6.1 (commit 0ded42c6a7b4), built with GNU 13.3.0, [`0ded42c6a`](https://github.com/kurochan001/kirimasim/commit/0ded42c6a7b468a0ccd0b77f33947da126d08c56) | 2026-12-15 14:12 | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | default | 2277 (80.6%) | 2178 / 99 | 379 (378) | 0 | 170 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (3573b130), [`3573b1306`](https://github.com/dsellerbrock/iverilog-uvm/commit/3573b1306bc7074c67f22f496b6ed355ac856a69) | 2026-12-15 14:12 | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 (379) | 0 | 61 (61) |
-| xezim | xezim version 0.11.7 (git 8621a14), [`8621a14fa`](https://github.com/aionhw/xezim/commit/8621a14fadd8a2324b434f22b18bdb474b2edbc5) | 2026-12-15 14:12 | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 1, 73 | 2244 (79.4%) | 2224 / 20 | 521 (367) | 0 | 61 (61) |
-| Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-14 12:04 | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2350 (83.4%) | 2255 / 95 | 0 (0) | 468 | 0 (0) |
-| lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | default | 2359 (83.5%) | 2260 / 99 | 400 (388) | 0 | 67 (61) |
-| Ghost | private build bab5ba40edd9 | 2026-12-14 01:18 (local) | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2339 (82.8%) | 2288 / 51 | 487 (391) | 0 | 0 (0) |
+**Fail total** includes all three categories. Each row uses the suite's [cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/known-differences.md#causes-of-the-known-differences) at the time of the run. Accellera UVM implementation (`library`) and spec interpretation (`interpretation`) count failing tests with those labels. Other failures include unclassified tests and may depend on the runner. These counts alone cannot establish a simulator bug. Legacy rows show the combined count where available. A dash means no separate count.
+
+| Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Fail total | Accellera UVM implementation | Spec interpretation | UVM + spec (legacy) | Other failures | Known differences | Unsupported (needs DPI) |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| kirimasim | kirimasim 0.6.2 (commit dd31846ae547), built with GNU 13.3.0, [`dd31846ae`](https://github.com/kurochan001/kirimasim/commit/dd31846ae5478205726ec67747fafb3d396b7a4b) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | default | 2277 (80.6%) | 2178 / 99 | 379 | 314 | 65 | — | 0 | 0 | 170 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (284dde06), [`284dde06c`](https://github.com/dsellerbrock/iverilog-uvm/commit/284dde06c902d540049e35bc21b4ebd0a2d2d0db) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 | 319 | 61 | — | 136 | 0 | 61 (61) |
+| xezim | xezim version 0.11.7 (git 779fd16), [`779fd160c`](https://github.com/aionhw/xezim/commit/779fd160cc0eaf274872bfc22d5ddafd8c8d49bd) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2244 (79.4%) | 2224 / 20 | 521 | 311 | 57 | — | 153 | 0 | 61 (61) |
+| Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-14 12:04 | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2350 (83.4%) | 2255 / 95 | 0 | 0 | 0 | — | 0 | 468 | 0 (0) |
+| lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | default | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
+| Ghost | private build bab5ba40edd9 | 2026-12-14 01:18 (local) | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2339 (82.8%) | 2288 / 51 | 487 | — | — | 391 | 96 | 0 | 0 (0) |
 
 iverilog-uvm is a separate fork of Icarus Verilog that adds UVM support. A test matches only when it matches on both seeds 1 and 73.
 
@@ -35,48 +37,32 @@ The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took
 
 Ghost is an unreleased simulator that takes part under an alias; its executable cannot run on the Nightly's runners. Its results are those of a local run with the library pinned at the time of the run, marked local; a test matches only when it matches on both seeds 1 and 73.
 
-![Tests that match their expected results](charts/overview.svg?v=20261215T141230)
+![Tests that match their expected results](charts/overview.svg?v=20261216T102448)
 
-![Share of the tests that match](charts/rate.svg?v=20261215T141230)
+![Share of the tests that match](charts/rate.svg?v=20261216T102448)
 
 ## Changes in the latest run
 
 Tests that match now but did not in the previous run of the same simulator, and tests that matched then but do not now. Tests added to the suite are counted in the table of recent runs.
 
-### kirimasim
-
-Newly match (3): `u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map`, `u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory`, `u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer`
-
-No longer match (1):
-
-- `u18/test_mam_greedy_fresh_high_history_89`: differ — output differs: line 3 is 'UT: mam89 mam_greedy_fresh_high_history trial 2 controls ...', expected 'UT: mam89 mam_greedy_fresh_high_history trial 2 controls ...'
-
-### iverilog-uvm
-
-No longer match (1):
-
-- `u06/test_report_server_used_severity_set_replaces_caller_queue_without_order_assumptions`: differ — crashed (signal 11)
-
-### xezim
-
-Newly match (21): `u05/test_object_default_type_lookup_tracks_the_current_registered_type_name`, `u16/test_comparer_disabled_user_hook_finishes_history_and_unwinds_the_active_object`, `u16/test_comparer_field_user_and_finished_stages_follow_the_declared_order`, `u16/test_copier_disabled_user_hook_finishes_history_and_unwinds_the_active_object`, `u16/test_copier_field_user_and_finished_stages_follow_the_declared_order`, `u16/test_packer_pack_object_honors_disabled_user_hook`, `u16/test_packer_pack_object_orders_hooks_inside_active_stack`, `u16/test_packer_unpack_object_honors_disabled_user_hook`, `u16/test_packer_unpack_object_orders_hooks_inside_active_stack`, `u16/test_policy_active_object_stacks_are_independent`, `u16/test_policy_active_objects_form_a_lifo_stack`, `u16/test_policy_null_active_push_preserves_two_existing_stack_entries`, `u16/test_policy_null_active_push_reports_error_without_creating_an_entry`, `u16/test_printer_disabled_user_hook_still_finishes_history_and_unwinds_active_stack`, `u16/test_printer_object_print_orders_field_and_user_hooks_inside_active_stack`, `u16/test_recorder_default_object_hook_orders_field_user_history_and_active_pop`, `u16/test_recorder_disabled_user_hook_finishes_history_and_unwinds_the_active_object`, `u18/test_block_wait_for_lock_blocks_before_locking_and_returns_for_a_locked_model`, `u18/test_fifo_builtin_factory_exception_preserves_a_legally_registered_extension`, `u18/test_indirect_builtin_factory_exception_preserves_a_legally_registered_extension`, `u18/test_memory_builtin_factory_exception_preserves_a_legally_registered_extension`
+No test changed its result since the previous run.
 
 
 ## By kirimasim bring-up stage
 
-Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/244d3d8f1e162b3d833046e7b0ecb387b97317da/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
+Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
 
-![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261215T141230)
+![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261216T102448)
 
 ## By clause and annex
 
 Each test directory holds the tests of one clause or annex of IEEE 1800.2-2020: u05 for clause 5, uB for annex B. Cells show matching tests / recorded results.
 
-![Matching tests by clause and annex](charts/chapters.svg?v=20261215T141230)
+![Matching tests by clause and annex](charts/chapters.svg?v=20261216T102448)
 
 ## Most frequent reasons
 
-The reasons that two or more tests share in each simulator's latest result, most frequent first. `latest/<simulator>.json` has the status of every test, and the job log of the workflow run has every reason.
+The reasons that two or more tests share in each simulator's latest result, most frequent first. Failures classified as implementation or interpretation differences are covered in the cause record and omitted here. `latest/<simulator>.json` has the status of every test, and the job log of the workflow run has every reason.
 
 ### kirimasim
 
@@ -135,17 +121,17 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ## Each simulator over time
 
-![kirimasim: results by status](charts/status-kirimasim.svg?v=20261215T141230)
+![kirimasim: results by status](charts/status-kirimasim.svg?v=20261216T102448)
 
-![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261215T141230)
+![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261216T102448)
 
-![xezim: results by status](charts/status-xezim.svg?v=20261215T141230)
+![xezim: results by status](charts/status-xezim.svg?v=20261216T102448)
 
-![Verilator: results by status](charts/status-verilator.svg?v=20261215T141230)
+![Verilator: results by status](charts/status-verilator.svg?v=20261216T102448)
 
-![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261215T141230)
+![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261216T102448)
 
-![Ghost: results by status](charts/status-ghost.svg?v=20261215T141230)
+![Ghost: results by status](charts/status-ghost.svg?v=20261216T102448)
 
 ## Recent runs
 
@@ -153,6 +139,7 @@ Matching tests of each simulator, with the change since its previous run. The bu
 
 | Run (UTC) | Suite | Tests | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-16 10:24](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49746903541) | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 2826 | 2277 `dd31846ae` | 2249 `284dde06c` | 2244 `779fd160c` | — | — | — |
 | [2026-12-15 14:12](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49546171914) | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 2826 | 2277 (+3 −1) `0ded42c6a` | 2249 (+0 −1) `3573b1306` | 2244 (+21 −0) `8621a14fa` | — | — | — |
 | [2026-12-14 12:04](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 2826 | — | — | — | 2350 `5.054` | — | — |
 | [2026-12-14 09:00](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49229760166) | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 2826 | 2275 (+1 −0) `b88a32a61` | 2250 (+1 −0) | 2223 (+7 −2) `207f8d1f2` | — | — | — |
