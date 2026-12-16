@@ -32,9 +32,11 @@ specのみの意味は[用語集の「規格と期待値」](docs/glossary.ja.md
 
 [Nightlyワークフロー](.github/workflows/nightly.yml)は毎晩、[kirimasim](https://github.com/kurochan001/kirimasim)、UVM対応フォーク[iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm)、[Xezim](https://github.com/aionhw/xezim)の最新の`main`をソースからビルドし、`main`の全テストを固定版UVM 2020.3.2ライブラリ・DPI無効で実行します。kirimasimは既定のシードで、iverilog-uvmとXezimはシード1と73で実行し、この2つは両方で一致したテストだけを一致と数えます。Xezimは12月12日に加えました。下の図は実行のたびに描き直すので、常に最新の夜の結果を示します。
 
-[![最新の夜間実行の結果：各シミュレータの一致・不一致・未対応のテスト数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
+[![各シミュレータの最新の一致数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
-固定版ライブラリが原因で、どのシミュレータでも避けられない不一致は、シミュレータを測る不一致と分けて表示します。固定版ライブラリは、2026年12月13日からUVM 2020.3.2です（[理由と手順](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)）。それまでは2020.3.1で、Nightlyはkirimasimとiverilog-uvmを2020.3.2でも実行していました。別の版で測った行には、その版を記します。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Ghostは12月14日で2020.3.2、Lyraは12月5日で、測り直すまでは2020.3.1）を付けて載せます。Verilator 5.054は、毎週のRegressionの最新の全体実行の日付を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
+**Fail 合計**の内訳は、**Accellera UVM 実装**（リファレンス実装と期待値の差）、**規格解釈**（規格の読み方による差）、**その他**の3区分です。測定時点の[原因の記録](docs/known-differences.ja.md#既知差分の原因)に基づくテスト件数で、[報告した不具合](docs/uvm-findings.ja.md)の数とは異なります。その他には未分類や実行条件による失敗も含みます。旧集計では実装と規格解釈の合計を示します。
+
+固定版ライブラリは、2026年12月13日からUVM 2020.3.2です（[理由と手順](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)）。それまでは2020.3.1で、Nightlyはkirimasimとiverilog-uvmを2020.3.2でも実行していました。別の版で測った行には、その版を記します。kirimasimは、12月12日のNightlyが実行したビルド`33170598`から2020.3.2をコンパイルできます。それより前は、2020.3.2でのkirimasimの全テストが未対応でした（[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)）。Nightlyでは実行できないLyraとGhostは、ローカル実行の日付（Ghostは12月14日で2020.3.2、Lyraは12月5日で、測り直すまでは2020.3.1）を付けて載せます。Verilator 5.054は、毎週のRegressionの最新の全体実行の日付を付けて載せます。[`results`ブランチのレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）には、毎晩の推移、結果が変わったテスト、kirimasimの立ち上げ段階別・章別の結果、多い理由があります。読み方は[夜間実行のガイド](docs/results.ja.md#夜間実行)で説明しています。一致は規格から導いた期待値との照合であり、規格適合の証明ではありません。また夜間実行の結果は、CheckとRegressionが行う固定リリースVerilator 5.054の検査に代わるものではありません。
 
 ## UVM対応の進捗
 
@@ -164,7 +166,7 @@ RTLのフィールド書き込みでは、両シミュレータで固定版UVM�
 | Lyra `3bdf49ae`・UVM 2020.3.1・全件測定 | `bazel build -c opt //:lyra` で作ったビルドで、同じ2,826入力を既定シードで1回測定し、実行時一致2,260件、期待したコンパイル拒否99件、失敗400件、未対応67件。 [比較測定](docs/results.ja.md#icarus-verilogとlyraの比較測定) |
 | Ghost・同梱UVMの過去の記録 | 1077件で各seed一致205件・不一致872件、1749入力は未測定 |
 | Ghost・UVM 2020.3.1（12月13日までの固定版） | 12月4日の2,826入力で、各シード2,334件通過、492件失敗。診断の期待を更新した1件は個別再測定を反映。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月4日のライブラリ方式の全件再測定) |
-| Ghost・UVM 2020.3.2 | 12月14日に`6f72b998`の2,826入力で、各シード2,339件通過、487件失敗。失敗のうち391件は固定版ライブラリが原因。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月14日のuvm-202032での全件測定) |
+| Ghost・UVM 2020.3.2 | 12月14日に`6f72b998`の2,826入力で、各シード2,339件通過、487件失敗。失敗の内訳は Accellera UVM 実装326件、規格解釈65件、その他96件。 [ライブラリ方式の結果](docs/ghost-dual-handoff.ja.md#12月14日のuvm-202032での全件測定) |
 
 iverilog-uvmと13.0の行の未対応61件は `:uvm_dpi: yes` のテストで、masterの2,826件にも含まれます。`run_iverilog.py` はこれらを実行せず、未対応と報告します。
 

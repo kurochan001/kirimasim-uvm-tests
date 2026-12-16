@@ -37,17 +37,15 @@ before the first attempt, which DIR/latest/previous/<simulator>.json keeps.
 Besides the counts by status, a run records for each simulator the matches
 that are expected compiler rejections (tests with :should_fail_because:), the
 unsupported tests that need DPI (the runners pass no DPI back end), the
-differences that the pinned library causes, its results by test directory (the
+breakdown of failures by cause, its results by test directory (the
 clause or annex of IEEE 1800.2-2020) and by kirimasim bring-up stage
 (coverage/kirimasim_stages.json), and the most frequent reasons of the other
 tests that do not match.
 
-A difference is caused by the pinned library when coverage/known_causes.json
-gives its test the cause library or interpretation: the pinned UVM library
-itself keeps the test from its expectation on any simulator
-(tools/known_causes.py, "kirimasim targets"). Such a test still differs, as
-the requirement it checks was not observed; it is counted apart so that the
-remaining differences are those that measure the simulator.
+For the pinned release, split fail using the measured suite's cause record.
+Keep library_fails as the historical sum of library and interpretation for
+compatibility. New records also store the interpretation subset. The rest
+of the failures can include unclassified tests and runner conditions.
 
 render writes DIR/charts/*.svg (English) and *.ja.svg (Japanese) and
 DIR/README.md / DIR/README.ja.md from DIR/history.json alone.
@@ -86,8 +84,7 @@ SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
 STAGE_RECORD = ROOT / "coverage" / "kirimasim_stages.json"
 PINNED_LOCK = ROOT / "third_party" / "uvm.lock"
 CAUSE_RECORD = ROOT / "coverage" / "known_causes.json"
-# The causes of coverage/known_causes.json that keep a test from its
-# expectation on any simulator running the pinned library.
+# Keep these labels separate in the report and combined for older readers.
 LIBRARY_CAUSES = ("library", "interpretation")
 MAX_LISTED = 100       # tests listed per change in history.json
 RECENT_RUNS = 30       # rows of the table of recent runs in the report
@@ -137,7 +134,9 @@ STATUS_COLORS = {
     "unsupported": ("#bf8700", "#d29922"),
     # The parts of the summary chart.
     "rejection": ("#4ac26b", "#196c2e"),
-    "library": ("#ffaba8", "#6e2a2c"),
+    "library": ("#0969da", "#58a6ff"),
+    "interpretation": ("#8250df", "#bc8cff"),
+    "combined": ("#7e91ae", "#647c9a"),
     "dpi": ("#eac54f", "#845306"),
 }
 STATUS_LABELS = {
@@ -152,19 +151,22 @@ STATUS_LABELS_JA = {
     "known": "既知の差異 (known)",
     "unsupported": "未対応 (unsupported)",
 }
-# The parts of a result in the summary chart: the matches split into runtime
-# matches and expected rejections, the unsupported into those that need DPI
-# and the others.
-PARTS = ("runtime", "rejection", "fail", "library", "known", "other", "dpi")
+# Split matches by runtime/rejection, failures by cause, and unsupported
+# tests by DPI requirement. "combined" is only used for older records.
+PARTS = ("runtime", "rejection", "library", "interpretation", "combined", "fail",
+         "known", "other", "dpi")
 PART_CLASSES = {"runtime": "pass", "rejection": "rejection", "fail": "fail",
+                "interpretation": "interpretation", "combined": "combined",
                 "library": "library", "known": "known", "other": "unsupported", "dpi": "dpi"}
 PART_LABELS = {
-    "en": {"runtime": "runtime match", "rejection": "expected rejection", "fail": "differ",
-           "library": "differ: pinned library",
+    "en": {"runtime": "runtime match", "rejection": "expected rejection", "fail": "other failures",
+           "library": "Accellera UVM implementation", "interpretation": "spec interpretation",
+           "combined": "UVM + interpretation (legacy)",
            "known": "known difference", "other": "unsupported",
            "dpi": "unsupported: needs DPI"},
-    "ja": {"runtime": "実行して一致", "rejection": "期待どおりの拒否", "fail": "不一致",
-           "library": "不一致（固定版ライブラリが原因）",
+    "ja": {"runtime": "実行して一致", "rejection": "期待どおりの拒否", "fail": "その他の不一致",
+           "library": "Accellera UVM 実装", "interpretation": "規格解釈",
+           "combined": "UVM実装＋規格解釈（旧集計）",
            "known": "既知の差異", "other": "未対応", "dpi": "未対応（DPIが必要）"},
 }
 NOTES = {
@@ -334,20 +336,18 @@ def stage_title(stage: str, record: dict, language: str = "en") -> str:
     return f"{localized(language, 'Stage', '段階')} {stage}" + (f": {name}" if name else "")
 
 
-def library_blocked(record: Path = CAUSE_RECORD) -> set[str]:
-    """The tests that the pinned library keeps from their expectation on any
-    simulator: those whose cause in coverage/known_causes.json is library or
-    interpretation."""
+def library_causes(record: Path = CAUSE_RECORD) -> dict[str, str]:
+    """Keep the two distinct labels from the pinned suite's cause record."""
     if not record.is_file():
-        return set()
+        return {}
     causes = json.loads(record.read_text(encoding="utf-8"))["causes"]
-    return {c["test"] for c in causes if c.get("cause") in LIBRARY_CAUSES}
+    return {c["test"]: c["cause"] for c in causes if c.get("cause") in LIBRARY_CAUSES}
 
 
 def suite_facts(root: Path = ROOT) -> dict:
     """The tests of the checkout: their number, the directories and stages they
-    fall in, the tests that expect a compiler rejection, and the tests that the
-    pinned library keeps from their expectation. Another checkout of the suite
+    fall in, the tests that expect a compiler rejection, and the recorded
+    implementation and interpretation differences. Another checkout of the suite
     is read with its own stage and cause records."""
     root = root.resolve()
     own = root == ROOT
@@ -355,7 +355,7 @@ def suite_facts(root: Path = ROOT) -> dict:
     ids = [t.resolve().relative_to(root / "tests").with_suffix("").as_posix() for t in tests]
     stages = stage_record(None if own else root / "coverage" / "kirimasim_stages.json") \
         .get("tests", {})
-    causes = CAUSE_RECORD if own else root / "coverage" / "known_causes.json"
+    causes = library_causes(CAUSE_RECORD if own else root / "coverage" / "known_causes.json")
     return {
         "tests": len(ids),
         "chapters": dict(sorted(Counter(chapter_of(t) for t in ids).items(),
@@ -364,7 +364,7 @@ def suite_facts(root: Path = ROOT) -> dict:
         "stage_of": {t: stages[t] for t in ids if t in stages},
         "illegal": {t for t, path in zip(ids, tests)
                     if "should_fail_because" in suite_results.header(path)},
-        "library": library_blocked(causes) & set(ids),
+        "library": {t: causes[t] for t in ids if t in causes},
     }
 
 
@@ -464,12 +464,14 @@ def seeds_of(result: dict) -> list[int]:
 
 def summarize(result: dict, before: dict[str, str] | None, illegal: set[str] = frozenset(),
               stage_of: dict[str, int] | None = None,
-              library: set[str] = frozenset()) -> dict:
+              library: dict[str, str] | None = None) -> dict:
     tests = result["tests"]
     counts = {s: 0 for s in STATUSES}
     chapters: dict[str, list[int]] = {}
     stages: dict[str, list[int]] = {}
-    rejections = dpi = library_fails = 0
+    rejections = dpi = 0
+    library = library or {}
+    fail_causes = Counter()
     for test, r in tests.items():
         status = r["status"]
         counts[status] += 1
@@ -483,11 +485,11 @@ def summarize(result: dict, before: dict[str, str] | None, illegal: set[str] = f
             row[1] += 1
         rejections += passed and test in illegal
         dpi += status == "unsupported" and r.get("reason") == NO_DPI
-        library_fails += status == "fail" and test in library
+        if status == "fail" and test in library:
+            fail_causes[library[test]] += 1
     seeds = seeds_of(result)
-    # The reasons of the differences that the pinned library causes are left
-    # out: they are recorded with their causes in coverage/known_causes.json.
-    reasons = {s: top_reasons(tests, s, library if s == "fail" else frozenset())
+    # Both categories already have explanations in coverage/known_causes.json.
+    reasons = {s: top_reasons(tests, s, set(library) if s == "fail" else frozenset())
                for s in ("fail", "unsupported")}
     release = release_of(result)
     return {
@@ -498,7 +500,8 @@ def summarize(result: dict, before: dict[str, str] | None, illegal: set[str] = f
         "counts": counts,
         "rejections": rejections,
         "unsupported_dpi": dpi,
-        "library_fails": library_fails,
+        "library_fails": sum(fail_causes.values()),
+        **({"interpretation_fails": fail_causes["interpretation"]} if library else {}),
         **({"seeds": seeds} if seeds else {}),
         "chapters": dict(sorted(chapters.items(), key=lambda kv: chapter_order(kv[0]))),
         "stages": dict(sorted(stages.items(), key=lambda kv: int(kv[0]))),
@@ -517,8 +520,8 @@ def suite_commit(root: Path = ROOT, revision: str = "HEAD") -> str:
 def compare_releases(pinned: dict[str, str], other: dict[str, str],
                      library: set[str] = frozenset()) -> dict:
     """Which tests match with the pinned release and with another one, for one
-    simulator in one run; library is the set of tests whose differences the
-    pinned release causes. library_total counts those that differ with the
+    simulator in one run. The library set includes both implementation and
+    interpretation differences. library_total counts those that differ with the
     pinned release, and library_matched those of them that match with the
     other one."""
     common = sorted(set(pinned) & set(other))
@@ -565,7 +568,7 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
             continue
         statuses[sim] = {t: r["status"] for t, r in result["tests"].items()}
         # The cause record is that of the pinned release.
-        library = frozenset() if release_of(result) else facts["library"]
+        library = None if release_of(result) else facts["library"]
         built = {"source_commit": builds[sim]} if sim in builds else {}
         latest = directory / "latest" / f"{sim}.json"
         previous = directory / "latest" / "previous" / f"{sim}.json"
@@ -600,7 +603,7 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
                            **({"source": source} if source != "nightly" else {}),
                            **built,
                            "tests": {t: r["status"] for t, r in result["tests"].items()}})
-    releases = {sim: compare_releases(statuses[base_of(sim)], tests, facts["library"])
+    releases = {sim: compare_releases(statuses[base_of(sim)], tests, set(facts["library"]))
                 for sim, tests in statuses.items() if "@" in sim and base_of(sim) in statuses}
     if releases:
         run["releases"] = releases
@@ -685,14 +688,22 @@ def percent(part: int, whole: int) -> str:
     return f"{100 * part / whole:.1f}%" if whole else "—"
 
 
+def has_failure_breakdown(info: dict) -> bool:
+    """Without separate counts, only a zero failure total implies two zeros."""
+    return "interpretation_fails" in info or not info["counts"]["fail"]
+
+
 def parts(info: dict) -> dict[str, int]:
     """The counts of PARTS for one result."""
     c = info["counts"]
     rejections = info.get("rejections", 0)
     dpi = info.get("unsupported_dpi", 0)
-    library = info.get("library_fails", 0)
+    total = info.get("library_fails", 0)
+    interpretation = info.get("interpretation_fails", 0)
+    split = has_failure_breakdown(info)
     return {"runtime": c["pass"] - rejections, "rejection": rejections,
-            "fail": c["fail"] - library, "library": library,
+            "fail": c["fail"] - total, "library": total - interpretation if split else 0,
+            "interpretation": interpretation, "combined": 0 if split else total,
             "known": c["known"], "other": c["unsupported"] - dpi, "dpi": dpi}
 
 
@@ -983,9 +994,9 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
     tr = lambda en, ja: localized(language, en, ja)
     latest = latest_snapshots(runs)
     newest = runs[-1]
-    width = 880
-    name_x, bar_x, bar_right = 20, 230, 640
-    row_height = 58
+    width = 1000
+    name_x, bar_x, bar_right = 20, 222, 515
+    row_height = 70
     used = [p for p in PARTS
             if any(parts(info)[p] for _, info in latest.values())] or ["runtime"]
     title = tr("Nightly results of the UVM suite", "UVMスイートの夜間実行結果")
@@ -1002,14 +1013,30 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
     rows, last = swatches([(PART_CLASSES[p], PART_LABELS[language][p]) for p in used],
                           20, 76, width - 20)
     body += rows
-    top = last + 22
+    # Keep small counts visible even when the bar segment is less than a pixel.
+    columns = [(559, tr("Fail total", "Fail 合計")),
+               (656, tr("Accellera UVM", "Accellera UVM 実装")),
+               (760, tr("Interpretation", "規格解釈")),
+               (832, tr("Other", "その他")),
+               (883, tr("Known", "既知")),
+               (952, tr("Unsupported", "未対応"))]
+    top = last + 46
+    body.append(text(name_x, top - 16, tr("Simulator", "シミュレータ"), "muted strong"))
+    body.append(text(bar_x, top - 16, tr("Matches and change", "一致数と前回比"), "muted strong"))
+    for x, heading in columns:
+        body.append(text(x, top - 16, heading, "small strong", "middle"))
     scale = max([ran(info) for _, info in latest.values()] + [newest.get("tests", 0), 1])
     for i, (sim, (run, info)) in enumerate(latest.items()):
         y = top + row_height * i
+        body.append(f'<line class="grid" x1="20" y1="{y - 5}" x2="{width - 20}" y2="{y - 5}"/>')
         body.append(text(name_x, y + 14, info["name"], "strong"))
         detail = build_label(info)
         if info.get("seeds"):
-            detail += tr(f" · seeds {seeds_text(info)}", f"・seed {seeds_text(info)}")
+            seeds = tr(f"seeds {seeds_text(info)}", f"seed {seeds_text(info)}")
+            if text_units(detail + seeds) > 29:
+                body.append(text(name_x, y + 59, seeds, "muted small"))
+            else:
+                detail += tr(" · ", "・") + seeds
         body.append(text(name_x, y + 30, detail, "muted small"))
         if run is not newest:
             local = run.get("source") == "local"
@@ -1017,30 +1044,33 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
                 f"recorded {parse_time(run['time']):%Y-%m-%d}" + (" (local)" if local else ""),
                 f"{parse_time(run['time']):%Y-%m-%d}の記録" + ("（ローカル）" if local else "")),
                 "muted small"))
-        body.append(f'<rect class="track" x="{bar_x}" y="{y + 2}" '
-                    f'width="{bar_right - bar_x}" height="20" rx="3"/>')
+        body.append(f'<rect class="track" x="{bar_x}" y="{y + 22}" '
+                    f'width="{bar_right - bar_x}" height="14" rx="3"/>')
         x = bar_x
         counts = parts(info)
         for p in used:
             w = (bar_right - bar_x) * counts[p] / scale
             if w > 0:
-                body.append(f'<rect class="c-{PART_CLASSES[p]}" x="{x:.1f}" y="{y + 2}" '
-                            f'width="{w:.1f}" height="20"/>')
+                body.append(f'<rect class="c-{PART_CLASSES[p]}" x="{x:.1f}" y="{y + 22}" '
+                            f'width="{w:.1f}" height="14" style="stroke:none"/>')
             x += w
         c = info["counts"]
-        body.append(text(bar_right + 14, y + 17,
+        body.append(text(bar_x, y + 14,
                          tr(f"{c['pass']} match ({percent(c['pass'], ran(info))})",
                             f"一致 {c['pass']}件（{percent(c['pass'], ran(info))}）"),
                          "strong"))
-        library = info.get("library_fails", 0)
-        differ = tr(f"{c['fail']} differ", f"不一致 {c['fail']}")
-        if library:
-            differ += tr(f" ({library} by the pinned library)", f"（うち固定版ライブラリ {library}）")
-        others = [tr(f"{c['unsupported']} unsupported", f"未対応 {c['unsupported']}")]
-        if c["known"]:
-            others.insert(0, tr(f"{c['known']} known", f"既知 {c['known']}"))
-        body.append(text(bar_right + 14, y + 32, differ, "muted small"))
-        body.append(text(bar_right + 14, y + 46, tr(" · ", "・").join(others), "muted small"))
+        body.append(f'<rect class="track" x="598" y="{y + 8}" width="257" height="42" rx="5"/>')
+        values = [c["fail"], counts["library"], counts["interpretation"], counts["fail"],
+                  c["known"], c["unsupported"]]
+        split = has_failure_breakdown(info)
+        for j, ((x, _), value) in enumerate(zip(columns, values)):
+            if j in (1, 2) and not split:
+                continue
+            body.append(text(x, y + 33, str(value), "strong" if j == 0 else "", "middle"))
+        if not split:
+            n = counts["combined"]
+            label = tr(f"UVM + spec (legacy) {n}", f"旧集計・実装＋解釈 {n}") if n else "—"
+            body.append(text(710, y + 33, label, "muted small", "middle"))
         numbers = change_numbers(info)
         if numbers is None:
             change = tr("first run", "初回の実行") if not info.get("earlier_than_latest") else ""
@@ -1050,8 +1080,8 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
         breakdown = tr(
             f"{counts['runtime']} runtime + {counts['rejection']} rejections",
             f"実行 {counts['runtime']} + 拒否 {counts['rejection']}")
-        body.append(text(bar_x, y + 38, f"{breakdown}" + (tr(" · ", "・") + change if change else ""),
-                         "muted small"))
+        body.append(text(bar_right, y + 14, breakdown, "muted small", "end"))
+        body.append(text(bar_x, y + 53, change, "muted small"))
     height = int(top + row_height * max(len(latest), 1) + 6)
     return svg_document(width, height, STATUS_COLORS, body, f"{title}: {subtitle}")
 
@@ -1216,23 +1246,32 @@ def results_table(rows: list[tuple[str, dict, dict]], language: str = "en",
     when a row has one."""
     tr = lambda en, ja: localized(language, en, ja)
     known = any(info["counts"]["known"] for _, _, info in rows)
+    combined = any(parts(info)["combined"] for _, _, info in rows)
     head = [tr("Simulator", "シミュレータ"), tr("Build", "ビルド"), tr("Run (UTC)", "実行 (UTC)"),
             tr("Suite", "スイート"), tr("Seeds", "seed"), tr("Match", "一致"),
             tr("Runtime / rejection", "実行 / 拒否"),
-            tr("Differ (pinned library)", "不一致（うち固定版ライブラリが原因）"),
+            tr("Fail total", "Fail 合計"), tr("Accellera UVM implementation", "Accellera UVM 実装"),
+            tr("Spec interpretation", "規格解釈"),
+            *([tr("UVM + spec (legacy)", "実装＋解釈（旧集計）")] if combined else []),
+            tr("Other failures", "その他の不一致"),
             *([tr("Known differences", "既知の差異")] if known else []),
             tr("Unsupported (needs DPI)", "未対応（うちDPIが必要）"),
             *([tr("Since the previous run", "前回実行からの変化")] if with_change else [])]
-    lines = ["| " + " | ".join(head) + " |",
-             "| --- | --- | --- | --- | --- | ---: | ---: | ---: |"
-             + (" ---: |" if known else "") + " ---: |" + (" --- |" if with_change else "")]
+    align = ["---"] * 5 + ["---:"] * (len(head) - 5)
+    if with_change:
+        align[-1] = "---"
+    lines = ["| " + " | ".join(row) + " |" for row in (head, align)]
     for sim, run, info in rows:
         c, p = info["counts"], parts(info)
         source = run.get("source", "nightly")
         when = f"{parse_time(run['time']):%Y-%m-%d %H:%M}" + (f" ({source})" if source != "nightly" else "")
+        split = has_failure_breakdown(info)
         values = [info["name"], cell(build_cell(sim, info)), when, commit_link(run["suite_commit"]),
                   seeds_text(info, language), f"{c['pass']} ({percent(c['pass'], ran(info))})",
-                  f"{p['runtime']} / {p['rejection']}", f"{c['fail']} ({p['library']})",
+                  f"{p['runtime']} / {p['rejection']}", str(c["fail"]),
+                  str(p["library"]) if split else "—", str(p["interpretation"]) if split else "—",
+                  *([str(p["combined"]) if p["combined"] else "—"] if combined else []),
+                  str(p["fail"]),
                   *([str(c["known"])] if known else []),
                   f"{c['unsupported']} ({info.get('unsupported_dpi', 0)})",
                   *([change_text(info["changes"], language, info.get("earlier_than_latest", False))]
@@ -1298,16 +1337,17 @@ def releases_section(runs: list[dict], language: str = "en") -> str:
         out += [tr(f"The same tests, run in the same night ({parse_time(run['time']):%Y-%m-%d}) with "
                    f"the pinned UVM {pinned} and with UVM {release}. A test matches on a release when "
                    f"its output matches the expectation, which comes from the standard and does not "
-                   f"depend on the release. The last column counts the differences that the pinned "
-                   f"release causes according to the cause record and that match with UVM {release}.",
+                   f"depend on the release. The last column shows how many failures classified as "
+                   f"implementation or interpretation differences on the pinned release match with UVM {release}.",
                    f"同じ夜（{parse_time(run['time']):%Y-%m-%d}）に、同じテストを固定版のUVM {pinned}と"
                    f"UVM {release}で実行した結果の比較です。期待値は規格から導いたもので、版によりません。"
-                   f"最後の列は、原因の記録で固定版が原因とされる不一致のうち、UVM {release}では一致したテストの数です。"),
+                   f"最後の列は、固定版で「Accellera UVM 実装」または「規格解釈」に分類した不一致のうち、"
+                   f"UVM {release}では一致したテストの数です。"),
                 "",
                 tr(f"| Simulator | Tests | Match on both | Only on {release} | Only on {pinned} | "
-                   f"On neither | Pinned-release differences that match on {release} |",
+                   f"On neither | Implementation or interpretation differences matching on {release} |",
                    f"| シミュレータ | テスト数 | 両方で一致 | {release}だけで一致 | {pinned}だけで一致 | "
-                   f"どちらでも不一致 | 固定版が原因の不一致のうち{release}で一致 |"),
+                   f"どちらでも不一致 | 実装・規格解釈の不一致のうち{release}で一致 |"),
                 "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for sim, cmp in rows:
             out.append(f"| {base_of(sim)} | {cmp['tests']} | {cmp['both']} | {cmp['only_release']} | "
@@ -1378,20 +1418,25 @@ def reader_note(run: dict, language: str = "en") -> str:
         f"design and printed the expected lines; rejections are tests of illegal designs that the "
         f"compiler refused with the expected diagnostic. Unsupported counts the constructs the "
         f"simulator reported as not supported, and the tests that need DPI, which the runners do "
-        f"not pass (in parentheses). A difference caused by the pinned library (in parentheses after "
-        f"the differences) is one whose test has the cause library or interpretation in "
-        f"[the cause record]({doc_link(run, 'known-differences.md', 'causes-of-the-known-differences', language)}): "
-        f"the pinned UVM {pinned_uvm()} itself keeps it from its expectation on any simulator, so it "
-        f"does not measure the simulator. The other differences do.",
+        f"not pass (in parentheses).\n\n"
+        f"**Fail total** includes all three categories. Each row uses the suite's "
+        f"[cause record]({doc_link(run, 'known-differences.md', 'causes-of-the-known-differences', language)}) "
+        f"at the time of the run. Accellera UVM implementation (`library`) and spec interpretation "
+        f"(`interpretation`) count failing tests with those labels. Other failures include unclassified "
+        f"tests and may depend on the runner. These counts alone cannot establish a simulator bug. "
+        f"Legacy rows show the combined count where available. A dash means no separate count.",
         f"workflowが緑でも全テストが一致したわけではありません。また一致は、規格から導いた期待値との照合であり、"
         f"規格適合の証明ではありません。件数を比べる前に[結果の読み方]({guide})と"
         f"[各ステータスの意味]({faq})を読んでください。「実行」は設計を実行して期待どおりの行を出力した一致、"
         f"「拒否」は不正な設計をコンパイラが期待どおりの診断で拒否した一致です。"
         f"未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト"
-        f"（括弧内）を数えます。不一致の括弧内は固定版ライブラリが原因の不一致で、"
-        f"[原因の記録]({doc_link(run, 'known-differences.md', '既知差分の原因', language)})で原因がlibraryまたは"
-        f"interpretationのテストです。固定版UVM {pinned_uvm()}そのものが、どのシミュレータでも期待値に届かないようにしている"
-        f"ため、シミュレータの測定にはなりません。残りの不一致がシミュレータを測ります。")
+        f"（括弧内）を数えます。\n\n"
+        f"**Fail 合計**には3区分すべてを含めます。各行の測定時点の"
+        f"[原因の記録]({doc_link(run, 'known-differences.md', '既知差分の原因', language)})に従い、"
+        f"失敗したテストを「Accellera UVM 実装」（`library`）、「規格解釈」（`interpretation`）、"
+        f"「その他の不一致」に分けます。その他には未分類や実行条件に依存するものも含まれ、"
+        f"件数だけでシミュレータの不具合とは判断できません。旧集計で実装と規格解釈の合算値だけが"
+        f"残る場合はその値を示します。「—」は個別の集計がないことを示します。")
 
 
 def summary(run: dict, language: str = "en") -> str:
@@ -1494,9 +1539,12 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
         tr("## Most frequent reasons", "## 多い理由"),
         "",
         tr("The reasons that two or more tests share in each simulator's latest result, most "
-           "frequent first. `latest/<simulator>.json` has the status of every test, and the "
+           "frequent first. Failures classified as implementation or interpretation differences "
+           "are covered in the cause record and omitted here. "
+           "`latest/<simulator>.json` has the status of every test, and the "
            "job log of the workflow run has every reason.",
            "各シミュレータの最新結果で、2件以上のテストに共通する理由を多い順に示します。"
+           "実装と規格解釈の不一致は原因の記録で説明しているため、ここでは除きます。"
            "全テストのステータスは `latest/<simulator>.json` に、全理由はワークフロー実行のジョブログにあります。"),
         "",
         reasons_section(runs, language),

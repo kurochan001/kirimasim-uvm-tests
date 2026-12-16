@@ -49,7 +49,7 @@ Each row names the UVM release it was measured with; the first two rows and the 
 | Lyra `3bdf49ae`, UVM 2020.3.1 | 2260 runtime matches; 99 expected compiler rejections; 400 failures; 67 unsupported | December 5 run of the same 2826 inputs, once with the default seed, with a build made by `bazel build -c opt //:lyra`. DPI disabled; 3600 seconds per input |
 | Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1749 inputs unmeasured |
 | Ghost, UVM 2020.3.1 (pinned until December 13) | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for the 2826 inputs of that day at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
-| Ghost, UVM 2020.3.2 | 2339 `pass`; 487 `fail` at each seed | December 14 full sweep of the 2826 inputs at `6f72b998` at seeds 1 and 73; identical failing sets; 391 of the failures have a pinned-library cause. [Library-mode results](ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032) |
+| Ghost, UVM 2020.3.2 | 2339 `pass`; 487 `fail` at each seed | December 14 full sweep of the 2826 inputs at `6f72b998` at seeds 1 and 73; identical failing sets; the failures include 326 Accellera UVM implementation differences, 65 spec interpretation differences and 96 other failures. [Library-mode results](ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032) |
 
 The pinned library is Accellera UVM 2020.3.2, which Accellera publishes only as an
 archive, with 339 files checked against [the lock](../third_party/uvm.lock). Until
@@ -489,11 +489,16 @@ inputs, a different runner, executable, profile or library is a separate conditi
 [`tools/results_history.py`](../tools/results_history.py) keeps the history and writes [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) ([日本語](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)) and its charts on the `results` branch. The README of `main` shows its summary chart, `charts/summary.svg`, so the README shows the latest night without a commit to `main`. The report has, for each simulator's latest result:
 
 - matches, split into runtime matches and expected compiler rejections, differences, and unsupported tests, with those that need DPI in parentheses: the runners pass no DPI back end, so the 61 tests with `:uvm_dpi: yes` are always unsupported;
-- the differences that the pinned library causes, in parentheses after the differences: those whose test has the cause `library` or `interpretation` in [the cause record](known-differences.md#causes-of-the-known-differences). The pinned library keeps these tests from their expectation on any simulator, so they stay differences (the requirement was not observed) but do not measure the simulator; the other differences do;
+- **Fail total** and its breakdown. The report looks up each `fail` in [the cause record](known-differences.md#causes-of-the-known-differences) of the suite commit that ran. The breakdown leaves test statuses and CI decisions unchanged.
+  - **Accellera UVM implementation** (`library`) covers differences between the reference implementation and the expectation, including [reported issues](uvm-findings.md) #42 and #43.
+  - **Spec interpretation** (`interpretation`) covers expectations that depend on how one reads the standard. This includes the two direct tests for #44.
+  - **Other failures** include all remaining failures, including unclassified tests and failures that depend on the runner. Confirming a simulator bug requires individual investigation.
 - the tests that newly match and those that no longer match since its previous night;
 - the results by [kirimasim bring-up stage](kirimasim-stages.md) and by test directory (the clause or annex of IEEE 1800.2-2020);
-- the reasons that two or more tests share, most frequent first, leaving out the differences that the pinned library causes, whose causes the cause record gives;
+- the reasons shared by two or more tests, most frequent first, excluding the implementation and interpretation differences that the cause record already explains.
 - the counts of every night, as charts and as a table.
+
+Each category counts failing tests. The cause record reflects AI review of each test. The immediate cause of a failure can vary between runs. In `history.json`, `library_fails` still counts implementation and interpretation differences together. New records also store the interpretation count in `interpretation_fails`. Legacy rows show the combined count when a breakdown is unavailable. A dash means no separate count.
 
 The report and its charts also show the results of local runs of simulators that the Nightly cannot run, with the dates of those runs and marked local. Lyra needs x86-64 Linux, and its run of every test took 4 hours 40 minutes with 16 tests at a time; Ghost's executable is private. Their rows are the December 5 run of Lyra `3bdf49ae` on suite `761b6441` with UVM 2020.3.1, once with its default seed, and the December 14 run of Ghost on suite `6f72b998` with UVM 2020.3.2 at seeds 1 and 73, merged with `merge_seeds.py`, which replaced its December 4 run with 2020.3.1. Before the import, the input fingerprints of all 2826 tests in each record were checked to be those of its suite commit. A local run is imported with the suite commit it ran checked out, for example as a git worktree, so that its tests, stages and causes are counted there:
 

@@ -18,7 +18,7 @@ FACTS = {
     "stages": {"1": 2, "6": 1, "4": 1},
     "stage_of": {"u05/test_a": 1, "u05/test_b": 1, "u18/test_c": 6, "uB/test_d": 4},
     "illegal": {"uB/test_d"},
-    "library": {"u18/test_c"},
+    "library": {"u18/test_c": "library"},
 }
 
 
@@ -88,36 +88,51 @@ class Helpers(unittest.TestCase):
         self.assertEqual(info["chapters"], {"u05": [1, 2], "u18": [0, 1], "uB": [1, 1]})
         self.assertEqual(info["stages"], {"1": [1, 2], "4": [1, 1], "6": [0, 1]})
         self.assertEqual(history.parts(info), {"runtime": 1, "rejection": 1, "fail": 0,
-                                               "library": 0, "known": 0, "other": 1, "dpi": 1})
+                                               "library": 0, "interpretation": 0, "combined": 0,
+                                               "known": 0, "other": 1, "dpi": 1})
         self.assertNotIn("reasons", info)   # no reason shared by two tests
         self.assertIsNone(info["changes"])
 
-    def test_differences_caused_by_the_pinned_library_are_counted_apart(self):
+    def test_only_failures_are_split_by_implementation_and_interpretation(self):
         tests = {"u05/test_a": {"status": "fail", "reason": "output differs"},
                  "u05/test_b": {"status": "fail", "reason": "output differs"},
                  "u18/test_c": {"status": "fail", "reason": "library differs"},
                  "u18/test_e": {"status": "fail", "reason": "library differs"},
-                 "u18/test_f": {"status": "pass"}}
-        library = {"u18/test_c", "u18/test_e", "u18/test_f"}
+                 "u18/test_f": {"status": "pass"},
+                 "u18/test_g": {"status": "known"},
+                 "u18/test_h": {"status": "unsupported", "reason": NO_DPI}}
+        library = {"u18/test_c": "library", "u18/test_e": "interpretation",
+                   "u18/test_f": "library", "u18/test_g": "library", "u18/test_h": "interpretation"}
         info = history.summarize(result("kirimasim", "kirimasim", tests), None, library=library)
+        self.assertEqual(info["counts"]["fail"], 4)
         self.assertEqual(info["library_fails"], 2)
+        self.assertEqual(info["interpretation_fails"], 1)
         self.assertEqual(history.parts(info)["fail"], 2)
-        self.assertEqual(history.parts(info)["library"], 2)
+        self.assertEqual(history.parts(info)["library"], 1)
+        self.assertEqual(history.parts(info)["interpretation"], 1)
+        self.assertEqual(history.parts(info)["combined"], 0)
+        self.assertEqual(sum(history.parts(info).values()), len(tests))
         # Their reasons are left to the cause record.
         self.assertEqual(info["reasons"], {"fail": [["output differs", 2]]})
-        # A result recorded before the count was kept has none.
-        del info["library_fails"]
+        # Older runs only recorded the sum, or no count at all.
+        del info["interpretation_fails"]
+        self.assertEqual(history.parts(info)["combined"], 2)
         self.assertEqual(history.parts(info)["library"], 0)
+        self.assertEqual(history.parts(info)["interpretation"], 0)
+        self.assertEqual(history.parts(info)["fail"], 2)
+        del info["library_fails"]
+        self.assertEqual(history.parts(info)["combined"], 0)
+        self.assertEqual(history.parts(info)["fail"], 4)
 
     def test_the_library_causes_come_from_the_cause_record(self):
-        blocked = history.library_blocked()
+        blocked = history.library_causes()
         causes = json.loads(history.CAUSE_RECORD.read_text(encoding="utf-8"))["causes"]
-        self.assertEqual(blocked, {c["test"] for c in causes
+        self.assertEqual(blocked, {c["test"]: c["cause"] for c in causes
                                    if c["cause"] in ("library", "interpretation")})
         self.assertTrue(blocked)
         self.assertFalse(any(c["test"] in blocked for c in causes
                              if c["cause"] in ("simulator", "condition")))
-        self.assertEqual(history.library_blocked(Path("missing.json")), set())
+        self.assertEqual(history.library_causes(Path("missing.json")), {})
 
     def test_reasons_need_two_tests_and_leave_out_dpi(self):
         tests = {f"u05/test_{i}": {"status": "unsupported", "reason": "randc"} for i in range(3)}
@@ -171,7 +186,7 @@ class Helpers(unittest.TestCase):
         self.assertEqual(facts["chapters"], {"u05": 1, "uB": 1})
         self.assertEqual(facts["stages"], {"2": 1, "5": 1})
         self.assertEqual(facts["illegal"], {"uB/test_d"})
-        self.assertEqual(facts["library"], {"u05/test_a"})
+        self.assertEqual(facts["library"], {"u05/test_a": "interpretation"})
 
     def test_the_suite_commit_of_a_checkout(self):
         head = history.suite_commit()
@@ -315,10 +330,27 @@ class Update(unittest.TestCase):
         summary = (charts / "summary.svg").read_text(encoding="utf-8")
         self.assertIn("recorded 2026-12-10", summary)
         self.assertIn("since the previous run: +1 −1", summary)
-        # u18/test_c differs because of the pinned library.
-        self.assertIn("1 differ (1 by the pinned library)", summary)
-        self.assertIn("| 1 (1) |", english)
-        self.assertIn("うち固定版ライブラリ 1", (charts / "summary.ja.svg").read_text(encoding="utf-8"))
+        self.assertIn("Accellera UVM implementation", summary)
+        self.assertIn("| Fail total | Accellera UVM implementation | Spec interpretation | Other failures |", english)
+        self.assertIn("| 1 | 1 | 0 | 0 | 1 (0) |", english)
+        self.assertIn("| Fail 合計 | Accellera UVM 実装 | 規格解釈 | その他の不一致 |", japanese)
+        self.assertIn("Accellera UVM 実装", (charts / "summary.ja.svg").read_text(encoding="utf-8"))
+
+    def test_a_carried_forward_run_keeps_its_combined_count(self):
+        old = self.add("2026-12-10T17:00:00Z", "", result("ghost", "Ghost", {"u18/test_c": "fail"}))
+        del old["simulators"]["ghost"]["interpretation_fails"]
+        with mock.patch.dict(FACTS["library"], {"u05/test_a": "interpretation"}):
+            new = self.add("2026-12-11T17:00:00Z", "", self.kirimasim(["fail", "fail", "fail", "pass"]))
+        runs = [old, new]
+        table = history.latest_results_table(runs)
+        self.assertIn("UVM + spec (legacy)", table)
+        self.assertIn("| 1 | — | — | 1 | 0 | 0 (0) |", table)
+        self.assertIn("| 3 | 1 | 1 | — | 1 | 0 (0) |", table)
+        self.assertIn("| 3 | 1 | 1 | 1 | 0 (0) |", history.summary(new))
+        chart = history.summary_chart(runs, "ja")
+        self.assertIn("旧集計・実装＋解釈 1", chart)
+        for part in ("library", "interpretation", "combined", "fail"):
+            self.assertIn(f'<rect class="c-{part}"', chart)
 
     def test_a_second_release_is_compared_in_the_report(self):
         pinned = self.kirimasim(["pass", "fail", "fail", "pass"])
@@ -330,6 +362,7 @@ class Update(unittest.TestCase):
         # The cause record is that of the pinned release only.
         self.assertEqual(run["simulators"]["kirimasim"]["library_fails"], 1)
         self.assertEqual(run["simulators"]["kirimasim@2020.3.1"]["library_fails"], 0)
+        self.assertNotIn("interpretation_fails", run["simulators"]["kirimasim@2020.3.1"])
         cmp = run["releases"]["kirimasim@2020.3.1"]
         self.assertEqual((cmp["both"], cmp["only_release"], cmp["only_pinned"]), (1, 1, 1))
         self.assertEqual((cmp["library_matched"], cmp["library_total"]), (1, 1))
