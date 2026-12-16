@@ -14,6 +14,8 @@ A simulator conformance test suite for IEEE 1800.2-2020, the Universal Verificat
 
 The suite supports **Accellera UVM 2020.3.2**. Local runs and CI use this release by default, as pinned in [`third_party/uvm.lock`](third_party/uvm.lock).
 
+See **[Problems found in the Accellera UVM reference implementation](docs/uvm-findings.md)** for the three issues we reported to Accellera, other findings, results by simulator and tests comparing UVM 2020.3.1 with 2020.3.2.
+
 If UVM is new to you, [the reading guide](docs/reading-guide.md#what-this-repository-tests) connects the simulator, library and test before you interpret the counts below.
 
 An oracle records the expectation's basis: `spec` cites the standard and `verilator@5.054` adds reproduction;
@@ -208,6 +210,7 @@ its counterpart; commands and API identifiers retain their original spelling.
 | Resuming development and remaining work | [Handoff](docs/handoff.md) · [Claude Code](docs/claude-code-handoff.md) | [ハンドオフ](docs/handoff.ja.md) · [Claude Code](docs/claude-code-handoff.ja.md) |
 | Test format, execution and contributions | [Testing guide](docs/testing.md) | [テストと開発のガイド](docs/testing.ja.md) |
 | Current measurements and methodology | [Results](docs/results.md) | [実行結果](docs/results.ja.md) |
+| Reports to Accellera and other findings | [UVM library findings](docs/uvm-findings.md) | [UVM ライブラリで発見した問題](docs/uvm-findings.ja.md) |
 | Draft scope, requirement links and coverage census | [Requirement ledger](docs/requirements.md) | [要求台帳](docs/requirements.ja.md) |
 | Terminology | [Glossary](docs/glossary.md) | [用語集](docs/glossary.ja.md) |
 | Behavior and fixture scope | [FAQ](docs/faq.md) | [FAQ](docs/faq.ja.md) |

@@ -2,6 +2,8 @@
 
 [English](known-differences.md) · [README](../README.ja.md) · [FAQ](faq.ja.md)
 
+[Accellera UVM リファレンス実装で発見した問題](uvm-findings.ja.md)では、複数のテストに共通する症状をまとめ、報告先の Issue と未報告の候補を区別しています。
+
 結果に対応するソースはテストIDのファイル名部分でこのページを検索し、メタデータ・期待値ファイル・失敗条件の調べ方は[差分を調べる](reading-guide.ja.md#差分を調べる)の手順で確認できます。
 
 差分は特定のシミュレータ／ライブラリ／入力の条件に対するもので、runner出力での表示は[statusの定義](faq.ja.md#q5-passfailknownunsupportedはどう違いますか)で説明しています。

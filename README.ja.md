@@ -14,6 +14,8 @@ IEEE 1800.2-2020のUniversal Verification Methodology（UVM）を対象にした
 
 本テストスイートは **Accellera UVM 2020.3.2** に対応しています。ローカル実行とCIで使う既定のバージョンは [`third_party/uvm.lock`](third_party/uvm.lock) で 2020.3.2 に固定しています。
 
+**[Accellera UVM リファレンス実装で発見した問題](docs/uvm-findings.ja.md)** に、Accellera に報告した3件と未報告の候補をまとめました。UVM 2020.3.1 と 2020.3.2 の違い、シミュレータ別の実測値、再現テストを確認できます。
+
 UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド](docs/reading-guide.ja.md#このリポジトリが検査すること)でシミュレータ・ライブラリ・テストの関係を確認できます。
 
 oracleは期待値の根拠を記録し、`spec`は規格、`verilator@5.054`は固定リリースでの再現も示します。
@@ -198,6 +200,7 @@ pushとpull requestごとに入力が変わった通常oracle付きVerilator検�
 | 作業の再開と残課題 | [Handoff](docs/handoff.md) · [Claude Code](docs/claude-code-handoff.md) | [ハンドオフ](docs/handoff.ja.md) · [Claude Code](docs/claude-code-handoff.ja.md) |
 | テスト形式・実行・変更時の規則 | [Testing guide](docs/testing.md) | [テストと開発のガイド](docs/testing.ja.md) |
 | 現在の測定と測定方法 | [Results](docs/results.md) | [実行結果](docs/results.ja.md) |
+| Accellera への報告と未報告の候補 | [UVM library findings](docs/uvm-findings.md) | [UVM ライブラリで発見した問題](docs/uvm-findings.ja.md) |
 | 対象範囲の案・要求の対応・カバレッジの棚卸し | [Requirement ledger](docs/requirements.md) | [要求台帳](docs/requirements.ja.md) |
 | 用語 | [Glossary](docs/glossary.md) | [用語集](docs/glossary.ja.md) |
 | 動作と検査系の範囲 | [FAQ](docs/faq.md) | [FAQ](docs/faq.ja.md) |

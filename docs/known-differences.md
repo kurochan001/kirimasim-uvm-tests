@@ -2,6 +2,8 @@
 
 [日本語](known-differences.ja.md) · [README](../README.md) · [FAQ](faq.md)
 
+[Problems found in the Accellera UVM reference implementation](uvm-findings.md) groups tests by symptom and separates our upstream reports from other findings.
+
 To locate a result's source, search this page for the filename portion of its test ID, then use [Trace a difference](reading-guide.md#trace-a-difference) to inspect its metadata, expected file and failure condition.
 
 A difference belongs to a particular simulator/library/input condition, and [the status definitions](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) explain how it appears in runner output.
