@@ -47,7 +47,9 @@
 
 ## 追加分の実行方法
 
-[準備手順](testing.ja.md)に従い、リポジトリのルートから Bash で実行します。互換性検査と診断用の最小例は、入力変更時に Check が Verilator で実行します。Nightly と全体 Regression の規格テスト集計には含めません。共通入力変更などで Check が固定テストだけを実行する条件は[従来どおり](results.ja.md)です。
+[準備手順](testing.ja.md#スイートの実行)に沿って `verilator` と `kirimasim` に `PATH` を通し、リポジトリのルートで以下を Bash で実行します。Verilator のコマンドでは、シードの一覧とテストのパスを `--` で区切ります。
+
+`tests/compat/` の互換性検査とルートの診断例は、入力変更時に Check の Verilator ジョブが選びます。[固定テストだけに切り替わる条件](results.ja.md#継続的インテグレーション)も適用されます。Nightly と Regression の規格テスト集計には含まれません。手動の Regression で `directories=compat` を指定しても対象は0件です。Measure は `tests/*/test_*.sv` のみを受け付けるため、この2本の再実行には下のコマンドを使ってください。
 
 ```bash
 python3 tools/fetch_uvm.py
@@ -56,7 +58,7 @@ cases=(
   tests/uF/test_first_init_selects_statically_constructed_core_service.sv
   tests/compat/accellera_profile.sv
 )
-python3 tools/run_verilator.py --seeds 1 73 "${cases[@]}" tests/compat/static_root.sv
+python3 tools/run_verilator.py --seeds 1 73 -- "${cases[@]}" tests/compat/static_root.sv
 for seed in 1 73; do
   python3 tools/run_kirimasim.py --seed "$seed" "${cases[@]}"
 done

@@ -4,6 +4,10 @@
 
 2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
 
+## 2026-12-16 Ghostのライブラリ方式とNightlyの更新
+
+固定版UVM 2020.3.2、スイート `6be5a233` の全2,826件をシード1・73で再測定しました。各シードで2,432件通過、394件失敗。前回の「その他」96件のうち、実行条件を直した60件と意図したUVMエラーの報告内容を照合した33件が通過し、1件は現行台帳のAccellera UVM実装に入ります。残る2件はリソースの変更待ちとHDLのforce解除です。[結果と残件](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定) · [測定手順](docs/testing.ja.md#ghost-を2シードで測定する) · ローカルの照合記録 `out/ghost-pinned-20261216-bVkcUn/audit.json`
+
 ## 2026-12-14 Lyra 3bdf49aeとUVM 2020.3.2の全件測定（WSL2への依頼）
 
 12月13日に、固定版のUVMは2020.3.2になりました（`main`の`6f72b998`）。Nightlyのレポートにある Lyra の行は、12月5日に2020.3.1で測ったもので、`lyra (UVM 2020.3.1)`と表示されています。版の違いだけを見るため、12月5日と同じ実行ファイル（Lyra `3bdf49ae`を`bazel build -c opt //:lyra`でビルドしたもの、`version`は`build 118168e2a235`）で、全2,826入力を2020.3.2で測り直してください。条件は12月5日と同じで、既定のシードで1回、`--timeout 3600`、16並列です。期待値、タグ、原因の記録は変えません。
@@ -152,7 +156,7 @@ python3 tools/run_iverilog.py --variant icarus \
 
 ### 12月4日の追加検証
 
-- Ghostのライブラリ方式で、失敗記録493件を2つの固定ビルドで再検証しました。各ビルドでシード1・73の通常986試行とstrict 96試行が完了し、判定・終了コード・観測・原因判定用の診断が一致しました。診断設定に関するstrictの試行は全件通過し、新規Bug Issueは0件です。 [原因と再検証](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証)
+- Ghostのライブラリ方式で、失敗記録493件を2つの固定ビルドで再検証しました。各ビルドでシード1・73の通常986試行とstrict 96試行が完了し、判定・終了コード・観測・原因判定用の診断が一致しました。診断設定に関するstrictの試行は全件通過し、新規Bug Issueは0件です。 [原因と再検証](docs/ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証)
 - 新しい48ビットレジスタの読み出し検査は、到着順を変えた連続2回の読み出しで、3ワードが揃った時点のミラー更新と通知を確認します。GhostとVerilatorで両シードとも通過しました。 [検査と測定結果](docs/history.ja.md#2026-12-04-到着順を変えた3ワードのレジスタ読み出し)
 - `d9d77154` を表示するローカルビルドで、`2fee0671` の全2,824入力を固定版UVM・DPI無効で測定しました。実行ファイルの指紋を照合し、開発中の `randc` 対応が入ったビルドと確認しています。ファクトリ出力4件のランナー修正後の再実行を反映すると、実行時の一致2,156件、期待したコンパイル拒否99件、失敗385件、未対応184件です。`f4010fe9` との全件照合で判定と観測行が異なったのは `randc` の1件だけでした。 [ビルドの由来と全件の比較](docs/kirimasim-stages.ja.md#12月4日のソース測定) · 全件記録（ローカル、`out/kirimasim-uvm-main-d9d77154/result.json`） · 全件の照合（ローカル、`out/kirimasim-targeted-f4010fe9/comparison-d9d77154.json`）
 - 登録解除の2件で `foreach` 中の連想配列削除を切り分けました。隔離したUVMで走査後に削除するとkirimasimで通過し、元の2件は後続Ghostビルドでも両シードが通過しました。 [再現と対照実験](docs/kirimasim-stages.ja.md#マップの登録解除と連想配列の走査)
@@ -189,7 +193,7 @@ Ghostの調査を再開する場合はライブラリ方式を使います。Gho
 
 **kirimasim 0.4.0**。固定版UVMで当時の2,824入力を測定しました。2,588件で `uvm_object_wrapper` の未対応に到達し、99件は期待どおりコンパイル時に拒否されました。0.2.1と照合した2,818件は判定と診断がすべて一致しました。 [立ち上げ段階別の結果](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
 
-**Ghostのライブラリ方式**。12月2日夜の全件測定と、新しい予測器テストの個別測定を合算しました。各シードで2,331件通過、493件失敗です。 [12月2日の比較基準](docs/ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
+**Ghostのライブラリ方式**。12月2日夜の全件測定と、新しい予測器テストの個別測定を合算しました。各シードで2,331件通過、493件失敗です。 [12月2日の比較基準](docs/ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証) · [失敗調査の手順](docs/testing.ja.md#ghostの失敗を調べる)
 
 以下は11月26日のライブラリ方式の再測定記録です。
 
@@ -225,6 +229,8 @@ tail -n 10 "$run/full.err"
 別のチェックアウトでは、版管理下の再現コードとGhostの実行ガイドから再開できます。 [再現コード](docs/repro/2026-11-25/) · [ライブラリ方式の実行手順](docs/testing.ja.md#ghost)
 
 ## English
+
+**Ghost library-mode retest (December 16).** At seeds 1 and 73, Ghost passed 2,432 of 2,826 tests on suite `6be5a233` with UVM 2020.3.2. Of the 96 previous “other” failures, 60 matched with corrected runner options, 33 matched after checking the intended reports and one now counts as an Accellera UVM implementation difference. Resource modification and HDL force release remain open. [Results and follow-up](docs/ghost-dual-handoff.md#december-16-library-mode-retest) · [Run instructions](docs/testing.md#running-ghost-at-two-seeds)
 
 **Request to WSL2: Lyra 3bdf49ae with UVM 2020.3.2 (December 14).** Since December 13 the pinned UVM is 2020.3.2 (`main` at `6f72b998`). The Lyra row of the Nightly report is the December 5 run with 2020.3.1, shown as `lyra (UVM 2020.3.1)`. To see the change of the release alone, the request is to run all 2,826 inputs again with 2020.3.2 and the executable of December 5 (Lyra `3bdf49ae` built with `bazel build -c opt //:lyra`, version `build 118168e2a235`), under the conditions of that run: the default seed once, `--timeout 3600` and 16 tests at a time. The expectations, tags and cause record stay unchanged. The steps are in the Japanese section above: update the checkout and fetch 2020.3.2, check the SHA-256 of the executable, run `tools/run_lyra.py` while watching memory, check the record for memory errors, time-outs and local paths, and push it unchanged on the orphan branch `transfer/uvm-2020.3.2-lyra` with `SHA256SUMS` and `RUN.txt`, without committing to `main`. The Mac imports it and then deletes the branch.
 
@@ -262,7 +268,7 @@ The [December 4 checkpoint and restart commands](#2026-12-04の再開) follow th
 
 **kirimasim 0.4.1 development build `56bf484f`.** Rebuilt in Release mode from an unmodified worktree of public main, it completed all 2,826 source inputs at suite revision `e8b18aee`, with 2,158 runtime matches, 99 expected compiler rejections, 384 failures and 185 unsupported. The only change from `10d5be86` is one `randc` fixture that moved from unsupported to a match. On December 4, the README compared the 2,822 shared inputs with the archived kirimasim 0.4.0 release, Verilator 5.054 and Ghost library-mode results. The archived table lists the December 6 build `5fc42115`. [Full source run](docs/kirimasim-stages.md#kirimasim-56bf484f-full-source-run) · [Shared inputs](docs/results.md#comparison-on-2822-shared-inputs) · Build provenance (local, `out/kirimasim-main-56bf484f/binary.json`)
 
-**Ghost library mode.** The December 2 evening full measurement and a targeted predictor run give 2,331 passes and 493 failures per seed. [Latest retest](docs/ghost-dual-handoff.md#latest-library-mode-retest) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
+**Ghost library mode.** The December 2 evening full measurement and a targeted predictor run give 2,331 passes and 493 failures per seed. [Latest retest](docs/ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4) · [Failure investigation](docs/testing.md#investigating-a-ghost-failure)
 
 The notes below cover the November 26 library-mode retest.
 

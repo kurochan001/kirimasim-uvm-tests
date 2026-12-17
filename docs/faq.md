@@ -109,10 +109,11 @@ For an illegal-design case, a match means rejection with the required diagnostic
 
 Ghost records mismatches as `fail`, including bundled-library differences.
 Other compilation failures of kirimasim, Icarus Verilog and Lyra can still be `fail`.
-Xezim has no documented form for an unsupported feature, so each of its compilation failures is `fail`.
+Xezim skips tests marked `:uvm_dpi: yes` as `unsupported`. A compilation failure in a simulation test is a `fail`.
+For an [illegal design](../tests/u07/test_uvm_link_base_abstract_declaration_rejects_direct_construction.sv) marked `:should_fail_because:`, Xezim must reject it before simulation with an error line matching `:expected_stderr_regex:`. That rejection is a `pass`. Acceptance or a different diagnostic is a `fail`.
 Do not interpret the number of failed tests as the number of distinct bugs.
 
-![A test that needs DPI is unsupported on the kirimasim, Icarus Verilog, Lyra and Xezim runners, and so is one whose first error reports an unsupported feature before any UT: line. An illegal design is checked for a rejection on a line that matches its regular expression; any other test is built and run at each seed and checked for its UT: lines, exit code, messages and declared reports. When every check holds the status is pass; otherwise it is fail, or known on the ordinary, command-line and regex Verilator runners for a test without the tag of their condition.](images/result-status.svg)
+![The kirimasim, Icarus Verilog, Lyra and Xezim runners skip DPI tests as unsupported. The first three also recognize specific unsupported-feature errors. For illegal designs, check the rejection diagnostic. For simulations, check output, exit code and reports for each seed. The ordinary Verilator runner builds once. Both seeds must match for a pass.](images/result-status.svg)
 
 ### Q6. Why can Verilator exit successfully with KNOWN results?
 
@@ -188,7 +189,7 @@ See [Ghost setup](testing.md#ghost).
 
 It removes `UVM_NO_DPI` from the default macro list. It does not supply or link
 UVM's C/C++ implementation. The current Verilator runner does not add those
-sources. There are 2767 `UVM_NO_DPI` cases and thirty-eight explicit HDL-DPI cases.
+sources. There are 2768 `UVM_NO_DPI` cases and thirty-eight explicit HDL-DPI cases.
 Twenty-three more fixtures enable command-line/regex DPI with HDL disabled. The separate runner selects 20 by default and all 23 with `--all`.
 The [command-line runner](testing.md#verilator-command-line-subset) links that separate backend.
 The [separate VPI runner](testing.md#verilator-vpi-hdl-subset) links the original
@@ -1262,8 +1263,8 @@ not a direct test of the requirement.
 ### Q77. Why is there no coverage percentage after starting M4?
 
 The 4218 AI drafts cover only a partial decomposition: 4218 requirements link
-directly to 2772 tests; all drafts have direct tests, and fifty-six separate tests have only control links.
-All 2828 tests have requirement links. The 2,507 clause identifiers are not normative requirement units.
+directly to 2773 tests; all drafts have direct tests, and fifty-six separate tests have only control links.
+All 2829 tests have requirement links. The 2,507 clause identifiers are not normative requirement units.
 The scope is proposed, the inventory incomplete and the denominator unapproved;
 starting M4 approves none of those. Known differences and HDL/DPI limitations
 do not silently exclude obligations. See the [approval path](requirements.md#remaining-m4-work-and-approval).
@@ -3166,7 +3167,7 @@ No. At the 2778-test checkpoint there were 2679 simulation and 99 elaboration fi
 had 2218 two-seed runtime matches, 94 expected compiler rejections, 454 known
 simulation differences and five known illegal compile acceptances; the seven
 four-state fixtures were not run by the two-state oracle. None of the
-99 illegal designs executed a runtime seed, even when compilation accepted it. The suite now has 2728 simulation and 100 elaboration fixtures. See the [current snapshot](results.md#current-snapshot) for the scope of each measurement.
+99 illegal designs executed a runtime seed, even when compilation accepted it. The suite now has 2729 simulation and 100 elaboration fixtures. See the [current snapshot](results.md#current-snapshot) for the scope of each measurement.
 
 The requested `seeds` in `configuration` record settings rather than proof that every case reached both runs, so [the JSON-reading guide](reading-guide.md#open-the-result-json) explains how to interpret them alongside the individual results.
 
@@ -3717,7 +3718,7 @@ independent defect count. The original normal-register control matches.
 
 No. The new memory/indirect/FIFO duties remain partial; [the current root totals](requirements.md#review-work-queue-and-root-totals)
 track chapter 18's remaining review. Overall 0 identifiers remain unassessed.
-The suite has 2772 directly linked tests and fifty-six
+The suite has 2773 directly linked tests and fifty-six
 control-only tests. Coverage of failures, concurrency, backdoor applicability,
 field/virtual-register contracts and the original M1–M4 targets remains open.
 
@@ -3831,15 +3832,15 @@ A shard is one partition of the workflow's selected tests; [the CI guide](result
 
 ### Q268. Does dividing Check into shards reduce the required test scope?
 
-No. Check now runs only the tagged checks whose inputs changed, plus a canary,
-and falls back to the canary with a warning when it cannot cover a change; it
-never stands in for the full selection. Regression runs all 2348 tagged checks
-and the 472 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
+No. Check runs a canary and selects tagged tests and the two [compatibility and diagnostic cases](accellera-pr1.md#running-the-additions) whose recorded inputs changed.
+When it cannot cover a change, it warns and runs the canary alone.
+A full Regression runs all 2348 tagged checks
+and the 473 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
 separate jobs. The earlier 8-shard Check never finished: its one uninterrupted
 run reached the 150-minute limit on every shard. Runtime seeds 1/73 and
 95 expected compiler rejections keep their original judgment. Partition
 validation proves neither hosted CI success nor conformance; use the workflow
-pages for the current results. The 472 known cases remain outside the ordinary default CI selection.
+pages for the current results. The 473 known cases remain outside the ordinary default CI selection.
 
 ## Recording and scalar-macro conditions
 
@@ -4237,7 +4238,7 @@ rounding are not inferred.
 An already partial clause can gain duties and conditions while the unassessed
 queue stays unchanged. First decomposition or a reasoned classification changes
 that queue; additional tests alone need not. Current 4218 duties link directly
-to 2772 tests, with 2062 partial and 0 unassessed identifiers. [The inventory guide](requirements.md#review-work-queue-and-root-totals)
+to 2773 tests, with 2062 partial and 0 unassessed identifiers. [The inventory guide](requirements.md#review-work-queue-and-root-totals)
 explains these separate progress measures.
 
 ## Register HDL paths and observation premises
@@ -5127,7 +5128,7 @@ A queue count describes recorded review work, and [the progress guide](reading-g
 No. All 2507 identifiers now have either a partial requirement decomposition
 or an individual assessment: 2062 partial and 445 assessed. B.4's register/execute
 operation has a partial duty, while its ancestry wording remains unresolved.
-The 4218 duties all have direct tests and all 2828 tests have links, but those
+The 4218 duties all have direct tests and all 2829 tests have links, but those
 three empty queues do not audit every remaining obligation or applicability
 condition. Original M1–M4 targets, human review and scope/denominator approval
 remain open; [the remaining-work guide](requirements.md#remaining-m4-work-and-approval)

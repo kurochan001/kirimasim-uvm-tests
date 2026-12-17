@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="470"
+     viewBox="0 0 780 470" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">4,096 バイトを復元する 2 通りの経路</title>
+  <desc id="desc">どちらも packer A に 1 バイトずつ詰めます。左は A から直接取り出します。右は A の get_packed_bytes() で得たバイト配列を、新しい packer B の set_packed_bytes() に渡し、B から取り出します。それぞれの結果を元のデータと 1 バイトずつ比較します。</desc>
+  <defs>
+    <marker id="blue" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 6 0 12Z" fill="#205486"/>
+    </marker>
+    <marker id="green" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 6 0 12Z" fill="#087367"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 18px; fill: #18293c; text-anchor: middle; }
+    .heading { font-size: 23px; font-weight: 650; }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 17px; }
+    .direct { fill: #174f83; }
+    .transfer { fill: #08655b; }
+    .label { font-size: 19px; font-weight: 600; }
+    .path-a, .path-b { fill: none; stroke-linejoin: round; stroke-width: 2.2; }
+    .path-a { stroke: #205486; marker-end: url(#blue); }
+    .path-b { stroke: #087367; marker-end: url(#green); }
+  </style>
+  <rect width="780" height="470" fill="#fff"/>
+  <text x="20" y="36" class="heading" style="text-anchor:start">4,096 バイトを復元する 2 通りの経路</text>
+  <rect x="147" y="57" width="486" height="52" rx="8" fill="#f3f6fa" stroke="#a4b6c8"/>
+  <text x="390" y="90">packer A に 1 バイトずつ 4,096 回詰める</text>
+  <path class="path-a" d="M285 109V128H198V149"/>
+  <path class="path-b" d="M495 109V128H582V149"/>
+  <rect x="20" y="150" width="356" height="220" rx="10" fill="#f2f7fd" stroke="#a2bfdc"/>
+  <rect x="404" y="150" width="356" height="220" rx="10" fill="#eff9f6" stroke="#92c3ba"/>
+  <text x="198" y="183" class="label direct">同じ packer から直接</text>
+  <text x="582" y="183" class="label transfer">別の packer に渡す</text>
+  <path d="M40 200H356" stroke="#c0d3e6"/>
+  <path d="M424 200H740" stroke="#b9dcd5"/>
+  <text x="198" y="230" class="direct">packer A</text>
+  <path class="path-a" d="M198 244V313"/>
+  <text x="582" y="230" class="code transfer">A.get_packed_bytes()</text>
+  <path class="path-b" d="M582 238V270"/>
+  <text x="652" y="260" class="transfer" style="font-size:16px">バイト配列</text>
+  <text x="582" y="291" class="code transfer">B.set_packed_bytes()</text>
+  <path class="path-b" d="M582 298V313"/>
+  <rect x="48" y="315" width="300" height="40" rx="6" fill="#fff" stroke="#8daccb"/>
+  <rect x="432" y="315" width="300" height="40" rx="6" fill="#fff" stroke="#78ada2"/>
+  <text x="198" y="341" class="code direct">A.unpack_field_int(8)</text>
+  <text x="582" y="341" class="code transfer">B.unpack_field_int(8)</text>
+  <path class="path-a" d="M198 370V390H285V408"/>
+  <path class="path-b" d="M582 370V390H495V408"/>
+  <rect x="147" y="409" width="486" height="48" rx="8" fill="#f3f6fa" stroke="#a4b6c8"/>
+  <text x="390" y="440">それぞれ元のデータと 1 バイトずつ比較</text>
+</svg>

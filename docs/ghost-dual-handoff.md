@@ -8,13 +8,35 @@ Routine Ghost regression runs use the pinned library profile. The bundled steps 
 
 ![Choose the pinned UVM profile for routine regression and the bundled profile to reproduce earlier bundled runs manually.](images/ghost-modes.svg)
 
+## December 16 library-mode retest
+
+Ghost build `9907f8ca59de` ran all 2,826 inputs of suite `6be5a233` with pinned UVM 2020.3.2. **At each seed, 1 and 73, 2,432 tests passed (2,333 runtime matches and 99 expected compiler rejections) and 394 failed.** The failing tests and reasons were identical across seeds. We counted 327 Accellera UVM implementation differences, 65 spec interpretation differences and 2 other failures. All tests that passed previously still passed. Seven of eight four-state tests matched again, with the known queue difference remaining.
+
+All 5,652 trials finished in about 58 minutes with up to 14 concurrent processes and a 600-second limit per trial. No process crashed or timed out. We checked each command against the updated runner and used it to evaluate the saved stdout, stderr and exit status. For the 151 tests affected by the runner options or under investigation, we also [ran the CLI directly](testing.md#running-ghost-at-two-seeds) and confirmed the same verdicts at both seeds. [Nightly report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
+
+We reran the 96 failures in the December 14 “other” category at seeds 1 and 73. After [adjusting the runner options and exit checks](testing.md#per-test-options-for-the-pinned-library), 93 matched at both seeds. Their standard-derived expectations stayed the same.
+
+| Tests | Runner change | Required result |
+| ---: | --- | --- |
+| 48 | Request strict diagnostics for illegal inputs | The compiler rejects the input and the error line matches the test's regular expression. |
+| 9 | Use the counting DPI library for tests that measure HDL calls | The operation results and call counts match. |
+| 3 | Forward dash arguments through VPI | The test sees the expected arguments. |
+| 33 | Check exit code 2 individually for intentional UVM errors | The observations, required diagnostics, [per-test reports and counts](../coverage/ghost_report_exits.json) and final total all match. |
+
+The last 33 tests still returned 2. We made eight separate changes to each captured run, including adding an unexpected error and changing an observation. The runner rejected all 528 variants across the two seeds.
+
+Of the three remaining failures, [virtual dispatch through a resource pool](known-differences.md#virtual-methods-of-the-resource-pool) now counts under Accellera UVM implementation differences. [Suite issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2) corrected how this test checks dispatch. Two failures remain under “other”.
+
+- In [the resource modification test](uvm-findings.md#open-questions), the second waiter may miss the change depending on when the first clears the shared flag. The cause remains open.
+- In [the HDL force and release test](../tests/u19/test_hdl_force_release_failures_keep_independent_controls.sv), the visibility of a separate signal, `peer`, differs. A minimal case without `peer` or UVM also lost an assignment immediately after a VPI release. We reported this to the simulator project. Retest the minimal case and the original fixture separately after a fix.
+
 ## December 14 full sweep with UVM 2020.3.2
 
 After the pinned UVM moved to 2020.3.2 on December 13, the library-mode sweep ran again on suite revision `6f72b998`, with the executable, the DPI library and the seed profiles of the December 4 sweep and the 339 files of the pinned 2020.3.2 library. All 5,652 trials at seeds 1 and 73 completed in 3 hours 17 minutes, three at a time with 600 seconds per trial, with zero crashes or timeouts. Each seed had 2,339 passes and 487 failures, and the failing sets and their reasons are the same at both seeds. The merged record has 2,288 runtime matches and 51 expected compile rejections, and 391 of the 487 failures have a pinned-library cause in [the cause record](../coverage/known_causes.json). Run comparison (local, `out/ghost-main-20261213-uvm202032/comparison.json`) · [Nightly report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
 
 Against December 4, with its separately remeasured constant-field fixture, eight tests changed verdict, the same at both seeds. Six that failed with 2020.3.1 now pass: the two case-sensitive register lookups, the two block name lookups and the two observations of the run-test callbacks. One that passed now fails: the order of the pre-abort callbacks, which the cause record lists as a difference of 2020.3.2 from F.7.3.2. All seven are among the nine tests whose results changed for iverilog-uvm when the Nightly ran it with both releases. The eighth, the constant-field fixture, passes in the sweep as it did when it was remeasured separately. Of the 972 failing trials of the other 486 failures, 955 had the same observations, exit codes and reasons as on December 4. The test of combined pack and unpack flags now fails on its output, because 2020.3.2 does not report the error, instead of on exit code 2. In eight allocation-policy tests of the memory manager the observed choices changed, at both seeds in seven of them and at seed 73 in one, with the same reason. The four-state results are unchanged: seven of eight pass at both seeds, and the queue fixture reproduces its pinned-library difference. The Ghost-specific causes assigned in the December 4 audit were not reassigned for this run.
 
-## Latest library-mode retest
+## Library-mode retests from November 30 to December 4
 
 The December 2 evening Ghost build ran all 2,823 inputs at seeds 1 and 73 with pinned UVM and the same DPI binary as the morning run. Each seed had 2,331 passes and 492 failures. The failing set, exit codes and observations matched the morning run. The wide-register read fixture was then measured separately on the same binary and profiles. The assembled 2,824-input record has 2,331 passes and 493 failures per seed. Full-run comparison (local, `out/ghost-issue-triage-20261202-evening/comparison.json`) · Seed 1 current record (local, `out/predictor-failed-beat/ghost-current-1.json`) · Seed 73 current record (local, `out/predictor-failed-beat/ghost-current-73.json`) · [Failed read beats](history.md#2026-12-02-failed-beats-in-wide-register-reads)
 

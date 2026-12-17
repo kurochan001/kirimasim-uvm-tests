@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="434"
+     viewBox="0 0 780 434" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">UVM 2020.3.2 で pre_abort() が呼ばれる順序</title>
+  <desc id="desc">終了処理がコアの状態を UVM_CORE_PRE_ABORT に変えると、通知を受けたコールバックは saved の初期値 0 を読みます。状態変更から戻ったあと、終了処理が階層をたどり、monitor が saved に 1 を書き込みます。</desc>
+  <defs>
+    <marker id="call" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 6 0 12Z" fill="#205486"/>
+    </marker>
+    <marker id="back" markerWidth="10" markerHeight="12" refX="9" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 9 6 1 11" fill="none" stroke="#64788e" stroke-width="2"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; font-size: 17px; fill: #18293c; }
+    .heading { font-size: 23px; font-weight: 650; }
+    .code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 17px; }
+    .secondary { font-size: 16px; fill: #50657c; }
+    .lane { stroke: #aebdcd; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .call { stroke: #205486; stroke-width: 2.2; marker-end: url(#call); }
+    .back { stroke: #64788e; stroke-width: 1.8; stroke-dasharray: 6 4; marker-end: url(#back); }
+    .read { fill: #8d430b; }
+    .write { fill: #07675c; }
+  </style>
+  <rect width="780" height="434" fill="#fff"/>
+  <text x="20" y="36" class="heading">pre_abort() が呼ばれる順序</text>
+  <text x="760" y="35" text-anchor="end" class="secondary">UVM 2020.3.2</text>
+  <g fill="#f0f5fb" stroke="#b5c8da">
+    <rect x="20" y="57" width="132" height="46" rx="7"/>
+    <rect x="204" y="57" width="152" height="46" rx="7"/>
+    <rect x="385" y="57" width="206" height="46" rx="7"/>
+    <rect x="618" y="57" width="142" height="46" rx="7"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="86" y="86">終了処理</text>
+    <text x="280" y="86">コアの状態管理</text>
+    <text x="488" y="86">登録したコールバック</text>
+    <text x="689" y="86" class="code">monitor</text>
+  </g>
+  <path class="lane" d="M86 103V408 M280 103V408 M488 103V408 M689 103V408"/>
+  <rect x="274" y="151" width="12" height="156" fill="#dbe7f4" stroke="#8baacc"/>
+  <rect x="482" y="202" width="12" height="66" fill="#fae5c4" stroke="#b56825"/>
+  <path class="call" d="M86 151H273"/>
+  <path class="call" d="M286 202H481"/>
+  <path class="back" d="M482 268H287"/>
+  <path class="back" d="M274 307H87"/>
+  <path class="call" d="M86 357H688"/>
+  <g text-anchor="middle">
+    <text x="180" y="138">PRE_ABORT に変更</text>
+    <text x="384" y="189">状態の変化を通知</text>
+    <text x="327" y="255" class="secondary">戻る</text>
+    <text x="180" y="294" class="secondary">戻る</text>
+    <rect x="240" y="321" width="294" height="30" fill="#fff"/>
+    <text x="387" y="343">階層をたどり pre_abort() を呼ぶ</text>
+  </g>
+  <rect x="370" y="216" width="236" height="43" rx="7" fill="#fff2df" stroke="#d18a42"/>
+  <text x="386" y="244" class="read">読み出し</text>
+  <text x="590" y="244" text-anchor="end" class="code read">saved = 0</text>
+  <circle cx="689" cy="357" r="5" fill="#0b786a"/>
+  <rect x="524" y="373" width="236" height="43" rx="7" fill="#e4f5f0" stroke="#449887"/>
+  <text x="540" y="401" class="write">書き込み</text>
+  <text x="744" y="401" text-anchor="end" class="code write">saved = 1</text>
+</svg>

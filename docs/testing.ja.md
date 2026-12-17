@@ -483,7 +483,7 @@ DPIはSystemVerilogから外部コードを呼ぶ仕組みで、DPIを有効に�
   （`UVM_HDL_NO_DPI`ならバックドアだけを外せます）。
 - ユーザー定義の`uvm_reg_backdoor`による記憶域handlerはHDL DPIなしで使えます。
   商用シミュレータの実行・結果はプロジェクトの方針で除外し、組み込みHDL path／DPIの検査は未完です。
-- 現在の2767件は`UVM_NO_DPI`を使い、61件が`:uvm_dpi: yes`を指定します。HDL backendが38件、command-line bridgeが23件です。
+- 現在の2768件は`UVM_NO_DPI`を使い、61件が`:uvm_dpi: yes`を指定します。HDL backendが38件、command-line bridgeが23件です。
   `:uvm_dpi: yes`はこのマクロを外す指定で、
   C/C++のDPI実装を自動でビルド・リンクする指定ではありません。
   現在のVerilatorランナーはDPIのC/C++ソースを追加しません。
@@ -609,7 +609,7 @@ runtimeでは`--seeds 1 73`で各モデルを一度だけビルドし、seedご�
 要求した全runtime seedで一致した場合だけ成功です。従来の`--seed N`も使えます。
 結果JSONのconfigurationには、指定に応じて`seed`か`seeds`を記録します。
 
-Verilatorの既定の対象はoracle付き・2値の2348件（runtime 2253・期待compiler拒否95）です。`--all`を付けると2値でspecのみの472件も含めます。
+Verilatorの既定の対象はoracle付き・2値の2348件（runtime 2253・期待compiler拒否95）です。`--all`を付けると2値でspecのみの473件も含めます。
 oracleのないテストの不一致は`known`で、コマンドを失敗させません。oracle付きの不一致は失敗です。
 テストのパスを明示した場合は、そのテストだけが対象です。スモークテスト1件の実行例です。
 
@@ -626,7 +626,7 @@ Verilatorの4つのrunnerは、すべてのモデルを`--timescale 1ns/1ps`でb
 
 `coverage/uvm_reports.json`は、既定のreport serverが`UVM_ERROR `または`UVM_FATAL `の行を出してよいテストを、severityごとの有無だけで宣言します。既定はどちらも不可です。宣言は引用した条項を`basis`に持ち、`tools/uvm_reports.py check`が、その条項がテストの`:lrm:`にあることを検査します。件数とreport IDは宣言しません。
 
-Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。
+Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。想定したエラーが終了コードに影響する場合、固定版のプロファイルで[テストごとに報告IDと件数を照合](#固定版でテストごとに実行条件を選ぶ)できます。
 
 runtimeの不一致は、選択したテストのヘッダーにある`:expected_stdout:`のパスを辿り、[結果の読み方](reading-guide.ja.md#結果を読む)に沿って`UT: `行を比較すると調べられます。
 
@@ -666,9 +666,11 @@ runnerはメモリを制限しません。12月5日のiverilog-uvmの測定で�
 
 Lyraのrunnerも比較のための測定に使います。期待値の再現（oracleのタグ）には使いません。利用者がソースからビルドした実行ファイルを指定し、このリポジトリはソースもバイナリも同梱しません。
 
+実行ファイルのビルド元が分かる場合だけ、ビルド時に記録したコミット ID（7〜40桁の小文字の16進数）を `LYRA_REVISION` に設定してください。ランナーは申告された ID を検証しません。変数が未設定または空なら、次の例では `--revision` を省略します。
+
 ```sh
 python3 tools/run_lyra.py --lyra /path/to/lyra/bazel-bin/lyra --cxx clang++ \
-  --revision 3bdf49ae8016 -j 4 --json out/lyra.json
+  ${LYRA_REVISION:+--revision="$LYRA_REVISION"} -j 4 --json out/lyra.json
 ```
 
 `run_lyra.py`は、テストごとの一時ディレクトリで`lyra build`を実行し、固定版UVMの`uvm_pkg.sv`をテストより先に`-DUVM_NO_DPI`で渡して、できたプログラムを実行します。`lyra.toml`を置かず、コマンドラインに並べたファイルだけをコンパイルするので、Lyraが同梱するUVMの移植版は読みません。段階0のテストのビルドが開いたSystemVerilogのファイルは、固定版UVMの165件とテスト1件だけでした。既定の時間単位は`--timescale 1ns/1ps`で渡します。キャッシュはテストごとの一時ディレクトリに置き、以前の実行のプログラムを再利用しません。`coverage/slang_frontend.json`が`single-unit`とするテストにだけ`--single-unit`を渡します。
@@ -693,14 +695,16 @@ runnerのコマンド、メッセージ、終了コードは、2026-12-05にコ�
 
 Xezimのrunnerも比較のための測定に使います。期待値の再現（oracleのタグ）には使いません。[Xezim](https://github.com/aionhw/xezim)はRustで書かれたオープンソースのSystemVerilogシミュレータです（Apache-2.0）。[Nightly](results.ja.md#夜間実行)が最新の`main`をビルドし、全テストをシード1と73で実行します。このリポジトリはXezimのソースもバイナリも同梱しません。
 
+実行ファイルのビルド元が分かる場合だけ、ビルド時に記録したコミット ID（7〜40桁の小文字の16進数）を `XEZIM_REVISION` に設定してください。ランナーは申告された ID を検証しません。変数が未設定または空なら、次の例では `--revision` を省略します。
+
 ```sh
 python3 tools/run_xezim.py --xezim /path/to/xezim/target/release/xezim \
-  --revision d79a26a4fd0f --seed 1 -j 4 --json out/xezim-seed-1.json
+  ${XEZIM_REVISION:+--revision="$XEZIM_REVISION"} --seed 1 -j 4 --json out/xezim-seed-1.json
 ```
 
 `run_xezim.py`は、テストごとの一時ディレクトリでXezimを1回実行します。Xezimは1つのコマンドで解析、elaboration、シミュレーションを行います。固定版UVMの`uvm_pkg.sv`をテストより先に`-D UVM_NO_DPI`で渡し、環境変数`XEZIM_UVM_DIR`が指すUVMを加えるXezimの`-uvm`は使いません。Xezimの設計のキャッシュは既定で無効で、`--no-cache`は`XEZIM_ENABLE_CACHE`が設定されていても無効のままにするので、以前の実行が保存した設計を再利用しません。`--timescale 1ns/1ps`でVerilatorのrunnerと同じ既定の時間単位を与えます。Xezimは`--max-time`で別の上限を指定しない限り、シミュレーション時間100 msで止めます。runnerは`--max-time 1000000000s`を渡すので、ほかのシミュレータと同じく、実行はテスト自身の`$finish`で終わります。実時間はテストごとの制限時間で抑えます。`--seed N`は`+seed=N`を渡します。指定しない場合はXezimの既定のシードで、ヘルプによれば1です。
 
-Xezimは未対応の構文を報告する形を文書化しておらず、確かめたビルドもそうした形を出さなかったため、シミュレーションより前のエラーはどれもfailとします。unsupportedになるのは、実行せずに報告する`:uvm_dpi: yes`のテストだけです。コンパイル拒否を期待するテストは、Xezimがシミュレーションより前に`:expected_stderr_regex:`が指す位置のエラーで止まった場合だけ通過します。比較するのは汎用の`:expected_stdout:`だけです。
+Xezim のランナーは `:uvm_dpi: yes` のテストを実行せず、`unsupported` と記録します。不正な設計（`:should_fail_because:`）は、シミュレーション開始前に拒否され、`error` を含む診断行が `:expected_stderr_regex:` に一致すると `pass` です。設計を受理した場合や診断が一致しない場合は `fail` です。通常のシミュレーション用テストは、コンパイルや elaboration に失敗すると `fail` です。出力の比較には共通の `:expected_stdout:` を使います。
 
 Xezimのelaborationのエラーには、`Simulation error: Illegal access to protected member 'new' at tests/uF/….sv:35:47 (member of class 'uvm_root')`のように、位置をメッセージの後ろに書くものがあります。Xezimのソースでは、この位置も、前に書く場合と同じく問題のコードの位置です。runnerは、メッセージを照合したり引用したりする前に、この位置を前に移して、Xezimのほかのelaborationのエラーと同じ`Simulation error: file:line:column: message (…)`の形にします。ほかは変えません。語、位置、行の残りはXezimが出したままです。`Simulation error: Cannot instantiate abstract class 'uvm_object'`のように位置をまったく含まないエラーは、これまでどおり、エラーの位置を指定するテストには一致しません。この変更の前にXezim `d79a26a4`を実行した2026-12-12のNightlyでは、位置を移せば、両方のシードで7件の失敗が期待どおりの拒否になっていました。protectedのメンバー（`create_item`、`add_coverage`、`build_coverage`、`reg_seq`、`mem_seq`、`new`）への不正なアクセス6件と、`const`のプロパティへの代入1件です。
 
@@ -711,7 +715,7 @@ runnerのコマンド、メッセージ、終了コードは、2026-12-11に`ubu
 - 解析またはelaborationができなかった実行は、終了コード1で、最後の行`Simulation finished at time N`なしで終わりました。解析のエラーは`file:line:column: error: …`の形で、elaborationのエラーは`Simulation error:`で始まり、位置をメッセージの前に書くもの、後ろに書くもの（`… at file:line:column`）、位置を含まないものがありました。シミュレーションした実行は、その最後の行で終わりました。
 - 全テストの実行は、4件ずつ並行して11分でした。
 
-`--timeout`は1テストの上限で、既定は900秒です。`--json`の結果には、実行ファイルのSHA-256、時間単位、時間の上限、固定版UVMのlock、reportの宣言、シード、`--revision`を記録します。`--revision`はrunnerが検証できないため、渡されたとおりに記録します。実行前後で実行ファイル、ライブラリ、設定が変わった場合は、終了コード2を返して結果を書きません。
+`--timeout`は1テストの上限で、既定は900秒です。`--json`の結果には、実行ファイルのSHA-256、時間単位、時間の上限、固定版UVMのlock、reportの宣言、シード、指定した場合は `--revision` の値を記録します。`--revision`はrunnerが検証できないため、渡されたとおりに記録します。実行前後で実行ファイル、ライブラリ、設定が変わった場合は、終了コード2を返して結果を書きません。
 
 ### Ghost
 
@@ -757,16 +761,47 @@ JSONを記録するときは、`--lib` や `--library` にライブラリの絶�
 結果を書く直前に、実行ファイル、プロファイル、UVM、依存ファイルの内容を再確認します。
 シミュレータの名前・版・パス、プロファイルの内容、診断は非公開です。
 
+#### 固定版でテストごとに実行条件を選ぶ
+
+Ghost の非公開プロファイルには、次の項目を追加できます。省略すると従来の実行条件を使います。組み込み方式では指定できません。
+
+| 項目 | 適用範囲 |
+| --- | --- |
+| `negative_test_flag` | `:should_fail_because:` のある不正入力にだけ追加する厳密な診断用のオプション。拒否と所定のエラー行の両方が必要です。 |
+| `cmdline_dash_prefix` | `:uvm_cmdline_backend: vpi` のテストで、`:args:` のうちハイフンで始まる各引数の直前に置くオプション。テストが観測する引数の値や順序は保ちます。 |
+| `hdl_counter_library` | [計数用の VPI 実装](../tools/uvm_hdl_vpi.cpp) をビルドした共有ライブラリの絶対パス。`:uvm_hdl_backend: vpi` で `uvm_test_hdl_reset_counts` をインポートするテストだけ、`--lib` または `--library` が指す1個のライブラリを置き換えます。通常の HDL 操作には元のライブラリを使い、両方の指紋を記録します。 |
+| `counted_report_exit` と `report_count_pattern` | UVM のエラーを終了コードに反映する実行用の設定。値はそれぞれ `2` と、終了時の集計行全体に一致し、件数を1個のグループで取り出す正規表現です。 |
+
+最後の設定では、`:expected_exit: 0` のテストのうち、[Ghost 用の報告一覧](../coverage/ghost_report_exits.json)にあるものだけが、終了コード2でも一致する可能性があります。規格から導いた `UT:` 行と必須診断に加え、重大度、報告 ID、一覧で指定したメッセージの先頭、各件数、終了時の合計を照合します。UVM の集計行は個別の報告に数えません。余分な報告、集計の欠落、異常終了は失敗です。
+
+唯一の `count_only` は[表示を抑止した2件のエラー](../tests/uF/test_enum_state_error_count_continuation_84.sv)を扱います。テスト自身がエラー数と終了判定用のカウンタを確認し、ランナーは個別のエラー行がなく終了時の合計が2であることを確認します。ほかのシミュレータの[報告の宣言](../coverage/uvm_reports.json)は変更しません。
+
+#### Ghost を2シードで測定する
+
+`GHOST_EXE` と `GHOST_PROFILE` に実行ファイルと非公開プロファイルのパスを設定します。プロファイルの `arguments` からシード指定を外し、両実行で同じファイルを使います。`--timeout` は1テストの秒数で、既定値は300です。
+
+```sh
+mkdir -p out
+run_dir=$(mktemp -d out/ghost-XXXXXX) || exit 2
+for seed in 1 73; do
+  python3 tools/run_ghost.py --simulator "$GHOST_EXE" --profile "$GHOST_PROFILE" \
+    --seed "$seed" --timeout 600 -j 2 --json "$run_dir/$seed.json" || test "$?" -eq 1 || exit 2
+done
+python3 tools/merge_seeds.py --output "$run_dir/merged.json" "$run_dir/1.json" "$run_dir/73.json"
+```
+
+不一致を含む実行は終了コード1で記録を残します。両方で一致したテストだけを一致として合算します。シード、制限時間、適用した報告一覧の指紋は JSON の `configuration` に残ります。
+
 #### Ghostの失敗を調べる
 
 ![実行条件をそろえて最初の差分を再現し、固定版UVMの差分の記録、規格解釈のレビュー、確認済みのGhost不具合の起票へ進む流れ。](images/ghost-failure-triage.ja.svg)
 
 1. 新旧の結果は別々に保存します。ビルドを比較する前に、UVMの供給元、入力指紋、シード、バックエンドをそろえます。シードごとに同じプロファイルを使います。 [記録の合算](results.ja.md#記録の合算)
-2. 上のGhostコマンドの末尾に対象の `.sv` のパスを付け、シード1と73のプロファイルで実行します。シミュレーションでは最初に異なる `UT: ` 行、終了コード、期待したレポートを照合します。コンパイル拒否では診断が `:expected_stderr_regex:` と一致するか確認します。 [何を観測するか](#何を観測するか)
+2. [2シードの測定手順](#ghost-を2シードで測定する)のGhostコマンドに対象の `.sv` のパスを追加し、同じプロファイルで両シードを実行します。シミュレーションでは最初に異なる `UT: ` 行、終了コード、期待したレポートを照合します。コンパイル拒否では診断が `:expected_stderr_regex:` と一致するか確認します。 [何を観測するか](#何を観測するか)
 3. テストIDと入力指紋で原因台帳を引きます。Ghostと参照シミュレータの両方で同じ不一致が出た場合は、固定版の実装やライブラリだけを変えた対照実験で原因を確認します。テストが限定した解釈を採る場合は、引用条項が要求する挙動を確認します。 [既知差分の原因](known-differences.ja.md#既知差分の原因)
 4. Ghostの不具合を報告するには、現行ビルドで再現し、最小例に絞ってからGhostの既報を調べます。実行コマンド、期待値と実測、元のテストを記載します。原因が確定するまでは、途中の観測を調査記録に残します。 [Issueの投稿方針とフォーム](provenance.ja.md#issueの投稿方針とフォーム)
 
-11月30日の再検証では、直近のテストを以前の結果と比較し、ライブラリだけを変える対照実験も行いました。 [最新のライブラリ方式の再検証](ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証)
+11月30日の再検証では、直近のテストを以前の結果と比較し、ライブラリだけを変える対照実験も行いました。 [11月30日から12月4日までのライブラリ方式の再検証](ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証)
 
 ## 検査
 
@@ -786,7 +821,7 @@ python3 tools/slang_elaborate.py check
 python3 tools/api_census.py check
 ```
 
-最後の2つには、固定版の`pyslang`が要ります（[slangでのelaboration](#slangでのelaboration)）。ツールの単体テスト件数は上のunittestコマンドで確認できます。メタデータの対象はテスト2828件（simulation 2728件・elaboration 100件）です。
+最後の2つには、固定版の`pyslang`が要ります（[slangでのelaboration](#slangでのelaboration)）。ツールの単体テスト件数は上のunittestコマンドで確認できます。メタデータの対象はテスト2829件（simulation 2729件・elaboration 100件）です。
 [台帳の検査](requirements.ja.md)は、範囲案、明示した期待値への対応、入力の指紋を検査し、カバレッジを主張しません。
 [Check](../.github/workflows/check.yml)は`main`へのpush・pull request・手動実行で動きます。
 Verilator jobは[Regression](../.github/workflows/regression.yml)のshardと同じく5.054・`UVM_NO_DPI`・seed 1と73でoracle付きのテストを実行し、
@@ -797,10 +832,10 @@ UVMの全要求や全シミュレータの成功を示すものではありま�
 
 [段階の検査](kirimasim-stages.ja.md#段階を最新に保つ)は、各テストが`coverage/kirimasim_stages.json`のmarkerとoverrideの与えるkirimasimの立ち上げ段階を持つことを確かめます。そのため、テストの追加や変更、helperの変更の後は`python3 tools/kirimasim_stages.py update`を実行し、変更を見直す必要があります。各短いセットは、自分の段階のtag付きの実行テストを保つ必要があります。
 
-Checkは記録入力が変わったタグ付き検査とcanaryを実行し、変更を網羅できない場合は警告を出してcanaryだけに戻ります。
-Regressionは手動と毎週、タグ付き2348件と2値でspecのみの472件を重複しない20 shardで、command-line 20件、regex-DPI変種26件と合わせて実行します。
+Checkはcanaryに加え、タグ付きテストと[`tests/compat/`の2件](accellera-pr1.ja.md#追加分の実行方法)のうち、記録した入力が変わったものを実行します。変更を網羅できない場合は警告を出し、canaryだけを実行します。
+Regressionは手動と毎週、タグ付き2348件と2値でspecのみの473件を重複しない20 shardで、command-line 20件、regex-DPI変種26件と合わせて実行します。
 戻る条件と上限、以前の8 shard版Checkが完了しなかった理由は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
-runner、library lock、多数の入力を変えた後は、Checkに頼らずRegressionを手動実行します。手動のRegressionは`tests/`の下のdirectory（入力`directories`、たとえば`u17 uG`）に絞れます。そのときは、それらのdirectoryのfileを集める検査を、115件ごとに1 shardで実行します。
+runner、library lock、多数の入力を変えた後は、Checkに頼らずRegressionを手動実行します。手動のRegressionは`tests/`の下のdirectory（入力`directories`、たとえば`u17 uG`）に絞れます。その場合、通常検査は指定ディレクトリのファイルを使うタグ付きテストを選び、115件ごとに1分割します（上限20分割）。`directories=compat` では対象が0件になるため、[互換性検査と診断例の実行手順](accellera-pr1.ja.md#追加分の実行方法)を使ってください。
 
 ### slangでのelaboration
 

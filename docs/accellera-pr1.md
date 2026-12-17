@@ -47,7 +47,9 @@ Seven cases have existing checks. Two called for new standard tests, five share 
 
 ## Running the additions
 
-After [setup](testing.md), run these commands in Bash from the repository root. Check runs the compatibility check and the root diagnostic with Verilator when their inputs change. The standard Nightly and full Regression inventories exclude them. The existing [canary fallback rules](results.md#continuous-integration) apply.
+Follow the [setup instructions](testing.md#running-the-suite) and put `verilator` and `kirimasim` on your `PATH`. Run these commands in Bash from the repository root. The `--` after the seeds tells the Verilator runner where the test paths begin.
+
+Check selects the compatibility check and root diagnostic in `tests/compat/` when their inputs change, subject to the [canary fallback rules](results.md#continuous-integration). Nightly and Regression exclude both from the standard suite. A manual Regression with `directories=compat` selects zero tests. Measure accepts only `tests/*/test_*.sv` paths. Use the commands below to rerun these two files locally.
 
 ```bash
 python3 tools/fetch_uvm.py
@@ -56,7 +58,7 @@ cases=(
   tests/uF/test_first_init_selects_statically_constructed_core_service.sv
   tests/compat/accellera_profile.sv
 )
-python3 tools/run_verilator.py --seeds 1 73 "${cases[@]}" tests/compat/static_root.sv
+python3 tools/run_verilator.py --seeds 1 73 -- "${cases[@]}" tests/compat/static_root.sv
 for seed in 1 73; do
   python3 tools/run_kirimasim.py --seed "$seed" "${cases[@]}"
 done

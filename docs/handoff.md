@@ -20,11 +20,11 @@ zero unlinked tests does not complete any milestone.
 
 | Area | Current snapshot |
 | --- | --- |
-| M1 | 1209 tests (1128 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
+| M1 | 1210 tests (1129 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
 | M2 | 649 tests (641 runtime, 8 elaboration): sequences, sequencers, callbacks and TLM |
 | M3 | 970 tests (959 runtime, 11 elaboration) for the register and memory layer and annex E |
-| Entire suite | 2828 tests (2728 simulation, 100 elaboration) in 22 chapter and annex directories with AI review |
-| M4 | 4218 AI requirement drafts with direct links to 2772 tests. The remaining 56 tests link as controls |
+| Entire suite | 2829 tests (2729 simulation, 100 elaboration) in 22 chapter and annex directories with AI review |
+| M4 | 4218 AI requirement drafts with direct links to 2773 tests. The remaining 56 tests link as controls |
 | Normative inventory | 2062 of 2,507 identifiers partially decomposed; 445 explicitly assessed; 0 unassessed; zero drafts without direct tests |
 
 `scope_status` remains proposed, `normative_inventory_complete` is false,
@@ -75,7 +75,7 @@ Canonical files are the versioned inputs maintained in Git, while generated repo
   from accellera.org, 339 files, since December 13, 2026;
   [the earlier lock](../third_party/uvm-2020.3.1.lock) names UVM 2020.3.1 at
   `78c06547a2a0`, 326 files. Fetch with the tracked tool; the library itself
-  is not committed. 2767 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
+  is not committed. 2768 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
 - The user supplied `IEEE_Std_1800.2-2020.pdf` and
   `IEEE_Std_1800-2023_SystemVerilog.pdf` in the repository root. They are
   ignored local files, unavailable in a fresh clone, and must not be
@@ -111,7 +111,7 @@ python3 tools/requirements.py inventory --json out/requirements-inventory.json
 python3 tools/requirements.py backlog --json out/requirements-backlog.json --lang ja
 ```
 
-The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2828 tests (2728 simulation, 100 elaboration),
+The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2829 tests (2729 simulation, 100 elaboration),
 ledger/index validation, the cause-record, report-declaration and stage checks, the slang elaboration, the API census, library integrity and current input fingerprints.
 A documentation-only change needs the paired-language and link checks described in [documentation maintenance](testing.md#documentation-maintenance), without rebuilding the entire suite.
 Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
@@ -125,10 +125,9 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
 An earlier [Check run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/41561342697)
 is retained as a reference. Use the README badge for the latest workflow
 result; newer commits may supersede that run. Local checks are not proof
-of a successful full CI run. Check runs tool,
-metadata, ledger, library, cause-record, report-declaration and stage checks, the slang elaboration and the API census, and the tagged ordinary Verilator checks
-whose inputs changed, plus a canary; Regression runs all tagged ordinary checks
-and twenty command-line checks and twenty-six regex-DPI variants, manually and weekly. Their ordinary Verilator jobs select tagged tests. Check also elaborates spec-only fixtures with slang. Ghost, kirimasim, the HDL runner and the full Icarus Verilog and Lyra comparisons are measured locally. The manual [Measure](../.github/workflows/measure.yml) workflow runs named tests with Verilator 5.054, and the manual [Compare](../.github/workflows/compare.yml) workflow builds iverilog-uvm `ab8fcba0` and runs the 31 stage representatives at seeds 1 and 73; neither changes a record. [Nightly](results.md#nightly) runs kirimasim, iverilog-uvm and Xezim on every test each night and is the only automatic publication of results, on the `results` branch.
+of a successful full CI run. Check validates the tools, metadata, ledger, library, cause records, report declarations and stages. It runs slang elaboration and the API census. Verilator runs the canary and selects tagged checks and the [two files in `tests/compat/`](accellera-pr1.md#running-the-additions) whose inputs changed.
+Full Regression runs every two-state test, twenty command-line checks and twenty-six regex-DPI variants on demand and weekly.
+A manual directory filter limits ordinary Regression checks to tagged tests. Ghost, kirimasim, the HDL runner and the full Icarus Verilog and Lyra comparisons are measured locally. The manual [Measure](../.github/workflows/measure.yml) workflow runs up to 30 paths matching `tests/*/test_*.sv` with Verilator 5.054, and the manual [Compare](../.github/workflows/compare.yml) workflow builds iverilog-uvm `ab8fcba0` and runs the 31 stage representatives at seeds 1 and 73; neither changes a record. [Nightly](results.md#nightly) runs kirimasim, iverilog-uvm and Xezim on every test each night and is the only automatic publication of results, on the `results` branch.
 
 ## Evidence and latest differences
 
@@ -148,13 +147,13 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
 | kirimasim `5fc42115` (after 0.5.0) / UVM 2020.3.1 | December 6 source run of all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of the 0.5.0 release commit `f4013f2c` |
 | Ghost / bundled UVM | 1077 unchanged cases: 205 pass and 872 fail at each seed; 1749 inputs unmeasured |
-| Ghost / UVM 2020.3.2 | December 14 sweep of all 2826 inputs: 2339 pass and 487 fail at each seed |
+| Ghost / UVM 2020.3.2 | The [December 16 retest](ghost-dual-handoff.md#december-16-library-mode-retest) covered all 2,826 inputs at `6be5a233`. Each seed (1 and 73) had 2,432 passes and 394 failures. Revised runner options and exit checks accounted for 93 more passes than on December 14. |
 | Ghost / UVM 2020.3.1 (pinned until December 13) | December 4 sweep of all 2826 inputs: 2334 pass and 492 fail at each seed |
 | iverilog-uvm `ab8fcba0` / UVM 2020.3.1 | December 5 run of all 2826 inputs on seeds 1 and 73: 2244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported |
 | Icarus Verilog master `df626f7b` and 13.0 / UVM 2020.3.1 | December 5 runs of all 2826 inputs: master has 2826 unsupported and 13.0 has 2765 failures and 61 unsupported; neither reaches the code of a test |
 | Lyra `3bdf49ae` / UVM 2020.3.1 | December 5 run of all 2826 inputs, once with the default seed: 2260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported |
 
-The 472 two-state entries comprise 326 runtime checks (including the [resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) and two packer cases that match on Verilator), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
+The 473 two-state entries comprise 327 runtime checks (including the [resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) and two packer cases that match on Verilator), 141 simulation build failures and five accepted illegal designs. The build failures include four predictor cases using unregistered packet types and one missing `UVM_PACKER_MIN_BITS` definition. The field-flag enum extension matches on 5.054. [Breakdown by execution condition](results.md#interpretation) · [GREEDY retest](history.md#2026-11-28-greedy-allocation-history)
 
 The 129th to 137th expansions implement the third review, made at 0da235a and supplied on 2026-11-20. The kirimasim runner passes `--timescale=1ns/1ps`, requires the stated exit code and reports the 61 `:uvm_dpi: yes` tests as unsupported, and every simulation test states `:expected_exit:` (129th). Check elaborates every test with slang against [`coverage/slang_frontend.json`](../coverage/slang_frontend.json), 91 entries (130th), and compares [`coverage/api_census.json`](../coverage/api_census.json) with the tests (131st). Ten tests use the declarations that no test used (132nd), small references were corrected (133rd), and five testbench-shaped tests run on RTL (134th to 137th); one of them, the reset sequence, is a new library difference. Thirty-one duties link to the fifteen new tests. Not done: the stale README references in the docstrings of `run_verilator.py`, `suite_results.py` and `uvm_common.py`, which wait for the next fingerprint change; tests in kirimasim-tests for the constructs that it lacks, which wait for the user. [`tools/full_output.py`](../tools/full_output.py) saves and compares whole outputs apart from the verdicts (140th). [History](history.md#129th-expansion-the-kirimasim-runner-and-the-exit-code-third-external-review-item-1) has each expansion.
 
@@ -242,7 +241,7 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2828 tests (2728 simulation/100 elaboration); 2348 are tagged and 480 spec-only, eight of them
+The suite has 2829 tests (2729 simulation/100 elaboration); 2348 are tagged and 481 spec-only, eight of them
 four-state. With UVM 2020.3.1, pinned until December 13, ordinary results
 were 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
 two untagged runtime inputs also match.
@@ -258,7 +257,7 @@ conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
 
-Totals are 2828 (2728 simulation/100 elaboration): M1 1209 (1128/81), M2 649
+Totals are 2829 (2729 simulation/100 elaboration): M1 1210 (1129/81), M2 649
 (641/8), M3 970 (959/11). With UVM 2020.3.1, ordinary pass was 2345 (2250 runtime, two of them untagged/95 rejections),
 with 473 known (327 runtime/141 builds/5 illegal acceptances). Ghost retains 1077 compatible records across the two seeds.
 
@@ -266,7 +265,7 @@ The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
 not superseded by a newer push reached the 150-minute limit on all eight
 shards. Check now runs the changed tagged inputs and a canary, and
-[Regression](../.github/workflows/regression.yml) runs all 2348 tagged checks and the 472
+[Regression](../.github/workflows/regression.yml) runs all 2348 tagged checks and the 473
 two-state spec-only tests in 20 disjoint shards with the 20 command-line checks and 26 regex-DPI variants; [the CI section](results.md#continuous-integration)
 gives the limits. Seeds 1/73, compiler-rejection judgment and pinned dependencies
 are unchanged. The 146th migration changed the runner fingerprints: the runner keeps

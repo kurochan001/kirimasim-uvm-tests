@@ -36,7 +36,7 @@ before the first attempt, which DIR/latest/previous/<simulator>.json keeps.
 
 Besides the counts by status, a run records for each simulator the matches
 that are expected compiler rejections (tests with :should_fail_because:), the
-unsupported tests that need DPI (the runners pass no DPI back end), the
+tests skipped because the runner provides no DPI backend, the
 breakdown of failures by cause, its results by test directory (the
 clause or annex of IEEE 1800.2-2020) and by kirimasim bring-up stage
 (coverage/kirimasim_stages.json), and the most frequent reasons of the other
@@ -90,7 +90,7 @@ MAX_LISTED = 100       # tests listed per change in history.json
 RECENT_RUNS = 30       # rows of the table of recent runs in the report
 TOP_REASONS = 10       # reasons listed per simulator and status
 REASON_LENGTH = 160    # characters of a reason kept for the list of reasons
-# The reason that every runner gives a test with :uvm_dpi: yes.
+# Shared reason for runners that skip tests marked :uvm_dpi: yes.
 NO_DPI = "this runner passes no DPI back end"
 
 # Simulators in the order they are shown, with their colors in the light and
@@ -173,11 +173,12 @@ NOTES = {
     "iverilog-uvm": "iverilog-uvm is a separate fork of Icarus Verilog that adds UVM "
                     "support. A test matches only when it matches on both seeds 1 and 73.",
     "xezim": "A test of Xezim matches only when it matches on both seeds 1 and 73.",
-    "verilator": "Verilator 5.054 is the fixed release that the oracle tags name: a test is "
-                 "tagged when it matched with it, so its matches are a reference rather than an "
-                 "independent measurement. Its results are those of the latest full run of the "
-                 "weekly Regression over the two-state tests, at seeds 1 and 73; a spec-only test "
-                 "that differs is a known difference, and the eight four-state tests are not run.",
+    "verilator": "Tests that matched Verilator 5.054 carry its oracle tag, so its matches serve "
+                 "as a baseline. The weekly Regression and manual full runs test two-state cases "
+                 "with seeds 1 and 73. The row shows the latest full run imported into the history. "
+                 "If Nightly imports no new result, the previous row keeps its original date and "
+                 "suite commit. A spec-only test that differs is a known difference. The eight "
+                 "four-state tests are excluded.",
     "lyra": "The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took "
             "4 hours 40 minutes with 16 tests at a time. Its results are those of a local run, "
             "marked local. Lyra has no option for the seed, so each test ran once with its "
@@ -191,9 +192,10 @@ NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
                     "seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
     "xezim": "Xezim も、seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。",
-    "verilator": "Verilator 5.054 は oracle のタグが指す固定版です。Verilator で一致したテストに"
-                 "タグを付けているので、その一致数は独立した測定ではなく基準です。結果は、毎週の "
-                 "Regression の最新の全体実行で 2 値のテストを seed 1 と 73 で実行したものです。"
+    "verilator": "Verilator 5.054 で一致したテストにタグを付けているため、一致数は比較の基準です。"
+                 "週次または手動の Regression の全体実行で、2 値のテストをシード 1 と 73 で実行します。"
+                 "表には履歴に取り込んだ最新の全体実行を表示します。新たな取り込みがない日は、"
+                 "前回の行が元の測定日とスイートのコミットで残ります。"
                  "一致しない spec のみのテストは既知の差異とし、4 値のテスト 8 件は実行しません。",
     "lyra": "Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、全テストの実行には "
             "16 件ずつ並行して 4 時間 40 分かかりました。結果はローカル実行のもので、local と"
@@ -1038,8 +1040,8 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
             else:
                 detail += tr(" · ", "・") + seeds
         body.append(text(name_x, y + 30, detail, "muted small"))
-        if run is not newest:
-            local = run.get("source") == "local"
+        local = run.get("source") == "local"
+        if local or run is not newest:
             body.append(text(name_x, y + 45, tr(
                 f"recorded {parse_time(run['time']):%Y-%m-%d}" + (" (local)" if local else ""),
                 f"{parse_time(run['time']):%Y-%m-%d}の記録" + ("（ローカル）" if local else "")),
@@ -1416,9 +1418,9 @@ def reader_note(run: dict, language: str = "en") -> str:
         f"standard-derived expectation, not proof of conformance. Read [how to read a result]({guide}) "
         f"and [what each status means]({faq}) before comparing totals. Runtime matches ran the "
         f"design and printed the expected lines; rejections are tests of illegal designs that the "
-        f"compiler refused with the expected diagnostic. Unsupported counts the constructs the "
-        f"simulator reported as not supported, and the tests that need DPI, which the runners do "
-        f"not pass (in parentheses).\n\n"
+        f"compiler refused with the expected diagnostic. Unsupported counts tests that use features "
+        f"the simulator reports as unsupported and tests skipped because the runner provides no DPI backend. "
+        f"The number in parentheses counts only those skipped tests.\n\n"
         f"**Fail total** includes all three categories. Each row uses the suite's "
         f"[cause record]({doc_link(run, 'known-differences.md', 'causes-of-the-known-differences', language)}) "
         f"at the time of the run. Accellera UVM implementation (`library`) and spec interpretation "
@@ -1429,8 +1431,8 @@ def reader_note(run: dict, language: str = "en") -> str:
         f"規格適合の証明ではありません。件数を比べる前に[結果の読み方]({guide})と"
         f"[各ステータスの意味]({faq})を読んでください。「実行」は設計を実行して期待どおりの行を出力した一致、"
         f"「拒否」は不正な設計をコンパイラが期待どおりの診断で拒否した一致です。"
-        f"未対応には、シミュレータが未対応と報告した構文と、runnerがDPIを渡さないため実行しないDPI必須のテスト"
-        f"（括弧内）を数えます。\n\n"
+        f"「未対応」には、シミュレータが未対応と報告した機能を使うテストと、ランナーがDPIバックエンドを"
+        f"使えずに実行を見送ったテストを含めます。括弧内は後者の件数です。\n\n"
         f"**Fail 合計**には3区分すべてを含めます。各行の測定時点の"
         f"[原因の記録]({doc_link(run, 'known-differences.md', '既知差分の原因', language)})に従い、"
         f"失敗したテストを「Accellera UVM 実装」（`library`）、「規格解釈」（`interpretation`）、"

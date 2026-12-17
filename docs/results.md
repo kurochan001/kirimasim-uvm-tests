@@ -14,10 +14,10 @@ their causes re-assigned in the cause record. The three DPI-condition subsets
 were remeasured on 5.054 too, and their states match the 5.052 records. The hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged checks with Verilator 5.054 on 2ae19a1b and succeeded in all 24 jobs, as recorded in the history and here.
 On November 23, four revised simulation cases matched both seeds and three revised illegal designs were rejected. The 0.1.3 kirimasim run covered the 2778 inputs present that day. On November 24, Verilator matched the fourteen new two-state simulations at both seeds and rejected the external protected-method call. Ghost ran all sixteen additions, including the four-state event. [Regression details](history.md#2026-11-24-state-changes-and-outstanding-requests)
 
-The suite has 2828 fixtures in 22 directories, with 2728 simulation and 100
-elaboration. Milestone totals are M1 1209 (1128/81), M2 649 (641/8) and M3 970
+The suite has 2829 fixtures in 22 directories, with 2729 simulation and 100
+elaboration. Milestone totals are M1 1210 (1129/81), M2 649 (641/8) and M3 970
 (959/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
-none records human review. Of 2767 no-DPI fixtures, 100 are illegal elaboration
+none records human review. Of 2768 no-DPI fixtures, 100 are illegal elaboration
 checks. The thirty-eight HDL-DPI and twenty-three command-line/regex-DPI runtime fixtures
 remain separate.
 
@@ -49,7 +49,7 @@ Each row names the UVM release it was measured with; the first two rows and the 
 | Lyra `3bdf49ae`, UVM 2020.3.1 | 2260 runtime matches; 99 expected compiler rejections; 400 failures; 67 unsupported | December 5 run of the same 2826 inputs, once with the default seed, with a build made by `bazel build -c opt //:lyra`. DPI disabled; 3600 seconds per input |
 | Ghost, bundled UVM archive | 205 `pass`; 872 `fail` | 1077 unchanged inputs at each seed; identical failing sets; 1749 inputs unmeasured |
 | Ghost, UVM 2020.3.1 (pinned until December 13) | 2334 `pass`; 492 `fail` at each seed | December 4 full sweep with the separately remeasured constant-field diagnostic fixture, for the 2826 inputs of that day at seeds 1 and 73. [Library-mode results](ghost-dual-handoff.md#december-4-full-library-mode-sweep) |
-| Ghost, UVM 2020.3.2 | 2339 `pass`; 487 `fail` at each seed | December 14 full sweep of the 2826 inputs at `6f72b998` at seeds 1 and 73; identical failing sets; the failures include 326 Accellera UVM implementation differences, 65 spec interpretation differences and 96 other failures. [Library-mode results](ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032) |
+| Ghost, UVM 2020.3.2 | 2,432 `pass` (2,333 runtime matches and 99 expected compiler rejections), 394 `fail` at each seed | December 16 sweep of all 2,826 inputs at `6be5a233`. Seeds 1 and 73 had identical failures, with 327 Accellera UVM implementation differences, 65 spec interpretation differences and 2 other failures. [Library-mode results](ghost-dual-handoff.md#december-16-library-mode-retest) |
 
 The pinned library is Accellera UVM 2020.3.2, which Accellera publishes only as an
 archive, with 339 files checked against [the lock](../third_party/uvm.lock). Until
@@ -228,12 +228,12 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 329 library, 65 interpretation,
+differences separately from the symptom categories below: 329 library, 66 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 472 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 467 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
-The simulation cases comprise 326 runtime checks and 141 build failures. The [revised resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) differs at both seeds with the pinned library. The report-handler
+The 473 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 468 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
+The simulation cases comprise 327 runtime checks and 141 build failures. The [revised resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) differs at both seeds with the pinned library. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
 virtual-register region release differ at both seeds. Reconfigured THRIFTY
@@ -399,7 +399,7 @@ simulator, configuration and library identities before reusing execution records
 Before combining records, check that:
 
 - Verilator IDs cover every current two-state input exactly; the eight
-  four-state inputs have no Verilator record. A full current kirimasim or pinned Ghost record must cover all 2828 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
+  four-state inputs have no Verilator record. A full current kirimasim or pinned Ghost record must cover all 2829 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
 - Each record's `inputs_sha256` matches its current source, expected output,
   associated inputs and library lock as collected by the runner.
 - Simulator version, configuration and `runner_sha256` match between batches,
@@ -438,7 +438,7 @@ Readability (item 8) is finished in all 22 directories. Each directory's inputs,
 The [draft ledger](requirements.md) has 4218 AI duties and 0 unassessed
 identifiers: 2062 partial/445 assessed. Chapter 10 is 87/29/0; chapter 18 is
 393/63/0. Their partial contracts and original targets remain open. Direct
-links cover 2772 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1751 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
+links cover 2773 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1752 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
 
 ## Whole-output comparison
 
@@ -488,19 +488,21 @@ inputs, a different runner, executable, profile or library is a separate conditi
 
 [`tools/results_history.py`](../tools/results_history.py) keeps the history and writes [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) ([日本語](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)) and its charts on the `results` branch. The README of `main` shows its summary chart, `charts/summary.svg`, so the README shows the latest night without a commit to `main`. The report has, for each simulator's latest result:
 
-- matches, split into runtime matches and expected compiler rejections, differences, and unsupported tests, with those that need DPI in parentheses: the runners pass no DPI back end, so the 61 tests with `:uvm_dpi: yes` are always unsupported;
+- matches (runtime matches and expected compiler rejections), differences and unsupported tests. The count in parentheses is the subset skipped because the runner provides no DPI backend.
 - **Fail total** and its breakdown. The report looks up each `fail` in [the cause record](known-differences.md#causes-of-the-known-differences) of the suite commit that ran. The breakdown leaves test statuses and CI decisions unchanged.
   - **Accellera UVM implementation** (`library`) covers differences between the reference implementation and the expectation, including [reported issues](uvm-findings.md) #42 and #43.
-  - **Spec interpretation** (`interpretation`) covers expectations that depend on how one reads the standard. This includes the two direct tests for #44.
+  - **Spec interpretation** (`interpretation`) covers expectations that depend on how one reads the standard. The current suite includes the two direct tests for #44 and the [byte-array regression test](uvm-findings.md#regression-tests-for-the-three-reports) in this category.
   - **Other failures** include all remaining failures, including unclassified tests and failures that depend on the runner. Confirming a simulator bug requires individual investigation.
 - the tests that newly match and those that no longer match since its previous night;
 - the results by [kirimasim bring-up stage](kirimasim-stages.md) and by test directory (the clause or annex of IEEE 1800.2-2020);
 - the reasons shared by two or more tests, most frequent first, excluding the implementation and interpretation differences that the cause record already explains.
 - the counts of every night, as charts and as a table.
 
+The Nightly runners for kirimasim, iverilog-uvm and Xezim and the local Lyra runner skip all 61 tests marked `:uvm_dpi: yes` as `unsupported`. Other runners evaluate these tests under their own conditions. In the December 16 Ghost run (`6be5a233`), 56 passed and 5 failed. The December 14 ordinary Verilator Regression (`6f72b998`) recorded all 61 as `known`.
+
 Each category counts failing tests. The cause record reflects AI review of each test. The immediate cause of a failure can vary between runs. In `history.json`, `library_fails` still counts implementation and interpretation differences together. New records also store the interpretation count in `interpretation_fails`. Legacy rows show the combined count when a breakdown is unavailable. A dash means no separate count.
 
-The report and its charts also show the results of local runs of simulators that the Nightly cannot run, with the dates of those runs and marked local. Lyra needs x86-64 Linux, and its run of every test took 4 hours 40 minutes with 16 tests at a time; Ghost's executable is private. Their rows are the December 5 run of Lyra `3bdf49ae` on suite `761b6441` with UVM 2020.3.1, once with its default seed, and the December 14 run of Ghost on suite `6f72b998` with UVM 2020.3.2 at seeds 1 and 73, merged with `merge_seeds.py`, which replaced its December 4 run with 2020.3.1. Before the import, the input fingerprints of all 2826 tests in each record were checked to be those of its suite commit. A local run is imported with the suite commit it ran checked out, for example as a git worktree, so that its tests, stages and causes are counted there:
+The report and its charts also show the results of local runs of simulators that the Nightly cannot run, with the dates of those runs and marked local. Lyra needs x86-64 Linux, and its run of every test took 4 hours 40 minutes with 16 tests at a time; Ghost's executable is private. Their rows are the December 5 run of Lyra `3bdf49ae` on suite `761b6441` with UVM 2020.3.1, once with its default seed, and the December 16 run of Ghost on suite `6be5a233` with UVM 2020.3.2 at seeds 1 and 73, merged with `merge_seeds.py`. The Ghost row replaces the December 14 run after [changes to the runner options and exit checks](testing.md#per-test-options-for-the-pinned-library). Before the import, the input fingerprints of all 2826 tests in each record were checked to be those of its suite commit. A local run is imported with the suite commit it ran checked out, for example as a git worktree, so that its tests, stages and causes are counted there:
 
 ```sh
 git worktree add --detach ../suite-761b6441 761b6441
@@ -511,7 +513,11 @@ python3 tools/results_history.py update --history ../results --source local \
 
 A newer local run replaces the row in the same way.
 
-Verilator 5.054 comes from the weekly [Regression](#continuous-integration): before each night, the Nightly adds the newest merged record of a full run on `main` (the artifact `verilator-regression`) that the history does not hold yet, at the time of that record and counted in a checkout of the commit that Regression ran; its row keeps that date and links that run. A record made with another UVM release than the pinned one, such as that of a run before the pinned release moved, is left out, so Verilator is not shown until a full Regression runs with the pinned release. A failure of this step leaves Verilator out of the night without stopping it. The tests tagged `verilator@5.054` are those that matched with Verilator 5.054, so its matches are a reference, not an independent measurement; a spec-only test that differs is a known difference, and the eight four-state tests are not run.
+Verilator 5.054 results come from full [Regression](#continuous-integration) runs on `main`. Nightly considers only the newest unexpired `verilator-regression` artifact from that branch. It imports the result if the run is absent from the history and used the pinned UVM release. It counts tests at the commit used by Regression and keeps the measurement date and run link.
+
+If the artifact is missing, already recorded or for a different UVM release, Nightly skips the import without searching older artifacts. An import failure also lets Nightly continue. In all these cases the report keeps the previous Verilator row with its original date and suite commit. The row first appears after a successful import.
+
+The `verilator@5.054` tag marks tests that matched with Verilator 5.054, so the match count serves as a baseline. A spec-only test that differs is a known difference. The eight four-state tests are excluded.
 
 Until December 13, 2026, when UVM 2020.3.2 became the pinned release, Nightly also ran kirimasim and iverilog-uvm on every test with 2020.3.2 beside the pinned 2020.3.1, through [`tools/run_with_uvm.py`](../tools/run_with_uvm.py), which makes the runner use another release and leaves the runner and its fingerprint unchanged. The history keeps those runs as `kirimasim@2020.3.2` and `iverilog-uvm@2020.3.2`; the report no longer shows them, and it names the release in a row measured with a release other than the pinned one, such as that of Lyra until it is measured again. The pinned release comes from accellera.org once and is then kept in the Actions cache by its digest ([`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)). Until its build `33170598`, which the Nightly of December 12 ran, kirimasim could not compile UVM 2020.3.2, and every kirimasim test with that release was unsupported: its `uvm_reg_bus_op` gives a member a default value, and `uvm_reg_map` keeps a queue of it, which [kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203) asked for. In the Nightly of December 12, with that build, kirimasim matched 2274 tests with 2020.3.2.
 
@@ -529,7 +535,7 @@ A shard runs a disjoint subset of the selected tests, and the final gate require
 
 [Check](../.github/workflows/check.yml) runs on pushes to `main`, pull requests
 and manual dispatch. Its tools job checks pinned-library integrity, all Python tool tests discovered under `tools/`,
-2828 metadata records, the draft ledger/index, the cause record of the known
+2829 metadata records, the draft ledger/index, the cause record of the known
 differences, the [report declarations](testing.md#time-unit-and-report-declarations) and the [kirimasim bring-up stages](kirimasim-stages.md). Its slang job [elaborates every test with slang](testing.md#slang-elaboration) and compares [the API census](requirements.md#api-census) with the tests; it takes about eight minutes. Its Verilator job runs the
 tagged ordinary checks whose recorded inputs changed since the base revision,
 the [compatibility check and root diagnostic](accellera-pr1.md) when their inputs change,
@@ -547,12 +553,12 @@ record's ten reproducers. A green Check covers the selected checks only.
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
 weekly (Saturdays 17:23 UTC). It runs all 2348 tagged ordinary checks (2253
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-and the 472 two-state spec-only tests in 20 disjoint shards (141 checks each), at most 4 concurrent so
+and the 473 two-state spec-only tests in 20 disjoint shards (one of 142 and nineteen of 141), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be
 narrowed to directories under `tests/` (input `directories`); a plan job then
-selects the ordinary checks that use files from those directories and allocates one shard per 115 checks, rounded up, with a maximum of 20. The same input-file filter applies to the command-line and regex-DPI jobs, including tests elsewhere that use a shared helper. The weekly run is never narrowed.
+selects the tagged ordinary checks that use files from those directories and allocates one shard per 115 checks, rounded up, with a maximum of 20. The same input-file filter applies to the command-line and regex-DPI jobs, including tests elsewhere that use a shared helper. Setting `directories=compat` selects zero tests. Run the [compatibility check and diagnostic example locally](accellera-pr1.md#running-the-additions). The weekly run is never narrowed.
 
 A full run selects the spec-only tests with [`tools/ci_select.py --all`](../tools/ci_select.py), the selection of `run_verilator.py --all`; the runner reports one that differs as `known`, and only a tagged check that differs fails a shard. The eight four-state tests are not run, as Verilator is a two-state simulator. A narrowed run selects only tagged checks. Each shard of a full run keeps its record, even when a tagged check failed, and the last job merges the 20 records with [`tools/merge_parts.py`](../tools/merge_parts.py), which requires every selected test exactly once, into the artifact `verilator-regression`, kept for 90 days. The spec-only tests were added on December 12; until then a full run took about 11.5 hours, and the added tests lengthen each shard by about a fifth.
 
@@ -586,7 +592,7 @@ Regression.
 
 Two later Regression runs covered every tagged check of their commits: [run 43216444797](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43216444797) on a3956ce, dispatched after the readability edits, and the weekly [run 43643757165](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43643757165) on 73a73ad; all 24 jobs of each succeeded. [Run 44729525874](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44729525874), dispatched on e37fb89 after the runner began to pass the time scale and check the report declarations, succeeded in all 24 jobs on 2026-11-21, so a Regression with Verilator 5.052 covers the current runner and every check tagged at that commit. Of the fifteen tests added after e37fb89, the fourteen tagged ones were run by Check with Verilator 5.052 in the push that published them. The six tests that the 143rd expansion changed were run by [Measure run 44848496017](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44848496017) with Verilator 5.052 at seeds 1/73: the five tagged ones match, and the spec-only one differs as its record says. These runs cover the 5.052-era suite only. In the 146th expansion's migration, [run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705) ran the 2312 tagged checks, the 20 command-line checks and the 26 regex-DPI variants with Verilator 5.054 and succeeded in all 24 jobs on 2026-11-22 (shards 89 to 151 minutes, about 11.5 hours in all); the results are recorded in the [history](history.md).
 
-Check and Regression select tagged tests for their ordinary Verilator jobs. Check also elaborates spec-only fixtures with slang. The Ghost and HDL measurements come from local runs; kirimasim's come from local runs and from [Nightly](#nightly). [Measure](../.github/workflows/measure.yml), a manual workflow, runs named tests, tagged or not, with the pinned Verilator 5.054 and prints their statuses; it changes no record. [Compare](../.github/workflows/compare.yml), another manual workflow, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives of the bring-up stages on seeds 1 and 73. Its job fails unless every representative matches on both seeds, and it changes no record. Its first run, [run 47492798698](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698) on `ad8ad0bf`, matched all 31 on both seeds. The build took about 5 minutes with the runner image's g++ 13.3, and the representatives about 1 minute. The full comparison is measured locally. The README's badge is
+The ordinary Verilator job includes two-state spec-only tests in a full Regression. Check covers these tests through slang elaboration. Ghost and HDL measurements come from local runs. kirimasim measurements come from local runs and [Nightly](#nightly). [Measure](../.github/workflows/measure.yml), a manual workflow, runs up to 30 named `tests/*/test_*.sv` files with the pinned Verilator 5.054 regardless of tag. It prints their statuses and leaves the records unchanged. [Compare](../.github/workflows/compare.yml), another manual workflow, builds iverilog-uvm `ab8fcba0` from source and runs the 31 representatives of the bring-up stages on seeds 1 and 73. Its job fails unless every representative matches on both seeds, and it changes no record. Its first run, [run 47492798698](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/47492798698) on `ad8ad0bf`, matched all 31 on both seeds. The build took about 5 minutes with the runner image's g++ 13.3, and the representatives about 1 minute. The full comparison is measured locally. The README's badge is
 the live Check state, separate from these local measurements. A green Check or
 Regression does not establish complete UVM conformance or a passing result for
 every simulator. Only [Nightly](#nightly) publishes results automatically, on the `results` branch.

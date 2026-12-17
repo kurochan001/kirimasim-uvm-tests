@@ -341,6 +341,12 @@ class Update(unittest.TestCase):
             self.assertIn("2 / 4 (50.0%)", chart)
             self.assertIn("1 / 2 (50.0%)", chart)
 
+    def test_summary_identifies_a_local_run_even_when_it_is_the_newest(self):
+        run = self.add("2026-12-16T12:59:44Z", "", result("ghost", "Ghost", {"u18/test_c": "fail"}))
+        run["source"] = "local"
+        self.assertIn("recorded 2026-12-16 (local)", history.summary_chart([run]))
+        self.assertIn("2026-12-16の記録（ローカル）", history.summary_chart([run], "ja"))
+
     def test_a_carried_forward_run_keeps_its_combined_count(self):
         old = self.add("2026-12-10T17:00:00Z", "", result("ghost", "Ghost", {"u18/test_c": "fail"}))
         del old["simulators"]["ghost"]["interpretation_fails"]

@@ -22,11 +22,11 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 各テストの `:oracle:` は期待値の根拠を示します。`spec` は規格の条項を、`verilator@5.054` は固定版でも期待値を再現できたことを示します。[規格と期待値](docs/glossary.ja.md#規格と期待値)
 
-> **現在のスイートは2,828件です。** 22の章・付録に、シミュレーション2,728件と不正な設計の拒否を確認する100件があります。
-> Verilator タグ付きが2,348件、`spec` のみが480件（2値472件、4値8件）です。
+> **現在のスイートは2,829件です。** 22の章・付録に、シミュレーション2,729件と不正な設計の拒否を確認する100件があります。
+> Verilator タグ付きが2,348件、`spec` のみが481件（2値473件、4値8件）です。
 > [12月17日に追加した2件](docs/accellera-pr1.ja.md)は、初回の `uvm_init` で選ばれるサービスと、エラーの総数・ID別件数を検査します。互換性検査と診断例は集計外です。
 
-**M4 を進めています。** [要求案](docs/requirements.ja.md#計数単位と対象範囲の案)4,218件に2,772件のテストを直接対応付け、残る56件は対照実験として登録しました。全テストに AI による照合（`:spec_check: ai`）を記録しています。人による照合は未記録で、[memory-walk の解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)も確認が必要です。識別子のうち2,062件は一部を分解し、445件は AI が分類しました。[未評価は0件](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)ですが、範囲と分母は未承認で、M1〜M3 の目標も未達です。
+**M4 を進めています。** [要求案](docs/requirements.ja.md#計数単位と対象範囲の案)4,218件に2,773件のテストを直接対応付け、残る56件は対照実験として登録しました。全テストに AI による照合（`:spec_check: ai`）を記録しています。人による照合は未記録で、[memory-walk の解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)も確認が必要です。識別子のうち2,062件は一部を分解し、445件は AI が分類しました。[未評価は0件](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)ですが、範囲と分母は未承認で、M1〜M3 の目標も未達です。
 
 ## 夜間実行の結果
 
@@ -63,7 +63,7 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 factoryはオブジェクトの生成、phaseは実行段階、TLMはcomponent間のtransactionの受け渡しを扱い、以下の対象一覧に出てくる語は[UVMの構成要素](docs/glossary.ja.md#uvmの構成要素)と[TLMの用語](docs/glossary.ja.md#transaction単位の通信)で確認できます。
 
-- **M1：1,209件（simulation 1,128・elaboration 81）。** objectとpolicy、reporting、factory、階層、phase、同期、configuration、
+- **M1：1,210件（simulation 1,129・elaboration 81）。** objectとpolicy、reporting、factory、階層、phase、同期、configuration、
   recording、core service、[static callback iteratorを含む型付きutility](docs/faq.ja.md#q397-主引用の追加でiterator条項は完了しますか)、[objectionの取消し](docs/faq.ja.md#q405-drain中の再raiseから何を追加しましたか)と[eventのdelta待機](docs/faq.ja.md#q419-eventのdelta-profileは何を追加しますか)・[取消しと再利用](docs/faq.ja.md#q422-4件の取消しprofileは何を追加しますか)。
 - **M2：649件（simulation 641・elaboration 8）。** sequenceとsequencer、request／responseのlifecycle、callback、[記録の制御](docs/faq.ja.md#q413-recording無効化profileはflag-queryに何を追加しますか)、[propertyの記録](docs/faq.ja.md#q416-property-profileはtransaction-markに何を追加しますか)、[payloadのunpack](docs/faq.ja.md#q425-独立したunpack-streamは何を検査しますか)、
   TLM 1のchannel、[入れ子のinput／ref経路](docs/faq.ja.md#q402-delayのreferenceはendpointがcallerのhandleを置換できる意味ですか)を含む一部のTLM 2 transport。uFのF.2.3 port役割、F.2.4.2 state、F.2.4.3 sequence-library検査系は[段階の分類](docs/glossary.ja.md#範囲とカバレッジ)ではM2に数えます。
@@ -116,7 +116,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-`--all` を付けると、`spec` のみの472件を含む2値テスト全2,820件を実行します。
+`--all` を付けると、`spec` のみの473件を含む2値テスト全2,821件を実行します。
 `spec` のみのテストの不一致は `known` として記録し、タグ付きテストの不一致はコマンドの失敗とします。
 `-j`は並行するテスト数、`--build-jobs`は各ビルド内のC++ジョブ数で、ビルドに時間がかかる理由は[Q13](docs/faq.ja.md#q13-ビルドが重い理由と2種類の並列数の違いは何ですか)で説明しています。
 runtimeの各モデルは一度ビルドし、seedごとに新しいプロセスで実行します。
@@ -152,7 +152,7 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
-- **Nightly と Ghost** はスイート `6be5a233`、UVM 2020.3.2 での測定です。Ghost はローカル実行で、シード1・73の両方で一致したものを数えます。失敗394件の内訳は UVM 実装327件、規格解釈65件、その他2件です。
+- **Nightly と Ghost** はスイート `6be5a233`、UVM 2020.3.2 での測定です。Ghost はローカル実行で、シード1・73の両方で一致したものを数えます。失敗394件の内訳は UVM 実装327件、規格解釈65件、その他2件です。 [93件改善した理由](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
 - **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) は、`6f72b998` の2値テストを UVM 2020.3.2 で測定しました。実行時のシードは1・73です。一致2,350件には[当時のタグ付き2,347件](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.ja.md#スイートの実行)と `spec` のみの3件が含まれます。その後、[リソースプールの検査変更](docs/known-differences.ja.md#リソースプールの仮想メソッド)で1件のタグを外し、タグ付きの新規2件を加えたため、現在は2,348件です。
 - **Lyra** は `761b6441`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)では、公式版は UVM パッケージの処理中に停止しました。表の iverilog-uvm は別のフォークです。
 
@@ -160,11 +160,11 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 
 ### 現在のテストと既知差分
 
-[テストの分類図](docs/images/test-partition.ja.svg)は現在の2,828件を対象にしています。2値で `spec` のみの472件を[原因の記録](coverage/known_causes.json)で分類すると、固定版ライブラリ329件、規格解釈65件、シミュレータ21件、DPI の実行条件57件です。検査の種類別では実行時326件、ビルド失敗141件、不正な設計の受理5件です。
+[テストの分類図](docs/images/test-partition.ja.svg)は現在の2,829件を対象にしています。2値で `spec` のみの473件を[原因の記録](coverage/known_causes.json)で分類すると、固定版ライブラリ329件、規格解釈66件、シミュレータ21件、DPI の実行条件57件です。検査の種類別では実行時327件、ビルド失敗141件、不正な設計の受理5件です。 実行時の検査には[packer の容量を調べる3件](docs/uvm-findings.ja.md#報告した3件の回帰テスト)も含まれます。
 
-4値の8件のうち1件にも固定版ライブラリの差分があります。`python3 tools/known_causes.py summary` は、ライブラリまたは規格解釈に関係する計395件と、シミュレータの動作を評価する2,433件を分けます。これはテストの分類で、各実行で失敗した件数はシミュレータや条件によって変わります。[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)
+4値の8件のうち1件にも固定版ライブラリの差分があります。`python3 tools/known_causes.py summary` は、ライブラリまたは規格解釈に関係する計396件と、シミュレータの動作を評価する2,433件を分けます。これはテストの分類で、各実行で失敗した件数はシミュレータや条件によって変わります。[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)
 
-[立ち上げ段階](docs/kirimasim-stages.ja.md#テストの段階の決め方)は、使う UVM 機能に応じて各テストに割り当てます。段階0（`uvm_pkg`）が1件、1（`run_test`）が1,037件、2（factory）が103件、3（`config_db`）が114件、4（sequence）が340件、5（TLM）が252件、6（レジスタ層）が981件です。[段階ごとの代表テスト](docs/kirimasim-stages.ja.md#短いセット) · [全出力の比較](docs/results.ja.md#全出力の比較)
+[立ち上げ段階](docs/kirimasim-stages.ja.md#テストの段階の決め方)は、使う UVM 機能に応じて各テストに割り当てます。段階0（`uvm_pkg`）が1件、1（`run_test`）が1,038件、2（factory）が103件、3（`config_db`）が114件、4（sequence）が340件、5（TLM）が252件、6（レジスタ層）が981件です。[段階ごとの代表テスト](docs/kirimasim-stages.ja.md#短いセット) · [全出力の比較](docs/results.ja.md#全出力の比較)
 
 ## CIの検査範囲
 
@@ -173,10 +173,12 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 | ワークフロー | 実行条件 | 検査内容 |
 | --- | --- | --- |
 | [Check](.github/workflows/check.yml) | `main` への push、PR、手動 | ツール・台帳・メタデータ、slang による全件の elaboration、API 集計。Verilator では固定の確認用テスト1件に加え、タグ付き検査・互換性検査・診断例のうち入力に変更があったものを実行します。 |
-| [Regression](.github/workflows/regression.yml) | 週次、手動 | 全体実行では2値の2,820件を20分割し、別ジョブでコマンドライン検査20件と regex-DPI 変種26件を実行します。手動でディレクトリを絞ると、通常検査はタグ付きが対象です。 |
+| [Regression](.github/workflows/regression.yml) | 週次、手動 | 全体実行では2値の2,821件を20分割し、別ジョブでコマンドライン検査20件と regex-DPI 変種26件を実行します。手動でディレクトリを絞ると、通常検査はタグ付きが対象です。 |
 | [Nightly](.github/workflows/nightly.yml) | 毎日、手動 | 3種類のシミュレータで規格テストを測定し、`results` ブランチにレポートと図を公開します。 |
-| [Measure](.github/workflows/measure.yml) | 手動 | 指定したテストをタグの有無にかかわらず最大30件まで Verilator で測定します。 |
+| [Measure](.github/workflows/measure.yml) | 手動 | `tests/*/test_*.sv` に一致するパスを最大30件まで指定し、タグの有無にかかわらず Verilator で測定します。 |
 | [Compare](.github/workflows/compare.yml) | 手動 | iverilog-uvm `ab8fcba0` で代表31件をシード1・73で実行します。 |
+
+`tests/compat/` の2本を再実行する場合は、[ローカルの実行手順](docs/accellera-pr1.ja.md#追加分の実行方法)を使ってください。Regression で `directories=compat` を指定しても対象は0件で、Measure もこの2本のファイル名を受け付けません。
 
 Check の Verilator による変更分の検査は、比較元が不明な場合、共通入力が変わった場合、対象が30件を超えた場合は固定の1件だけになります。[選択処理](tools/ci_select.py)を参照してください。slang は `spec` のみのテストも対象とし、[例外91件](coverage/slang_frontend.json)に理由を記録しています。[API の集計](docs/requirements.ja.md#apiの集計)では未使用の宣言が1件、名前だけ使う宣言が29件です。
 
@@ -206,10 +208,10 @@ Check の Verilator による変更分の検査は、比較元が不明な場合
 | 段階 | 範囲 | 現在の状態・目標 |
 | --- | --- | --- |
 | M0 | 取得・実行・metadataとツールの検査、Check、スモークテスト | 基盤を実装済み |
-| M1 | 基本クラス・policy・factory・phase・objection・設定・reporting | 1,209件。各条項2件以上という目標の棚卸しは未完 |
+| M1 | 基本クラス・policy・factory・phase・objection・設定・reporting | 1,210件。各条項2件以上という目標の棚卸しは未完 |
 | M2 | sequence・sequencer・TLM・callback | 649件。目標は未達 |
 | M3 | レジスタ層（17〜19、D.3、付録E）と共通のAPI規則 | 1.4.2／1.4.3のmodel API profileを含め970件。目標は未達 |
-| M4 | 要求台帳とカバレッジ | 進行中。AI による要求案4,218件を2,772件のテストに直接対応付け。分母は未承認 |
+| M4 | 要求台帳とカバレッジ | 進行中。AI による要求案4,218件を2,773件のテストに直接対応付け。分母は未承認 |
 
 M1〜M3はUVMのテスト領域、M4は要求の対応付けを扱い、[段階の定義](docs/glossary.ja.md#範囲とカバレッジ)で役割を確認できます。各条項2件という目標の進捗は主引用ごとの棚卸しで追い、必須動作の独立した検査を確認するための追加レビューは[計数の説明](docs/requirements.ja.md#引用要求実行の証拠)で説明しています。
 

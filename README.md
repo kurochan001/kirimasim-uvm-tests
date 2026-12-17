@@ -22,11 +22,11 @@ If UVM is new to you, [the reading guide](docs/reading-guide.md#what-this-reposi
 
 Each test records the basis for its expectation in `:oracle:`. The `spec` tag refers to the cited standard. The `verilator@5.054` tag also records reproduction on the pinned release. [Standards and expectations](docs/glossary.md#standards-and-expectations)
 
-> **The current suite contains 2,828 tests.** Across 22 chapter and annex directories, 2,728 tests run simulations and 100 check rejection of illegal designs.
-> The Verilator tag covers 2,348 tests. The 480 spec-only tests include 472 two-state and eight four-state cases.
+> **The current suite contains 2,829 tests.** Across 22 chapter and annex directories, 2,729 tests run simulations and 100 check rejection of illegal designs.
+> The Verilator tag covers 2,348 tests. The 481 spec-only tests include 473 two-state and eight four-state cases.
 > [Two tests added on December 17](docs/accellera-pr1.md) check service selection on the first `uvm_init` call and the total and per-ID error counts. The compatibility check and diagnostic example are outside this count.
 
-**M4 is in progress.** All 4,218 [draft requirements](docs/requirements.md#counting-unit-and-scope-proposal) link directly to 2,772 tests. The other 56 tests serve as controls. Every test records AI review (`:spec_check: ai`). Human review remains open, including the [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted). Of the identifiers, 2,062 are partially decomposed and 445 have AI classifications. [None remain unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work), but the scope and denominator still await approval. M1–M3 targets remain open.
+**M4 is in progress.** All 4,218 [draft requirements](docs/requirements.md#counting-unit-and-scope-proposal) link directly to 2,773 tests. The other 56 tests serve as controls. Every test records AI review (`:spec_check: ai`). Human review remains open, including the [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted). Of the identifiers, 2,062 are partially decomposed and 445 have AI classifications. [None remain unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work), but the scope and denominator still await approval. M1–M3 targets remain open.
 
 ## Nightly results
 
@@ -63,7 +63,7 @@ The `unassessed` count records unfinished clause review, while `known` records a
 
 Factory controls object creation and phases organize execution, while TLM carries transactions between components; [UVM building blocks](docs/glossary.md#uvm-building-blocks) and [TLM terms](docs/glossary.md#transaction-level-communication) introduce these names before the scope list.
 
-- **M1: 1,209 tests (1,128 simulation, 81 elaboration).** Objects and policies,
+- **M1: 1,210 tests (1,129 simulation, 81 elaboration).** Objects and policies,
   reporting, factory, hierarchy, phases, synchronization, configuration,
   recording, core services and typed utilities, including [static callback iterators](docs/faq.md#q397-do-the-new-primary-citations-complete-the-iterator-clauses) and [objection cancellation](docs/faq.md#q405-what-is-added-beyond-re-raising-during-drain) and [event delta waits](docs/faq.md#q419-what-do-the-event-delta-profiles-add) and [event cancellation/reuse](docs/faq.md#q422-what-do-the-four-cancellation-profiles-add).
 - **M2: 649 tests (641 simulation, 8 elaboration).** Sequences and sequencers,
@@ -120,7 +120,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-Add `--all` to run all 2,820 two-state tests, including the 472 spec-only cases.
+Add `--all` to run all 2,821 two-state tests, including the 473 spec-only cases.
 A mismatch in a spec-only test is recorded as `known`. A mismatch in a tagged test fails the command. `-j` controls concurrent tests and `--build-jobs` controls C++ jobs within each build; [Q13](docs/faq.md#q13-why-is-compilation-heavy-and-what-do-the-two-job-options-control) explains the build cost.
 Each runtime model is built once and run in a fresh process for each seed.
 All Verilator models use `--timescale 1ns/1ps`; [Time unit and report declarations](docs/testing.md#time-unit-and-report-declarations) explains the permitted default-server `UVM_ERROR`/`UVM_FATAL` lines and their clause basis.
@@ -157,7 +157,7 @@ The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blo
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
-- **Nightly and Ghost** used suite `6be5a233` and UVM 2020.3.2. Ghost ran locally and required a match at both seeds 1 and 73. Its 394 failures comprised 327 UVM implementation differences, 65 spec interpretation differences and two other failures.
+- **Nightly and Ghost** used suite `6be5a233` and UVM 2020.3.2. Ghost ran locally and required a match at both seeds 1 and 73. Its 394 failures comprised 327 UVM implementation differences, 65 spec interpretation differences and two other failures. [Why 93 more tests matched](docs/ghost-dual-handoff.md#december-16-library-mode-retest)
 - **Verilator** ran the [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) on the two-state cases at `6f72b998` with UVM 2020.3.2 and runtime seeds 1 and 73. The 2,350 matches include [all 2,347 tests tagged at the time](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.md#running-the-suite) and three spec-only tests. The [resource pool test change](docs/known-differences.md#virtual-methods-of-the-resource-pool) removed one tag. Two new tagged tests brought the count to 2,348.
 - **Lyra** ran locally at `761b6441` with UVM 2020.3.1 and its default seed. In the [comparison with official Icarus Verilog](docs/results.md#icarus-verilog-and-lyra-comparison), the official builds stopped while processing the UVM package. The iverilog-uvm row above covers a separate fork.
 
@@ -165,11 +165,11 @@ Matches exclude `known` and `unsupported` results. Unmeasured tests count as nei
 
 ### Current tests and known differences
 
-The [test breakdown](docs/images/test-partition.svg) covers the current 2,828 tests. The [cause record](coverage/known_causes.json) classifies the 472 spec-only two-state tests into 329 pinned-library, 65 spec interpretation, 21 simulator and 57 DPI-condition cases. By kind, these are 326 runtime checks, 141 build failures and five accepted illegal designs.
+The [test breakdown](docs/images/test-partition.svg) covers the current 2,829 tests. The [cause record](coverage/known_causes.json) classifies the 473 spec-only two-state tests into 329 pinned-library, 66 spec interpretation, 21 simulator and 57 DPI-condition cases. By kind, these are 327 runtime checks, 141 build failures and five accepted illegal designs. The runtime checks include [three packer capacity tests](docs/uvm-findings.md#regression-tests-for-the-three-reports).
 
-One of the eight four-state cases also has a pinned-library difference. `python3 tools/known_causes.py summary` separates the 395 library or interpretation cases from the 2,433 that measure simulator behavior. These categories describe the tests. Actual failures vary by simulator and run conditions. [Causes of the known differences](docs/known-differences.md#causes-of-the-known-differences)
+One of the eight four-state cases also has a pinned-library difference. `python3 tools/known_causes.py summary` separates the 396 library or interpretation cases from the 2,433 that measure simulator behavior. These categories describe the tests. Actual failures vary by simulator and run conditions. [Causes of the known differences](docs/known-differences.md#causes-of-the-known-differences)
 
-Each test has a [bring-up stage](docs/kirimasim-stages.md#how-a-test-gets-its-stage) based on the UVM features it uses. Stage 0 (`uvm_pkg`) has one test, stage 1 (`run_test`) has 1,037, stage 2 (factory) 103, stage 3 (`config_db`) 114, stage 4 (sequence) 340, stage 5 (TLM) 252 and stage 6 (register layer) 981. [Representative tests by stage](docs/kirimasim-stages.md#short-sets) · [Whole-output comparison](docs/results.md#whole-output-comparison)
+Each test has a [bring-up stage](docs/kirimasim-stages.md#how-a-test-gets-its-stage) based on the UVM features it uses. Stage 0 (`uvm_pkg`) has one test, stage 1 (`run_test`) has 1,038, stage 2 (factory) 103, stage 3 (`config_db`) 114, stage 4 (sequence) 340, stage 5 (TLM) 252 and stage 6 (register layer) 981. [Representative tests by stage](docs/kirimasim-stages.md#short-sets) · [Whole-output comparison](docs/results.md#whole-output-comparison)
 
 ## CI scope
 
@@ -178,10 +178,12 @@ Each test has a [bring-up stage](docs/kirimasim-stages.md#how-a-test-gets-its-st
 | Workflow | Trigger | Scope |
 | --- | --- | --- |
 | [Check](.github/workflows/check.yml) | Push to `main`, PR, manual | Tools, ledger, metadata, slang elaboration of every test and API census. Verilator runs one fixed canary and selects tagged tests, the compatibility check and the diagnostic example when their inputs change. |
-| [Regression](.github/workflows/regression.yml) | Weekly, manual | A full run splits 2,820 two-state tests across 20 shards and runs 20 command-line checks and 26 regex-DPI variants in separate jobs. A manual directory filter limits ordinary checks to tagged tests. |
+| [Regression](.github/workflows/regression.yml) | Weekly, manual | A full run splits 2,821 two-state tests across 20 shards and runs 20 command-line checks and 26 regex-DPI variants in separate jobs. A manual directory filter limits ordinary checks to tagged tests. |
 | [Nightly](.github/workflows/nightly.yml) | Daily, manual | Runs the standard suite on three simulators and publishes the report and charts on `results`. |
-| [Measure](.github/workflows/measure.yml) | Manual | Measures up to 30 named tests with Verilator regardless of tag. |
+| [Measure](.github/workflows/measure.yml) | Manual | Measures up to 30 paths matching `tests/*/test_*.sv` with Verilator, regardless of tag. |
 | [Compare](.github/workflows/compare.yml) | Manual | Runs the 31 representatives on iverilog-uvm `ab8fcba0` with seeds 1 and 73. |
+
+To rerun the two files in `tests/compat/`, use the [local commands](docs/accellera-pr1.md#running-the-additions). Regression selects zero tests for `directories=compat`, and Measure excludes both filenames.
 
 Check's Verilator [selection](tools/ci_select.py) falls back to the canary alone if the base is unknown, a shared input changes or more than 30 checks are affected. The slang job includes spec-only tests and documents [91 exceptions](coverage/slang_frontend.json). The [API census](docs/requirements.md#api-census) reports one unused declaration and 29 used by name only.
 
@@ -211,10 +213,10 @@ its counterpart; commands and API identifiers retain their original spelling.
 | Stage | Scope | Current state / target |
 | --- | --- | --- |
 | M0 | Fetcher, runners, metadata/tools checks, Check and smoke test | Infrastructure implemented |
-| M1 | Core classes, policies, factory, phases and their graphs, objections, configuration and reporting | 1,209 tests; reviewed two-tests-per-clause target open |
+| M1 | Core classes, policies, factory, phases and their graphs, objections, configuration and reporting | 1,210 tests; reviewed two-tests-per-clause target open |
 | M2 | Sequences, sequencers, TLM and callbacks | 649 tests; target open |
 | M3 | Register layer (17–19, D.3, annex E) and shared API rules | 970 tests, including model API profiles under 1.4.2/1.4.3. Target open |
-| M4 | Requirement ledger and coverage | In progress. All 4,218 AI drafts link directly to 2,772 tests. The denominator awaits approval. |
+| M4 | Requirement ledger and coverage | In progress. All 4,218 AI drafts link directly to 2,773 tests. The denominator awaits approval. |
 
 M1–M3 group the UVM test areas and M4 maps their requirements, as explained in [the stage definitions](docs/glossary.md#scope-and-coverage). The primary-citation census tracks the two-tests-per-clause target; [the counting explanation](docs/requirements.md#citations-requirements-and-execution-evidence) describes the additional review needed to establish independent checks of required behavior.
 

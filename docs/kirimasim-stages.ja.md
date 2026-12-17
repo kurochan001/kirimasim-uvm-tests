@@ -26,13 +26,13 @@ kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_
 | 段階 | UVMの部分 | marker（例） | テスト | Verilator 5.054で記録済み | 短いセット |
 | --- | --- | --- | --- | --- | --- |
 | 0 | uvm_pkgだけ | なし。overrideで決める | 1 | 1 | 1 |
-| 1 | 最小のrun_test | なし。既定の段階 | 1037 | 878 | 5 |
+| 1 | 最小のrun_test | なし。既定の段階 | 1038 | 878 | 5 |
 | 2 | factory | `::type_id`、`uvm_factory`、`uvm_object_wrapper`、override、`create_*_by_name`、`get_type()` | 103 | 94 | 5 |
 | 3 | config_db | `uvm_config_db`、`uvm_resource*`、`apply_config_settings` | 114 | 94 | 5 |
 | 4 | sequence | `uvm_sequence`、`uvm_sequencer`、`uvm_driver`、`start_item`、`` `uvm_do ``などのsequenceのmacro | 340 | 277 | 5 |
 | 5 | TLM | port・export・imp、`uvm_analysis_*`、`uvm_tlm_*`、`` `uvm_*_imp_decl ``、`uvm_subscriber` | 252 | 226 | 5 |
 | 6 | register層 | `uvm_reg*`、`uvm_mem*`、`uvm_vreg*`、`uvm_hdl_*`、register層のenum | 981 | 778 | 5 |
-| 計 | | | 2828 | 2348 | 31 |
+| 計 | | | 2829 | 2348 | 31 |
 
 紛らわしいものは意図して除いています。sequence item（`uvm_sequence_item`）だけではテストは段階4にならず、`uvm_reg_data_t`などのtypedefだけでは段階6にならず、`` `uvm_do_callbacks ``はcallbackのmacroでsequenceのmacroではありません。toolの単体テストが、短いcodeの断片でこれらを確かめます。
 
@@ -159,7 +159,7 @@ GREEDYの下位履歴ケースは、VerilatorとGhostで先に調べた28シー�
 
 共通入力のうち、Verilator 5.054でシミュレータ起因の既知差分がある12件は `f4010fe9` の実行時観測が一致しました。Verilator側の再現例は、パラメーター付きレジストリの別名、イベントの待機、パッケージ内のクラスのキャスト、`$finish` 後の終了、先行する型引数を参照する既定型です。 [既知差分の原因](known-differences.ja.md#既知差分の原因) · 照合した12入力（ローカル、`out/kirimasim-targeted-f4010fe9/runtime-matches-with-verilator-known.json`）
 
-同じ `f4010fe9` 測定では、Ghostの失敗記録493件のうち76件が期待値に一致しました。48件はGhostのstrict診断で通過し、25件はGhostの仕様どおりのエラー終了、2件はマクロ定義側での期待した拒否、1件は固定版UVMのリソース待機者の起床タイミングでした。 [Ghostの原因調査](ghost-dual-handoff.ja.md#最新のライブラリ方式の再検証) · 照合したテストID（ローカル、`out/kirimasim-targeted-f4010fe9/source-passes-with-ghost-failures.json`）
+同じ `f4010fe9` 測定では、Ghostの失敗記録493件のうち76件が期待値に一致しました。48件はGhostのstrict診断で通過し、25件はGhostの仕様どおりのエラー終了、2件はマクロ定義側での期待した拒否、1件は固定版UVMのリソース待機者の起床タイミングでした。 [Ghostの原因調査](ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証) · 照合したテストID（ローカル、`out/kirimasim-targeted-f4010fe9/source-passes-with-ghost-failures.json`）
 
 #### 未対応の構文をUVMから切り分けた例
 

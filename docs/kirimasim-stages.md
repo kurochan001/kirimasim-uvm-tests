@@ -26,13 +26,13 @@ Each of the stages 2 to 6 lists markers, regular expressions that find a use of 
 | Stage | Part of UVM | Markers (examples) | Tests | Recorded with Verilator 5.054 | Short set |
 | --- | --- | --- | --- | --- | --- |
 | 0 | uvm_pkg only | None; set by an override | 1 | 1 | 1 |
-| 1 | minimal run_test | None; the default stage | 1037 | 878 | 5 |
+| 1 | minimal run_test | None; the default stage | 1038 | 878 | 5 |
 | 2 | factory | `::type_id`, `uvm_factory`, `uvm_object_wrapper`, overrides, `create_*_by_name`, `get_type()` | 103 | 94 | 5 |
 | 3 | config_db | `uvm_config_db`, `uvm_resource*`, `apply_config_settings` | 114 | 94 | 5 |
 | 4 | sequence | `uvm_sequence`, `uvm_sequencer`, `uvm_driver`, `start_item`, the sequence macros such as `` `uvm_do `` | 340 | 277 | 5 |
 | 5 | TLM | ports, exports and imps, `uvm_analysis_*`, `uvm_tlm_*`, `` `uvm_*_imp_decl ``, `uvm_subscriber` | 252 | 226 | 5 |
 | 6 | register layer | `uvm_reg*`, `uvm_mem*`, `uvm_vreg*`, `uvm_hdl_*`, the register-layer enumerations | 981 | 778 | 5 |
-| Total | | | 2828 | 2348 | 31 |
+| Total | | | 2829 | 2348 | 31 |
 
 A few lookalikes are left out on purpose: a sequence item alone (`uvm_sequence_item`) does not place a test at stage 4, typedefs such as `uvm_reg_data_t` do not place it at stage 6, and `` `uvm_do_callbacks `` is a callback macro, not a sequence macro. The unit tests of the tool check these cases on short snippets.
 
@@ -159,7 +159,7 @@ The archived root-extension failure matched all three observation lines and exit
 
 On the shared inputs, `f4010fe9` matched the runtime expectations in 12 cases with a known Verilator 5.054 difference. The recorded Verilator reproducers cover parameterized registry aliases, event waits, package class casts, termination after `$finish`, and dependent type defaults. [Verilator cause record](known-differences.md#causes-of-the-known-differences) · Twelve matched inputs (local, `out/kirimasim-targeted-f4010fe9/runtime-matches-with-verilator-known.json`)
 
-The same `f4010fe9` run matched 76 of the 493 archived Ghost failures. Forty-eight passed on Ghost when strict diagnostics were enabled, 25 recorded Ghost's documented fatal or error exit, two reached the intended rejection at the macro definition, and one matched the pinned library's resource-waiter timing behavior. [Ghost failure audit](ghost-dual-handoff.md#latest-library-mode-retest) · Matched input IDs (local, `out/kirimasim-targeted-f4010fe9/source-passes-with-ghost-failures.json`)
+The same `f4010fe9` run matched 76 of the 493 archived Ghost failures. Forty-eight passed on Ghost when strict diagnostics were enabled, 25 recorded Ghost's documented fatal or error exit, two reached the intended rejection at the macro definition, and one matched the pinned library's resource-waiter timing behavior. [Ghost failure audit](ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4) · Matched input IDs (local, `out/kirimasim-targeted-f4010fe9/source-passes-with-ghost-failures.json`)
 
 #### Unsupported constructs isolated from UVM
 

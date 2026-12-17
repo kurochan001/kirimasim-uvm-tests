@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="610"
      viewBox="0 0 862 610" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">How a runner sets the status of a test</title>
-  <desc id="desc">A test that needs DPI (:uvm_dpi: yes) is unsupported on the runners of kirimasim, Icarus Verilog, Lyra and Xezim, which link no DPI. So is a test whose first error reports an unsupported feature before any UT: line (kirimasim, Icarus Verilog, Lyra). An illegal design is checked for a rejection with an error on a line that matches :expected_stderr_regex:. Any other test is built and run at each seed and checked for UT: lines equal to the .expected file, the declared exit code and messages and, except on Ghost, no undeclared UVM_ERROR or UVM_FATAL. When every check holds the status is pass; when a check differs or a build or run fails it is fail, or known on the ordinary, command-line and regex Verilator runners for a test without the tag of their condition. With seeds 1 and 73, a test matches only when it matches on both.</desc>
+  <desc id="desc">A test that needs DPI (:uvm_dpi: yes) is unsupported on the runners of kirimasim, Icarus Verilog, Lyra and Xezim, which link no DPI. So is a test whose first error reports an unsupported feature before any UT: line (kirimasim, Icarus Verilog, Lyra). An illegal design is checked for a rejection with an error on a line that matches :expected_stderr_regex:. For simulations, the runner compares the UT: lines with the .expected file and checks the exit code and declared messages for each seed. All runners except Ghost also check for undeclared UVM_ERROR and UVM_FATAL reports. When every check holds the status is pass; when a check differs or a build or run fails it is fail, or known on the ordinary, command-line and regex Verilator runners for a test without the tag of their condition. For seeds 1 and 73, the ordinary Verilator runner builds each simulation once and starts a separate process for each seed. Both runs must match.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -36,7 +36,7 @@
   <text x="41" y="328" class="body">check: rejected with an error on a line</text>
   <text x="41" y="349" class="body">that matches :expected_stderr_regex:</text>
   <rect x="25" y="402" width="480" height="118" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
-  <text x="41" y="429" class="label">Otherwise: built and run at each seed</text>
+  <text x="41" y="429" class="label">Simulation results</text>
   <text x="41" y="452" class="body">checks: UT: lines equal the .expected file;</text>
   <text x="41" y="473" class="body">exit code and messages as declared; no</text>
   <text x="41" y="494" class="body">undeclared UVM_ERROR or UVM_FATAL (not on Ghost)</text>
@@ -70,5 +70,5 @@
   <text x="765" y="487" class="status">*</text>
   <path class="divider" d="M 25 544 H 837"/>
   <text x="25" y="568" class="foot">* The ordinary, command-line and regex Verilator runners say known, not fail, for a test without the tag of their condition.</text>
-  <text x="25" y="590" class="foot">With seeds 1 and 73, a test matches only when it matches on both; separate runs are merged with merge_seeds.py.</text>
+  <text x="25" y="590" class="foot">The ordinary Verilator runner builds once per simulation test. Both seeds 1 and 73 must match.</text>
 </svg>

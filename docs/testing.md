@@ -660,7 +660,7 @@ DPI lets SystemVerilog call external code, and [Q12](faq.md#q12-does-uvm_dpi-yes
 - User-defined `uvm_reg_backdoor` storage handlers work without HDL DPI.
   Commercial simulator execution/results are excluded by the project policy;
   built-in HDL-path/DPI coverage remains open.
-- 2767 current cases use `UVM_NO_DPI`; 61 set `:uvm_dpi: yes`, thirty-eight for the HDL backend and twenty-three for the command-line bridge.
+- 2768 current cases use `UVM_NO_DPI`; 61 set `:uvm_dpi: yes`, thirty-eight for the HDL backend and twenty-three for the command-line bridge.
   `:uvm_dpi: yes` removes that macro;
   it does not automatically compile or link the C/C++ DPI implementation.
   The current Verilator runner does not add DPI C/C++ sources.
@@ -828,7 +828,7 @@ The JSON configuration records either `seed` or `seeds` accordingly.
 
 By default, Verilator selects 2348 tagged two-state checks: 2253 runtime
 cases and 95 expected compiler rejections. To include
-the 472 two-state spec-only cases as well, add `--all`. A mismatch in an untagged case
+the 473 two-state spec-only cases as well, add `--all`. A mismatch in an untagged case
 is `known` and does not fail the command; a tagged mismatch does.
 Explicit test paths select only those tests. For a single smoke test:
 
@@ -845,7 +845,7 @@ All four Verilator runners build every model with `--timescale 1ns/1ps`. This su
 
 `coverage/uvm_reports.json` declares, per test, only whether the default report server may print a line beginning `UVM_ERROR ` or `UVM_FATAL `. Neither is allowed by default. Each declaration names the clauses that require the report in `basis`; `tools/uvm_reports.py check` requires them to be among the test's `:lrm:` clauses. Counts and report IDs are not declared.
 
-The four Verilator runners and the kirimasim, Icarus Verilog, Lyra and Xezim runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost uses the fixture’s output, exit and diagnostic conditions.
+The four Verilator runners and the kirimasim, Icarus Verilog, Lyra and Xezim runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost checks the fixture’s output, exit and diagnostic conditions. Pinned profiles can also check [per-test report IDs and counts](#per-test-options-for-the-pinned-library) when an expected error affects the exit code.
 
 For a runtime mismatch, follow the selected test header's `:expected_stdout:` path and compare its `UT: ` lines using [the result-reading guide](reading-guide.md#read-a-result).
 
@@ -886,9 +886,11 @@ The manual workflow [Compare](../.github/workflows/compare.yml) runs this runner
 
 The Lyra runner also measures for comparison. It is not used to reproduce expected outputs (oracle tags). It runs an executable that the user built from source; this repository includes neither Lyra's source nor a binary.
 
+If you know the source revision of this binary, set `LYRA_REVISION` to the commit ID recorded at build time (7–40 lowercase hexadecimal digits). The runner cannot verify this ID. The command omits `--revision` when the variable is unset or empty.
+
 ```sh
 python3 tools/run_lyra.py --lyra /path/to/lyra/bazel-bin/lyra --cxx clang++ \
-  --revision 3bdf49ae8016 -j 4 --json out/lyra.json
+  ${LYRA_REVISION:+--revision="$LYRA_REVISION"} -j 4 --json out/lyra.json
 ```
 
 `run_lyra.py` runs `lyra build` in a temporary directory for each test, passes the pinned UVM's `uvm_pkg.sv` with `-DUVM_NO_DPI` before the test, and runs the program that the build writes. There is no `lyra.toml`, and only the files on the command line are compiled, so the port of UVM that Lyra ships is not read. A build of the stage 0 test opened 165 SystemVerilog files of the pinned UVM and the one test, and no other. The default time scale is passed as `--timescale 1ns/1ps`. The cache is in the test's temporary directory, so no program of an earlier run is reused. Only the tests that `coverage/slang_frontend.json` lists as `single-unit` get `--single-unit`.
@@ -913,14 +915,16 @@ The runner's commands, messages and exit codes were checked on 2026-12-05 agains
 
 The Xezim runner also measures for comparison. It is not used to reproduce expected outputs (oracle tags). [Xezim](https://github.com/aionhw/xezim) is an open-source SystemVerilog simulator written in Rust (Apache-2.0). [Nightly](results.md#nightly) builds its latest `main` and runs every test with seeds 1 and 73; this repository includes neither Xezim's source nor a binary.
 
+If you know the source revision of this binary, set `XEZIM_REVISION` to the commit ID recorded at build time (7–40 lowercase hexadecimal digits). The runner cannot verify this ID. The command omits `--revision` when the variable is unset or empty.
+
 ```sh
 python3 tools/run_xezim.py --xezim /path/to/xezim/target/release/xezim \
-  --revision d79a26a4fd0f --seed 1 -j 4 --json out/xezim-seed-1.json
+  ${XEZIM_REVISION:+--revision="$XEZIM_REVISION"} --seed 1 -j 4 --json out/xezim-seed-1.json
 ```
 
 `run_xezim.py` runs Xezim once for each test, in a temporary directory: Xezim parses, elaborates and simulates in one command. The pinned UVM's `uvm_pkg.sv` comes before the test, with `-D UVM_NO_DPI`; Xezim's own `-uvm` option, which adds the library that the environment variable `XEZIM_UVM_DIR` names, is not used. Xezim's design cache is off by default, and `--no-cache` keeps it off even where `XEZIM_ENABLE_CACHE` is set, so that no run reuses a design that an earlier run stored. `--timescale 1ns/1ps` gives the default time scale that the Verilator runner passes. Xezim stops a simulation after 100 ms of simulated time unless `--max-time` names another limit; the runner passes `--max-time 1000000000s`, so that a run ends with its own `$finish` as with the other simulators, and the per-test timeout still bounds the wall-clock time. `--seed N` passes `+seed=N`; without it, Xezim uses its default seed, which its help gives as 1.
 
-Xezim documents no form for a construct it does not support yet, and the checked build printed none, so every error before the simulation fails the test. Only the tests with `:uvm_dpi: yes` are reported as unsupported, without running. A test that expects a compile rejection passes only when Xezim stops before the simulation with an error at the place `:expected_stderr_regex:` names, and only the generic `:expected_stdout:` is compared.
+The Xezim runner skips tests with `:uvm_dpi: yes` and records them as `unsupported`. An illegal design (`:should_fail_because:`) passes when Xezim rejects it before simulation and an error line matches `:expected_stderr_regex:`. Acceptance or a missing matching diagnostic gives `fail`. For a simulation test, compilation or elaboration failure also gives `fail`. The runner compares output against the generic `:expected_stdout:`.
 
 Some elaboration errors of Xezim name their place after the message, as in `Simulation error: Illegal access to protected member 'new' at tests/uF/….sv:35:47 (member of class 'uvm_root')`; Xezim's source gives there the place of the offending code, as it does when the place comes first. Before it checks or quotes the messages, the runner moves such a place to the front, in the form `Simulation error: file:line:column: message (…)` of Xezim's other elaboration errors, and changes nothing else: the words, the place and the rest of the line are Xezim's. An error without any place, such as `Simulation error: Cannot instantiate abstract class 'uvm_object'`, still does not match a test that names the place of the error. In the Nightly of 2026-12-12, which ran Xezim `d79a26a4` before this change, the move would have turned seven failures into expected rejections at both seeds: six illegal accesses to a protected member (`create_item`, `add_coverage`, `build_coverage`, `reg_seq`, `mem_seq` and `new`) and one assignment to a `const` property.
 
@@ -931,7 +935,7 @@ The runner's commands, messages and exit codes were checked on 2026-12-11 agains
 - A run that Xezim could not parse or elaborate ended with exit code 1 and without the closing line `Simulation finished at time N`. Parse errors had the form `file:line:column: error: …`, and elaboration errors began with `Simulation error:`, with a place before the message, a place after it (`… at file:line:column`) or none. A run that simulated ended with that closing line.
 - The whole suite took 11 minutes with four tests at a time.
 
-`--timeout` is the limit for one test, 900 seconds by default. The `--json` record holds the SHA-256 of the executable, the time scale, the time limit, the pinned UVM lock, the report declarations, the seed and `--revision`, which the runner records as given and cannot verify. A change to the executable, the library or the configuration during the run yields exit code 2 and no record.
+`--timeout` is the limit for one test, 900 seconds by default. The `--json` record holds the SHA-256 of the executable, the time scale, the time limit, the pinned UVM lock, the report declarations, the seed and, if supplied, the unverified `--revision` value. A change to the executable, the library or the configuration during the run yields exit code 2 and no record.
 
 ### Ghost
 
@@ -981,16 +985,47 @@ profile loads, including automatically loaded DPI libraries and file lists.
 UVM tree and dependencies are checked again before the runner writes the result.
 Simulator identity, paths, profile contents and diagnostics stay private.
 
+#### Per-test options for the pinned library
+
+The following fields are optional in a private pinned profile. Omitting them preserves the original behavior. Bundled profiles reject them.
+
+| Field | Where it applies |
+| --- | --- |
+| `negative_test_flag` | Add a strict diagnostic option only to tests with `:should_fail_because:`. A match requires both rejection and the expected error line. |
+| `cmdline_dash_prefix` | For `:uvm_cmdline_backend: vpi`, prefix each dash argument from `:args:` with this option. Keep the supplied arguments in order and preserve their values. |
+| `hdl_counter_library` | Absolute path of the shared library built from the [VPI counter implementation](../tools/uvm_hdl_vpi.cpp). Replace the single library passed by `--lib` or `--library` only for `:uvm_hdl_backend: vpi` tests importing `uvm_test_hdl_reset_counts`. Other HDL tests retain the original library. Both files are fingerprinted. |
+| `counted_report_exit` and `report_count_pattern` | Use `2` and a regular expression matching the entire final error-count line with one capture for the count when UVM errors affect the simulator exit code. |
+
+The last option lets an exit of 2 match only for tests with `:expected_exit: 0` and an entry in [Ghost's report expectations](../coverage/ghost_report_exits.json). The runner checks the standard-derived `UT:` lines, required diagnostics, severity, report ID, any specified message prefix, individual counts and the final total. UVM summaries do not contribute individual reports. An extra report, a missing total or a crash fails the check.
+
+The sole `count_only` entry covers [two errors with display disabled](../tests/uF/test_enum_state_error_count_continuation_84.sv). The test checks both the error and quit counters. The runner requires no individual error lines and a final total of two. The [report declarations for the other simulators](../coverage/uvm_reports.json) stay unchanged.
+
+#### Running Ghost at two seeds
+
+Set `GHOST_EXE` and `GHOST_PROFILE` to the paths of the executable and private profile. Remove the seed from the profile's `arguments` and use the same profile for both runs. The per-test `--timeout` defaults to 300 seconds.
+
+```sh
+mkdir -p out
+run_dir=$(mktemp -d out/ghost-XXXXXX) || exit 2
+for seed in 1 73; do
+  python3 tools/run_ghost.py --simulator "$GHOST_EXE" --profile "$GHOST_PROFILE" \
+    --seed "$seed" --timeout 600 -j 2 --json "$run_dir/$seed.json" || test "$?" -eq 1 || exit 2
+done
+python3 tools/merge_seeds.py --output "$run_dir/merged.json" "$run_dir/1.json" "$run_dir/73.json"
+```
+
+Runs with differences return 1 and still write a record. A merged match requires both seeds to match. The JSON `configuration` records the seed, timeout and the digest of the report expectations when enabled.
+
 #### Investigating a Ghost failure
 
 ![Match run conditions, reproduce the first difference, then record a pinned UVM difference, review the expected behavior, or file a confirmed Ghost defect after checking existing issues.](images/ghost-failure-triage.svg)
 
 1. Save the old and new results separately. Match the UVM source, input fingerprint, seed, and backend before comparing builds. Use the same profile for each corresponding seed. [Evidence assembly](results.md#evidence-assembly)
-2. Append the failing `.sv` path to the Ghost command above and run it with the seed 1 and 73 profiles. For a simulation, compare the first differing `UT: ` line, exit status and required reports. For a compile rejection, check whether the diagnostic matches `:expected_stderr_regex:`. [What is observed](#what-is-observed)
+2. Append the failing `.sv` path to the [two-seed command](#running-ghost-at-two-seeds) and use the same profile at both seeds. For a simulation, compare the first differing `UT: ` line, exit status and required reports. For a compile rejection, check whether the diagnostic matches `:expected_stderr_regex:`. [What is observed](#what-is-observed)
 3. Look up the test ID and input fingerprint in the cause record. When Ghost and an applicable reference simulator disagree with the same expectation, inspect the pinned implementation or use an isolated control to establish whether UVM causes the difference. For a qualified interpretation, read the cited clauses and check which part of the behavior they require. [Causes of the known differences](known-differences.md#causes-of-the-known-differences)
 4. To report a Ghost defect, reproduce it on the current build, reduce it to a minimal example, and check existing Ghost issues. Include the command, expected and observed behavior, and the original test reference. Keep uncertain results with the investigation until the cause is established. [Issue reporting policy and form](provenance.md#issue-reporting-policy-and-form)
 
-The November 30 retest shows how to compare a recent selection with earlier results, including a control that changes only the pinned library. [Latest library-mode retest](ghost-dual-handoff.md#latest-library-mode-retest)
+The November 30 retest shows how to compare a recent selection with earlier results, including a control that changes only the pinned library. [Library-mode retests from November 30 to December 4](ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4)
 
 ## Checks
 
@@ -1011,7 +1046,7 @@ python3 tools/api_census.py check
 ```
 
 The last two need the pinned `pyslang` ([slang elaboration](#slang-elaboration)). The unittest command reports the current number of tool tests. Metadata validation checks all
-2828 tests (2728 simulation, 100 elaboration). The [ledger check](requirements.md) validates the draft
+2829 tests (2729 simulation, 100 elaboration). The [ledger check](requirements.md) validates the draft
 scope, explicit oracle links and input fingerprints without claiming coverage. [Check](../.github/workflows/check.yml) runs on pushes to
 `main`, pull requests and manual dispatch. Its Verilator job, like the
 [Regression](../.github/workflows/regression.yml) shards, uses
@@ -1029,16 +1064,19 @@ kirimasim bring-up stage that the markers and overrides of `coverage/kirimasim_s
 so a new or changed test, or a changed helper, needs `python3 tools/kirimasim_stages.py update`
 and a review of the change. Each short set must keep tagged simulation tests of its own stage.
 
-Check runs the tagged checks whose recorded inputs changed, plus a canary, and
-falls back to the canary alone with a warning when it cannot cover a change.
-Regression runs all 2348 tagged checks and the 472 two-state spec-only tests in 20 disjoint shards, the 20
+Check runs a canary and selects tagged tests and the two files in
+[`tests/compat/`](accellera-pr1.md#running-the-additions) whose recorded inputs changed.
+When Check cannot cover a change, it warns and runs the canary alone.
+Regression runs all 2348 tagged checks and the 473 two-state spec-only tests in 20 disjoint shards, the 20
 command-line checks and the 26 regex-DPI variants, manually and weekly. [The CI section](results.md#continuous-integration)
 gives the fallbacks and limits, and why the earlier 8-shard Check never finished.
 After a change to the runner, the library lock or many inputs, dispatch
 Regression rather than relying on Check. A manual Regression can be narrowed to
-directories under `tests/` (input `directories`, such as `u17 uG`); it then runs
-the checks that collect a file from those directories, in one shard for every
-115 checks.
+directories under `tests/` (input `directories`, such as `u17 uG`). The ordinary
+job then selects tagged tests that use a file from those directories, with one
+shard per 115 checks and at most 20 shards. Setting `directories=compat` selects
+zero tests. Use the [local commands for the compatibility check and diagnostic
+example](accellera-pr1.md#running-the-additions) to run those two files.
 
 ### slang elaboration
 
