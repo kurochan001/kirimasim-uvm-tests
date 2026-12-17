@@ -172,7 +172,7 @@ Ghostは公開前のシミュレータの仮名です。実行ファイルの識
 ### Q12. uvm_dpi: yesだけでDPIを使うビルドが完成しますか
 
 既定のマクロ一覧から`UVM_NO_DPI`を外す指定です。UVMのC/C++実装の供給・リンクは行いません。
-通常のVerilator runnerは、そのsourceを追加しません。`UVM_NO_DPI`が2765件、HDL DPIの明示選択が38件です。
+通常のVerilator runnerは、そのsourceを追加しません。`UVM_NO_DPI`が2767件、HDL DPIの明示選択が38件です。
 ほかの23件はHDLを無効にし、command-line／regex DPIを有効にします。[command-line runner](testing.ja.md#verilatorのcommand-line部分集合)はそのbackendをリンクし、既定で20件、`--all`で23件を選びます。
 [別のVPI runner](testing.ja.md#verilatorのvpi-hdl部分集合)は独自の限定backendをlinkし、結果は宣言した実行条件だけに適用します。
 DPIなしのglobによる照合も、完全な正規表現への対応とは異なります。
@@ -1035,8 +1035,8 @@ controlの対応は、その要求の直接の検査ではありません。
 
 ### Q77. M4を始めたのに、カバレッジ率がないのはなぜですか
 
-AIによる4217要求案は部分的な分解で、4217要求を2770テストへ直接対応付け、直接未対応は0要求、別の56テストはcontrol専用です。
-全2826テストに要求の対応付けがあります。2,507の条項番号は規範的要求の単位ではありません。
+AIによる4218要求案は部分的な分解で、4218要求を2772テストへ直接対応付け、直接未対応は0要求、別の56テストはcontrol専用です。
+全2828テストに要求の対応付けがあります。2,507の条項番号は規範的要求の単位ではありません。
 範囲は提案、棚卸しは未完、分母は未承認で、M4の開始はどれの承認にもなりません。
 既知差分やHDL／DPIの制約によって義務を暗黙に除外しません。[承認までの手順](requirements.ja.md#m4の残作業と承認)を参照してください。
 
@@ -2474,7 +2474,7 @@ schema 1も引き続き読め、混在／未知fieldや古いpatternは拒否し
 ### Q201. 全2778テストを2 seedで実行しましたか？
 
 いいえ。2778件の時点では、simulation 2679件とelaboration 99件がありました。通常記録はruntime両seed一致2218件、期待compiler拒否94件、既知simulation差分454件、不正compile受理の既知差分5件で、4値の7件は2値のoracleでは実行しませんでした。
-不正design 99件は、compileを受理された場合もruntime seedを実行しませんでした。現在のスイートはsimulation 2726件とelaboration 100件で、runtime両seed一致2250件、期待compiler拒否95件、既知simulation差分468件、不正compile受理5件、4値8件です。現在の件数は[現在のスナップショット](results.ja.md#現在のスナップショット)にあります。
+不正design 99件は、compileを受理された場合もruntime seedを実行しませんでした。現在のスイートはsimulation 2728件とelaboration 100件です。各測定の対象範囲は[現在のスナップショット](results.ja.md#現在のスナップショット)にあります。
 
 `configuration`の`seeds`は要求した設定であり、全ケースが両方の実行に達した証拠ではないため、個別の結果と併せた読み方は[JSONのガイド](reading-guide.ja.md#結果jsonを開く)で確認できます。
 
@@ -2857,7 +2857,7 @@ preloadと反復updateは余分なentry／転送を保持します。公開queue
 ### Q257. 18.6〜18.8の未評価0でgoalは完了しますか？
 
 いいえ。新しいmemory／indirect／FIFO義務は部分的に残り、第18章の残るレビューは[現在のroot別集計](requirements.ja.md#レビュー用の未整理項目とroot別集計)で確認できます。全体は未評価0番号です。
-スイートは直接対応2770テストとcontrol専用56テストです。失敗、並行性、backdoor適用条件、field／virtual-register契約、元のM1〜M4目標は未完です。
+スイートは直接対応2772テストとcontrol専用56テストです。失敗、並行性、backdoor適用条件、field／virtual-register契約、元のM1〜M4目標は未完です。
 
 ## core-service宣言とglobalな作用
 
@@ -2942,7 +2942,7 @@ shardはworkflowが選んだテストを分割した1区画で、CheckとRegress
 ### Q268. Checkをshardへ分割すると必要なテスト範囲は減りますか？
 
 いいえ。現在のCheckは入力が変わったタグ付き検査とcanaryだけを実行し、変更を網羅できない場合は警告を出してcanaryだけに戻るため、全選択の代わりにはなりません。
-Regressionは全タグ付き2346検査と2値でspecのみの472件を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
+Regressionは全タグ付き2348検査と2値でspecのみの472件を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
 runtime seed 1／73と期待compiler拒否95件は元の判定を保ちます。
 分割の検証でhosted CI成功や適合性は立証しません。現在の結果は各workflowのページで確認してください。既知差分472件は通常の既定CI選択に含めません。
 
@@ -3247,7 +3247,7 @@ zero-timeの委譲やprimitive release/readと、この実HDL 8入力の違い�
 
 既に部分分解した条項へ義務や条件を足しても、未評価queueは変わらない場合があります。
 初回の分解や根拠のある分類でそのqueueが変わり、テスト追加だけでは減らない場合があります。
-現在の4217義務は2770テストへ直接対応し、部分2062・未評価0番号が残ります。
+現在の4218義務は2772テストへ直接対応し、部分2062・未評価0番号が残ります。
 別々の進捗指標は[棚卸しのガイド](requirements.ja.md#レビュー用の未整理項目とroot別集計)で説明しています。
 
 ## Register HDL pathと観測の前提
@@ -3869,7 +3869,7 @@ queueの件数は記録したレビュー作業を表し、完全性や実行成
 
 いいえ。全2507識別子が部分的な要求分解または個別評価を持ち、部分2062・分類445です。
 B.4のregister／execute動作に部分義務を置き、継承の記述は未解決で保持します。
-全4217義務に直接テスト、全2826テストに対応がありますが、この3つの空queueで残る全義務や適用条件を監査したことにはなりません。
+全4218義務に直接テスト、全2828テストに対応がありますが、この3つの空queueで残る全義務や適用条件を監査したことにはなりません。
 元のM1〜M4目標、人の照合、範囲／分母承認は未完であり、完了条件は[残作業の案内](requirements.ja.md#m4の残作業と承認)にあります。
 coverage割合やgoal完了は主張しません。
 

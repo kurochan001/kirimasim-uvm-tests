@@ -10,8 +10,8 @@ M4 is in progress. The [scope proposal](../coverage/scope.json),
 [requirement ledger](../coverage/requirements.json),
 [identifier assessments](../coverage/assessments.json) and
 [test index](../coverage/test_index.json) are versioned inputs. The ledger
-contains 4217 AI-drafted requirements, all with direct links to 2770 tests.
-Fifty-six tests have only control links. All 2826 tests have a requirement link.
+contains 4218 AI-drafted requirements, all with direct links to 2772 tests.
+Fifty-six tests have only control links. All 2828 tests have a requirement link.
 Both direct-test and test-link queues are empty. The memory-walk oracle is an
 explicit historical interpretation requiring review; this does not certify
 complete IEEE coverage. No requirement records human review.
@@ -39,7 +39,7 @@ An obligation is one behavior the standard requires under stated conditions; [th
 The proposed unit is one observable normative obligation together with its
 applicability conditions. A method clause may need separate requirements for
 success, failure, default arguments, ordering and side effects. Conversely,
-a heading is not an obligation. The 4217 draft entries span several areas,
+a heading is not an obligation. The 4218 draft entries span several areas,
 without exhausting the obligations in their clauses.
 
 The proposal assigns every root in the existing identifier catalog once:
@@ -81,8 +81,8 @@ references often describe setup APIs. No reference creates a requirement link,
 and a child-clause reference is not automatically rolled up to its parent.
 
 For the 2,482 candidate identifiers, the historical two-tests-per-clause
-census currently shows 1,158 with zero primary-focus tests, 764 with one,
-and 560 with at least two. It measures test placement only. It does not
+census currently shows 1,158 with zero primary-focus tests, 763 with one,
+and 561 with at least two. It measures test placement only. It does not
 establish that an identifier has two independent checks, that its normative
 obligations are decomposed, or that either test passes. It is not an approved
 requirement denominator or a declaration that all zero-focus clauses are gaps.
@@ -111,7 +111,7 @@ lines are anchored once; the runner still compares the complete expected sequenc
 
 [Execution evidence](results.md) is separate and needs matching input, runner,
 library and configuration identities. A direct link may retain a spec-only
-known difference. It is not a pass or a conformance claim. The current 2826-test
+known difference. It is not a pass or a conformance claim. The current 2828-test
 snapshot includes newly measured fixtures; mapping unchanged existing tests
 adds no new execution result for them.
 
@@ -149,7 +149,7 @@ duplicate requirement IDs and unknown clauses/tests are rejected.
 - `coverage/test_index.json` snapshots every current test's `primary_clause`
   and `inputs_sha256`. The fingerprint uses the existing runner collector:
   source, declared helpers/includes/data, expected files and UVM lock. The
-  index is an inventory, not 2826 reviewed requirement mappings.
+  index is an inventory, not 2828 reviewed requirement mappings.
 
 A compile-diagnostic link requires `stage: compile`, a valid nonempty regex
 exactly equal to the fixture's `:expected_stderr_regex:`, `:type: elaboration`
@@ -272,7 +272,7 @@ The table retains every catalog root, including context and deferred roots; cont
 | 3 | 0 | 0 | 0 | 3 | 0 |
 | 4 | 0 | 0 | 0 | 1 | 0 |
 | 5 | 181 | 100 | 0 | 12 | 0 |
-| 6 | 176 | 73 | 0 | 19 | 0 |
+| 6 | 176 | 74 | 0 | 19 | 0 |
 | 7 | 91 | 35 | 0 | 20 | 0 |
 | 8 | 94 | 72 | 0 | 12 | 0 |
 | 9 | 143 | 64 | 0 | 22 | 0 |
@@ -290,7 +290,7 @@ The table retains every catalog root, including context and deferred roots; cont
 | C | 105 | 78 | 0 | 13 | 0 |
 | D | 120 | 28 | 0 | 8 | 0 |
 | E | 116 | 89 | 0 | 20 | 0 |
-| F | 284 | 214 | 0 | 25 | 0 |
+| F | 285 | 215 | 0 | 25 | 0 |
 | G | 47 | 23 | 0 | 4 | 0 |
 | H | 0 | 0 | 0 | 9 | 0 |
 
@@ -298,7 +298,7 @@ The table shows all 26 catalog roots, including those with no primary-focus test
 
 Zero unmapped tests and zero drafts without direct tests do not establish
 complete requirement coverage. All 2062 partial identifiers still need review of remaining obligations and applicability conditions under [the completion gate](#remaining-m4-work-and-approval).
-Scope is proposed, all 4217 reviews are `ai` and
+Scope is proposed, all 4218 reviews are `ai` and
 the denominator remains unapproved.
 
 The 124th expansion implements the external review's seventh item, the
@@ -326,8 +326,8 @@ with the two untagged matches and the eight four-state inputs. The command-line 
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
 
-Primary-focused identifiers are 1329; candidates are 1158 zero/764 below
-target/560 at least two. All 2062 partial identifiers, actual remaining
+Primary-focused identifiers are 1329; candidates are 1158 zero/763 below
+target/561 at least two. All 2062 partial identifiers, actual remaining
 conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
@@ -769,4 +769,4 @@ counting rule and frozen requirement set. Define separately what counts as
 reviewed test coverage and as execution success, including execution conditions
 and evidence identity. Approval needs a later scope schema/procedure update; scope schema
 1 intentionally cannot express a completed inventory or approved denominator.
-The current 4217 AI drafts and their direct links do not satisfy that gate.
+The current 4218 AI drafts and their direct links do not satisfy that gate.

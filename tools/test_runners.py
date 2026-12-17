@@ -37,8 +37,8 @@ class RunnerTest(unittest.TestCase):
         self.test.parent.mkdir(parents=True)
         self.write()
 
-    def write(self, extra=""):
-        self.test.write_text("/*\n:uvm: 2020.3.2\n:expected_stdout: UT: done\n"
+    def write(self, extra="", *, expected="UT: done"):
+        self.test.write_text(f"/*\n:uvm: 2020.3.2\n:expected_stdout: {expected}\n"
                              + extra + "\n*/\nmodule test_sample; endmodule\n")
 
 
@@ -64,6 +64,15 @@ class VerilatorSeeds(RunnerTest):
         _, calls = self.execute([result(), result()])
         self.assertIn("--timescale", calls[0].args[0])
         self.assertIn("1ns/1ps", calls[0].args[0])
+
+    def test_failed_build_cannot_be_rescued_by_matching_observations(self):
+        with (mock.patch.object(uvm_common, "version_problem", return_value=""),
+              mock.patch.object(run_verilator.subprocess, "run",
+                                return_value=result(code=1, stderr="%Error: invalid type")) as call):
+            ok, why = run_verilator.run(self.test, "verilator", 1, 1)
+        self.assertFalse(ok)
+        self.assertIn("build failed", why)
+        call.assert_called_once()
 
     def test_declared_error_and_fatal_pass(self):
         verdict, _ = self.execute(
@@ -154,6 +163,24 @@ class KirimasimReports(RunnerTest):
         verdict, why = self.execute("UT: done\nUVM_FATAL @ 0: r [ID] stop\n")
         self.assertEqual(verdict, "fail")
         self.assertIn("undeclared UVM_FATAL", why)
+
+    def test_success_text_cannot_replace_or_contradict_observations(self):
+        for output in ("PASS\n", "UT: done\nUT: failed\n", "UT: failed\nUT: done\n"):
+            with self.subTest(output=output):
+                status, reason = self.execute(output)
+                self.assertEqual(status, "fail")
+                self.assertIn("output differs", reason)
+
+    def test_allowed_severity_does_not_waive_the_observed_count(self):
+        # The server counter is an observation. The declaration only permits
+        # logging that severity; a summary or a success banner is no oracle.
+        self.write(expected="UT: errors 3")
+        allowed = {"sample": {"error": True}}
+        for count in (2, 3, 4):
+            with self.subTest(count=count):
+                log = "UVM_ERROR @ 0: rx [FRAME] bad\n" * count
+                status, _ = self.execute(log + f"UT: errors {count}\n", allowed)
+                self.assertEqual(status, "pass" if count == 3 else "fail")
 
 
 class KirimasimConditions(RunnerTest):
@@ -312,6 +339,8 @@ class KirimasimConditions(RunnerTest):
 
     def test_runtime_message_can_appear_in_either_stream(self):
         self.write(":expected_stderr_regex: FACTORY_INVENTORY")
+        verdict, _ = self.execute(result())
+        self.assertEqual(verdict, ("fail", "no message matches 'FACTORY_INVENTORY'"))
         for capture in (result("UT: done\nFACTORY_INVENTORY\n"),
                         result(stderr="FACTORY_INVENTORY\n")):
             with self.subTest(capture=capture):

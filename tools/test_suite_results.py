@@ -38,6 +38,17 @@ class SuiteResults(unittest.TestCase):
 
 
 class MetadataFields(SuiteResults):
+    def test_discovery_keeps_same_named_cases_at_different_depths(self):
+        names = ["test_leaf", "left/test_leaf", "left/deep/test_leaf", "right/deep/test_leaf"]
+        for name in names:
+            path = self.dir / (name + ".sv")
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        (self.dir / "right/deep/helper.sv").touch()
+        found = suite_results.find_tests(self.root)
+        self.assertCountEqual([suite_results.test_id(p) for p in found],
+                              ["u05/" + name for name in names])
+
     def test_files_keeps_the_declared_order_and_collects_include_dirs_once(self):
         test = self.make(fields=":files: helpers/h.svh lib/m.sv lib/m.sv lib/data.rsc\n"
                                  ":incdirs: extra\n",

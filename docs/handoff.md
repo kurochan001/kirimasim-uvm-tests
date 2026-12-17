@@ -20,11 +20,11 @@ zero unlinked tests does not complete any milestone.
 
 | Area | Current snapshot |
 | --- | --- |
-| M1 | 1207 tests (1126 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
+| M1 | 1209 tests (1128 runtime, 81 elaboration): core objects, policies, reporting, hierarchy, factory, phases, synchronization, recording and utilities |
 | M2 | 649 tests (641 runtime, 8 elaboration): sequences, sequencers, callbacks and TLM |
 | M3 | 970 tests (959 runtime, 11 elaboration) for the register and memory layer and annex E |
-| Entire suite | 2826 tests (2726 simulation, 100 elaboration) in 22 chapter and annex directories with AI review |
-| M4 | 4217 AI requirement drafts with direct links to 2770 tests. The remaining 56 tests link as controls |
+| Entire suite | 2828 tests (2728 simulation, 100 elaboration) in 22 chapter and annex directories with AI review |
+| M4 | 4218 AI requirement drafts with direct links to 2772 tests. The remaining 56 tests link as controls |
 | Normative inventory | 2062 of 2,507 identifiers partially decomposed; 445 explicitly assessed; 0 unassessed; zero drafts without direct tests |
 
 `scope_status` remains proposed, `normative_inventory_complete` is false,
@@ -75,7 +75,7 @@ Canonical files are the versioned inputs maintained in Git, while generated repo
   from accellera.org, 339 files, since December 13, 2026;
   [the earlier lock](../third_party/uvm-2020.3.1.lock) names UVM 2020.3.1 at
   `78c06547a2a0`, 326 files. Fetch with the tracked tool; the library itself
-  is not committed. 2765 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
+  is not committed. 2767 fixtures use `UVM_NO_DPI`; thirty-eight explicitly request the original VPI HDL backend.
 - The user supplied `IEEE_Std_1800.2-2020.pdf` and
   `IEEE_Std_1800-2023_SystemVerilog.pdf` in the repository root. They are
   ignored local files, unavailable in a fresh clone, and must not be
@@ -111,7 +111,7 @@ python3 tools/requirements.py inventory --json out/requirements-inventory.json
 python3 tools/requirements.py backlog --json out/requirements-backlog.json --lang ja
 ```
 
-The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2826 tests (2726 simulation, 100 elaboration),
+The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2828 tests (2728 simulation, 100 elaboration),
 ledger/index validation, the cause-record, report-declaration and stage checks, the slang elaboration, the API census, library integrity and current input fingerprints.
 A documentation-only change needs the paired-language and link checks described in [documentation maintenance](testing.md#documentation-maintenance), without rebuilding the entire suite.
 Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
@@ -242,7 +242,7 @@ objects and 445 assessments unchanged; 2707 tests have direct links, 158 have
 controls and 56 are control-only. All 2755 old ordinary records and 463 old
 known inputs remain unchanged. The new input counts as M1.
 
-The suite has 2826 tests (2726 simulation/100 elaboration); 2346 are tagged and 480 spec-only, eight of them
+The suite has 2828 tests (2728 simulation/100 elaboration); 2348 are tagged and 480 spec-only, eight of them
 four-state. With UVM 2020.3.1, pinned until December 13, ordinary results
 were 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler rejections;
 two untagged runtime inputs also match.
@@ -252,13 +252,13 @@ with the two untagged matches and the eight four-state inputs. The command-line 
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
 
-Primary-focused identifiers are 1329; candidates are 1158 zero/764 below
-target/560 at least two. All 2062 partial identifiers, actual remaining
+Primary-focused identifiers are 1329; candidates are 1158 zero/763 below
+target/561 at least two. All 2062 partial identifiers, actual remaining
 conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
 
-Totals are 2826 (2726 simulation/100 elaboration): M1 1207 (1126/81), M2 649
+Totals are 2828 (2728 simulation/100 elaboration): M1 1209 (1128/81), M2 649
 (641/8), M3 970 (959/11). With UVM 2020.3.1, ordinary pass was 2345 (2250 runtime, two of them untagged/95 rejections),
 with 473 known (327 runtime/141 builds/5 illegal acceptances). Ghost retains 1077 compatible records across the two seeds.
 
@@ -266,7 +266,7 @@ The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
 not superseded by a newer push reached the 150-minute limit on all eight
 shards. Check now runs the changed tagged inputs and a canary, and
-[Regression](../.github/workflows/regression.yml) runs all 2346 tagged checks and the 472
+[Regression](../.github/workflows/regression.yml) runs all 2348 tagged checks and the 472
 two-state spec-only tests in 20 disjoint shards with the 20 command-line checks and 26 regex-DPI variants; [the CI section](results.md#continuous-integration)
 gives the limits. Seeds 1/73, compiler-rejection judgment and pinned dependencies
 are unchanged. The 146th migration changed the runner fingerprints: the runner keeps

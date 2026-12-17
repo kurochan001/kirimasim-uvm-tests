@@ -188,7 +188,7 @@ See [Ghost setup](testing.md#ghost).
 
 It removes `UVM_NO_DPI` from the default macro list. It does not supply or link
 UVM's C/C++ implementation. The current Verilator runner does not add those
-sources. There are 2765 `UVM_NO_DPI` cases and thirty-eight explicit HDL-DPI cases.
+sources. There are 2767 `UVM_NO_DPI` cases and thirty-eight explicit HDL-DPI cases.
 Twenty-three more fixtures enable command-line/regex DPI with HDL disabled. The separate runner selects 20 by default and all 23 with `--all`.
 The [command-line runner](testing.md#verilator-command-line-subset) links that separate backend.
 The [separate VPI runner](testing.md#verilator-vpi-hdl-subset) links the original
@@ -1261,9 +1261,9 @@ not a direct test of the requirement.
 
 ### Q77. Why is there no coverage percentage after starting M4?
 
-The 4217 AI drafts cover only a partial decomposition: 4217 requirements link
-directly to 2770 tests; all drafts have direct tests, and fifty-six separate tests have only control links.
-All 2826 tests have requirement links. The 2,507 clause identifiers are not normative requirement units.
+The 4218 AI drafts cover only a partial decomposition: 4218 requirements link
+directly to 2772 tests; all drafts have direct tests, and fifty-six separate tests have only control links.
+All 2828 tests have requirement links. The 2,507 clause identifiers are not normative requirement units.
 The scope is proposed, the inventory incomplete and the denominator unapproved;
 starting M4 approves none of those. Known differences and HDL/DPI limitations
 do not silently exclude obligations. See the [approval path](requirements.md#remaining-m4-work-and-approval).
@@ -3166,7 +3166,7 @@ No. At the 2778-test checkpoint there were 2679 simulation and 99 elaboration fi
 had 2218 two-seed runtime matches, 94 expected compiler rejections, 454 known
 simulation differences and five known illegal compile acceptances; the seven
 four-state fixtures were not run by the two-state oracle. None of the
-99 illegal designs executed a runtime seed, even when compilation accepted it. The suite now has 2726 simulation and 100 elaboration fixtures, with 2250 two-seed runtime matches, 95 expected compiler rejections, 468 known simulation differences, five known illegal acceptances and eight four-state fixtures; [the current snapshot](results.md#current-snapshot) keeps these counts.
+99 illegal designs executed a runtime seed, even when compilation accepted it. The suite now has 2728 simulation and 100 elaboration fixtures. See the [current snapshot](results.md#current-snapshot) for the scope of each measurement.
 
 The requested `seeds` in `configuration` record settings rather than proof that every case reached both runs, so [the JSON-reading guide](reading-guide.md#open-the-result-json) explains how to interpret them alongside the individual results.
 
@@ -3717,7 +3717,7 @@ independent defect count. The original normal-register control matches.
 
 No. The new memory/indirect/FIFO duties remain partial; [the current root totals](requirements.md#review-work-queue-and-root-totals)
 track chapter 18's remaining review. Overall 0 identifiers remain unassessed.
-The suite has 2770 directly linked tests and fifty-six
+The suite has 2772 directly linked tests and fifty-six
 control-only tests. Coverage of failures, concurrency, backdoor applicability,
 field/virtual-register contracts and the original M1–M4 targets remains open.
 
@@ -3833,7 +3833,7 @@ A shard is one partition of the workflow's selected tests; [the CI guide](result
 
 No. Check now runs only the tagged checks whose inputs changed, plus a canary,
 and falls back to the canary with a warning when it cannot cover a change; it
-never stands in for the full selection. Regression runs all 2346 tagged checks
+never stands in for the full selection. Regression runs all 2348 tagged checks
 and the 472 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
 separate jobs. The earlier 8-shard Check never finished: its one uninterrupted
 run reached the 150-minute limit on every shard. Runtime seeds 1/73 and
@@ -4236,8 +4236,8 @@ rounding are not inferred.
 
 An already partial clause can gain duties and conditions while the unassessed
 queue stays unchanged. First decomposition or a reasoned classification changes
-that queue; additional tests alone need not. Current 4217 duties link directly
-to 2770 tests, with 2062 partial and 0 unassessed identifiers. [The inventory guide](requirements.md#review-work-queue-and-root-totals)
+that queue; additional tests alone need not. Current 4218 duties link directly
+to 2772 tests, with 2062 partial and 0 unassessed identifiers. [The inventory guide](requirements.md#review-work-queue-and-root-totals)
 explains these separate progress measures.
 
 ## Register HDL paths and observation premises
@@ -5127,7 +5127,7 @@ A queue count describes recorded review work, and [the progress guide](reading-g
 No. All 2507 identifiers now have either a partial requirement decomposition
 or an individual assessment: 2062 partial and 445 assessed. B.4's register/execute
 operation has a partial duty, while its ancestry wording remains unresolved.
-The 4217 duties all have direct tests and all 2826 tests have links, but those
+The 4218 duties all have direct tests and all 2828 tests have links, but those
 three empty queues do not audit every remaining obligation or applicability
 condition. Original M1–M4 targets, human review and scope/denominator approval
 remain open; [the remaining-work guide](requirements.md#remaining-m4-work-and-approval)

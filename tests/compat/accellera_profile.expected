@@ -1,0 +1,13 @@
+UT: options 17 29 17 29
+UT: legacy tokens 3 values 1
+UT: legacy separators 0
+UT: legacy empty 0
+UT: type named 1 static 1 distinct 1
+UT: package alias 1
+UT: version UVM 2020 3.2 alias 1 revision 1
+UT: after 1.1
+UT: after 1.2
+UT: after 2017.1.0
+UT: after 2017.1.1
+UT: after 2020.1.0
+UT: after 2020.1.1

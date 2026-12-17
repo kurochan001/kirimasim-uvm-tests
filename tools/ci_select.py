@@ -12,7 +12,10 @@ The tagged checks are those that tools/run_verilator.py runs by default (the
 --base selects, for the quick Check workflow, the tagged checks whose recorded
 inputs (suite_results.input_files: the design, declared helpers, literal
 includes and every referenced expectation) differ between REV and HEAD, plus a
-fixed canary. When REV is unavailable, when a file that affects every result
+fixed canary. The quick check also considers the separately named Accellera
+compatibility checks on input changes. They stay out of the IEEE inventory
+and shards.
+When REV is unavailable, when a file that affects every result
 changed (the runner, its normalization, the library lock or fetcher), or when
 more than N checks are affected, only the canary is selected and a warning
 says that the full Regression workflow is required. A quick pass therefore
@@ -50,6 +53,7 @@ import suite_results
 
 ROOT = suite_results.ROOT
 CANARY = ("tests/u09/test_common_phases_run_in_order.sv",)
+COMPAT = (ROOT / "tests/compat/accellera_profile.sv", ROOT / "tests/compat/static_root.sv")
 # Every result depends on these, so only the full selection checks a change.
 GLOBAL = ("tools/run_verilator.py", "tools/suite_results.py", "tools/uvm_common.py",
           "tools/fetch_uvm.py", "third_party/uvm.lock", "coverage/uvm_reports.json",
@@ -236,7 +240,8 @@ def main() -> int:
                 + (f" that use {' '.join(directories)}" if directories else ""))
     else:
         changed = changed_paths(args.base)
-        selected, reason = plan(tests, changed, args.limit)
+        # This command writes a transient Check list, never a Nightly record.
+        selected, reason = plan([*tests, *COMPAT], changed, args.limit)
         separate = outside_check(changed)
         if separate:
             print(f"::warning::{len(separate)} changed files belong to a DPI condition that "
@@ -246,8 +251,10 @@ def main() -> int:
         if reason:
             print(f"::warning::Only the canary runs ({reason}); "
                   "run the Regression workflow for the full selection.")
-        summary(f"Changed inputs since {args.base or '(none)'}: {len(selected)} of "
-                f"{len(tests)} tagged checks selected"
+        extra = len(set(COMPAT).intersection(selected))
+        summary(f"Changed inputs since {args.base or '(none)'}: "
+                f"{len(selected) - extra} of {len(tests)} tagged checks selected"
+                + (f" plus {extra} compatibility check(s)" if extra else "")
                 + (f"; canary only, because {reason}" if reason else ""))
         if args.status_output is not None:
             with args.status_output.open("a", encoding="utf-8") as output:

@@ -9,9 +9,9 @@ runtime一致、compiler拒否、未測定入力は実行条件が異なるた�
 2026-11-21の移行で、固定リリースを5.052から5.054へ変え、2値の全2771入力を5.054のlocal全件測定（seed 1／73）で測り直しました。tagを`verilator@5.054`に付け替えた2312件はこの測定で一致したもので、既知差分の459件は一致しなかったもので、原因は原因の記録に整理し直しました。DPI条件の3つの部分集合も5.054で測り直し、状態は5.052の記録と同じです。hostedのRegression（[run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)）は2ae19a1bでtag付き2312件をVerilator 5.054で実行し、24 jobすべて成功した。結果を履歴とこの文書に記録した。4値の7件にはVerilatorの記録がありません。2026-11-23には修正後の実行テスト4件が両seedで一致し、不正設計3件が期待した診断で拒否されました。残る修正1件は4値の設定値を検査します。kirimasim 0.1.3（simulatorのcommit 21ee5a43）のrunnerで2026-11-23に当時の全2778入力を再測定し、`out/kirimasim-20261123-doc-review.json` の各入力の指紋とrunnerの指紋を作業ツリーと照合しました。
 11月24日に追加した14件の2値シミュレーションはVerilatorの両シードで一致し、protectedメソッドの外部呼出しはコンパイル時に拒否されました。Ghostのライブラリ方式では4値イベントも実行しました。[追加テストの詳細](history.ja.md#2026-11-24-状態変更と未完了要求)
 
-スイートは22 directoryの2826件で、simulation 2726件とelaboration 100件です。
-milestoneはM1 1207件（1126／81）、M2 649件（641／8）、M3 970件（959／11）で、括弧内はruntime／elaborationです。
-全件が`spec_check: ai`で、人のレビューは記録していません。DPIなし2765件のうち100件は不正elaboration検査であり、HDL-DPI 38件とcommand-line／regex-DPI runtime 23件は別です。
+スイートは22 directoryの2828件で、simulation 2728件とelaboration 100件です。
+milestoneはM1 1209件（1128／81）、M2 649件（641／8）、M3 970件（959／11）で、括弧内はruntime／elaborationです。
+全件が`spec_check: ai`で、人のレビューは記録していません。DPIなし2767件のうち100件は不正elaboration検査であり、HDL-DPI 38件とcommand-line／regex-DPI runtime 23件は別です。
 
 backendの行は通常条件にも含まれる入力を条件を変えて測定した記録であり、結果を別に数える理由は[実行環境の説明](testing.ja.md#uvmライブラリ)で確認できます。
 
@@ -285,7 +285,7 @@ AI義務は4151件で、旧要求4150件と分類445件はすべて同一です�
 既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは、一致するタグなしの2入力と4値の8入力を含めて483件です。
 command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghost同梱方式の互換記録は1077件、未測定は1749入力（simulation 1649件、elaboration 100件）です。
 
-主引用がある番号は1329で、candidateは0件1158／目標未満764／2件以上560です。
+主引用がある番号は1329で、candidateは0件1158／目標未満763／2件以上561です。
 部分2062番号、実際に残る条件、元の段階目標、人の照合、範囲／分母承認は未完で、条件の一致で完了にならない理由は[進捗のガイド](reading-guide.ja.md#対応状況と進捗を読む)で説明しています。
 
 kirimasim／Ghost記録は、固定した実行ファイルとseedごとの非公開profileで取得しました。
@@ -320,7 +320,7 @@ SHA-256は記録した内容から計算する識別値であり、1つの識別
 
 合算する前に、次を確認します。
 
-- Verilatorの記録は現在の2値の全入力を覆い、kirimasimとGhost固定版方式の記録はそれぞれ全2826入力を覆うこと。Ghost同梱方式の1077件は、その方式の実行条件で照合すること。
+- Verilatorの記録は現在の2値の全入力を覆い、現行版の全件測定として扱うkirimasimとGhost固定版方式の記録はそれぞれ全2828入力を覆うこと。Ghost同梱方式の1077件は、その方式の実行条件で照合すること。
 - 各記録の`inputs_sha256`が、ランナーの集めた現在のソース、期待出力、関連入力、ライブラリのlockと一致すること。
 - batch間でシミュレータの版、configuration、`runner_sha256`が一致し、`runner_changed`がfalseであること。
 - このスナップショットでは、Verilatorタグ付きの全ケースが`pass`、現在の2値のタグなしケースがすべて`known`であること。
@@ -346,9 +346,9 @@ guestの記録は、非公開の実行fileがなければ測り直せません�
 | u16（188） | [43099407618](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43099407618) | 成功 |
 | u12（205）、uF（214）、uB（241）、u18（652） | [43119845864](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43119845864) | 成功 |
 
-[要求台帳の案](requirements.ja.md)はAI義務4217件と未評価0番号、部分2062／分類445です。
+[要求台帳の案](requirements.ja.md)はAI義務4218件と未評価0番号、部分2062／分類445です。
 第10章は87／29／0、第18章は393／63／0で、部分契約と元の目標は未完です。
-直接対応2770テスト、他の56テストはcontrol専用です。Ghostの互換記録は1077入力で、修正した元入力8件を含む1749入力は未測定です。
+直接対応2772テスト、他の56テストはcontrol専用です。Ghostの互換記録は1077入力で、修正した元入力8件を含む1751入力は未測定です。
 範囲と分母は未承認です。
 
 ## 全出力の比較
@@ -438,12 +438,12 @@ kirimasimのjobは、前の夜に一致したテストが一致しなくなっ�
 shardは選んだテストを重複なく分担する単位で、最後のgateは全shardの成功を要求し、検査範囲との関係は[Q268](faq.ja.md#q268-checkをshardへ分割すると必要なテスト範囲は減りますか)で説明しています。
 
 [Check](../.github/workflows/check.yml)は`main`へのpush、pull request、手動実行で動きます。
-tools jobは、固定ライブラリの整合性、`tools/` 配下で検出したすべてのPython単体テスト、metadata 2826件、要求台帳の案／テスト索引、既知差分の原因の記録、[reportの宣言](testing.ja.md#時間単位とreportの宣言)、[kirimasimの立ち上げ段階](kirimasim-stages.ja.md)を検査します。slang jobは、[全テストをslangでelaborate](testing.ja.md#slangでのelaboration)し、[APIの集計](requirements.ja.md#apiの集計)をテストと照合します。所要は8分ほどです。
-Verilator jobは、基点の版から記録入力が変わった通常oracle付き検査と、canaryの`tests/u09/test_common_phases_run_in_order.sv`を、runtimeはseed 1／73で実行します（[選択ツール](../tools/ci_select.py)）。
+tools jobは、固定ライブラリの整合性、`tools/` 配下で検出したすべてのPython単体テスト、metadata 2828件、要求台帳の案／テスト索引、既知差分の原因の記録、[reportの宣言](testing.ja.md#時間単位とreportの宣言)、[kirimasimの立ち上げ段階](kirimasim-stages.ja.md)を検査します。slang jobは、[全テストをslangでelaborate](testing.ja.md#slangでのelaboration)し、[APIの集計](requirements.ja.md#apiの集計)をテストと照合します。所要は8分ほどです。
+Verilator jobは、基点の版から記録入力が変わった通常oracle付き検査、入力が変わった[互換性検査とルートの診断例](accellera-pr1.ja.md)、canaryの`tests/u09/test_common_phases_run_in_order.sv`を、runtimeはseed 1／73で実行します（[選択ツール](../tools/ci_select.py)）。
 pushの比較基準には、`main` 上で検証済みの最新の祖先コミットを使います。影響する検査をすべて実行して成功したpushのCheckと、成功した全体Regressionが基準を更新します。手動Check、対象を絞ったRegression、canaryへの切り替えでは更新しません。検証済みの基準がない場合、共通入力が変わった場合、影響する検査が30件を超える場合はcanaryを実行し、全体Regressionを求める警告を出します。検証済みの印を導入した後は、最初に成功した全体Regressionが初回の基準を設定します。別のDPI条件でしか動かないfileが変わったときは、Checkが実行しないfileとして、別の警告で名前を挙げます。準備用actionは、復元またはbuildしたVerilatorが5.054と報告しなければ止まります。Verilator jobは、原因の記録にある再現例10個もbuildし直します。Checkの成功は選んだ検査だけの成功です。
 
 [Regression](../.github/workflows/regression.yml)は手動実行と毎週（土曜17:23 UTC）に動きます。
-タグ付き通常検査2346件（seed 1／73のruntime 2251・実行時seedなしのcompiler拒否95）と2値でspecのみの472件を重複しない20 shard（141件が18、140件が2）へ分け、Checkや他のrepositoryがhostedのjob枠を使えるよう同時実行は最大4、各job上限は360分です。
+タグ付き通常検査2348件（seed 1／73のruntime 2253・実行時seedなしのcompiler拒否95）と2値でspecのみの472件を重複しない20 shard（各141件）へ分け、Checkや他のrepositoryがhostedのjob枠を使えるよう同時実行は最大4、各job上限は360分です。
 別条件の明示command-line 20件とregex-DPI変種26件はそれぞれ別jobで実行し、gateは3つすべての成功を要求します。新しい要求は実行中のrunを取り消さずに待ちます。待てる要求は1つだけなので、さらに要求が来ると、待っていた要求が置き換わります。手動の実行は`tests/`の下のdirectoryに絞れます（入力`directories`）。そのときは計画のjobが、指定directoryのファイルを使う通常検査を選び、115件ごとに1 shard（端数切り上げ、上限20）を割り当てます。command-lineとregex-DPIのjobにも同じ条件を適用し、共有helperを使う他のdirectoryのテストも対象にします。毎週の実行は絞りません。
 
 全体の実行は、[`tools/ci_select.py --all`](../tools/ci_select.py)で`run_verilator.py --all`と同じ選択をして、specのみのテストも選びます。runnerは、一致しないspecのみのテストを`known`と報告し、shardを失敗させるのは一致しないタグ付き検査だけです。4値のテスト8件は、Verilatorが2値のシミュレータなので実行しません。絞った実行はタグ付き検査だけを選びます。全体の実行では、タグ付き検査が失敗しても各shardが記録を残し、最後のjobが[`tools/merge_parts.py`](../tools/merge_parts.py)で20個の記録を1つにまとめて、成果物`verilator-regression`として90日間保ちます。`merge_parts.py`は、選んだテストがちょうど1回ずつ含まれることを求めます。specのみのテストは12月12日に加えました。それまでの全体の実行は約11.5時間で、加えたテストで各shardは約2割長くなります。

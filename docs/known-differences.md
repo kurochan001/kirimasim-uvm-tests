@@ -8,7 +8,7 @@ To locate a result's source, search this page for the filename portion of its te
 
 A difference belongs to a particular simulator/library/input condition, and [the status definitions](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) explain how it appears in runner output.
 
-This describes the current 2826-test suite and the pinned Accellera UVM
+This describes the current 2828-test suite and the pinned Accellera UVM
 2020.3.2 library. A mismatch is a test result; it does not by itself assign
 the cause to the simulator, the library or the expectation; [the cause
 record](#causes-of-the-known-differences) assigns causes separately, with AI review.
@@ -644,7 +644,7 @@ A cause explains why a known difference does not reach its expectation; it never
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
 | unassigned | Not diagnosed yet | None | 0 |
 
-![Three bars. By the Verilator 5.054 record, the 2826 tests are 2346 tagged, 472 spec-only two-state tests and 8 four-state tests. The 472 have the causes library 329, interpretation 65, simulator 21 and condition 57. By what a simulator's result measures, 2431 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 395 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
+![Three bars. By the Verilator 5.054 record, the 2828 tests are 2348 tagged, 472 spec-only two-state tests and 8 four-state tests. The 472 have the causes library 329, interpretation 65, simulator 21 and condition 57. By what a simulator's result measures, 2433 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 395 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
 
 The first batch classifies the 140 build differences and the five accepted illegal designs. Sixty-one builds need the HDL or command-line DPI condition, and 57 of them match there; the other 84 inputs have library, interpretation or simulator causes. The second batch classifies 54 runtime differences: all of those in u01, u06 to u11, u13, uD and uG, and three each in uC and uE. The third batch classifies the other 264 runtime differences, in u05, u12, u14 to u16, u18, u19, uB, uC, uE and uF, and the four DPI-condition inputs that still differ under their runner, which all have library causes; no entry is unassigned now. It adds 214 library, 41 interpretation and 13 simulator causes. Two ordinary fixtures read the command line and one matches a regular expression without selecting a DPI condition; in the UVM_NO_DPI configuration of the ordinary run, the pinned library returns no arguments and matches only globs, so they count as library causes that a DPI condition could measure. The build categories in [the result breakdown](results.md#interpretation) group symptoms, such as a missing API name, so their counts differ from these causes. Of the library causes, three are listed in the pinned library's DEVIATIONS.md: the two inputs of the default apply_config_settings mode (issue 3, 13.1.5.1) and the get_local_map input with a null map (issue 2, 18.4.3.6); its first issue, 18.2.3.4, concerns no known input.
 
@@ -660,7 +660,7 @@ An entry may also carry `verilator_match`, the name of a reproducer. It is for a
 
 `python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. With `--results`, the known records of a combined runner JSON must match the entries without `verilator_match`, and the entries with it must be pass records. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded; Check runs both.
 
-For kirimasim, `summary` separates 2431 inputs that measure a simulator against the standard from 395 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2346 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 416 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
+For kirimasim, `summary` separates 2433 inputs that measure a simulator against the standard from 395 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2348 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 416 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
 
 ## Pinned-library limitations
 
@@ -1351,7 +1351,7 @@ cannot build because the pinned library also declares unlisted pure helpers.
 The missing-standard-hook negative supplies original compatibility bodies only
 to isolate the specified rejection. It does not repair that legal extension.
 
-Across the suite, 2346 tests have the `verilator@5.054` oracle tag and 480
+Across the suite, 2348 tests have the `verilator@5.054` oracle tag and 480
 cases are spec-only, eight of them four-state. The 9.6 child-task kill fixture was a known
 difference on the pinned combination of Verilator 5.052, where the child performed its
 delayed write during a later phase; the 146th expansion's 5.054 measurement
@@ -1363,7 +1363,7 @@ without callbacks. The pinned Verilator run reaches the blocked-state
 observation, then its watchdog expires. The cause record classifies this as a simulator difference. Its reproducer `class-event-trigger-then-reassign` triggers a class-member event and reassigns it in the same function.
 
 The 480 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
-The ordinary runner selects 2346 tagged checks (2251 runtime and 95 compile rejections); the full Regression also runs the 472 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 472 two-state spec-only cases and records mismatches or build failures as `known`.
+The ordinary runner selects 2348 tagged checks (2253 runtime and 95 compile rejections); the full Regression also runs the 472 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 472 two-state spec-only cases and records mismatches or build failures as `known`.
 Of the 326 runtime checks, the two packer capacity tests match on Verilator and 324 have recorded runtime differences. The ordinary runner stops at the first mismatch. Separate runs confirmed the [resource pool dispatch difference](#virtual-methods-of-the-resource-pool) at both seeds. The report-handler action reset, unbound
 sequence library, repeated byte enables, empty byte enables, read length,
 polling after cancellation, wide-register byte enables and active virtual-register
@@ -1943,7 +1943,7 @@ A bundled library and the pinned library are different execution conditions, so 
 
 The earlier field-configuration filter reduced 1083 compatible records to 1082. The subsequent reraise primary-citation filter reduced 1082 to 1081; that increment retained those records without another filter or guest run. The 2026-11-23 review and the December 2 FIFO revision then excluded four more, leaving 1077, and [the input-identity explanation](faq.md#q408-does-the-citation-repair-improve-guest-results-or-prove-clause-coverage) and [evidence assembly](results.md#evidence-assembly) distinguish the two stages.
 
-Ghost bundled mode has compatible records for 1077 inputs and 1749 inputs without a current measurement. Its bundled-library results contain 205 matches and 872 failures at each of seeds 1 and 73; the same tests fail at both seeds. The November 24 pinned-mode measurements cover the 16 additions and seven older four-state fixtures, with 22 matches at each seed. [Results and methodology](results.md)
+Ghost bundled mode has compatible records for 1077 inputs and 1751 inputs without a current measurement. Its bundled-library results contain 205 matches and 872 failures at each of seeds 1 and 73; the same tests fail at both seeds. The November 24 pinned-mode measurements cover the 16 additions and seven older four-state fixtures, with 22 matches at each seed. [Results and methodology](results.md)
 describes the evidence assembly. Bundled results
 cover the supplied library. Their mismatches do not distinguish a simulator
 problem from a library problem or establish results for the locked library.

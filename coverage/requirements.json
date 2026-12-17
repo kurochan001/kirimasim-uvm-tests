@@ -8483,8 +8483,8 @@
         "ja": "serverは、処理したmessage数をseverityごとに返す。"
       },
       "conditions": {
-        "en": "Compare baseline-relative counts for accepted reports and a verbosity-filtered report.",
-        "ja": "受理した報告とverbosityで抑制した報告について、baselineからのcount差分を比較する。"
+        "en": "Compare baseline-relative counts for accepted reports and a verbosity-filtered report. Also process three non-displayed errors with two interleaved IDs.",
+        "ja": "受理した報告とverbosityで抑制した報告について、baselineからのcount差分を比較する。さらに、表示を抑えたエラーを2種類のIDで交互に計3件処理する。"
       },
       "expected": {
         "en": "Accepted messages increment their severity count; a filtered message adds none.",
@@ -8514,6 +8514,13 @@
             "UT: filtered info 0 id 0",
             "UT: enabled info 1 id 1"
           ]
+        },
+        {
+          "test": "u06/test_report_server_counts_repeated_errors_across_ids",
+          "role": "direct",
+          "expected_observations": [
+            "UT: processed errors 3 rx 2 tx 1"
+          ]
         }
       ]
     },
@@ -8525,8 +8532,8 @@
         "ja": "serverは、要求したIDの処理済みmessage数を返す。"
       },
       "conditions": {
-        "en": "Issue messages with one controlled ID, including a filtered call.",
-        "ja": "1つの制御したIDで、抑制される呼出しも含めmessageを報告する。"
+        "en": "Issue messages with one controlled ID, including a filtered call. Also process three non-displayed errors with two interleaved IDs.",
+        "ja": "1つの制御したIDで、抑制される呼出しも含めmessageを報告する。さらに、表示を抑えたエラーを2種類のIDで交互に計3件処理する。"
       },
       "expected": {
         "en": "The ID count reflects accepted reports only.",
@@ -8555,6 +8562,13 @@
           "expected_observations": [
             "UT: filtered info 0 id 0",
             "UT: enabled info 1 id 1"
+          ]
+        },
+        {
+          "test": "u06/test_report_server_counts_repeated_errors_across_ids",
+          "role": "direct",
+          "expected_observations": [
+            "UT: processed errors 3 rx 2 tx 1"
           ]
         }
       ]
@@ -115576,6 +115590,43 @@
       ]
     },
     {
+      "id": "UVM-PACKAGE-FIRST-EXPLICIT-SERVICE",
+      "clause": "F.3.1.3",
+      "statement": {
+        "en": "The first uvm_init with a non-null service installs that service.",
+        "ja": "初回の uvm_init に非 null のコアサービスを渡すと、そのインスタンスが選択される。"
+      },
+      "conditions": {
+        "en": "Construct a service, its factory and default facilities during static initialization. Check that the core is still uninitialized before the first explicit call.",
+        "ja": "静的初期化でサービス、ファクトリ、各種の既定オブジェクトを生成する。最初の明示呼び出しの直前にコアが未初期化であることを確認する。"
+      },
+      "expected": {
+        "en": "The core reaches INITIALIZED. The service and global factory getters return the original handles.",
+        "ja": "初期化が完了し、サービスとグローバルファクトリの取得結果が準備した各ハンドルと一致する。"
+      },
+      "limitations": {
+        "en": "One caller, no prior global service lookup or root construction. An already initialized core fails the setup check and cannot establish first-call behavior.",
+        "ja": "呼び出し元は1つで、事前のグローバルサービス取得やルート生成は行わない。既に初期化済みなら前提条件の検査に失敗し、初回の動作は判定できない。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      },
+      "test_links": [
+        {
+          "test": "uF/test_first_init_selects_statically_constructed_core_service",
+          "role": "direct",
+          "expected_observations": [
+            "UT: first_init defaults 1",
+            "UT: first_init uninitialized 1",
+            "UT: first_init selected 1 initialized 1",
+            "UT: first_init prepared_factory 1"
+          ]
+        }
+      ]
+    },
+    {
       "id": "UVM-PACKAGE-AUDIT-INIT-IDEMPOTENCE",
       "clause": "F.3.1.3",
       "statement": {
@@ -115591,8 +115642,8 @@
         "ja": "両呼出しが元のservice同一性を保持し、replacement呼出し観測ではroot／factory同一性も保持する。"
       },
       "limitations": {
-        "en": "Subsequent-call behavior only; first nonnull initialization and every registry initialize hook/order remain unproved. No reset of private core state or library replacement is used.",
-        "ja": "後続呼出し動作のみで、最初の非null初期化や全registry initialize hook／順序は未立証である。private core state resetやlibrary置換は使わない。"
+        "en": "This test covers subsequent calls only. See UVM-PACKAGE-FIRST-EXPLICIT-SERVICE for the initial selection. Registry hook order is outside these checks.",
+        "ja": "このテストは後続の呼び出しだけを扱う。初回の選択は UVM-PACKAGE-FIRST-EXPLICIT-SERVICE で検査する。登録処理の呼び出し順は対象外とする。"
       },
       "review": {
         "status": "ai",
@@ -115618,16 +115669,16 @@
         "ja": "core-state照会はtest実行なしの初期化後にINITIALIZEDを観測する。"
       },
       "conditions": {
-        "en": "Call uvm_init with omission before saving the active service, allow implicit earlier initialization, then supply a new default service and omission.",
-        "ja": "active service保存前に省略uvm_initを呼び、以前の暗黙初期化を許し、その後新default serviceと省略を渡す。"
+        "en": "Query the state after repeated calls with an omitted or replacement service, and on either side of a first explicit call with a prepared service.",
+        "ja": "サービスを省略または置換して再度呼び出した後の状態と、準備したサービスを指定する初回呼び出しの前後の状態を観測する。"
       },
       "expected": {
-        "en": "Both repeated-call observations return UVM_CORE_INITIALIZED.",
-        "ja": "反復呼出しの両観測がUVM_CORE_INITIALIZEDを返す。"
+        "en": "The first call changes UNINITIALIZED to INITIALIZED. Repeated calls retain INITIALIZED.",
+        "ja": "初回呼び出しで UNINITIALIZED から INITIALIZED に遷移し、再呼び出しでは INITIALIZED を維持する。"
       },
       "limitations": {
-        "en": "Subsequent-call behavior only; first nonnull initialization and every registry initialize hook/order remain unproved. No reset of private core state or library replacement is used.",
-        "ja": "後続呼出し動作のみで、最初の非null初期化や全registry initialize hook／順序は未立証である。private core state resetやlibrary置換は使わない。"
+        "en": "These observations cover call boundaries. Intermediate states during registration and the order of registry hooks are outside scope.",
+        "ja": "呼び出し前後の状態を検査する。登録中の中間状態や登録処理の呼び出し順は対象外とする。"
       },
       "review": {
         "status": "ai",
@@ -115641,6 +115692,14 @@
           "expected_observations": [
             "UT: repeated_init service 1 root 1 factory 1 initialized 1",
             "UT: repeated_null service 1 state 1"
+          ]
+        },
+        {
+          "test": "uF/test_first_init_selects_statically_constructed_core_service",
+          "role": "direct",
+          "expected_observations": [
+            "UT: first_init uninitialized 1",
+            "UT: first_init selected 1 initialized 1"
           ]
         }
       ]

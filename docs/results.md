@@ -14,10 +14,10 @@ their causes re-assigned in the cause record. The three DPI-condition subsets
 were remeasured on 5.054 too, and their states match the 5.052 records. The hosted Regression ([run 44905474705](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/44905474705)) ran all 2312 tagged checks with Verilator 5.054 on 2ae19a1b and succeeded in all 24 jobs, as recorded in the history and here.
 On November 23, four revised simulation cases matched both seeds and three revised illegal designs were rejected. The 0.1.3 kirimasim run covered the 2778 inputs present that day. On November 24, Verilator matched the fourteen new two-state simulations at both seeds and rejected the external protected-method call. Ghost ran all sixteen additions, including the four-state event. [Regression details](history.md#2026-11-24-state-changes-and-outstanding-requests)
 
-The suite has 2826 fixtures in 22 directories, with 2726 simulation and 100
-elaboration. Milestone totals are M1 1207 (1126/81), M2 649 (641/8) and M3 970
+The suite has 2828 fixtures in 22 directories, with 2728 simulation and 100
+elaboration. Milestone totals are M1 1209 (1128/81), M2 649 (641/8) and M3 970
 (959/11), with runtime/elaboration counts in parentheses. All use `spec_check: ai`;
-none records human review. Of 2765 no-DPI fixtures, 100 are illegal elaboration
+none records human review. Of 2767 no-DPI fixtures, 100 are illegal elaboration
 checks. The thirty-eight HDL-DPI and twenty-three command-line/regex-DPI runtime fixtures
 remain separate.
 
@@ -357,7 +357,7 @@ with the two untagged matches and the eight four-state inputs. The command-line 
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
 is added to the ordinary totals. The Ghost bundled subset has 1077 compatible records. Its 1749 unmeasured inputs include 1649 simulations and 100 elaboration cases. See the pinned-mode selection above for the separate library condition.
 
-The primary-focus census has 1158 candidates with zero tests, 764 below the target and 560 with at least two. All 2062 partial identifiers, actual remaining
+The primary-focus census has 1158 candidates with zero tests, 763 below the target and 561 with at least two. All 2062 partial identifiers, actual remaining
 conditions, original milestone targets, human review and scope/denominator
 approval remain open; [the progress guide](reading-guide.md#read-coverage-and-progress)
 explains why matching conditions do not supply completion.
@@ -399,7 +399,7 @@ simulator, configuration and library identities before reusing execution records
 Before combining records, check that:
 
 - Verilator IDs cover every current two-state input exactly; the eight
-  four-state inputs have no Verilator record. The kirimasim and pinned Ghost records each cover all 2826 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
+  four-state inputs have no Verilator record. A full current kirimasim or pinned Ghost record must cover all 2828 inputs. Keep the 1077 Ghost bundled IDs under their separate configuration.
 - Each record's `inputs_sha256` matches its current source, expected output,
   associated inputs and library lock as collected by the runner.
 - Simulator version, configuration and `runner_sha256` match between batches,
@@ -435,10 +435,10 @@ Readability (item 8) is finished in all 22 directories. Each directory's inputs,
 | u16 (188) | [43099407618](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43099407618) | succeeded |
 | u12 (205), uF (214), uB (241), u18 (652) | [43119845864](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/43119845864) | succeeded |
 
-The [draft ledger](requirements.md) has 4217 AI duties and 0 unassessed
+The [draft ledger](requirements.md) has 4218 AI duties and 0 unassessed
 identifiers: 2062 partial/445 assessed. Chapter 10 is 87/29/0; chapter 18 is
 393/63/0. Their partial contracts and original targets remain open. Direct
-links cover 2770 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1749 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
+links cover 2772 tests; 56 others have only controls. The Ghost bundled selection retains 1077 compatible inputs. Its 1751 unmeasured inputs include eight revised originals. Scope and denominator remain unapproved.
 
 ## Whole-output comparison
 
@@ -529,9 +529,10 @@ A shard runs a disjoint subset of the selected tests, and the final gate require
 
 [Check](../.github/workflows/check.yml) runs on pushes to `main`, pull requests
 and manual dispatch. Its tools job checks pinned-library integrity, all Python tool tests discovered under `tools/`,
-2826 metadata records, the draft ledger/index, the cause record of the known
+2828 metadata records, the draft ledger/index, the cause record of the known
 differences, the [report declarations](testing.md#time-unit-and-report-declarations) and the [kirimasim bring-up stages](kirimasim-stages.md). Its slang job [elaborates every test with slang](testing.md#slang-elaboration) and compares [the API census](requirements.md#api-census) with the tests; it takes about eight minutes. Its Verilator job runs the
 tagged ordinary checks whose recorded inputs changed since the base revision,
+the [compatibility check and root diagnostic](accellera-pr1.md) when their inputs change,
 plus the canary `tests/u09/test_common_phases_run_in_order.sv`, with runtime
 seeds 1/73 ([the selection tool](../tools/ci_select.py)). A push compares against the newest verified ancestor on
 `main`. A successful push Check can set that baseline after running all its affected
@@ -544,9 +545,9 @@ the initial comparison point. Another warning names changed files that only a se
 record's ten reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2346 tagged ordinary checks (2251
+weekly (Saturdays 17:23 UTC). It runs all 2348 tagged ordinary checks (2253
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-and the 472 two-state spec-only tests in 20 disjoint shards (eighteen of 141 and two of 140), at most 4 concurrent so
+and the 472 two-state spec-only tests in 20 disjoint shards (141 checks each), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be

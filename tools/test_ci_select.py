@@ -30,6 +30,30 @@ class ChangedInputs(unittest.TestCase):
         for path in self.canary:
             self.assertIn(path, self.tests)
 
+    def test_compatibility_checks_only_run_on_change_outside_the_inventory(self):
+        profile, root = ci_select.COMPAT
+        inventory = suite_results.find_tests()
+        for extra in ci_select.COMPAT:
+            self.assertNotIn(extra, inventory)
+            self.assertIn(extra, ci_select.run_verilator.selected([extra], False))
+            self.assertTrue(suite_results.expected_output(extra))
+        changes = [(profile, profile), (profile.with_suffix(".expected"), profile),
+                   (root, root), (ROOT / "README.md", None)]
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "paths"
+            argv = ["ci_select.py", "--base", "example", "--output", str(output)]
+            for source, probe in changes:
+                changed = {ci_select.relative(source)}
+                with (self.subTest(source=source), mock.patch.object(sys, "argv", argv),
+                      mock.patch.object(ci_select, "selection", return_value=self.canary),
+                      mock.patch.object(ci_select, "changed_paths", return_value=changed),
+                      contextlib.redirect_stdout(io.StringIO())):
+                    self.assertEqual(ci_select.main(), 0)
+                    expected = list(ci_select.CANARY)
+                    if probe:
+                        expected.append(ci_select.relative(probe))
+                    self.assertCountEqual(output.read_text().splitlines(), expected)
+
     def test_unrelated_change_runs_only_the_canary_without_warning(self):
         self.assertEqual(ci_select.plan(self.tests, {"README.md", "docs/faq.md"}),
                          (self.canary, None))
