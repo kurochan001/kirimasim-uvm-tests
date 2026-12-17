@@ -19,6 +19,8 @@ import run_verilator
 import suite_results
 import uvm_common
 import fetch_uvm
+import merge_seeds
+import uvm_reports
 
 PROFILE = {"arguments": ["--quiet"], "environment": {"PRIVATE_SETTING": "1"},
            "uvm_mode": "pinned"}
@@ -407,7 +409,114 @@ class GhostEvidence(RunnerTest):
             with self.subTest(profile=profile), self.assertRaises(ValueError):
                 run_ghost.parse_profile(json.dumps(profile).encode())
 
-    def cli(self, execute=None, profile_data=PROFILE):
+    def test_pinned_options_are_limited_to_the_intended_inputs(self):
+        profile = {**PROFILE, "negative_test_flag": "--strict", "cmdline_dash_prefix": "--forward"}
+        self.write(":args: +one -two -three")
+        def arguments():
+            return run_ghost.test_arguments(self.test, suite_results.header(self.test), profile)
+
+        self.assertEqual(arguments(), (["--quiet"], ["+one", "-two", "-three"]))
+        self.write(":should_fail_because: bad input")
+        self.assertEqual(arguments(), (["--quiet", "--strict"], []))
+        self.write(":uvm_cmdline_backend: vpi\n:args: +one -two -three")
+        self.assertEqual(arguments(), (["--quiet"], ["+one", "--forward", "-two", "--forward", "-three"]))
+        self.assertEqual(profile["arguments"], ["--quiet"])
+
+    def test_counter_library_is_scoped_and_both_backends_are_fingerprinted(self):
+        for args, expected in [(["--lib", "normal"], ["--lib", "/counter.so"]),
+                               (["--library=normal"], ["--library=/counter.so"])]:
+            raw = {**PROFILE, "arguments": args, "hdl_counter_library": "/counter.so",
+                   "dependency_files": {"normal": "/normal.so"}}
+            profile, paths = run_ghost.evidence_profile(raw)
+            self.assertEqual(set(paths), {Path("/normal.so"), Path("/counter.so")})
+            self.write(":uvm_hdl_backend: vpi")
+            fields = suite_results.header(self.test)
+            original = list(profile["arguments"])
+            self.assertEqual(run_ghost.test_arguments(self.test, fields, profile)[0], original)
+            with self.test.open("a") as output:
+                output.write('  import "DPI-C" function void uvm_test_hdl_reset_counts();\n')
+            self.assertEqual(run_ghost.test_arguments(self.test, fields, profile)[0], expected)
+            self.assertEqual(profile["arguments"], original)
+        for args in ([], ["--lib", "/a", "/b"], ["--lib=/a", "--library=/b"]):
+            with self.assertRaises(ValueError):
+                run_ghost.evidence_profile({**raw, "arguments": args})
+
+    def test_invalid_or_bundled_per_test_configuration_is_rejected(self):
+        for opt in ({"negative_test_flag": "x y"}, {"cmdline_dash_prefix": "--lib"},
+                    {"hdl_counter_library": "relative"}, {"counted_report_exit": 2},
+                    {"counted_report_exit": 2, "report_count_pattern": "["},
+                    {"counted_report_exit": 2, "report_count_pattern": "no count"},
+                    {"counted_report_exit": 1, "report_count_pattern": "(.*)"},
+                    {"uvm_mode": "bundled", "uvm_embedded": True, "negative_test_flag": "--strict"}):
+            with self.subTest(opt=opt), self.assertRaises(ValueError):
+                run_ghost.parse_profile(json.dumps({**PROFILE, **opt}).encode())
+
+    def test_counted_exit_requires_a_matching_diagnostic_and_complete_observations(self):
+        self.write(":expected_exit: 0\n:expected_stderr_regex: required")
+        profile = {**PROFILE, "counted_report_exit": 2, "report_count_pattern": r"total (\d+)"}
+        rule = {"u05/test_sample": {"UVM_ERROR [RegModel] Cannot reserve": 1}}
+        line = "UVM_ERROR library.svh(1) @ 0: reporter [RegModel] Cannot reserve here\n"
+        def check(stdout="UT: done\n" + line, code=2, stderr="required\ntotal 1\n", exits=rule):
+            with (mock.patch.object(suite_results, "ROOT", self.root),
+                  mock.patch.object(run_ghost.subprocess, "run", return_value=result(stdout, code, stderr))):
+                return run_ghost.run(self.test, "/private/simulator", profile, exits=exits)[0]
+
+        self.assertEqual(check(), "pass")
+        self.assertEqual(check(exits={}), "fail")
+        self.assertEqual(check(stdout=line), "fail")
+        self.assertEqual(check(stdout="UT: done\n"), "fail")
+        for code in (1, 3, -signal.SIGSEGV):
+            self.assertEqual(check(code=code), "fail")
+        for stderr in ("total 1\n", "required\n", "required\ntotal 2\n",
+                       "required\ntotal 1\ntotal 1\n", "required\ntotal 1\n[ERROR] extra",
+                       "required\ntotal 1\n  Error: unrelated", "required\ntotal 1\n  UVM_FATAL @ 0: r [x]"):
+            self.assertEqual(check(stderr=stderr), "fail")
+        for bad in (line + line, line.replace("ERROR", "FATAL"), line.replace("RegModel", "other"),
+                    line.replace("Cannot reserve", "other"), line + "UVM_ERROR : 2\n",
+                    line + "UVM_FATAL malformed\n"):
+            self.assertEqual(check(stdout="UT: done\n" + bad), "fail")
+
+    def test_report_summary_is_not_an_event_and_count_only_requires_silence(self):
+        match = run_ghost.counted_reports_match
+        pattern = r"total (\d+)"
+        rule = {"UVM_ERROR [id]": 2, "UVM_FATAL [stop]": 1}
+        events = "UVM_ERROR @ 0: r [id] text\n" * 2 + "UVM_FATAL @ 1: r [stop] stop\n"
+        summary = "UVM_ERROR : 2\nUVM_FATAL : 1\ntotal 3\n"
+        self.assertTrue(match(events + summary, pattern, rule))
+        self.assertFalse(match(summary, pattern, rule))
+        silent = {"count_only": 2}
+        self.assertTrue(match("total 2", pattern, silent))
+        self.assertFalse(match("total 1", pattern, silent))
+        self.assertFalse(match("UVM_ERROR @ 0: r [extra] detail\ntotal 2", pattern, silent))
+
+    def test_native_lookup_diagnostic_must_name_the_expected_missing_hdl_path(self):
+        rule = {"UVM_ERROR [UVM/DPI/HDL_GET] missing (top.absent)": 1}
+        event = "UVM_ERROR @ 0: r [UVM/DPI/HDL_GET] missing (top.absent)\ntotal 1\n"
+        def check(extra):
+            return run_ghost.counted_reports_match(event + extra, r"total (\d+)", rule)
+
+        self.assertTrue(check("Error: vpi_handle_by_name top.absent"))
+        self.assertFalse(check("Error: vpi_handle_by_name top.live"))
+        self.assertFalse(check("Error: vpi_handle_by_name top.absent.other"))
+        self.assertFalse(check("Error: bad write to top.absent"))
+
+    def test_exit_rules_name_only_pinned_simulations_with_matching_severities(self):
+        entries = run_ghost.report_exits()
+        shared = uvm_reports.load(uvm_reports.DEFAULT)["tests"]
+        for name, rule in entries.items():
+            path = suite_results.ROOT / "tests" / f"{name}.sv"
+            fields = suite_results.header(path)
+            self.assertEqual(fields["expected_exit"], "0", name)
+            self.assertEqual(fields["type"], "simulation", name)
+            self.assertIsNotNone(suite_results.expected_output(path), name)
+            if name in shared:
+                for prefix in rule:
+                    severity = prefix.split()[0].removeprefix("UVM_").lower()
+                    self.assertTrue(shared[name][severity], name)
+        self.assertEqual({k: v for k, v in entries.items() if "count_only" in v},
+                         {"uF/test_enum_state_error_count_continuation_84": {"count_only": 2}})
+
+    def cli(self, execute=None, profile_data=PROFILE, args=()):
         executable = self.root / "private-brand"
         executable.write_text(f"#!{sys.executable}\nprint('private-brand secret.cpp:42')\n")
         executable.chmod(0o700)
@@ -418,7 +527,7 @@ class GhostEvidence(RunnerTest):
         with (mock.patch.object(suite_results, "ROOT", self.root),
               mock.patch.object(suite_results, "runner_digest", return_value="runner"),
               mock.patch.object(sys, "argv", ["run_ghost.py", "--simulator", str(executable),
-                                             "--profile", str(profile), "--json", str(output),
+                                             "--profile", str(profile), "--json", str(output), *args,
                                              str(self.test)]),
               contextlib.redirect_stdout(log)):
             if execute is None:
@@ -427,6 +536,38 @@ class GhostEvidence(RunnerTest):
                 with mock.patch.object(run_ghost, "run", side_effect=execute):
                     code = run_ghost.main()
         return code, log.getvalue(), output
+
+    def test_explicit_seeds_produce_mergeable_private_records(self):
+        records = []
+        profile = {**PROFILE, "counted_report_exit": 2, "report_count_pattern": r"total (\d+)"}
+        for seed in (1, 73):
+            def execute(test, simulator, actual, *, timeout, exits):
+                self.assertEqual(actual["arguments"][-2:], ["--seed", str(seed)])
+                self.assertEqual(timeout, 600)
+                self.assertEqual(exits, run_ghost.report_exits())
+                return "pass", ""
+
+            code, _, output = self.cli(execute, profile, ("--seed", str(seed), "--timeout", "600"))
+            self.assertEqual(code, 0)
+            records.append(json.loads(output.read_text()))
+        config = merge_seeds.merge(records)["configuration"]
+        self.assertEqual(config["seeds"], [1, 73])
+        self.assertEqual(config["timeout_seconds"], 600)
+        self.assertEqual(config["report_exits_sha256"],
+                         hashlib.sha256(run_ghost.REPORT_EXITS.read_bytes()).hexdigest())
+
+    def test_changed_exit_rules_discard_results(self):
+        rules = self.root / "rules.json"
+        shutil.copyfile(run_ghost.REPORT_EXITS, rules)
+        def change(*args, **kwargs):
+            rules.write_text("{}")
+            return "pass", ""
+
+        profile = {**PROFILE, "counted_report_exit": 2, "report_count_pattern": r"total (\d+)"}
+        with mock.patch.object(run_ghost, "REPORT_EXITS", rules), contextlib.redirect_stderr(io.StringIO()):
+            code, _, output = self.cli(change, profile)
+        self.assertEqual(code, 2)
+        self.assertFalse(output.exists())
 
     def test_public_results_keep_private_identity_out_and_record_pinned_library(self):
         code, log, output = self.cli()
