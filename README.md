@@ -6,9 +6,9 @@ The [Nightly workflow](https://github.com/kurochan001/kirimasim-uvm-tests/action
 
 The pinned library has been UVM 2020.3.2 since the run of 2026-12-14; earlier runs used UVM 2020.3.1, and a row measured with another release names it.
 
-Latest run: 2026-12-16 12:59 UTC, suite commit [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa), 2826 tests.
+Latest run: 2026-12-17 01:21 UTC, suite commit [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa), 2826 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49929483020).
 
-![Latest results of each simulator](charts/summary.svg?v=20261216T125944)
+![Latest results of each simulator](charts/summary.svg?v=20261217T012132)
 
 ## Latest results per simulator
 
@@ -20,9 +20,9 @@ A green workflow does not mean every test matched, and a match is a check of the
 
 | Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Fail total | Accellera UVM implementation | Spec interpretation | UVM + spec (legacy) | Other failures | Known differences | Unsupported (needs DPI) |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.6.2 (commit dd31846ae547), built with GNU 13.3.0, [`dd31846ae`](https://github.com/kurochan001/kirimasim/commit/dd31846ae5478205726ec67747fafb3d396b7a4b) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | default | 2277 (80.6%) | 2178 / 99 | 379 | 314 | 65 | — | 0 | 0 | 170 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (284dde06), [`284dde06c`](https://github.com/dsellerbrock/iverilog-uvm/commit/284dde06c902d540049e35bc21b4ebd0a2d2d0db) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 | 319 | 61 | — | 136 | 0 | 61 (61) |
-| xezim | xezim version 0.11.7 (git 779fd16), [`779fd160c`](https://github.com/aionhw/xezim/commit/779fd160cc0eaf274872bfc22d5ddafd8c8d49bd) | 2026-12-16 10:24 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2244 (79.4%) | 2224 / 20 | 521 | 311 | 57 | — | 153 | 0 | 61 (61) |
+| kirimasim | kirimasim 0.6.2 (commit 00e538d1f030), built with GNU 13.3.0, [`00e538d1f`](https://github.com/kurochan001/kirimasim/commit/00e538d1f0302aa57aabc996401124dbfff8221a) | 2026-12-17 01:21 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | default | 2277 (80.6%) | 2178 / 99 | 379 | 314 | 65 | — | 0 | 0 | 170 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (b69e6398), [`b69e63981`](https://github.com/dsellerbrock/iverilog-uvm/commit/b69e639818e28591655460aee37569c47b43c417) | 2026-12-17 01:21 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2249 (79.6%) | 2247 / 2 | 516 | 319 | 61 | — | 136 | 0 | 61 (61) |
+| xezim | xezim version 0.11.7 (git 22973b4), [`22973b49e`](https://github.com/aionhw/xezim/commit/22973b49e68f75d011954a471f1517435226adc1) | 2026-12-17 01:21 | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2244 (79.4%) | 2224 / 20 | 521 | 311 | 57 | — | 153 | 0 | 61 (61) |
 | Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-14 12:04 | [`6f72b99`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6f72b998c47ec72f12b3a610c6ecf1c701f73450) | 1, 73 | 2350 (83.4%) | 2255 / 95 | 0 | 0 | 0 | — | 0 | 468 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`761b644`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/761b6441a1e37f4ff9e2feffbd5132a91df8e118) | default | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 | Ghost | private build 9907f8ca59de | 2026-12-16 12:59 (local) | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 1, 73 | 2432 (86.1%) | 2333 / 99 | 394 | 327 | 65 | — | 2 | 0 | 0 (0) |
@@ -37,30 +37,28 @@ The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took
 
 Ghost is an unreleased simulator that takes part under an alias; its executable cannot run on the Nightly's runners. Its results are those of a local run with the library pinned at the time of the run, marked local; a test matches only when it matches on both seeds 1 and 73.
 
-![Tests that match their expected results](charts/overview.svg?v=20261216T125944)
+![Tests that match their expected results](charts/overview.svg?v=20261217T012132)
 
-![Share of the tests that match](charts/rate.svg?v=20261216T125944)
+![Share of the tests that match](charts/rate.svg?v=20261217T012132)
 
 ## Changes in the latest run
 
 Tests that match now but did not in the previous run of the same simulator, and tests that matched then but do not now. Tests added to the suite are counted in the table of recent runs.
 
-### Ghost
-
-Newly match (93): `u05/test_field_op_rejects_combined_copy_compare_flags`, `u05/test_field_op_repeated_set_rejects_different_operation`, `u05/test_field_op_repeated_set_rejects_same_operation`, `u06/test_report_catcher_concrete_subclass_must_implement_catch`, `u06/test_report_catcher_error_helper_bypasses_both_catching_callbacks`, `u06/test_report_server_used_severity_set_replaces_caller_queue_without_order_assumptions`, `u07/test_database_concrete_subclass_must_implement_do_close_db`, `u07/test_database_concrete_subclass_must_implement_do_establish_link`, `u07/test_database_concrete_subclass_must_implement_do_open_db`, `u07/test_database_concrete_subclass_must_implement_do_open_stream`, `u07/test_link_concrete_subclass_must_implement_do_get_lhs`, `u07/test_link_concrete_subclass_must_implement_do_get_rhs`, `u07/test_link_concrete_subclass_must_implement_do_set_lhs`, `u07/test_link_concrete_subclass_must_implement_do_set_rhs`, `u09/test_function_phase_count_query_reports_error`, `u09/test_function_phase_rejects_raise_and_drop_objections`, `u09/test_run_phase_timeout_reports_fatal_at_the_locked_absolute_limit`, `u10/test_heartbeat_rejects_a_different_running_event_but_accepts_it_after_stop`, `u12/test_tlm2_blocking_target_socket_connect_reports_error_for_each_forbidden_call`, `u12/test_tlm2_nonblocking_target_socket_connect_reports_error_for_each_forbidden_call`, `u13/test_subscriber_concrete_subclass_must_implement_write`, `u14/test_sequence_response_queue_overflow_reports_error`, `u16/test_packer_unpack_object_rejects_nonnull_into_null`, `u16/test_packer_unpack_object_rejects_null_into_nonnull`, `u16/test_recorder_concrete_subclass_must_implement_do_record_field`, `u16/test_recorder_concrete_subclass_must_implement_do_record_field_int`, `u16/test_recorder_concrete_subclass_must_implement_do_record_field_real`, `u16/test_recorder_concrete_subclass_must_implement_do_record_generic`, `u16/test_recorder_concrete_subclass_must_implement_do_record_string`, `u16/test_recorder_concrete_subclass_must_implement_do_record_time`, `u18/test_block_update_writes_changed_local_and_nested_registers_and_skips_clean_values`, `u18/test_mam_policy_contradiction_then_repair_0_90`, `u18/test_mam_policy_contradiction_then_repair_1_90`, `u18/test_mam_reconfigure_expand_request_115`, `u18/test_mam_reconfigure_expand_reserve_115`, `u18/test_mam_reconfigure_shrink_request_115`, `u18/test_mam_reconfigure_shrink_reserve_115`, `u18/test_memory_manager_rejects_overlap_and_accepts_an_adjacent_region`, `u18/test_memory_manager_rejects_reservations_outside_its_address_range`, `u18/test_reg_hdl_whole_vs_split_direct_read_16_79`, `u18/test_reg_hdl_whole_vs_split_direct_read_40_79`, `u18/test_reg_hdl_whole_vs_split_peek_control_16_79`, `u18/test_reg_hdl_whole_vs_split_peek_control_40_79`, `u18/test_vreg_allocate_cannot_replace_a_static_implementation`, `u18/test_vreg_allocate_returns_null_when_its_policy_has_no_free_start`, `u18/test_vreg_dynamic_implementation_rejects_an_overlapping_destination`, `u18/test_vreg_static_implementation_cannot_be_released_dynamically`, `u19/test_hdl_deposit_sets_only_the_selected_variable_and_reports_missing_paths`, `u19/test_hdl_force_time_default_time_delegates_to_deposit_without_force_or_release`, `u19/test_hdl_force_time_explicit_zero_time_delegates_to_deposit_without_force_or_release`, `u19/test_hdl_read_returns_actual_wide_storage_without_modifying_either_variable`, `u19/test_reg_adapter_concrete_subclass_must_implement_bus2reg`, `u19/test_reg_adapter_concrete_subclass_must_implement_reg2bus`, `uC/test_resource_base_concrete_extension_must_implement_the_pure_type_handle_hook`, `uE/test_hdl_path_sequence_accepts_an_accessible_default_abstraction_without_advancing_time`, `uE/test_hdl_path_sequence_uses_an_explicit_abstraction_instead_of_the_invalid_default`, `uE/test_hdl_path_sequence_uses_the_block_default_abstraction_when_the_list_is_empty`, `uF/test_core_service_concrete_extension_must_implement_get_component_visitor`, `uF/test_core_service_concrete_extension_must_implement_get_default_comparer`, `uF/test_core_service_concrete_extension_must_implement_get_default_copier`, `uF/test_core_service_concrete_extension_must_implement_get_default_packer`, `uF/test_core_service_concrete_extension_must_implement_get_default_printer`, `uF/test_core_service_concrete_extension_must_implement_get_default_tr_database`, `uF/test_core_service_concrete_extension_must_implement_get_factory`, `uF/test_core_service_concrete_extension_must_implement_get_global_seed`, `uF/test_core_service_concrete_extension_must_implement_get_phase_max_ready_to_end`, `uF/test_core_service_concrete_extension_must_implement_get_report_server`, `uF/test_core_service_concrete_extension_must_implement_get_resource_pool`, `uF/test_core_service_concrete_extension_must_implement_get_resource_pool_default_precedence`, `uF/test_core_service_concrete_extension_must_implement_get_root`, `uF/test_core_service_concrete_extension_must_implement_get_uvm_seeding`, `uF/test_core_service_concrete_extension_must_implement_set_component_visitor`, `uF/test_core_service_concrete_extension_must_implement_set_default_comparer`, `uF/test_core_service_concrete_extension_must_implement_set_default_copier`, `uF/test_core_service_concrete_extension_must_implement_set_default_packer`, `uF/test_core_service_concrete_extension_must_implement_set_default_printer`, `uF/test_core_service_concrete_extension_must_implement_set_default_tr_database`, `uF/test_core_service_concrete_extension_must_implement_set_factory`, `uF/test_core_service_concrete_extension_must_implement_set_phase_max_ready_to_end`, `uF/test_core_service_concrete_extension_must_implement_set_report_server`, `uF/test_core_service_concrete_extension_must_implement_set_resource_pool`, `uF/test_core_service_concrete_extension_must_implement_set_resource_pool_default_precedence`, `uF/test_core_service_concrete_extension_must_implement_set_uvm_seeding`, `uF/test_enum_state_error_count_continuation_84`, `uF/test_root_extension_construction_requires_fatal_88`, `uF/test_root_extension_fatal_positive_time_control_88`, `uF/test_root_guard_build_before_start_control_88`, `uF/test_traversal_decl_adapter_missing_accept_requires_compile_rejection`, `uF/test_traversal_decl_proxy_missing_children_requires_compile_rejection`, `uF/test_visitor_concrete_subclass_must_implement_visit`, `uG/test_command_vpi_plusargs_exclude_dash_arguments_and_replace_caller_contents`, `uG/test_command_vpi_singleton_and_all_arguments_preserve_supplied_membership`, `uG/test_command_vpi_uvm_arguments_accept_mixed_case_keywords_and_both_prefixes`
+No test changed its result since the previous run.
 
 
 ## By kirimasim bring-up stage
 
 Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
 
-![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261216T125944)
+![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261217T012132)
 
 ## By clause and annex
 
 Each test directory holds the tests of one clause or annex of IEEE 1800.2-2020: u05 for clause 5, uB for annex B. Cells show matching tests / recorded results.
 
-![Matching tests by clause and annex](charts/chapters.svg?v=20261216T125944)
+![Matching tests by clause and annex](charts/chapters.svg?v=20261217T012132)
 
 ## Most frequent reasons
 
@@ -122,17 +120,17 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ## Each simulator over time
 
-![kirimasim: results by status](charts/status-kirimasim.svg?v=20261216T125944)
+![kirimasim: results by status](charts/status-kirimasim.svg?v=20261217T012132)
 
-![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261216T125944)
+![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261217T012132)
 
-![xezim: results by status](charts/status-xezim.svg?v=20261216T125944)
+![xezim: results by status](charts/status-xezim.svg?v=20261217T012132)
 
-![Verilator: results by status](charts/status-verilator.svg?v=20261216T125944)
+![Verilator: results by status](charts/status-verilator.svg?v=20261217T012132)
 
-![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261216T125944)
+![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261217T012132)
 
-![Ghost: results by status](charts/status-ghost.svg?v=20261216T125944)
+![Ghost: results by status](charts/status-ghost.svg?v=20261217T012132)
 
 ## Recent runs
 
@@ -140,6 +138,7 @@ Matching tests of each simulator, with the change since its previous run. The bu
 
 | Run (UTC) | Suite | Tests | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-17 01:21](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49929483020) | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 2826 | 2277 `00e538d1f` | 2249 `b69e63981` | 2244 `22973b49e` | — | — | — |
 | 2026-12-16 12:59 (local) | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 2826 | — | — | — | — | — | 2432 (+93 −0) `private build 9907f8ca59de` |
 | [2026-12-16 10:24](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49746903541) | [`6be5a23`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/6be5a233eff8d24d9d62998be8615f474d9c81aa) | 2826 | 2277 `dd31846ae` | 2249 `284dde06c` | 2244 `779fd160c` | — | — | — |
 | [2026-12-15 14:12](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49546171914) | [`244d3d8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/244d3d8f1e162b3d833046e7b0ecb387b97317da) | 2826 | 2277 (+3 −1) `0ded42c6a` | 2249 (+0 −1) `3573b1306` | 2244 (+21 −0) `8621a14fa` | — | — | — |

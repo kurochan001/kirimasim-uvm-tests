@@ -5,16 +5,16 @@
 <text x="20.0" y="28.0" class="title" text-anchor="start">章・附属書別の一致テスト数</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">各シミュレータの最新記録（日付・スイートのコミットは列ごとに異なる場合があります）</text>
 <text x="235.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
-<text x="235.0" y="86.0" class="muted" text-anchor="middle">dd31846ae</text>
-<text x="235.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 10:24 UTC</text>
+<text x="235.0" y="86.0" class="muted" text-anchor="middle">00e538d1f</text>
+<text x="235.0" y="102.0" class="muted" text-anchor="middle">2026-12-17 01:21 UTC</text>
 <text x="235.0" y="118.0" class="muted" text-anchor="middle">スイート 6be5a23 / nightly</text>
 <text x="425.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
-<text x="425.0" y="86.0" class="muted" text-anchor="middle">284dde06c</text>
-<text x="425.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 10:24 UTC</text>
+<text x="425.0" y="86.0" class="muted" text-anchor="middle">b69e63981</text>
+<text x="425.0" y="102.0" class="muted" text-anchor="middle">2026-12-17 01:21 UTC</text>
 <text x="425.0" y="118.0" class="muted" text-anchor="middle">スイート 6be5a23 / nightly</text>
 <text x="615.0" y="70.0" text-anchor="middle" font-weight="600">xezim</text>
-<text x="615.0" y="86.0" class="muted" text-anchor="middle">779fd160c</text>
-<text x="615.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 10:24 UTC</text>
+<text x="615.0" y="86.0" class="muted" text-anchor="middle">22973b49e</text>
+<text x="615.0" y="102.0" class="muted" text-anchor="middle">2026-12-17 01:21 UTC</text>
 <text x="615.0" y="118.0" class="muted" text-anchor="middle">スイート 6be5a23 / nightly</text>
 <text x="805.0" y="70.0" text-anchor="middle" font-weight="600">Verilator</text>
 <text x="805.0" y="86.0" class="muted" text-anchor="middle">5.054</text>
