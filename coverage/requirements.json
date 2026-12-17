@@ -61528,12 +61528,12 @@
         "ja": "field個別writeは、対象のbyte laneを選ぶ。"
       },
       "conditions": {
-        "en": "Low then high field writes use a byte-enabled two-byte physical word. An RTL control writes a standalone high-byte field on the same bus width.",
-        "ja": "byte-enable対応の2-byte物理wordで、low、次にhighのfieldを書き込む。 RTLの対照では、同じ幅のバスで上位バイトだけを持つフィールドを書き込む。"
+        "en": "The bus model writes low then high fields of a 16-bit word. The RTL test writes only its modeled high field and samples the enables and high data on the clock edge used by the DUT.",
+        "ja": "16ビットのバスモデルで下位、上位の順に書く。RTL のテストではモデル化した上位フィールドだけに書き、DUT が受け取るクロックエッジでイネーブルと上位データを観測する。"
       },
       "expected": {
-        "en": "The low write uses mask 1 and the high write mask 2.",
-        "ja": "lowのwriteはmask 1、highのwriteはmask 2を使う。"
+        "en": "The low write uses mask 1 and the high write mask 2. The RTL test observes mask 2 and high data 43.",
+        "ja": "下位の書き込みはマスク1、上位の書き込みはマスク2を使う。RTL のテストではマスク2と上位データ 0x43 を観測する。"
       },
       "limitations": {
         "en": "A 16-bit little-endian physical word with explicit auto-prediction, an original byte-masked bus model and an RTL word with a sole high-byte field.",
@@ -116205,16 +116205,16 @@
         "ja": "登録pre-abort callbackはroot終了前に実行する。"
       },
       "conditions": {
-        "en": "A standalone original component and registered callback precede a direct die call; a SystemVerilog final block observes termination.",
-        "ja": "standaloneの独自componentと登録callbackが直接die呼出しに先行し、SystemVerilog final blockが終了を観測する。"
+        "en": "Register one callback and call die() directly with a parent and child component. The child saves A5, the parent appends 5A and the callback copies the parent value at entry. A final block checks the snapshots.",
+        "ja": "親子のコンポーネントと登録したコールバック1件を用意し、die() を直接呼ぶ。子が A5 を保存し、親が 5A を付け加える。コールバックで親の値を読み取り、final で各値を検査する。"
       },
       "expected": {
-        "en": "The callback runs once in PRE_ABORT after the selected component pre_abort hook.",
-        "ja": "callbackは選択component pre_abort hook後のPRE_ABORTで1回動く。"
+        "en": "The callback runs once in PRE_ABORT after both component hooks and reads A55A.",
+        "ja": "コールバックは子と親の処理後に PRE_ABORT で1回実行され、A55A を読み取る。"
       },
       "limitations": {
-        "en": "One selected component/callback, no peer-order assertion or full hierarchy bottom-up proof. No reporting maximum-quit or fatal-admission trigger is tested. The F.2.10 ABORTED wording about post_run callbacks remains separate from the explicit F.7.3.2 algorithm.",
-        "ja": "選択component／callback各1個で、peer順序や全階層bottom-upの証明ではない。report最大quitやfatal-admission triggerは検査しない。F.2.10のABORTEDにあるpost_run callback記述は明示F.7.3.2 algorithmと別に残す。"
+        "en": "One parent-child pair and one callback. Sibling order and report-triggered entry into die() are outside this test. The F.2.10 wording about post_run callbacks remains separate from the F.7.3.2 algorithm.",
+        "ja": "親子1組とコールバック1件を対象とする。兄弟間の順序や報告を契機とする die() の起動は扱わない。F.2.10 の post_run についての記述は F.7.3.2 の手順と分けて扱う。"
       },
       "review": {
         "status": "ai",
@@ -116227,6 +116227,7 @@
           "role": "direct",
           "expected_observations": [
             "UT: abort_callbacks component 1 callback 1 states 1 ordered 1 final_state 1",
+            "UT: abort_snapshot child_once 1 parent a55a callback a55a",
             "UT: abort_callbacks no_delayed_continuation 1"
           ]
         }
@@ -116240,16 +116241,16 @@
         "ja": "dieはcomponent／callback cleanupへ通知し、simulation終了前にABORTEDを記録する。"
       },
       "conditions": {
-        "en": "A standalone original component and registered callback precede a direct die call; a SystemVerilog final block observes termination.",
-        "ja": "standaloneの独自componentと登録callbackが直接die呼出しに先行し、SystemVerilog final blockが終了を観測する。"
+        "en": "Register one callback and call die() directly with a parent and child component. The child saves A5, the parent appends 5A and the callback copies the parent value at entry. A final block checks the snapshots.",
+        "ja": "親子のコンポーネントと登録したコールバック1件を用意し、die() を直接呼ぶ。子が A5 を保存し、親が 5A を付け加える。コールバックで親の値を読み取り、final で各値を検査する。"
       },
       "expected": {
-        "en": "Both selected hooks run in PRE_ABORT, component before callback; final sees ABORTED and the delayed continuation never runs.",
-        "ja": "両選択hookがPRE_ABORTでcomponent、callbackの順に動き、finalはABORTEDを観測し、遅延継続は動かない。"
+        "en": "The child, parent and callback run once each in PRE_ABORT, in that order. Parent and callback both capture A55A. The final block observes ABORTED without a delayed continuation.",
+        "ja": "PRE_ABORT で子、親、コールバックの順に1回ずつ動き、親とコールバックの値はともに A55A となる。final は ABORTED を観測し、遅延した後続処理は実行されない。"
       },
       "limitations": {
-        "en": "One selected component/callback, no peer-order assertion or full hierarchy bottom-up proof. No reporting maximum-quit or fatal-admission trigger is tested. The F.2.10 ABORTED wording about post_run callbacks remains separate from the explicit F.7.3.2 algorithm.",
-        "ja": "選択component／callback各1個で、peer順序や全階層bottom-upの証明ではない。report最大quitやfatal-admission triggerは検査しない。F.2.10のABORTEDにあるpost_run callback記述は明示F.7.3.2 algorithmと別に残す。"
+        "en": "One parent-child pair and one callback. Sibling order and report-triggered entry into die() are outside this test. The F.2.10 wording about post_run callbacks remains separate from the F.7.3.2 algorithm.",
+        "ja": "親子1組とコールバック1件を対象とする。兄弟間の順序や報告を契機とする die() の起動は扱わない。F.2.10 の post_run についての記述は F.7.3.2 の手順と分けて扱う。"
       },
       "review": {
         "status": "ai",
@@ -116262,6 +116263,7 @@
           "role": "direct",
           "expected_observations": [
             "UT: abort_callbacks component 1 callback 1 states 1 ordered 1 final_state 1",
+            "UT: abort_snapshot child_once 1 parent a55a callback a55a",
             "UT: abort_callbacks no_delayed_continuation 1"
           ]
         }
@@ -150126,16 +150128,16 @@
         "ja": "既定packer実装は、少なくとも既定の最小bit数を格納できる。"
       },
       "conditions": {
-        "en": "Unmodified public UVM types/macros and default packer implementation. Flag overrides use the actual reserved-count parameter plus17 or129,without fixing its implementation-dependent value. Capacity inputs explicitly flush and retain32768 bits via independent original8/64-bit payload patterns. Version inputs use public package/preprocessor access;the illegal parameter assignment has no runtime.",
-        "ja": "公開UVM型／macroと未変更の既定packer実装を使う。flagの上書きは実reserved-count parameterに17または129を加え、実装依存の数値を固定しない。容量入力は明示flush後、独自の8／64-bit値patternで32768 bitを保持する。version入力は公開package／preprocessor参照を使い、不正parameter代入はruntimeを実行しない。"
+        "en": "Flush the default packer and recover 32768 bits in 8-bit or 64-bit fields directly. Also transfer byte snapshots between separate packers for every payload length from 4087 through 4096 bytes.",
+        "ja": "既定の packer を flush し、8ビット幅または64ビット幅のフィールドで合計32768ビットを直接復元する。さらに4087～4096バイトの各長さでバイト配列を別の packer に渡す。"
       },
       "expected": {
-        "en": "Separate8-bit and64-bit histories each retain32768 nonuniform payload bits;every decoded value and remaining-bit count matches through complete consumption.",
-        "ja": "別々の8-bit／64-bit履歴が各32768 bitの非一様dataを保持し、全decoded値と残bit数が最後まで一致する。"
+        "en": "Every field matches through the last byte. The separate reader starts with the full payload and ends empty. The writer retains the original bit count.",
+        "ja": "最後のバイトまで各フィールドが一致する。別の読み出し側は全データ分のビット数から始まり、最後に空になる。書き込み側のビット数は変わらない。"
       },
       "limitations": {
-        "en": "Selected declarations,bit extents and necessary observations only. No reserved numeric value/lower-bit encoding,universal field-operation behavior,vendor version spelling or complete historical revision ladder is prescribed. Nonempty version text is a necessary observable,not proof of accurate implementation identification. Capacity retention does not prescribe stream length/encoding,allocation strategy or maximum capacity;the macro-presence duty remains separate. These two-state observations do not certify X/Z behavior or all scope/milestone obligations. No implementation source or commercial result defines the oracle.",
-        "ja": "選択した宣言／bit幅と必要な観測のみ。reservedの数値／下位bit encoding、全field操作、vendor version表記、全ての過去revision ladderは規定しない。version textの非空は必要な観測で、実装識別の正確さ全体の証明ではない。容量の保持でstream長／encoding、割当方式、最大容量を規定せず、macro存在の義務は分ける。2-state観測でX／Zや範囲／milestone義務全体を認定せず、実装sourceや商用結果をoracleにしない。"
+        "en": "The test counts payload bits toward the minimum. The size and encoding of private packer state are implementation dependent. No behavior above 32768 payload bits is required.",
+        "ja": "最小容量をデータ部分のビット数と読む。内部状態の大きさと形式は実装依存であり、データが32768ビットを超える場合の動作は規定しない。"
       },
       "review": {
         "status": "ai",
@@ -150157,6 +150159,22 @@
           "expected_observations": [
             "UT: size83 capacity64 available 1",
             "UT: size83 capacity64 values 1 remaining 1 consumed 1"
+          ]
+        },
+        {
+          "test": "uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity",
+          "role": "direct",
+          "expected_observations": [
+            "UT: snapshot bytes 4087 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4088 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4089 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4090 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4091 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4092 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4093 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4094 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4095 sizes 1 first_bad 0 wrong 0",
+            "UT: snapshot bytes 4096 sizes 1 first_bad 0 wrong 0"
           ]
         }
       ]

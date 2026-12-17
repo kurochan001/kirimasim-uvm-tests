@@ -41,6 +41,23 @@
 
 `uvm_packer::flush()` は先頭 64 ビットを管理用に残します。既定の 32,768 ビットのうちデータ領域は 32,704 ビットです。`UVM_PACKER_MAX_BYTES=4104` でライブラリとテストを再コンパイルすると、今回の全条件で 4,096 バイトを復元できました。これはこの入力に対する回避例です。B.6.3 の最小容量に管理領域を含めるかは 16.5.3.2 と合わせて解釈が分かれ、[原因台帳](../coverage/known_causes.json) は直接復元の2件を `interpretation` に分類しています。
 
+## 報告した3件の回帰テスト
+
+Verilator 5.054 と固定版 UVM 2020.3.2 で次の3件を実行すると、いずれも `known` になります。期待値ファイルには、引用した条項から導いた値を残しています。
+
+```sh
+python3 tools/run_verilator.py --all --seed 1 \
+  tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv \
+  tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv \
+  tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv
+```
+
+通常の実行では最初の不一致で止まるため、別途 Verilator、kirimasim、Xezim、iverilog-uvm でシード 1・73 を個別に実行しました。2020.3.2 では4種類とも次の結果でした。
+
+- [#42](../tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv)　子が `A5` を保存し、親が `5A` を付け加えます。親の最終値は `A55A` ですが、コールバックの開始時にコピーした値は `0000` でした。kirimasim で 2020.3.1 に切り替えると、コールバックも `A55A` を読み取れました。
+- [#43](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv)　DUT が書き込みを受け付けるクロックの立ち上がりで、バスのマスクは `11`、全体の読み戻しは `4300` でした。期待値はそれぞれ `10` と `435D` です。kirimasim で下位バイトに元の値 `5D` を出して両方を有効にした対照試験では、読み戻しが一致してもバスの検査が余分なイネーブルを捉えました。
+- [#44](../tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv)　4,087〜4,096 バイトの各長さで、別のパッカーにバイト配列を渡して全バイトを比較します。最初の2通りは一致し、以降は先頭を1として4,089バイト目から末尾まで不一致でした。`UVM_PACKER_MAX_BYTES=4104` で再コンパイルすると、4種類とも10通りすべて一致しました。新しいテストも直接復元の2件と同じ `interpretation` に分類しました。
+
 ## 未報告の候補
 
 ここでの「未報告」は当プロジェクトから Accellera に個別の Issue を出していないという意味です。ほかの報告者や作業部会の追跡状況は含みません。代表例の再確認には UVM 2020.3.2、kirimasim、Xezim を使いました。[22テストの結果](repro/2026-12-16/library-checks.tsv) には対照と判断保留のケースも含みます。

@@ -6754,6 +6754,10 @@
       "primary_clause": "B.2.1.1",
       "inputs_sha256": "43df31e7f2c4b63118e67fa2d93187b06c2d7f0b4fc7474fb4bff311b9393b02"
     },
+    "uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity": {
+      "primary_clause": "B.6.3",
+      "inputs_sha256": "4ca206b4b396830ee26e88af5483bc114c5dddbcd1a11b6430cc25e19331cb7b"
+    },
     "uB/test_sequence_library_macro_membership_combines_with_local_addition_only_on_one_instance": {
       "primary_clause": "B.3.2.1",
       "inputs_sha256": "e107ee83a50ad09a05c8ebe36a336f64fe8ab7b5f6f2d887e64b96212bbddfde"
@@ -7976,7 +7980,7 @@
     },
     "uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state": {
       "primary_clause": "F.6.2.4",
-      "inputs_sha256": "50e449466a1cf253b5cdc9381fd772b8478fc97181cf7ddcccadb1deafe9820b"
+      "inputs_sha256": "4f887523def0cff458d8db408c2fd87dc53c1d64de1905d90783efe7eb4b9f00"
     },
     "uF/test_run_timeout_default_overridable_argument_allows_a_later_absolute_limit": {
       "primary_clause": "F.7.3.3",
@@ -11304,7 +11308,7 @@
     },
     "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte": {
       "primary_clause": "18.5.5.9",
-      "inputs_sha256": "c3a286308c4b3dd2c1b06ffdd0177ab81ddbf5eb6d259dc66a412165a7024f8f"
+      "inputs_sha256": "88f5d5add291a5299c3e527d82e4f40690795c6c80be86d4670ab124f1cccde3"
     },
     "uF/test_first_init_selects_statically_constructed_core_service": {
       "primary_clause": "F.3.1.3",

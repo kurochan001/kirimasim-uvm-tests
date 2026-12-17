@@ -41,6 +41,23 @@ The expected tail is `5D 5C 5F 5E 59 58 5B 5A`. The table applies to both releas
 
 `uvm_packer::flush()` reserves the first 64 bits for the cursors. That leaves 32,704 of the default 32,768 bits for data. Recompiling the library and test with `UVM_PACKER_MAX_BYTES=4104` recovered all 4,096 bytes in every configuration tested. This workaround is specific to the tested payload. Whether the minimum in B.6.3 includes internal state depends on how one reads it alongside 16.5.3.2. The [cause records](../coverage/known_causes.json) classify the two direct tests as `interpretation`.
 
+## Regression tests for the three reports
+
+Run these tests with Verilator 5.054 and the pinned UVM 2020.3.2. All three produce `known` differences. The expected files retain the values derived from the cited clauses.
+
+```sh
+python3 tools/run_verilator.py --all --seed 1 \
+  tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv \
+  tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv \
+  tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv
+```
+
+We also ran both seeds (1 and 73) separately on Verilator, kirimasim, Xezim and iverilog-uvm. All four reproduced these observations on 2020.3.2.
+
+- [#42](../tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv) — The child saves `A5` and the parent appends `5A`. The callback captures `0000` at entry even though the parent's final value is `A55A`. With 2020.3.1, kirimasim captured `A55A` in the callback too.
+- [#43](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) — On the rising edge when the DUT accepts the write, the bus mask is `11` and the full read returns `4300`. The expected values are `10` and `435D`. In a separate kirimasim run, we drove both enables while writing the original low byte `5D`. Readback matched and the bus check still caught the extra enable.
+- [#44](../tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv) — A fresh packer restores the byte array for each length from 4,087 through 4,096. The first two lengths match. Each longer transfer differs from byte 4,089 through the end, counting from one. Rebuilding with `UVM_PACKER_MAX_BYTES=4104` made all ten lengths match on all four simulators. The new test shares the `interpretation` classification of the two direct tests.
+
 ## Findings we have yet to file
 
 This section covers findings for which this project has not filed a separate issue with Accellera. Other reporters or the working group may already be tracking them. We retested representative cases on kirimasim and Xezim with 2020.3.2. The [22-test results](repro/2026-12-16/library-checks.tsv) also cover controls and open questions.

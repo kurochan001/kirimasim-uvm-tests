@@ -2447,6 +2447,7 @@
     "uB/test_pack_sarrayn_1_95": 1,
     "uB/test_pack_sarrayn_paired_0_95": 1,
     "uB/test_pack_sarrayn_paired_1_95": 1,
+    "uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity": 1,
     "uB/test_rand_constraint_mode_after_create_118": 4,
     "uB/test_rand_do_items_satisfy_inline_constraints_in_order_118": 4,
     "uB/test_rand_send_child_rand_mode_118": 4,

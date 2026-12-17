@@ -8777,7 +8777,7 @@
     },
     {
       "test": "u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte",
-      "inputs_sha256": "c3a286308c4b3dd2c1b06ffdd0177ab81ddbf5eb6d259dc66a412165a7024f8f",
+      "inputs_sha256": "88f5d5add291a5299c3e527d82e4f40690795c6c80be86d4670ab124f1cccde3",
       "kind": "runtime",
       "cause": "library",
       "evidence": {
@@ -8806,8 +8806,8 @@
         ]
       },
       "note": {
-        "en": "An individually accessible high-byte field shifts its data by eight bits. The pinned map includes the added leading byte in its enabled byte count. The two-byte mask writes zero into the unmodeled low byte of the RTL word. A control that disables the leading lane writes only the high byte.",
-        "ja": "個別アクセス可能な上位バイトのフィールドはデータを8ビットずらす。固定版のマップは追加した下位バイトも有効と数えるため、RTLの下位バイトをゼロで上書きする。下位レーンを無効にする対照では上位バイトだけを書き込む。"
+        "en": "The pinned map enables a leading lane while shifting the data up eight bits. The DUT samples mask 3 and reads back 4300. Driving mask 2 restores 435D. An extra enable still fails the bus check when the data on that lane equals the original 5D.",
+        "ja": "固定版のマップはデータを8ビット上にずらす際に下位バイトも有効にする。DUT の受信時のマスクは3で、読み戻しは4300となる。マスク2にすると435Dに戻る。下位のデータを元の5Dと同じにしても、余分なイネーブルはバスの検査で検出する。"
       },
       "review": {
         "status": "ai",
@@ -10674,6 +10674,39 @@
       "note": {
         "en": "B.2.2 defines T of the enum array macros as the array type; the pinned macros use T as the element enum type ($bits(T) and the enum methods of T), which is illegal for an array type (for $bits of a dynamically sized type, 1800-2023 20.6.2).",
         "ja": "B.2.2はenum配列のmacroのTを配列の型と定めているが、固定版のmacroはTを要素のenum型として使う（$bits(T)とTのenum method）。これは配列の型には不正である（動的なサイズの型への$bitsは1800-2023の20.6.2）。"
+      },
+      "review": {
+        "status": "ai",
+        "reviewer": null,
+        "reviewed_at": null
+      }
+    },
+    {
+      "test": "uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity",
+      "inputs_sha256": "4ca206b4b396830ee26e88af5483bc114c5dddbcd1a11b6430cc25e19331cb7b",
+      "kind": "runtime",
+      "cause": "interpretation",
+      "evidence": {
+        "clauses": [
+          "B.6.3",
+          "16.5.3.2",
+          "16.5.3.3"
+        ],
+        "readings": [
+          {
+            "en": "The default packer can hold 32768 bits of packed fields (B.6.3). Bits that an implementation keeps for its own state are not counted: their number is left to the implementation (16.5.3.2), and counting them would leave the fields no definite minimum.",
+            "ja": "既定のpackerは、詰めたfieldを32768ビット保持できる（B.6.3）。実装が自身の状態のために持つビットは数えない。その数は実装に任されており（16.5.3.2）、数えるとfieldに確かな最小値が残らないからである。"
+          },
+          {
+            "en": "The 32768 bits include the packer's own state. The library keeps its two positions in bits 0 to 63 of a 32768-bit vector and holds 32704 bits of fields.",
+            "ja": "32768ビットにはpacker自身の状態も含まれる。libraryは32768ビットのベクタの0〜63ビットに2つの位置を保存し、fieldは32704ビットまで保持する。"
+          }
+        ],
+        "basis": "ambiguity"
+      },
+      "note": {
+        "en": "A separate packer reads the byte snapshot. With 64 bits reserved in the default 32768-bit vector, the first mismatch is byte 4089 and eight bytes differ at 4096. Rebuilding with UVM_PACKER_MAX_BYTES=4104 restores all ten lengths. The expectation uses the payload-only reading of B.6.3.",
+        "ja": "バイト配列を別の packer で復元する。既定の32768ビットのうち64ビットを管理用に使うため、4089バイト目から不一致となり、4096バイトでは8バイトが異なる。UVM_PACKER_MAX_BYTES=4104 で再ビルドすると全10通りが一致する。期待値は B.6.3 の最小容量をデータ部分と読む。"
       },
       "review": {
         "status": "ai",
@@ -13096,7 +13129,7 @@
     },
     {
       "test": "uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state",
-      "inputs_sha256": "50e449466a1cf253b5cdc9381fd772b8478fc97181cf7ddcccadb1deafe9820b",
+      "inputs_sha256": "4f887523def0cff458d8db408c2fd87dc53c1d64de1905d90783efe7eb4b9f00",
       "kind": "runtime",
       "cause": "library",
       "evidence": {
@@ -13120,8 +13153,8 @@
         ]
       },
       "note": {
-        "en": "F.7.3.2 sets the core state to UVM_CORE_PRE_ABORT in a), calls uvm_component::pre_abort on the hierarchy in b) and then the pre_abort of the registered run-test callbacks in c). The pinned die calls the callbacks from the state change of a), through core_state_change, so they run before the component hooks.",
-        "ja": "F.7.3.2は、a)でcore stateをUVM_CORE_PRE_ABORTにし、b)で階層のuvm_component::pre_abortを呼び、c)で登録されたrun-testのcallbackのpre_abortを呼ぶ。固定版のdieは、a)の状態変更からcore_state_changeを通してcallbackを呼ぶため、callbackがcomponentのhookより先に動く。"
+        "en": "F.7.3.2 orders the child and parent hooks before the registered callback. The pinned implementation invokes the callback from the state change to PRE_ABORT. It captures 0000 before the parent collects A55A. With 2020.3.1, both capture A55A.",
+        "ja": "F.7.3.2 では子と親の処理後に登録したコールバックを呼ぶ。固定版は PRE_ABORT への状態変更で呼ぶため、親が A55A を集める前にコールバックが 0000 を読み取る。2020.3.1 では両方とも A55A となる。"
       },
       "review": {
         "status": "ai",

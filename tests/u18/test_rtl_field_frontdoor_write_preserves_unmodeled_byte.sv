@@ -15,7 +15,8 @@
 // The high field owns one byte and the adapter supports byte enables. The
 // frontdoor write must select that byte (18.5.5.9, 18.5.5.16). The RTL starts
 // at AB5D; only its high byte is written, so a subsequent full read returns
-// 435D. Auto prediction updates the sole modeled field to 43.
+// 435D. Auto prediction updates the sole modeled field to 43. Sample the
+// actual byte enables even if a stray write happens to preserve the low byte.
 
 interface masked_register_bus(input bit clk);
   bit valid;
@@ -49,6 +50,21 @@ module test_rtl_field_frontdoor_write_preserves_unmodeled_byte;
   always #5 clk = ~clk;
   masked_register_bus bus(clk);
   masked_register_dut dut(bus);
+
+  // Observe the same edge as the DUT, independently of the driver's item.
+  bit [1:0] write_mask;
+  logic [7:0] written_high;
+  int writes = 0, reads = 0;
+  always @(posedge bus.clk) begin
+    if (bus.valid) begin
+      if (bus.write_request) begin
+        writes++;
+        write_mask = bus.byte_en;
+        written_high = bus.write_data[15:8];
+      end
+      else reads++;
+    end
+  end
 
   class word_transfer extends uvm_sequence_item;
     `uvm_object_utils(word_transfer)
@@ -91,10 +107,6 @@ module test_rtl_field_frontdoor_write_preserves_unmodeled_byte;
 
   class word_driver extends uvm_driver #(word_transfer);
     virtual masked_register_bus vif;
-    bit [1:0] write_mask;
-    bit [7:0] written_high;
-    int writes;
-    int reads;
 
     function new(string name, uvm_component parent);
       super.new(name, parent);
@@ -112,15 +124,7 @@ module test_rtl_field_frontdoor_write_preserves_unmodeled_byte;
         vif.write_data = item.data;
         @(negedge vif.clk);
         vif.valid = 0;
-        if (item.kind == UVM_WRITE) begin
-          writes++;
-          write_mask = item.enables;
-          written_high = item.data[15:8];
-        end
-        else begin
-          reads++;
-          item.data = vif.read_data;
-        end
+        if (item.kind == UVM_READ) item.data = vif.read_data;
         seq_item_port.item_done();
       end
     endtask
@@ -187,11 +191,11 @@ module test_rtl_field_frontdoor_write_preserves_unmodeled_byte;
                high_field.get_mirrored_value());
       high_field.write(write_status, 'h43, UVM_FRONTDOOR, mapping);
       $display("UT: write ok %0d mask %0h high data %0h mirror %0h",
-               write_status == UVM_IS_OK, driver.write_mask, driver.written_high,
+               write_status == UVM_IS_OK, write_mask, written_high,
                high_field.get_mirrored_value());
       reg_word.read(read_status, value, UVM_FRONTDOOR, mapping);
       $display("UT: read ok %0d data %0h reads %0d writes %0d mirror %0h",
-               read_status == UVM_IS_OK, value, driver.reads, driver.writes,
+               read_status == UVM_IS_OK, value, reads, writes,
                high_field.get_mirrored_value());
       phase.drop_objection(this);
     endtask
