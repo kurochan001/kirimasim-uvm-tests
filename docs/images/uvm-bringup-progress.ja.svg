@@ -1,47 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="262"
-     viewBox="0 0 860 262" role="img" aria-labelledby="title desc" xml:lang="ja">
-  <title id="title">kirimasimのUVM対応の推移</title>
-  <desc id="desc">段階0のパッケージ読み込みは配列制約、SIR検証の各段階を経て実行結果が一致しました。12月4日の開発版56bf484fでは代表31件のソース124試行がすべて通過しました。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310"
+     viewBox="0 0 860 310" role="img" aria-labelledby="title desc" xml:lang="ja">
+  <title id="title">kirimasim の UVM 対応 · 2026-12-03 – 2026-12-17</title>
+  <desc id="desc">12月3日は段階0で配列制約が未対応でした。4日には代表31件が全124試行で通過し、12日には UVM 2020.3.2 で2,274件が一致しました。17日は実行時一致2,178件と期待どおりの拒否99件で、2,826件中2,277件が一致しました。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
-    .subtitle { font-size: 15px; fill: #40566e; }
-    .detail, .date { font-size: 13px; fill: #40566e; }
+    .date { font-size: 14px; fill: #40566e; font-weight: 600; }
+    .detail { font-size: 14px; fill: #40566e; }
     .build { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
-    .phase { font-size: 15px; font-weight: 700; }
+    .phase { font-size: 16px; font-weight: 700; }
+    .total { font-size: 15px; font-weight: 700; fill: #105c50; }
   </style>
-  <rect x="1" y="1" width="858" height="260" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
-  <text x="28" y="39" class="heading">kirimasimのUVM対応の推移</text>
-  <text x="28" y="65" class="subtitle">同じ段階0のパッケージ読み込みテストによる比較</text>
-  <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
-  <circle cx="48" cy="88" r="5" fill="#3d6292"/>
-  <rect x="28" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="40" y="126" class="date">2026-12-03</text>
-  <text x="40" y="149" class="build">e51adae4</text>
-  <text x="40" y="177" class="phase">配列の制約</text>
-  <text x="40" y="200" class="detail">rand配列・foreach</text>
-  <text x="40" y="222" class="detail">未対応5か所</text>
-  <circle cx="252" cy="88" r="5" fill="#3d6292"/>
-  <rect x="232" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="244" y="126" class="date">2026-12-03</text>
-  <text x="244" y="149" class="build">e8812898</text>
-  <text x="244" y="177" class="phase">SIR検証</text>
-  <text x="244" y="200" class="detail">配列の制約を変換</text>
-  <text x="244" y="222" class="detail">内部エラー23件</text>
-  <circle cx="456" cy="88" r="5" fill="#3d6292"/>
-  <rect x="436" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="448" y="126" class="date">2026-12-03</text>
-  <text x="448" y="149" class="build">0084490e</text>
-  <text x="448" y="177" class="phase">SIR検証</text>
-  <text x="448" y="200" class="detail">タスク内の待機を修正</text>
-  <text x="448" y="222" class="detail">内部エラー22件</text>
-  <circle cx="660" cy="88" r="5" fill="#197566"/>
-  <rect x="640" y="105" width="192" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
-  <text x="652" y="126" class="date">2026-12-04</text>
-  <text x="652" y="149" class="build">0.4.1 · 56bf484f</text>
-  <text x="652" y="177" class="phase">実行結果が一致</text>
-  <text x="652" y="200" class="detail">uvm_pkgの読み込み</text>
-  <text x="652" y="222" class="detail">ソース124試行通過</text>
+  <rect x="1" y="1" width="858" height="308" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <text x="28" y="39" class="heading">kirimasim の UVM 対応</text>
+  <text x="832" y="38" text-anchor="end" class="date">2026年12月の記録</text>
+  <path d="M 48 65 H 822 M 815 59 L 822 65 L 815 71" fill="none" stroke="#7894b3" stroke-width="2"/>
+  <circle cx="48" cy="65" r="5" fill="#3d6292"/>
+  <rect x="28" y="82" width="192" height="141" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="40" y="106" class="date">2026-12-03</text>
+  <text x="40" y="128" class="build">e51adae4</text>
+  <text x="40" y="158" class="phase">段階0で停止</text>
+  <text x="40" y="182" class="detail">uvm_pkg の読み込み</text>
+  <text x="40" y="205" class="detail">配列制約が未対応</text>
+  <circle cx="252" cy="65" r="5" fill="#3d6292"/>
+  <rect x="232" y="82" width="192" height="141" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="244" y="106" class="date">2026-12-04</text>
+  <text x="244" y="128" class="build">56bf484f</text>
+  <text x="244" y="158" class="phase">代表31件が通過</text>
+  <text x="244" y="182" class="detail">UVM 2020.3.1</text>
+  <text x="244" y="205" class="detail">全124試行が一致</text>
+  <circle cx="456" cy="65" r="5" fill="#3d6292"/>
+  <rect x="436" y="82" width="192" height="141" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="448" y="106" class="date">2026-12-12</text>
+  <text x="448" y="128" class="build">33170598</text>
+  <text x="448" y="158" class="phase">UVM 2020.3.2</text>
+  <text x="448" y="182" class="detail">Nightly で全件測定</text>
+  <text x="448" y="205" class="detail">2,274 / 2,826 件一致</text>
+  <circle cx="660" cy="65" r="5" fill="#197566"/>
+  <rect x="640" y="82" width="192" height="141" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
+  <text x="652" y="106" class="date">2026-12-17</text>
+  <text x="652" y="128" class="build">00e538d1</text>
+  <text x="652" y="158" class="phase">kirimasim 0.6.2</text>
+  <text x="652" y="182" class="detail">UVM 2020.3.2</text>
+  <text x="652" y="205" class="total">2,277 / 2,826 件一致</text>
+  <text x="28" y="252" class="total">12月17日　実行時一致 2,178 ＋ 期待どおりのコンパイル拒否 99 ＝ 一致 2,277 件（80.6%）</text>
+  <text x="28" y="280" class="detail">スイート 6be5a233　全 2,826 件のうち、失敗 379 件、未対応 170 件（DPI 必須 61 件を含む）</text>
 </svg>

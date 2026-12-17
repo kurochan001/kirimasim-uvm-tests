@@ -1,47 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="262"
-     viewBox="0 0 860 262" role="img" aria-labelledby="title desc" xml:lang="en">
-  <title id="title">kirimasim UVM bring-up</title>
-  <desc id="desc">The stage-0 package import moves from unsupported array constraints through SIR verification to a runtime match. The December 4 build 56bf484f passed all 124 source trials for the 31 representatives.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="310"
+     viewBox="0 0 860 310" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">kirimasim UVM bring-up · 2026-12-03 – 2026-12-17</title>
+  <desc id="desc">On December 3, array constraints blocked stage 0. All 124 trials of the 31 representatives passed on December 4. With UVM 2020.3.2, kirimasim matched 2,274 tests on December 12 and 2,277 of 2,826 on December 17, including 2,178 runtime matches and 99 expected rejections.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #172b44; }
     .heading { font-size: 24px; font-weight: 700; }
-    .subtitle { font-size: 15px; fill: #40566e; }
-    .detail, .date { font-size: 13px; fill: #40566e; }
+    .date { font-size: 14px; fill: #40566e; font-weight: 600; }
+    .detail { font-size: 14px; fill: #40566e; }
     .build { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #284f79; }
-    .phase { font-size: 15px; font-weight: 700; }
+    .phase { font-size: 16px; font-weight: 700; }
+    .total { font-size: 15px; font-weight: 700; fill: #105c50; }
   </style>
-  <rect x="1" y="1" width="858" height="260" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
+  <rect x="1" y="1" width="858" height="308" rx="18" fill="#f3f6fb" stroke="#d5e0ee"/>
   <text x="28" y="39" class="heading">kirimasim UVM bring-up</text>
-  <text x="28" y="65" class="subtitle">The same stage-0 package-import test at each checkpoint</text>
-  <path d="M 48 88 H 822 M 815 82 L 822 88 L 815 94" fill="none" stroke="#7894b3" stroke-width="2"/>
-  <circle cx="48" cy="88" r="5" fill="#3d6292"/>
-  <rect x="28" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="40" y="126" class="date">2026-12-03</text>
-  <text x="40" y="149" class="build">e51adae4</text>
-  <text x="40" y="177" class="phase">Array constraints</text>
-  <text x="40" y="200" class="detail">rand arrays, foreach</text>
-  <text x="40" y="222" class="detail">5 unsupported sites</text>
-  <circle cx="252" cy="88" r="5" fill="#3d6292"/>
-  <rect x="232" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="244" y="126" class="date">2026-12-03</text>
-  <text x="244" y="149" class="build">e8812898</text>
-  <text x="244" y="177" class="phase">SIR verification</text>
-  <text x="244" y="200" class="detail">Constraints lowered</text>
-  <text x="244" y="222" class="detail">23 internal errors</text>
-  <circle cx="456" cy="88" r="5" fill="#3d6292"/>
-  <rect x="436" y="105" width="192" height="132" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
-  <text x="448" y="126" class="date">2026-12-03</text>
-  <text x="448" y="149" class="build">0084490e</text>
-  <text x="448" y="177" class="phase">SIR verification</text>
-  <text x="448" y="200" class="detail">Task waits fixed</text>
-  <text x="448" y="222" class="detail">22 internal errors</text>
-  <circle cx="660" cy="88" r="5" fill="#197566"/>
-  <rect x="640" y="105" width="192" height="132" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
-  <text x="652" y="126" class="date">2026-12-04</text>
-  <text x="652" y="149" class="build">0.4.1 · 56bf484f</text>
-  <text x="652" y="177" class="phase">Runtime match</text>
-  <text x="652" y="200" class="detail">uvm_pkg import</text>
-  <text x="652" y="222" class="detail">124 source trials</text>
+  <text x="832" y="38" text-anchor="end" class="date">December 2026</text>
+  <path d="M 48 65 H 822 M 815 59 L 822 65 L 815 71" fill="none" stroke="#7894b3" stroke-width="2"/>
+  <circle cx="48" cy="65" r="5" fill="#3d6292"/>
+  <rect x="28" y="82" width="192" height="141" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="40" y="106" class="date">2026-12-03</text>
+  <text x="40" y="128" class="build">e51adae4</text>
+  <text x="40" y="158" class="phase">Stage 0 blocked</text>
+  <text x="40" y="182" class="detail">uvm_pkg import</text>
+  <text x="40" y="205" class="detail">Array constraints</text>
+  <circle cx="252" cy="65" r="5" fill="#3d6292"/>
+  <rect x="232" y="82" width="192" height="141" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="244" y="106" class="date">2026-12-04</text>
+  <text x="244" y="128" class="build">56bf484f</text>
+  <text x="244" y="158" class="phase">31 tests passed</text>
+  <text x="244" y="182" class="detail">UVM 2020.3.1</text>
+  <text x="244" y="205" class="detail">All 124 trials matched</text>
+  <circle cx="456" cy="65" r="5" fill="#3d6292"/>
+  <rect x="436" y="82" width="192" height="141" rx="10" fill="#ffffff" stroke="#ccd8e7"/>
+  <text x="448" y="106" class="date">2026-12-12</text>
+  <text x="448" y="128" class="build">33170598</text>
+  <text x="448" y="158" class="phase">UVM 2020.3.2</text>
+  <text x="448" y="182" class="detail">Full Nightly run</text>
+  <text x="448" y="205" class="detail">2,274 / 2,826 matched</text>
+  <circle cx="660" cy="65" r="5" fill="#197566"/>
+  <rect x="640" y="82" width="192" height="141" rx="10" fill="#e5f4ef" stroke="#7bb3a5"/>
+  <text x="652" y="106" class="date">2026-12-17</text>
+  <text x="652" y="128" class="build">00e538d1</text>
+  <text x="652" y="158" class="phase">kirimasim 0.6.2</text>
+  <text x="652" y="182" class="detail">UVM 2020.3.2</text>
+  <text x="652" y="205" class="total">2,277 / 2,826 matched</text>
+  <text x="28" y="252" class="total">Dec 17 · 2,178 runtime matches + 99 expected rejections = 2,277 matches (80.6%)</text>
+  <text x="28" y="280" class="detail">Suite 6be5a233 · 2,826 tests in total, 379 failures and 170 unsupported, including 61 requiring DPI</text>
 </svg>

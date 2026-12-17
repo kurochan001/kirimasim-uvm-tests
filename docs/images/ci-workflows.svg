@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="506"
      viewBox="0 0 862 506" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">GitHub Actions workflows and their scope</title>
-  <desc id="desc">Check runs on pushes to main, pull requests, or manually. It validates tools, elaborates all tests with slang, and runs changed tagged tests with Verilator plus a canary. Regression runs weekly or manually and runs the tagged Verilator tests, plus the two-state spec-only tests in a full run, whose record it keeps, and the command-line and regex-DPI jobs. Nightly runs daily or manually, runs every test on kirimasim, iverilog-uvm and Xezim and publishes the results branch. Measure runs manually for named tests with or without an oracle tag. Compare runs manually for the 31 stage representatives on iverilog-uvm at seeds 1 and 73 and changes no record.</desc>
+  <desc id="desc">Check runs on pushes to main, pull requests, or manually. It validates tools, elaborates all tests with slang, and runs a Verilator canary plus changed tagged tests, the compatibility check and the diagnostic example when their inputs change. Regression runs weekly or manually and runs the tagged Verilator tests, plus the two-state spec-only tests in a full run, whose record it keeps, and the command-line and regex-DPI jobs. Nightly runs daily or manually, runs every test on kirimasim, iverilog-uvm and Xezim and publishes the results branch. Measure runs manually for named tests with or without an oracle tag. Compare runs manually for the 31 stage representatives on iverilog-uvm at seeds 1 and 73 and changes no record.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -23,8 +23,8 @@
     <text x="45" y="118" class="body">Push to main · PR</text>
     <text x="45" y="141" class="body">Manual</text>
     <text x="236" y="130" class="label">Check</text>
-    <text x="393" y="118" class="body">Tools · slang elaboration for all tests</text>
-    <text x="393" y="141" class="body">Verilator: changed tagged tests + canary</text>
+    <text x="393" y="118" class="body">Tools · full slang check · Verilator canary</text>
+    <text x="393" y="141" class="body">Changed tagged tests and compatibility checks</text>
   </g>
   <g>
     <rect x="25" y="169" width="812" height="70" rx="9" fill="#e8f5f3" stroke="#8797aa"/>
@@ -32,8 +32,8 @@
     <text x="45" y="199" class="body">Weekly</text>
     <text x="45" y="222" class="body">Manual</text>
     <text x="236" y="211" class="label">Regression</text>
-    <text x="393" y="199" class="body">Verilator: tagged tests; spec-only in full runs</text>
-    <text x="393" y="222" class="body">Command-line · regex-DPI variants · keeps a record</text>
+    <text x="393" y="199" class="body">All two-state tests or filtered tagged tests</text>
+    <text x="393" y="222" class="body">Command-line checks · regex-DPI variants</text>
   </g>
   <g>
     <rect x="25" y="250" width="812" height="70" rx="9" fill="#fdf3e7" stroke="#8797aa"/>
@@ -41,7 +41,7 @@
     <text x="45" y="280" class="body">Daily</text>
     <text x="45" y="303" class="body">Manual</text>
     <text x="236" y="292" class="label">Nightly</text>
-    <text x="393" y="280" class="body">kirimasim, iverilog-uvm, Xezim: every test</text>
+    <text x="393" y="280" class="body">All tests on kirimasim, iverilog-uvm and Xezim</text>
     <text x="393" y="303" class="body">Publishes the results branch</text>
   </g>
   <g>
@@ -49,7 +49,7 @@
     <path class="divider" d="M 215 342 V 390 M 371 342 V 390"/>
     <text x="45" y="373" class="body">Manual</text>
     <text x="236" y="373" class="label">Measure</text>
-    <text x="393" y="361" class="body">Verilator: named tests, with or without a tag</text>
+    <text x="393" y="361" class="body">Named Verilator tests with or without a tag</text>
     <text x="393" y="384" class="body">Reports verdicts and reasons</text>
   </g>
   <g>
@@ -57,7 +57,7 @@
     <path class="divider" d="M 215 423 V 471 M 371 423 V 471"/>
     <text x="45" y="454" class="body">Manual</text>
     <text x="236" y="454" class="label">Compare</text>
-    <text x="393" y="442" class="body">iverilog-uvm: the 31 stage representatives</text>
-    <text x="393" y="465" class="body">Seeds 1 and 73; changes no record</text>
+    <text x="393" y="442" class="body">31 stage representatives on iverilog-uvm</text>
+    <text x="393" y="465" class="body">Seeds 1 and 73 · no changes to records</text>
   </g>
 </svg>

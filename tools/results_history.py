@@ -1022,7 +1022,7 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
                (952, tr("Unsupported", "未対応"))]
     top = last + 46
     body.append(text(name_x, top - 16, tr("Simulator", "シミュレータ"), "muted strong"))
-    body.append(text(bar_x, top - 16, tr("Matches and change", "一致数と前回比"), "muted strong"))
+    body.append(text(bar_x, top - 16, tr("Matches / total and change", "一致数／対象件数と前回比"), "muted strong"))
     for x, heading in columns:
         body.append(text(x, top - 16, heading, "small strong", "middle"))
     scale = max([ran(info) for _, info in latest.values()] + [newest.get("tests", 0), 1])
@@ -1055,10 +1055,10 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
                             f'width="{w:.1f}" height="14" style="stroke:none"/>')
             x += w
         c = info["counts"]
+        # A carried-forward row or a two-state run can cover a different suite size.
+        total = ran(info)
         body.append(text(bar_x, y + 14,
-                         tr(f"{c['pass']} match ({percent(c['pass'], ran(info))})",
-                            f"一致 {c['pass']}件（{percent(c['pass'], ran(info))}）"),
-                         "strong"))
+                         f"{c['pass']} / {total} ({percent(c['pass'], total)})", "strong"))
         body.append(f'<rect class="track" x="598" y="{y + 8}" width="257" height="42" rx="5"/>')
         values = [c["fail"], counts["library"], counts["interpretation"], counts["fail"],
                   c["known"], c["unsupported"]]

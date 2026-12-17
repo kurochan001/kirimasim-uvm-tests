@@ -334,7 +334,12 @@ class Update(unittest.TestCase):
         self.assertIn("| Fail total | Accellera UVM implementation | Spec interpretation | Other failures |", english)
         self.assertIn("| 1 | 1 | 0 | 0 | 1 (0) |", english)
         self.assertIn("| Fail 合計 | Accellera UVM 実装 | 規格解釈 | その他の不一致 |", japanese)
-        self.assertIn("Accellera UVM 実装", (charts / "summary.ja.svg").read_text(encoding="utf-8"))
+        summary_ja = (charts / "summary.ja.svg").read_text(encoding="utf-8")
+        self.assertIn("Accellera UVM 実装", summary_ja)
+        # The older iverilog-uvm row has only two results, including one unsupported.
+        for chart in (summary, summary_ja):
+            self.assertIn("2 / 4 (50.0%)", chart)
+            self.assertIn("1 / 2 (50.0%)", chart)
 
     def test_a_carried_forward_run_keeps_its_combined_count(self):
         old = self.add("2026-12-10T17:00:00Z", "", result("ghost", "Ghost", {"u18/test_c": "fail"}))

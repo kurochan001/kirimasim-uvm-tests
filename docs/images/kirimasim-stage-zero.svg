@@ -2,8 +2,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception -->
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="351"
      viewBox="0 0 820 351" role="img" aria-labelledby="title desc" xml:lang="en">
-  <title id="title">Stage 0 of the kirimasim UVM tests</title>
-  <desc id="desc">The stage-0 fixture imports uvm_pkg. Simulation stops at the associative-array member uvm_policy::m_extensions. A standalone array with integer keys and values, int values[int], parses in kirimasim but does not run. The same standalone example prints 41 in Verilator.</desc>
+  <title id="title">Stage 0 of the kirimasim 0.4.0 UVM tests</title>
+  <desc id="desc">The stage-0 fixture imports uvm_pkg. Simulation stops at the associative-array member uvm_policy::m_extensions. A standalone array with integer keys and values, int values[int], parses in kirimasim 0.4.0 but does not run. The same standalone example prints 41 in Verilator.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .label { font-size: 20px; font-weight: 700; }
