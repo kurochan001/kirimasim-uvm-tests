@@ -2,7 +2,7 @@
  "name": "kirimasim",
  "version": "kirimasim 0.6.1 (commit 331705983e6e), built with GNU 13.3.0",
  "time": "2026-12-12T10:01:12Z",
- "suite_commit": "4babfa4e343e33d5d35cb3632587baf74fe38256",
+ "suite_commit": "ab13e1224b6e260735ca5f5c8461793b85ede85a",
  "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48952383796",
  "source_commit": "331705983e6ed330a639d23aa6578a2bc65141e9",
  "tests": {

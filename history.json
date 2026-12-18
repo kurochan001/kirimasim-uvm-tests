@@ -2,8 +2,8 @@
  "runs": [
   {
    "time": "2026-12-04T07:57:13Z",
-   "suite_commit": "10bdfbbe3ab98a34d7036bd93a5d24da64068dcd",
-   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/46da1e344c7ea394b001d0b6705bf8dfebef8f0d/docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep",
+   "suite_commit": "8c78e3b297b28f6fa6cf384655fb02f288077059",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/b4be54af2b7ce94d29171859cce3498d44e3e8ea/docs/ghost-dual-handoff.md#december-4-full-library-mode-sweep",
    "tests": 2826,
    "chapters": {
     "u01": 39,
@@ -194,8 +194,8 @@
   },
   {
    "time": "2026-12-05T13:27:45Z",
-   "suite_commit": "761b6441a1e37f4ff9e2feffbd5132a91df8e118",
-   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/46da1e344c7ea394b001d0b6705bf8dfebef8f0d/docs/history.md#2026-12-05-lyra-over-every-input",
+   "suite_commit": "2c0bff25f02b046063ad7de3e5e4014c26d1c67d",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/b4be54af2b7ce94d29171859cce3498d44e3e8ea/docs/history.md#2026-12-05-lyra-over-every-input",
    "tests": 2826,
    "chapters": {
     "u01": 39,
@@ -394,7 +394,7 @@
   },
   {
    "time": "2026-12-11T14:20:15Z",
-   "suite_commit": "43d790dfab6e1e6986fcd8f37f21ad3c036defbf",
+   "suite_commit": "0a3578d9f34c565be4bfa74f276867cb07f9c2c9",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48786147253",
    "tests": 2826,
    "chapters": {
@@ -775,7 +775,7 @@
   },
   {
    "time": "2026-12-11T22:48:30Z",
-   "suite_commit": "14e47d79b432c8e836e29e750f1063698dfd4a3a",
+   "suite_commit": "88dbbd27f8ba21f3f9803faaa2cb9f3254fec9fb",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48876882951",
    "tests": 2826,
    "chapters": {
@@ -1382,7 +1382,7 @@
   },
   {
    "time": "2026-12-12T00:28:49Z",
-   "suite_commit": "8b89d2c8e3bcd16bc772f0b623cd678f8f4713e7",
+   "suite_commit": "9472f450c4bddac14cb8bcf24f2e627c90469178",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48892443600",
    "tests": 2826,
    "chapters": {
@@ -2311,7 +2311,7 @@
   },
   {
    "time": "2026-12-12T10:01:12Z",
-   "suite_commit": "4babfa4e343e33d5d35cb3632587baf74fe38256",
+   "suite_commit": "ab13e1224b6e260735ca5f5c8461793b85ede85a",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48952383796",
    "tests": 2826,
    "chapters": {
@@ -3448,7 +3448,7 @@
   },
   {
    "time": "2026-12-13T08:02:28Z",
-   "suite_commit": "69202e8ead5ca5eac90b30481bd1e756230bbadd",
+   "suite_commit": "f36e8093c2a0fea6399a54461ec7a6af761e9873",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49077712605",
    "tests": 2826,
    "chapters": {
@@ -4500,8 +4500,8 @@
   },
   {
    "time": "2026-12-14T01:18:08Z",
-   "suite_commit": "6f72b998c47ec72f12b3a610c6ecf1c701f73450",
-   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/722d75e758dc9a70b328c93043d358e4ec265239/docs/ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032",
+   "suite_commit": "e68e039a4a84191bf6de0e63322f33d52fcf165b",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/fd7a0a5c78757fb9d444eba69faea14afe59e52c/docs/ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032",
    "tests": 2826,
    "chapters": {
     "u01": 39,
@@ -4715,7 +4715,7 @@
   },
   {
    "time": "2026-12-14T09:00:44Z",
-   "suite_commit": "244d3d8f1e162b3d833046e7b0ecb387b97317da",
+   "suite_commit": "c273b47a343df4da73cabe7c559d1aafb9a21bd1",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49229760166",
    "tests": 2826,
    "chapters": {
@@ -5325,7 +5325,7 @@
   },
   {
    "time": "2026-12-14T12:04:46.403482+00:00",
-   "suite_commit": "6f72b998c47ec72f12b3a610c6ecf1c701f73450",
+   "suite_commit": "e68e039a4a84191bf6de0e63322f33d52fcf165b",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743",
    "tests": 2826,
    "chapters": {
@@ -5505,7 +5505,7 @@
   },
   {
    "time": "2026-12-15T14:12:30Z",
-   "suite_commit": "244d3d8f1e162b3d833046e7b0ecb387b97317da",
+   "suite_commit": "c273b47a343df4da73cabe7c559d1aafb9a21bd1",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49546171914",
    "tests": 2826,
    "chapters": {
@@ -6120,7 +6120,7 @@
   },
   {
    "time": "2026-12-16T10:24:48Z",
-   "suite_commit": "6be5a233eff8d24d9d62998be8615f474d9c81aa",
+   "suite_commit": "0ba1ef88ade3cbd3aecf7318426d4561e7272fac",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49746903541",
    "tests": 2826,
    "chapters": {
@@ -6700,7 +6700,7 @@
   },
   {
    "time": "2026-12-16T12:59:44Z",
-   "suite_commit": "6be5a233eff8d24d9d62998be8615f474d9c81aa",
+   "suite_commit": "0ba1ef88ade3cbd3aecf7318426d4561e7272fac",
    "run_url": "",
    "tests": 2826,
    "chapters": {
@@ -6992,7 +6992,7 @@
   },
   {
    "time": "2026-12-17T01:21:32Z",
-   "suite_commit": "6be5a233eff8d24d9d62998be8615f474d9c81aa",
+   "suite_commit": "0ba1ef88ade3cbd3aecf7318426d4561e7272fac",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49929483020",
    "tests": 2826,
    "chapters": {
@@ -7572,7 +7572,7 @@
   },
   {
    "time": "2026-12-17T22:13:13Z",
-   "suite_commit": "292eabf9893ed23235c37e797779bae2e646de9d",
+   "suite_commit": "5ff2fa4d36bf9cef3b0718cf43512df27826a1f5",
    "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50154166168",
    "tests": 2829,
    "chapters": {

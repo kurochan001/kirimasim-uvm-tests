@@ -2,7 +2,7 @@
  "name": "Verilator",
  "version": "Verilator 5.054 2026-11-01 rev v5.054",
  "time": "2026-12-14T12:04:46.403482+00:00",
- "suite_commit": "6f72b998c47ec72f12b3a610c6ecf1c701f73450",
+ "suite_commit": "e68e039a4a84191bf6de0e63322f33d52fcf165b",
  "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",

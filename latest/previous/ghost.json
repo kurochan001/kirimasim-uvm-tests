@@ -2,8 +2,8 @@
  "name": "Ghost",
  "version": "private build bab5ba40edd9",
  "time": "2026-12-14T01:18:08Z",
- "suite_commit": "6f72b998c47ec72f12b3a610c6ecf1c701f73450",
- "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/722d75e758dc9a70b328c93043d358e4ec265239/docs/ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032",
+ "suite_commit": "e68e039a4a84191bf6de0e63322f33d52fcf165b",
+ "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/blob/fd7a0a5c78757fb9d444eba69faea14afe59e52c/docs/ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032",
  "source": "local",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",

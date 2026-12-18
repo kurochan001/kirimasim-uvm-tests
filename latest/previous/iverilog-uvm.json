@@ -2,7 +2,7 @@
  "name": "iverilog-uvm",
  "version": "Icarus Verilog version 13.0 (devel) (b69e6398)",
  "time": "2026-12-17T01:21:32Z",
- "suite_commit": "6be5a233eff8d24d9d62998be8615f474d9c81aa",
+ "suite_commit": "0ba1ef88ade3cbd3aecf7318426d4561e7272fac",
  "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49929483020",
  "source_commit": "b69e639818e28591655460aee37569c47b43c417",
  "tests": {
