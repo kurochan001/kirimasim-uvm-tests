@@ -7643,3 +7643,9 @@ In pinned mode, [`run_ghost.py`](../tools/run_ghost.py) can now check the exact 
 - The test count of annex B in [the root table](requirements.md#review-work-queue-and-root-totals) (246) and the number of spec-only tests in [the handoff](handoff.md#files-and-local-material) (481) follow the current suite.
 
 No test, expectation, runner or fingerprint changes.
+
+## 2026-12-18 The test of two waiting processes becomes spec-only
+
+The [test](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) of two processes in `wait_modified()` loses its `verilator@5.054` tag and gets an entry with the cause `library`. The pinned task clears a shared flag as soon as one process resumes, so the process order, which IEEE 1800-2023 leaves open, decides whether the other returns. Four of the six simulators do not match. [Cause and control experiment](known-differences.md#two-processes-waiting-for-one-resource)
+
+The expected output and the review status are unchanged. Of 2,829 tests, 2,347 are tagged and 482 are spec-only (474 two-state and eight four-state). 2,432 measure a simulator against the standard, and 397 have a library or interpretation cause. The December 14 full Regression measured the test while it was tagged.

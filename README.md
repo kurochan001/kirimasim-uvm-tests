@@ -23,7 +23,7 @@ If UVM is new to you, [the reading guide](docs/reading-guide.md#what-this-reposi
 Each test records the basis for its expectation in `:oracle:`. The `spec` tag refers to the cited standard. The `verilator@5.054` tag also records reproduction on the pinned release. [Standards and expectations](docs/glossary.md#standards-and-expectations)
 
 > **The current suite contains 2,829 tests.** Across 22 chapter and annex directories, 2,729 tests run simulations and 100 check rejection of illegal designs.
-> The Verilator tag covers 2,348 tests. The 481 spec-only tests include 473 two-state and eight four-state cases.
+> The Verilator tag covers 2,347 tests. The 482 spec-only tests include 474 two-state and eight four-state cases.
 > [Two tests added on December 17](docs/accellera-pr1.md) check service selection on the first `uvm_init` call and the total and per-ID error counts. [A third, added on December 18](tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv), checks that a byte array restores every byte up to the default packer capacity. The compatibility check and diagnostic example are outside this count.
 
 **M4 is in progress.** All 4,218 [draft requirements](docs/requirements.md#counting-unit-and-scope-proposal) link directly to 2,773 tests. The other 56 tests serve as controls. Every test records AI review (`:spec_check: ai`). Human review remains open, including the [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted). Of the identifiers, 2,062 are partially decomposed and 445 have AI classifications. [None remain unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work), but the scope and denominator still await approval. M1–M3 targets remain open.
@@ -113,14 +113,14 @@ The fetcher downloads the pinned Accellera UVM 2020.3.2 library from accellera.o
 To see what that case checks, [follow the worked example](docs/reading-guide.md#follow-one-test-through-the-files) from its source to its expected output and requirement.
 The saved JSON lists each case's judgment; [an example for opening it](docs/reading-guide.md#open-the-result-json) shows how to read it. If it reports a difference, [Trace a difference](docs/reading-guide.md#trace-a-difference) shows how to locate the checked expectation and execution conditions.
 
-Run all 2,348 Verilator-tagged tests (2,253 runtime checks and 95 expected compiler rejections) with this command.
+Run all 2,347 Verilator-tagged tests (2,252 runtime checks and 95 expected compiler rejections) with this command.
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-Add `--all` to run all 2,821 two-state tests, including the 473 spec-only cases.
+Add `--all` to run all 2,821 two-state tests, including the 474 spec-only cases.
 A mismatch in a spec-only test is recorded as `known`. A mismatch in a tagged test fails the command. `-j` controls concurrent tests and `--build-jobs` controls C++ jobs within each build; [Q13](docs/faq.md#q13-why-is-compilation-heavy-and-what-do-the-two-job-options-control) explains the build cost.
 Each runtime model is built once and run in a fresh process for each seed.
 All Verilator models use `--timescale 1ns/1ps`; [Time unit and report declarations](docs/testing.md#time-unit-and-report-declarations) explains the permitted default-server `UVM_ERROR`/`UVM_FATAL` lines and their clause basis.
@@ -158,16 +158,16 @@ The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blo
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
 - **Nightly and Ghost** used suite `6be5a233` and UVM 2020.3.2. Ghost ran locally and required a match at both seeds 1 and 73. Its 394 failures comprised 327 UVM implementation differences, 65 spec interpretation differences and two other failures. [Why 93 more tests matched](docs/ghost-dual-handoff.md#december-16-library-mode-retest)
-- **Verilator** ran the [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) on the two-state cases at `6f72b998` with UVM 2020.3.2 and runtime seeds 1 and 73. The 2,350 matches include [all 2,347 tests tagged at the time](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.md#running-the-suite) and three spec-only tests. The [resource pool test change](docs/known-differences.md#virtual-methods-of-the-resource-pool) removed one tag. Two new tagged tests brought the count to 2,348.
+- **Verilator** ran the [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) on the two-state cases at `6f72b998` with UVM 2020.3.2 and runtime seeds 1 and 73. The 2,350 matches include [all 2,347 tests tagged at the time](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.md#running-the-suite) and three spec-only tests. The [resource pool test change](docs/known-differences.md#virtual-methods-of-the-resource-pool) removed one tag. Since then two tagged tests were added and the [test of two waiting processes](docs/known-differences.md#two-processes-waiting-for-one-resource) lost its tag, so 2,347 are tagged now.
 - **Lyra** ran locally at `761b6441` with UVM 2020.3.1 and its default seed. In the [comparison with official Icarus Verilog](docs/results.md#icarus-verilog-and-lyra-comparison), the official builds stopped while processing the UVM package. The iverilog-uvm row above covers a separate fork.
 
 Matches exclude `known` and `unsupported` results. Unmeasured tests count as neither matches nor failures. A match rate alone cannot establish conformance. [Earlier measurements and alternate conditions](docs/results.md#current-snapshot) include VPI and DPI checks that rerun existing tests under different conditions, so their counts stay outside the suite total.
 
 ### Current tests and known differences
 
-The [test breakdown](docs/images/test-partition.svg) covers the current 2,829 tests. The [cause record](coverage/known_causes.json) classifies the 473 spec-only two-state tests into 329 pinned-library, 66 spec interpretation, 21 simulator and 57 DPI-condition cases. By kind, these are 327 runtime checks, 141 build failures and five accepted illegal designs. The runtime checks include [three packer capacity tests](docs/uvm-findings.md#regression-tests-for-the-three-reports).
+The [test breakdown](docs/images/test-partition.svg) covers the current 2,829 tests. The [cause record](coverage/known_causes.json) classifies the 474 spec-only two-state tests into 330 pinned-library, 66 spec interpretation, 21 simulator and 57 DPI-condition cases. By kind, these are 328 runtime checks, 141 build failures and five accepted illegal designs. The runtime checks include [three packer capacity tests](docs/uvm-findings.md#regression-tests-for-the-three-reports).
 
-One of the eight four-state cases also has a pinned-library difference. `python3 tools/known_causes.py summary` separates the 396 library or interpretation cases from the 2,433 that measure simulator behavior. These categories describe the tests. Actual failures vary by simulator and run conditions. [Causes of the known differences](docs/known-differences.md#causes-of-the-known-differences)
+One of the eight four-state cases also has a pinned-library difference. `python3 tools/known_causes.py summary` separates the 397 library or interpretation cases from the 2,432 that measure simulator behavior. These categories describe the tests. Actual failures vary by simulator and run conditions. [Causes of the known differences](docs/known-differences.md#causes-of-the-known-differences)
 
 Each test has a [bring-up stage](docs/kirimasim-stages.md#how-a-test-gets-its-stage) based on the UVM features it uses. Stage 0 (`uvm_pkg`) has one test, stage 1 (`run_test`) has 1,038, stage 2 (factory) 103, stage 3 (`config_db`) 114, stage 4 (sequence) 340, stage 5 (TLM) 252 and stage 6 (register layer) 981. [Representative tests by stage](docs/kirimasim-stages.md#short-sets) · [Whole-output comparison](docs/results.md#whole-output-comparison)
 

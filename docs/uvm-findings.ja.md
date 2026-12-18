@@ -86,6 +86,7 @@ python3 tools/run_verilator.py --all --seed 1 \
 | テストと条項 | 観測した症状と影響 |
 | --- | --- |
 | [リソースプールの仮想呼び出し](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv)（C.2.4.4.7–8） | 基底型の `lookup_regex` と `lookup_scope` に `virtual` がなく、派生クラスの検索に届きません。[このリポジトリの #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2) で修正したのは検査方法です。[基底側に `virtual` を加えた対照](known-differences.ja.md#リソースプールの仮想メソッド)では両方とも派生側に届きました。 |
+| [1つの変更を待つ2つのプロセス](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)（C.2.3.4、C.2.5.4.2） | `wait_modified()` は、1つのプロセスが再開するとすぐに共有フラグを消すため、もう1つが待ち続けることがあります。kirimasim と Verilator では両方が再開し、Xezim と iverilog-uvm では再開しませんでした。[原因と対照実験](known-differences.ja.md#1つのリソースを待つ2つのプロセス) |
 | [elaboration 終了時のエラー](../tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv)（F.7.3.6） | `uvm_root` がフェーズ開始時に件数を調べるため、その途中で増えたエラーを見落とし、シミュレーション開始まで進みます。[build 中のエラー](../tests/uF/test_root_guard_error_in_build_88.sv)では逆に早く停止します。 |
 | [空キューの取り出し](../tests/u11/test_queue_empty_pop_back_warns_returns_default_and_allows_refill.sv)（11.3.2.8–9） | `pop_back()` の既定値は正しくても、期待する UVM 警告がありません。 |
 | [HDL パスのスライス](../tests/u17/test_hdl_concat_standard_get_slices_returns_the_appended_most_to_least_order.sv)（17.2.3.3） | `uvm_hdl_path_concat` に `get_slices()` がなく、標準 API を使うテストがコンパイルできません。 |
@@ -95,7 +96,6 @@ python3 tools/run_verilator.py --all --seed 1 \
 
 ## 判断を保留した事例
 
-- **実行順に依存する通知**　[`wait_modified()` の待機者2人](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) は、変更後に kirimasim では両方が再開し、Xezim では全員の再開を確認できませんでした。共有フラグを最初の待機者が消すと、ほかの待機者が変更を見逃す可能性があります。[UVM を外した例](repro/2026-12-04/resource_modification_waiters.sv)で消去タイミングを比較できます。シミュレータ間で差があり、原因台帳の `library` 集計には入りません。
 - **シミュレータごとに異なる結果**　[未登録のコールバックを削除するテスト](../tests/uB/test_callback_macro_unregistered_delete_instance_82.sv) は Xezim で警告を確認し、kirimasim では null 参照で止まりました。台帳は固定版のキュー参照を `library` に分類していますが、警告が出る経路の違いは要調査です。
 - **規格の解釈**　[分割読み出しの最終転送だけが失敗する例](../tests/u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat.sv) で、両シミュレータともミラーが `0x11223344` から `0xCF77A53C` に変わりました。テストは元の値の保持を期待します。19.3.2.1 では転送ごとのステータスのまとめ方が明確でなく、台帳は `interpretation` に分類しています。
 

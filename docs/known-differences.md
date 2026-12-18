@@ -182,9 +182,10 @@ independent bugs. See [macro conditions](faq.md#recording-and-scalar-macro-condi
 and one call of the protected `create_item` from module scope, added on November 24.
 95 match. Subscriber/visitor/proxy/adapter omissions and direct construction
 of the printed virtual builtin dispatcher remain accepted and spec-only without
-runtime. The five compiler acceptances, 466 simulation differences and the two packer
-capacity tests that Verilator matches only through its own difference from IEEE 1800-2023 account
-for all 473 known differences. Legal derived controls do not replace a required rejection.
+runtime. The five compiler acceptances, 466 simulation differences, the two packer
+capacity tests that Verilator matches only through its own difference from IEEE 1800-2023 and the
+[test of two waiting processes](#two-processes-waiting-for-one-resource) that it matches through its process order account
+for all 474 known differences. Legal derived controls do not replace a required rejection.
 
 Field-access auditing retains 5 new runtime differences at seed 1 without
 seed 73. Register write/read pre hooks observe FDRC instead of the preserved
@@ -640,13 +641,13 @@ A cause explains why a known difference does not reach its expectation; it never
 
 | Cause | Meaning | Evidence | Entries |
 | --- | --- | --- | --- |
-| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 329 |
+| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 330 |
 | interpretation | The cited text admits another reading, which the library follows | Cited clauses; the test's reading and the other one; the basis of the readings | 66 |
 | simulator | Verilator differs from IEEE 1800-2023 | A reproducer without UVM, for kirimasim-tests | 21 |
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
 | unassigned | Not diagnosed yet | None | 0 |
 
-![Three bars. By the Verilator 5.054 record, the 2829 tests are 2348 tagged, 473 spec-only two-state tests and 8 four-state tests. The 473 have the causes library 329, interpretation 66, simulator 21 and condition 57. By what a simulator's result measures, 2433 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 396 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
+![Three bars. By the Verilator 5.054 record, the 2829 tests are 2347 tagged, 474 spec-only two-state tests and 8 four-state tests. The 474 have the causes library 330, interpretation 66, simulator 21 and condition 57. By what a simulator's result measures, 2432 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 397 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
 
 The first batch classifies the 140 build differences and the five accepted illegal designs. Sixty-one builds need the HDL or command-line DPI condition, and 57 of them match there; the other 84 inputs have library, interpretation or simulator causes. The second batch classifies 54 runtime differences: all of those in u01, u06 to u11, u13, uD and uG, and three each in uC and uE. The third batch classifies the other 264 runtime differences, in u05, u12, u14 to u16, u18, u19, uB, uC, uE and uF, and the four DPI-condition inputs that still differ under their runner, which all have library causes; no entry is unassigned now. It adds 214 library, 41 interpretation and 13 simulator causes. Two ordinary fixtures read the command line and one matches a regular expression without selecting a DPI condition; in the UVM_NO_DPI configuration of the ordinary run, the pinned library returns no arguments and matches only globs, so they count as library causes that a DPI condition could measure. The build categories in [the result breakdown](results.md#interpretation) group symptoms, such as a missing API name, so their counts differ from these causes. Of the library causes, three are listed in the pinned library's DEVIATIONS.md: the two inputs of the default apply_config_settings mode (issue 3, 13.1.5.1) and the get_local_map input with a null map (issue 2, 18.4.3.6); its first issue, 18.2.3.4, concerns no known input.
 
@@ -662,7 +663,7 @@ An entry may also carry `verilator_match`, the name of a reproducer. It is for a
 
 `python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. With `--results`, the known records of a combined runner JSON must match the entries without `verilator_match`, and the entries with it must be pass records. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded; Check runs both.
 
-For kirimasim, `summary` separates 2433 inputs that measure a simulator against the standard from 396 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2348 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 417 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
+For kirimasim, `summary` separates 2432 inputs that measure a simulator against the standard from 397 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2347 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 418 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
 
 ## Pinned-library limitations
 
@@ -1353,7 +1354,7 @@ cannot build because the pinned library also declares unlisted pure helpers.
 The missing-standard-hook negative supplies original compatibility bodies only
 to isolate the specified rejection. It does not repair that legal extension.
 
-Across the suite, 2348 tests have the `verilator@5.054` oracle tag and 481
+Across the suite, 2347 tests have the `verilator@5.054` oracle tag and 482
 cases are spec-only, eight of them four-state. The 9.6 child-task kill fixture was a known
 difference on the pinned combination of Verilator 5.052, where the child performed its
 delayed write during a later phase; the 146th expansion's 5.054 measurement
@@ -1364,9 +1365,9 @@ waiter before calling `reset(1)`. Clause 10.1.1.2.8 requires both to wake
 without callbacks. The pinned Verilator run reaches the blocked-state
 observation, then its watchdog expires. The cause record classifies this as a simulator difference. Its reproducer `class-event-trigger-then-reassign` triggers a class-member event and reassigns it in the same function.
 
-The 481 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
-The ordinary runner selects 2348 tagged checks (2253 runtime and 95 compile rejections); the full Regression also runs the 473 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 473 two-state spec-only cases and records mismatches or build failures as `known`.
-Of the 327 runtime checks, the two direct packer capacity tests match on Verilator and 325 have recorded runtime differences. The ordinary runner stops at the first mismatch. Separate runs confirmed the [resource pool dispatch difference](#virtual-methods-of-the-resource-pool) at both seeds. The report-handler action reset, unbound
+The 482 spec-only cases retain standard-derived expected output or compiler diagnostics. [Eight four-state cases](#four-state-spec-only-tests)
+The ordinary runner selects 2347 tagged checks (2252 runtime and 95 compile rejections); the full Regression also runs the 474 two-state spec-only cases and records the differences as `known`. With no explicit paths, `--all` also selects the 474 two-state spec-only cases and records mismatches or build failures as `known`.
+Of the 328 runtime checks, the two direct packer capacity tests and the [test of two waiting processes](#two-processes-waiting-for-one-resource) match on Verilator, and 325 have recorded runtime differences. The ordinary runner stops at the first mismatch. Separate runs confirmed the [resource pool dispatch difference](#virtual-methods-of-the-resource-pool) at both seeds. The report-handler action reset, unbound
 sequence library, repeated byte enables, empty byte enables, read length,
 polling after cancellation, wide-register byte enables and active virtual-register
 region release differ at both seeds. Both-seed differences also include
@@ -1428,6 +1429,20 @@ On December 16, 2026, both seeds 1 and 73 gave the following observations with D
 
 In kirimasim, changing only the base `lookup_regex` gave 1 / 0 and changing only `lookup_scope` gave 0 / 1. Both expectations remain 1. The revised test carries `:oracle: spec`. The ordinary Verilator runner reports `known` when it runs the test, and Nightly counts the kirimasim mismatch among those caused by the pinned library.
 
+## Two processes waiting for one resource
+
+The [test](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) starts two processes in `wait_modified()`, writes an equal value and then a changed one. Both processes must return after the changed write (C.2.3.4, C.2.5.4.2). The pinned task waits for one flag that all processes share and clears it as soon as it resumes (`wait (modified == 1);` and `modified = 0;` in `src/base/uvm_resource_base.svh`). If the first process clears the flag before the second one evaluates its wait again, the second stays blocked. IEEE 1800-2023 4.7 leaves the order of processes that are ready together open, so the result depends on the simulator and the cause is `library`.
+
+| Simulator | Library | Both processes return |
+| --- | --- | --- |
+| Verilator 5.054, kirimasim 0.6.2 | UVM 2020.3.2 | Yes |
+| iverilog-uvm, Xezim, Ghost | UVM 2020.3.2 | No |
+| Lyra `3bdf49ae` | UVM 2020.3.1 | No |
+
+In an isolated copy of UVM 2020.3.1, clearing the flag one `#0` later made the test match on Ghost at seeds 1 and 73. A [standalone example](repro/2026-12-04/resource_modification_waiters.sv) shows the same effect without UVM. [Control experiment](ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4)
+
+The test had the `verilator@5.054` tag until December 18, 2026. Its match there comes from the order in which Verilator runs the two processes. No difference from IEEE 1800-2023 is shown, so its entry has no `verilator_match`. Like the low-history GREEDY test, it is spec-only although Verilator matches it at seeds 1 and 73. The expected output is unchanged.
+
 ## Printed report callback alias
 
 Here “printed” means the literal declaration in the standard, whose wording may conflict with its heading; [the correction guide](faq.md#q18-how-should-i-report-or-correct-a-wrong-expectation) explains how to report an interpretation that needs review.
@@ -1485,7 +1500,7 @@ Spec-only cases retain standard-derived expectations even without a fixed-releas
 
 A control exercises a separate premise to help interpret a difference, and [the requirement-link guide](requirements.md#citations-requirements-and-execution-evidence) explains how its result relates to the original case.
 
-The explanatory notes and grouped list below link 461 of the 473 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 473. Several cases exercise the same limitation.
+The explanatory notes and grouped list below link 462 of the 474 two-state spec-only cases; the [cause record](../coverage/known_causes.json) lists all 474. Several cases exercise the same limitation.
 
 - [test_memory_explicit_access_policy_0_104](../tests/u18/test_memory_explicit_access_policy_0_104.sv).
 - [test_memory_explicit_access_policy_1_104](../tests/u18/test_memory_explicit_access_policy_1_104.sv).

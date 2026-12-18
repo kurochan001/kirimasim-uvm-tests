@@ -2943,9 +2943,9 @@ shardはworkflowが選んだテストを分割した1区画で、CheckとRegress
 ### Q268. Checkをshardへ分割すると必要なテスト範囲は減りますか？
 
 いいえ。Checkはcanaryに加え、タグ付きテストと[互換性検査・診断例](accellera-pr1.ja.md#追加分の実行方法)のうち、記録した入力が変わったものを実行します。変更を網羅できない場合は警告を出し、canaryだけを実行します。
-全体のRegressionはタグ付き2348検査と2値でspecのみの473件を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
+全体のRegressionはタグ付き2347検査と2値でspecのみの474件を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
 runtime seed 1／73と期待compiler拒否95件は元の判定を保ちます。
-分割の検証でhosted CI成功や適合性は立証しません。現在の結果は各workflowのページで確認してください。既知差分473件は通常の既定CI選択に含めません。
+分割の検証でhosted CI成功や適合性は立証しません。現在の結果は各workflowのページで確認してください。既知差分474件は通常の既定CI選択に含めません。
 
 ## recordingとscalar macroの条件
 

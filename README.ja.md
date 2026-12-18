@@ -23,7 +23,7 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 各テストの `:oracle:` は期待値の根拠を示します。`spec` は規格の条項を、`verilator@5.054` は固定版でも期待値を再現できたことを示します。[規格と期待値](docs/glossary.ja.md#規格と期待値)
 
 > **現在のスイートは2,829件です。** 22の章・付録に、シミュレーション2,729件と不正な設計の拒否を確認する100件があります。
-> Verilator タグ付きが2,348件、`spec` のみが481件（2値473件、4値8件）です。
+> Verilator タグ付きが2,347件、`spec` のみが482件（2値474件、4値8件）です。
 > [12月17日に追加した2件](docs/accellera-pr1.ja.md)は、初回の `uvm_init` で選ばれるサービスと、エラーの総数・ID別件数を検査します。[12月18日に追加した1件](tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv)は、既定のパッカー容量まで、バイト配列から全バイトを復元できることを検査します。互換性検査と診断例は集計外です。
 
 **M4 を進めています。** [要求案](docs/requirements.ja.md#計数単位と対象範囲の案)4,218件に2,773件のテストを直接対応付け、残る56件は対照実験として登録しました。全テストに AI による照合（`:spec_check: ai`）を記録しています。人による照合は未記録で、[memory-walk の解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)も確認が必要です。識別子のうち2,062件は一部を分解し、445件は AI が分類しました。[未評価は0件](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)ですが、範囲と分母は未承認で、M1〜M3 の目標も未達です。
@@ -109,14 +109,14 @@ fetcherは固定したAccellera UVM 2020.3.2をaccellera.orgから取得して�
 その1件が何を確かめるかは、ソースから期待出力、要求へ辿る[具体例](docs/reading-guide.ja.md#1件のテストをファイルで辿る)で確認できます。
 保存したJSONにはケースごとの判定があり、読み方は[ファイルを開く具体例](docs/reading-guide.ja.md#結果jsonを開く)で確認できます。差分を報告した場合は、[差分を調べる](docs/reading-guide.ja.md#差分を調べる)の手順で、検査した期待値と実行条件を確認できます。
 
-Verilator タグ付きの2,348件（実行時の検査2,253件、コンパイル拒否の検査95件）をすべて実行する場合は、次のコマンドを使います。
+Verilator タグ付きの2,347件（実行時の検査2,252件、コンパイル拒否の検査95件）をすべて実行する場合は、次のコマンドを使います。
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator.json
 ```
 
-`--all` を付けると、`spec` のみの473件を含む2値テスト全2,821件を実行します。
+`--all` を付けると、`spec` のみの474件を含む2値テスト全2,821件を実行します。
 `spec` のみのテストの不一致は `known` として記録し、タグ付きテストの不一致はコマンドの失敗とします。
 `-j`は並行するテスト数、`--build-jobs`は各ビルド内のC++ジョブ数で、ビルドに時間がかかる理由は[Q13](docs/faq.ja.md#q13-ビルドが重い理由と2種類の並列数の違いは何ですか)で説明しています。
 runtimeの各モデルは一度ビルドし、seedごとに新しいプロセスで実行します。
@@ -153,16 +153,16 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
 - **Nightly と Ghost** はスイート `6be5a233`、UVM 2020.3.2 での測定です。Ghost はローカル実行で、シード1・73の両方で一致したものを数えます。失敗394件の内訳は UVM 実装327件、規格解釈65件、その他2件です。 [93件改善した理由](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
-- **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) は、`6f72b998` の2値テストを UVM 2020.3.2 で測定しました。実行時のシードは1・73です。一致2,350件には[当時のタグ付き2,347件](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.ja.md#スイートの実行)と `spec` のみの3件が含まれます。その後、[リソースプールの検査変更](docs/known-differences.ja.md#リソースプールの仮想メソッド)で1件のタグを外し、タグ付きの新規2件を加えたため、現在は2,348件です。
+- **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) は、`6f72b998` の2値テストを UVM 2020.3.2 で測定しました。実行時のシードは1・73です。一致2,350件には[当時のタグ付き2,347件](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.ja.md#スイートの実行)と `spec` のみの3件が含まれます。その後、[リソースプールの検査変更](docs/known-differences.ja.md#リソースプールの仮想メソッド)で1件のタグを外し、タグ付きの新規2件を加え、[2つのプロセスが待つテスト](docs/known-differences.ja.md#1つのリソースを待つ2つのプロセス)のタグも外したため、現在は2,347件です。
 - **Lyra** は `761b6441`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)では、公式版は UVM パッケージの処理中に停止しました。表の iverilog-uvm は別のフォークです。
 
 `known` と `unsupported` は一致に含めません。未測定のテストは一致にも失敗にも数えません。一致率だけで規格への適合性は判断できません。[過去の測定と別条件での実行結果](docs/results.ja.md#現在のスナップショット)には VPI と DPI を使った検査もあります。同じテストを条件を変えて測っているため、総数には加算しません。
 
 ### 現在のテストと既知差分
 
-[テストの分類図](docs/images/test-partition.ja.svg)は現在の2,829件を対象にしています。2値で `spec` のみの473件を[原因の記録](coverage/known_causes.json)で分類すると、固定版ライブラリ329件、規格解釈66件、シミュレータ21件、DPI の実行条件57件です。検査の種類別では実行時327件、ビルド失敗141件、不正な設計の受理5件です。 実行時の検査には[packer の容量を調べる3件](docs/uvm-findings.ja.md#報告した3件の回帰テスト)も含まれます。
+[テストの分類図](docs/images/test-partition.ja.svg)は現在の2,829件を対象にしています。2値で `spec` のみの474件を[原因の記録](coverage/known_causes.json)で分類すると、固定版ライブラリ330件、規格解釈66件、シミュレータ21件、DPI の実行条件57件です。検査の種類別では実行時328件、ビルド失敗141件、不正な設計の受理5件です。 実行時の検査には[packer の容量を調べる3件](docs/uvm-findings.ja.md#報告した3件の回帰テスト)も含まれます。
 
-4値の8件のうち1件にも固定版ライブラリの差分があります。`python3 tools/known_causes.py summary` は、ライブラリまたは規格解釈に関係する計396件と、シミュレータの動作を評価する2,433件を分けます。これはテストの分類で、各実行で失敗した件数はシミュレータや条件によって変わります。[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)
+4値の8件のうち1件にも固定版ライブラリの差分があります。`python3 tools/known_causes.py summary` は、ライブラリまたは規格解釈に関係する計397件と、シミュレータの動作を評価する2,432件を分けます。これはテストの分類で、各実行で失敗した件数はシミュレータや条件によって変わります。[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)
 
 [立ち上げ段階](docs/kirimasim-stages.ja.md#テストの段階の決め方)は、使う UVM 機能に応じて各テストに割り当てます。段階0（`uvm_pkg`）が1件、1（`run_test`）が1,038件、2（factory）が103件、3（`config_db`）が114件、4（sequence）が340件、5（TLM）が252件、6（レジスタ層）が981件です。[段階ごとの代表テスト](docs/kirimasim-stages.ja.md#短いセット) · [全出力の比較](docs/results.ja.md#全出力の比較)
 

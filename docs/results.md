@@ -228,12 +228,12 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 329 library, 66 interpretation,
+differences separately from the symptom categories below: 330 library, 66 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
-The 473 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
-expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 468 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023.
-The simulation cases comprise 327 runtime checks and 141 build failures. The [revised resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) differs at both seeds with the pinned library. The report-handler
+The 474 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
+expectations; the eight four-state spec-only cases have no Verilator record. Five are illegal compiler acceptances; 469 are simulation cases, two of which Verilator matches only through its own difference from IEEE 1800-2023 and [one of which](known-differences.md#two-processes-waiting-for-one-resource) it matches through its process order.
+The simulation cases comprise 328 runtime checks and 141 build failures. The [revised resource pool test](known-differences.md#virtual-methods-of-the-resource-pool) differs at both seeds with the pinned library. The report-handler
 reset, unbound sequence library, repeated byte enables, empty byte enables,
 read length, polling after cancellation, wide-register byte enables and active
 virtual-register region release differ at both seeds. Reconfigured THRIFTY
@@ -551,9 +551,9 @@ the initial comparison point. Another warning names changed files that only a se
 record's ten reproducers. A green Check covers the selected checks only.
 
 [Regression](../.github/workflows/regression.yml) runs on manual dispatch and
-weekly (Saturdays 17:23 UTC). It runs all 2348 tagged ordinary checks (2253
+weekly (Saturdays 17:23 UTC). It runs all 2347 tagged ordinary checks (2252
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
-and the 473 two-state spec-only tests in 20 disjoint shards (one of 142 and nineteen of 141), at most 4 concurrent so
+and the 474 two-state spec-only tests in 20 disjoint shards (one of 142 and nineteen of 141), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
 separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be

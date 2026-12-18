@@ -5,7 +5,7 @@
 :type: simulation
 :lrm: 1800.2-2020 C.2.3.4 C.2.5.4.2 C.3.2.3.2 1800-2023 6.21 8.20 8.21
 :uvm: 2020.3.2
-:oracle: spec verilator@5.054
+:oracle: spec
 :spec_check: ai
 :fourstate: no
 :nondeterministic: no

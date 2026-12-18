@@ -7068,7 +7068,7 @@
     },
     "uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write": {
       "primary_clause": "C.2.3.4",
-      "inputs_sha256": "c6bd5a00776ef7c71ea8461206b574b3652b8c9d6e5136973764567a0737f763"
+      "inputs_sha256": "7004a7cafb880e0d5905d72a46828357b695494c391749d0760aa70c8fbcdba4"
     },
     "uC/test_resource_pool_bare_class_declaration_rejects_an_object_receiver": {
       "primary_clause": "C.2.4.1",
