@@ -24,7 +24,7 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 > **現在のスイートは2,829件です。** 22の章・付録に、シミュレーション2,729件と不正な設計の拒否を確認する100件があります。
 > Verilator タグ付きが2,348件、`spec` のみが481件（2値473件、4値8件）です。
-> [12月17日に追加した2件](docs/accellera-pr1.ja.md)は、初回の `uvm_init` で選ばれるサービスと、エラーの総数・ID別件数を検査します。互換性検査と診断例は集計外です。
+> [12月17日に追加した2件](docs/accellera-pr1.ja.md)は、初回の `uvm_init` で選ばれるサービスと、エラーの総数・ID別件数を検査します。[12月18日に追加した1件](tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv)は、既定のパッカー容量まで、バイト配列から全バイトを復元できることを検査します。互換性検査と診断例は集計外です。
 
 **M4 を進めています。** [要求案](docs/requirements.ja.md#計数単位と対象範囲の案)4,218件に2,773件のテストを直接対応付け、残る56件は対照実験として登録しました。全テストに AI による照合（`:spec_check: ai`）を記録しています。人による照合は未記録で、[memory-walk の解釈](docs/faq.ja.md#q134-memory-walk-algorithmをどう解釈していますか)も確認が必要です。識別子のうち2,062件は一部を分解し、445件は AI が分類しました。[未評価は0件](docs/faq.ja.md#q390-未評価の識別子0件なら残作業も0件ですか)ですが、範囲と分母は未承認で、M1〜M3 の目標も未達です。
 
@@ -141,7 +141,7 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 
 ### 2026年12月17日時点の測定記録
 
-[この日のレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/README.ja.md#シミュレータごとの最新結果)をもとに、各行の対象件数と[判定の内訳](docs/reading-guide.ja.md#結果を読む)を示します。**全行とも、規格テストを2件追加する前の測定です。** 追加後の[12月17日の Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49972967190) では、新規2件、固定の確認用テスト1件、互換性検査と診断例の計5件が Verilator で一致しました。以後の結果は[夜間実行の図](#夜間実行の結果)で確認できます。
+[この日のレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/README.ja.md#シミュレータごとの最新結果)をもとに、各行の対象件数と[判定の内訳](docs/reading-guide.ja.md#結果を読む)を示します。**全行とも、12月17日と18日に規格テストを3件追加する前の測定です。** [12月17日の Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49972967190) では、この日に追加した2件、固定の確認用テスト1件、互換性検査と診断例の計5件が Verilator で一致しました。以後の結果は[夜間実行の図](#夜間実行の結果)で確認できます。
 
 | シミュレータ | 測定日（UTC） | 対象 | 一致 | 実行／拒否 | 失敗 | 既知差分 | 未対応 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -244,6 +244,8 @@ IEEE 1800.2-2020の条項と独立した再現例で期待する動作を説明�
 | [lsi-verification-handbook](https://github.com/kurochan001/lsi-verification-handbook) | 実行できる例で kirimasim も確かめる LSI 検証のハンドブック |
 | [kurochan001/slang](https://github.com/kurochan001/slang) | kirimasim がフロントエンドに使う slang のフォーク |
 | [kirima-meta](https://github.com/kurochan001/kirima-meta) | シリーズのリビジョン、ビルド、横断レビューを管理するメタリポジトリ |
+
+kirima-meta の管理対象に入っていないリポジトリも4つあります。[kirimasim-formal](https://github.com/kurochan001/kirimasim-formal) と [kirimasim-formal-native](https://github.com/kurochan001/kirimasim-formal-native) は有界のフォーマル検証ツール、[kirimasim-formal-tests](https://github.com/kurochan001/kirimasim-formal-tests) は両者を比べて反例を kirimasim で再生するテスト、[kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode) は保存済みの検証結果を表示する拡張です。
 
 ## ライセンス
 

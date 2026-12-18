@@ -286,7 +286,7 @@ The table retains every catalog root, including context and deferred roots; cont
 | 17 | 42 | 11 | 0 | 8 | 0 |
 | 18 | 953 | 667 | 0 | 63 | 0 |
 | 19 | 212 | 179 | 0 | 24 | 0 |
-| B | 280 | 245 | 0 | 9 | 0 |
+| B | 280 | 246 | 0 | 9 | 0 |
 | C | 105 | 78 | 0 | 13 | 0 |
 | D | 120 | 28 | 0 | 8 | 0 |
 | E | 116 | 89 | 0 | 20 | 0 |

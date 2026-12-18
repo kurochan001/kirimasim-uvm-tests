@@ -24,7 +24,7 @@ Each test records the basis for its expectation in `:oracle:`. The `spec` tag re
 
 > **The current suite contains 2,829 tests.** Across 22 chapter and annex directories, 2,729 tests run simulations and 100 check rejection of illegal designs.
 > The Verilator tag covers 2,348 tests. The 481 spec-only tests include 473 two-state and eight four-state cases.
-> [Two tests added on December 17](docs/accellera-pr1.md) check service selection on the first `uvm_init` call and the total and per-ID error counts. The compatibility check and diagnostic example are outside this count.
+> [Two tests added on December 17](docs/accellera-pr1.md) check service selection on the first `uvm_init` call and the total and per-ID error counts. [A third, added on December 18](tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv), checks that a byte array restores every byte up to the default packer capacity. The compatibility check and diagnostic example are outside this count.
 
 **M4 is in progress.** All 4,218 [draft requirements](docs/requirements.md#counting-unit-and-scope-proposal) link directly to 2,773 tests. The other 56 tests serve as controls. Every test records AI review (`:spec_check: ai`). Human review remains open, including the [memory-walk interpretation](docs/faq.md#q134-how-is-the-memory-walk-algorithm-interpreted). Of the identifiers, 2,062 are partially decomposed and 445 have AI classifications. [None remain unassessed](docs/faq.md#q390-does-zero-unassessed-identifiers-mean-zero-remaining-work), but the scope and denominator still await approval. M1–M3 targets remain open.
 
@@ -146,7 +146,7 @@ by Git; local results are not published automatically, while
 
 ### Measurements as of December 17, 2026
 
-The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/README.md#latest-results-per-simulator) lists each run's test count and [outcomes](docs/reading-guide.md#read-a-result). **Every row predates the two new standard tests.** The [December 17 Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49972967190) matched all five Verilator checks, including the two additions, one fixed canary, the compatibility check and the diagnostic example. See the [Nightly chart](#nightly-results) for subsequent results.
+The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/README.md#latest-results-per-simulator) lists each run's test count and [outcomes](docs/reading-guide.md#read-a-result). **Every row predates the three standard tests added on December 17 and 18.** The [December 17 Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49972967190) matched all five Verilator checks, including the two tests added that day, one fixed canary, the compatibility check and the diagnostic example. See the [Nightly chart](#nightly-results) for subsequent results.
 
 | Simulator | Date (UTC) | Tests | Matches | Runtime / rejection | Fail | Known | Unsupported |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -252,6 +252,8 @@ This repository is part of the kirimasim series. [kirimasim's README](https://gi
 | [lsi-verification-handbook](https://github.com/kurochan001/lsi-verification-handbook) | A handbook of LSI verification whose runnable examples also check kirimasim |
 | [kurochan001/slang](https://github.com/kurochan001/slang) | The fork of slang that kirimasim builds its front end from |
 | [kirima-meta](https://github.com/kurochan001/kirima-meta) | The meta repository that manages the revisions, builds and cross-repository reviews of the series |
+
+Four more repositories are outside the revisions that kirima-meta manages. [kirimasim-formal](https://github.com/kurochan001/kirimasim-formal) and [kirimasim-formal-native](https://github.com/kurochan001/kirimasim-formal-native) are bounded formal checkers, [kirimasim-formal-tests](https://github.com/kurochan001/kirimasim-formal-tests) compares the two and replays their counterexamples in kirimasim, and [kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode) displays saved verification results.
 
 ## License
 
