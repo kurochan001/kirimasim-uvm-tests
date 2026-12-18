@@ -7649,3 +7649,13 @@ No test, expectation, runner or fingerprint changes.
 The [test](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv) of two processes in `wait_modified()` loses its `verilator@5.054` tag and gets an entry with the cause `library`. The pinned task clears a shared flag as soon as one process resumes, so the process order, which IEEE 1800-2023 leaves open, decides whether the other returns. Four of the six simulators do not match. [Cause and control experiment](known-differences.md#two-processes-waiting-for-one-resource)
 
 The expected output and the review status are unchanged. Of 2,829 tests, 2,347 are tagged and 482 are spec-only (474 two-state and eight four-state). 2,432 measure a simulator against the standard, and 397 have a library or interpretation cause. The December 14 full Regression measured the test while it was tagged.
+
+## 2026-12-19 Four library differences measured with DPI enabled
+
+A review of [the library findings](uvm-findings.md) ran four tests with the cause `library` again, this time with the library's command-line and regular-expression DPI code enabled. Verilator 5.054 ran each at seeds 1 and 73 with UVM 2020.3.2.
+
+Three match there: two argument queries ([no match and repeated queries](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv), [several matches](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)) and [`+` in simplified notation](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv). They join [the regex-DPI variants](testing.md#verilator-regex-dpi-variants), which now number 29. They keep the cause `library` for the ordinary run, because the code that the library uses under `UVM_NO_DPI` differs from the cited clauses, and their notes now give this limit.
+
+The fourth, [a resource lookup with a regular expression](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv), still differs. C.2.4.4.7 calls the argument a regular expression and does not mention slashes. The library follows F.3.3.1, which treats an expression without slashes as simplified notation. A copy of the test that adds the slashes matches. Its cause is now `interpretation`.
+
+No test file or expected output changed. The 474 two-state spec-only tests now have the causes library 329, interpretation 67, simulator 21 and condition 57. The library and interpretation causes together still cover 397 tests.

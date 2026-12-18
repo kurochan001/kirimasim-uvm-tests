@@ -126,7 +126,7 @@ An earlier [Check run](https://github.com/kurochan001/kirimasim-uvm-tests/action
 is retained as a reference. Use the README badge for the latest workflow
 result; newer commits may supersede that run. Local checks are not proof
 of a successful full CI run. Check validates the tools, metadata, ledger, library, cause records, report declarations and stages. It runs slang elaboration and the API census. Verilator runs the canary and selects tagged checks and the [two files in `tests/compat/`](accellera-pr1.md#running-the-additions) whose inputs changed.
-Full Regression runs every two-state test, twenty command-line checks and twenty-six regex-DPI variants on demand and weekly.
+Full Regression runs every two-state test, twenty command-line checks and twenty-nine regex-DPI variants on demand and weekly.
 A manual directory filter limits ordinary Regression checks to tagged tests. Ghost, kirimasim, the HDL runner and the full Icarus Verilog and Lyra comparisons are measured locally. The manual [Measure](../.github/workflows/measure.yml) workflow runs up to 30 paths matching `tests/*/test_*.sv` with Verilator 5.054, and the manual [Compare](../.github/workflows/compare.yml) workflow builds iverilog-uvm `ab8fcba0` and runs the 31 stage representatives at seeds 1 and 73; neither changes a record. [Nightly](results.md#nightly) runs kirimasim, iverilog-uvm and Xezim on every test each night and is the only automatic publication of results, on the `results` branch.
 
 ## Evidence and latest differences
@@ -144,7 +144,7 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 | Verilator 5.054 / UVM 2020.3.1 (pinned until December 13) | 2250 runtime passes at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known |
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
-| Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
+| Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 29-case condition: 29 pass both seeds |
 | kirimasim `5fc42115` (after 0.5.0) / UVM 2020.3.1 | December 6 source run of all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of the 0.5.0 release commit `f4013f2c` |
 | Ghost / bundled UVM | 1077 unchanged cases: 205 pass and 872 fail at each seed; 1749 inputs unmeasured |
 | Ghost / UVM 2020.3.2 | The [December 16 retest](ghost-dual-handoff.md#december-16-library-mode-retest) covered all 2,826 inputs at `0ba1ef88`. Each seed (1 and 73) had 2,432 passes and 394 failures. Revised runner options and exit checks accounted for 93 more passes than on December 14. |
@@ -266,7 +266,7 @@ its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42
 not superseded by a newer push reached the 150-minute limit on all eight
 shards. Check now runs the changed tagged inputs and a canary, and
 [Regression](../.github/workflows/regression.yml) runs all 2347 tagged checks and the 474
-two-state spec-only tests in 20 disjoint shards with the 20 command-line checks and 26 regex-DPI variants; [the CI section](results.md#continuous-integration)
+two-state spec-only tests in 20 disjoint shards with the 20 command-line checks and 29 regex-DPI variants; [the CI section](results.md#continuous-integration)
 gives the limits. Seeds 1/73, compiler-rejection judgment and pinned dependencies
 are unchanged. The 146th migration changed the runner fingerprints: the runner keeps
 the pinned release in `RELEASE`, checks `verilator --version`, and needs `--any-release`

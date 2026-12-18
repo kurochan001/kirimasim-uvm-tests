@@ -83,7 +83,7 @@ frontdoorとbackdoorはアクセス経路の名前で、それぞれの役割と
 custom frontdoorはsequence本体で記憶域をモデル化し、passive predictorは別の検査系から観測値を入力します。
 ユーザー定義backdoorは`uvm_reg_backdoor`の派生クラスでモデル化します。別のHDL検査系38件は独自VPI backendを通じて実際の公開変数を使い、必要な実装のlinkは[HDLの準備](docs/testing.ja.md#verilatorのvpi-hdl部分集合)で説明しています。
 command-line 23検査系は、別のVPI引数bridgeと固定UVM regex DPIを明示選択します。
-20件が両seed一致、1件は診断severityの差分、2件は正規表現の差分を保持し、bridgeを供給する[command-line runner](docs/testing.ja.md#verilatorのcommand-line部分集合)と、linkしない通常runnerは別の条件です。通常の検査系26件も、[regex-DPI runner](docs/testing.ja.md#verilatorのregex-dpi変種)でこのDPI条件により再実行します。
+20件が両seed一致、1件は診断severityの差分、2件は正規表現の差分を保持し、bridgeを供給する[command-line runner](docs/testing.ja.md#verilatorのcommand-line部分集合)と、linkしない通常runnerは別の条件です。通常の検査系29件も、[regex-DPI runner](docs/testing.ja.md#verilatorのregex-dpi変種)でこのDPI条件により再実行します。
 
 期待値は引用した規格に基づき、シミュレータとライブラリの組み合わせで差があっても、
 規格の期待値を保持します。SystemVerilog言語そのものの検査はkirimasim-testsで扱います。
@@ -160,7 +160,7 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 
 ### 現在のテストと既知差分
 
-[テストの分類図](docs/images/test-partition.ja.svg)は現在の2,829件を対象にしています。2値で `spec` のみの474件を[原因の記録](coverage/known_causes.json)で分類すると、固定版ライブラリ330件、規格解釈66件、シミュレータ21件、DPI の実行条件57件です。検査の種類別では実行時328件、ビルド失敗141件、不正な設計の受理5件です。 実行時の検査には[packer の容量を調べる3件](docs/uvm-findings.ja.md#報告した3件の回帰テスト)も含まれます。
+[テストの分類図](docs/images/test-partition.ja.svg)は現在の2,829件を対象にしています。2値で `spec` のみの474件を[原因の記録](coverage/known_causes.json)で分類すると、固定版ライブラリ329件、規格解釈67件、シミュレータ21件、DPI の実行条件57件です。検査の種類別では実行時328件、ビルド失敗141件、不正な設計の受理5件です。 実行時の検査には[packer の容量を調べる3件](docs/uvm-findings.ja.md#報告した3件の回帰テスト)も含まれます。
 
 4値の8件のうち1件にも固定版ライブラリの差分があります。`python3 tools/known_causes.py summary` は、ライブラリまたは規格解釈に関係する計397件と、シミュレータの動作を評価する2,432件を分けます。これはテストの分類で、各実行で失敗した件数はシミュレータや条件によって変わります。[既知差分の原因](docs/known-differences.ja.md#既知差分の原因)
 
@@ -173,7 +173,7 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 | ワークフロー | 実行条件 | 検査内容 |
 | --- | --- | --- |
 | [Check](.github/workflows/check.yml) | `main` への push、PR、手動 | ツール・台帳・メタデータ、slang による全件の elaboration、API 集計。Verilator では固定の確認用テスト1件に加え、タグ付き検査・互換性検査・診断例のうち入力に変更があったものを実行します。 |
-| [Regression](.github/workflows/regression.yml) | 週次、手動 | 全体実行では2値の2,821件を20分割し、別ジョブでコマンドライン検査20件と regex-DPI 変種26件を実行します。手動でディレクトリを絞ると、通常検査はタグ付きが対象です。 |
+| [Regression](.github/workflows/regression.yml) | 週次、手動 | 全体実行では2値の2,821件を20分割し、別ジョブでコマンドライン検査20件と regex-DPI 変種29件を実行します。手動でディレクトリを絞ると、通常検査はタグ付きが対象です。 |
 | [Nightly](.github/workflows/nightly.yml) | 毎日、手動 | 3種類のシミュレータで規格テストを測定し、`results` ブランチにレポートと図を公開します。 |
 | [Measure](.github/workflows/measure.yml) | 手動 | `tests/*/test_*.sv` に一致するパスを最大30件まで指定し、タグの有無にかかわらず Verilator で測定します。 |
 | [Compare](.github/workflows/compare.yml) | 手動 | iverilog-uvm `ab8fcba0` で代表31件をシード1・73で実行します。 |

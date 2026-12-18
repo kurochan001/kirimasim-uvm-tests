@@ -88,7 +88,7 @@ fixtures supply observations separately. User backdoors model storage through
 variables through an original VPI backend; [HDL setup](docs/testing.md#verilator-vpi-hdl-subset) explains the linked implementation needed to reach that storage.
 Twenty-three command-line fixtures opt into a separate VPI argument bridge and
 pinned UVM regex DPI; twenty match both seeds, one retains a diagnostic
-severity difference and two retain regular-expression differences. The [command-line runner](docs/testing.md#verilator-command-line-subset) supplies that bridge; ordinary runs leave it unlinked. Twenty-six ordinary fixtures are also rerun under that DPI condition by [the regex-DPI runner](docs/testing.md#verilator-regex-dpi-variants).
+severity difference and two retain regular-expression differences. The [command-line runner](docs/testing.md#verilator-command-line-subset) supplies that bridge; ordinary runs leave it unlinked. Twenty-nine ordinary fixtures are also rerun under that DPI condition by [the regex-DPI runner](docs/testing.md#verilator-regex-dpi-variants).
 
 Expected results follow the cited standard, and normative expectations remain when a simulator/library combination differs. The SystemVerilog language itself belongs to kirimasim-tests.
 
@@ -165,7 +165,7 @@ Matches exclude `known` and `unsupported` results. Unmeasured tests count as nei
 
 ### Current tests and known differences
 
-The [test breakdown](docs/images/test-partition.svg) covers the current 2,829 tests. The [cause record](coverage/known_causes.json) classifies the 474 spec-only two-state tests into 330 pinned-library, 66 spec interpretation, 21 simulator and 57 DPI-condition cases. By kind, these are 328 runtime checks, 141 build failures and five accepted illegal designs. The runtime checks include [three packer capacity tests](docs/uvm-findings.md#regression-tests-for-the-three-reports).
+The [test breakdown](docs/images/test-partition.svg) covers the current 2,829 tests. The [cause record](coverage/known_causes.json) classifies the 474 spec-only two-state tests into 329 pinned-library, 67 spec interpretation, 21 simulator and 57 DPI-condition cases. By kind, these are 328 runtime checks, 141 build failures and five accepted illegal designs. The runtime checks include [three packer capacity tests](docs/uvm-findings.md#regression-tests-for-the-three-reports).
 
 One of the eight four-state cases also has a pinned-library difference. `python3 tools/known_causes.py summary` separates the 397 library or interpretation cases from the 2,432 that measure simulator behavior. These categories describe the tests. Actual failures vary by simulator and run conditions. [Causes of the known differences](docs/known-differences.md#causes-of-the-known-differences)
 
@@ -178,7 +178,7 @@ Each test has a [bring-up stage](docs/kirimasim-stages.md#how-a-test-gets-its-st
 | Workflow | Trigger | Scope |
 | --- | --- | --- |
 | [Check](.github/workflows/check.yml) | Push to `main`, PR, manual | Tools, ledger, metadata, slang elaboration of every test and API census. Verilator runs one fixed canary and selects tagged tests, the compatibility check and the diagnostic example when their inputs change. |
-| [Regression](.github/workflows/regression.yml) | Weekly, manual | A full run splits 2,821 two-state tests across 20 shards and runs 20 command-line checks and 26 regex-DPI variants in separate jobs. A manual directory filter limits ordinary checks to tagged tests. |
+| [Regression](.github/workflows/regression.yml) | Weekly, manual | A full run splits 2,821 two-state tests across 20 shards and runs 20 command-line checks and 29 regex-DPI variants in separate jobs. A manual directory filter limits ordinary checks to tagged tests. |
 | [Nightly](.github/workflows/nightly.yml) | Daily, manual | Runs the standard suite on three simulators and publishes the report and charts on `results`. |
 | [Measure](.github/workflows/measure.yml) | Manual | Measures up to 30 paths matching `tests/*/test_*.sv` with Verilator, regardless of tag. |
 | [Compare](.github/workflows/compare.yml) | Manual | Runs the 31 representatives on iverilog-uvm `ab8fcba0` with seeds 1 and 73. |

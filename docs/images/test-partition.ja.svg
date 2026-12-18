@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="634"
      viewBox="0 0 862 634" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">2829件のテストが測るもの</title>
-  <desc id="desc">現在のメタデータでは、2829件はverilator@5.054のタグ付き2347件、specのみの2値474件、4値8件に分かれます。specのみの474件の原因はlibrary 330件、interpretation 66件、simulator 21件、condition 57件です。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、simulator、condition、記録のない4値7件）、固定版ライブラリまたは規格解釈に起因するのは397件（library、interpretation、4値1件）です。</desc>
+  <desc id="desc">現在のメタデータでは、2829件はverilator@5.054のタグ付き2347件、specのみの2値474件、4値8件に分かれます。specのみの474件の原因はlibrary 329件、interpretation 67件、simulator 21件、condition 57件です。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、simulator、condition、記録のない4値7件）、固定版ライブラリまたは規格解釈に起因するのは397件（library、interpretation、4値1件）です。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -21,9 +21,9 @@
   <text x="25" y="72" class="column">Verilator 5.054 のタグとテストの種類による分類</text>
   <rect x="25.0" y="84" width="665.4" height="28" rx="4.0" fill="#257de0"/>
   <text x="33" y="103.5" class="inbar">2347</text>
-  <rect x="692.4" y="84" width="93.6" height="28" rx="4.0" fill="#f47230"/>
-  <text x="700.357" y="103.5" class="inbar">330</text>
-  <rect x="787.9" y="84" width="18.7" height="28" rx="4.0" fill="#6a4ce2"/>
+  <rect x="692.4" y="84" width="93.3" height="28" rx="4.0" fill="#f47230"/>
+  <text x="700.357" y="103.5" class="inbar">329</text>
+  <rect x="787.6" y="84" width="19.0" height="28" rx="4.0" fill="#6a4ce2"/>
   <rect x="808.6" y="84" width="6.0" height="28" rx="3.0" fill="#00b894"/>
   <rect x="816.6" y="84" width="16.2" height="28" rx="4.0" fill="#008a17"/>
   <rect x="834.7" y="84" width="2.3" height="28" rx="1.1" fill="#a0afbf"/>
@@ -34,10 +34,10 @@
   <text x="25" y="144" class="note">verilator@5.054のタグ付き：2347（実行時の一致2252、期待したコンパイル拒否95）</text>
   <text x="837" y="168" class="note" text-anchor="end">specのみの2値：474（原因は下）</text>
   <text x="25" y="206" class="column">specのみの2値テスト474件の原因</text>
-  <rect x="25.0" y="218" width="561.1" height="28" rx="4.0" fill="#f47230"/>
-  <text x="33" y="237.5" class="inbar">330</text>
-  <rect x="588.1" y="218" width="112.2" height="28" rx="4.0" fill="#6a4ce2"/>
-  <text x="596.139" y="237.5" class="inbar">66</text>
+  <rect x="25.0" y="218" width="559.4" height="28" rx="4.0" fill="#f47230"/>
+  <text x="33" y="237.5" class="inbar">329</text>
+  <rect x="586.4" y="218" width="113.9" height="28" rx="4.0" fill="#6a4ce2"/>
+  <text x="594.439" y="237.5" class="inbar">67</text>
   <rect x="702.4" y="218" width="35.7" height="28" rx="4.0" fill="#00b894"/>
   <text x="710.367" y="237.5" class="inbar">21</text>
   <rect x="740.1" y="218" width="96.9" height="28" rx="4.0" fill="#008a17"/>
@@ -60,16 +60,16 @@
   <rect x="684.9" y="404" width="5.9" height="28" rx="2.9" fill="#00b894"/>
   <rect x="692.8" y="404" width="16.0" height="28" rx="4.0" fill="#008a17"/>
   <rect x="710.8" y="404" width="2.0" height="28" rx="1.0" fill="#a0afbf"/>
-  <rect x="724.7" y="404" width="90.0" height="28" rx="4.0" fill="#f47230"/>
-  <text x="732.727" y="423.5" class="inbar">330</text>
-  <rect x="816.7" y="404" width="18.0" height="28" rx="4.0" fill="#6a4ce2"/>
+  <rect x="724.7" y="404" width="89.7" height="28" rx="4.0" fill="#f47230"/>
+  <text x="732.727" y="423.5" class="inbar">329</text>
+  <rect x="816.5" y="404" width="18.3" height="28" rx="4.0" fill="#6a4ce2"/>
   <rect x="836.7" y="404" width="0.3" height="28" rx="0.1" fill="#a0afbf"/>
   <path class="bracket" d="M 25.0 438 V 442 H 712.7 V 438"/>
   <path class="bracket" d="M 724.7 438 V 442 H 837.0 V 438 M 780.9 442 V 504"/>
   <text x="25" y="466" class="strong">規格の期待値でシミュレータを測れる：2432</text>
   <text x="25" y="488" class="note">タグ付き2347 + simulator 21 + condition 57 + 記録のない4値7</text>
   <text x="837" y="524" class="strong" text-anchor="end">固定版ライブラリまたは規格解釈に起因するテスト：397</text>
-  <text x="837" y="546" class="note" text-anchor="end">library 330 + interpretation 66 + 4値1（library）</text>
+  <text x="837" y="546" class="note" text-anchor="end">library 329 + interpretation 67 + 4値1（library）</text>
   <path class="divider" d="M 25 568 H 837"/>
   <text x="25" y="592" class="foot">夜間実行では、失敗したテストのうち「Accellera UVM 実装」と「規格解釈」を分けて示します。</text>
   <text x="25" y="614" class="foot">件数は固定版UVM 2020.3.2での tools/known_causes.py summary の値です。</text>

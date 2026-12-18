@@ -11663,21 +11663,27 @@
       "test": "uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order",
       "inputs_sha256": "086ebc76403cc059d88a42caab3daf5f4954c85eb71eb46bac672d8311052e62",
       "kind": "runtime",
-      "cause": "library",
+      "cause": "interpretation",
       "evidence": {
         "clauses": [
-          "C.2.4.4.7"
+          "C.2.4.4.7",
+          "F.3.3.1"
         ],
-        "library": [
+        "readings": [
           {
-            "file": "src/dpi/uvm_regex.svh",
-            "text": "// The Verilog only version does not match regular expressions,"
+            "en": "The argument is a regular expression as it stands, so its anchors and alternation apply without enclosing slashes.",
+            "ja": "引数はそのまま正規表現であり、スラッシュで囲まなくてもアンカーと交替が働く。"
+          },
+          {
+            "en": "The argument uses the notation of uvm_is_match, where only an expression enclosed in slashes is a regular expression and any other is simplified notation; the library passes the argument to uvm_is_match.",
+            "ja": "引数はuvm_is_matchの表記に従い、スラッシュで囲んだ式だけが正規表現で、それ以外は簡易表記である。libraryは引数をuvm_is_matchに渡す。"
           }
-        ]
+        ],
+        "basis": "ambiguity"
       },
       "note": {
-        "en": "This ordinary fixture does not select a regex DPI condition. In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_re_match only matches globs, so a regular expression with anchors and alternation does not match; the regex-DPI variant condition could measure it.",
-        "ja": "この通常の検査系はregexのDPIの実行条件を選んでいない。通常の実行のUVM_NO_DPIの構成では、固定版のuvm_re_matchはglobだけを照合するため、anchorと交替を使う正規表現は一致しない。regex-DPI変種の条件なら測れる。"
+        "en": "C.2.4.4.7 calls the argument a regular expression and does not mention slashes, while F.3.3.1 treats an expression without them as simplified notation. With the regex DPI the test still differs at seeds 1 and 73, and a copy that encloses the expression in slashes matches. The ordinary UVM_NO_DPI run evaluates no regular expression in either notation.",
+        "ja": "C.2.4.4.7は引数を正規表現と呼ぶがスラッシュには触れず、F.3.3.1はスラッシュで囲まない式を簡易表記として扱う。regex DPIを使ってもseed 1と73で一致せず、式をスラッシュで囲んだ写しは一致する。通常のUVM_NO_DPIの実行は、どちらの書き方の正規表現も評価しない。"
       },
       "review": {
         "status": "ai",
@@ -12458,8 +12464,8 @@
         ]
       },
       "note": {
-        "en": "This ordinary fixture does not select a regex DPI condition. In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_re_match only matches the * and ? globs, so the + of Table F.1 is taken literally; the regex-DPI variant condition could measure it.",
-        "ja": "この通常の検査系はregexのDPIの実行条件を選んでいない。通常の実行のUVM_NO_DPIの構成では、固定版のuvm_re_matchは*と?のglobだけを照合するため、表F.1の+を文字どおりに扱う。regex-DPI変種の条件なら測れる。"
+        "en": "In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_re_match only matches the * and ? globs, so the + of Table F.1 is taken literally. The difference is limited to that configuration: the regex-DPI variant run matches at seeds 1 and 73.",
+        "ja": "通常の実行のUVM_NO_DPIの構成では、固定版のuvm_re_matchは*と?のglobだけを照合するため、表F.1の+を文字どおりに扱う。差はこの構成に限られ、regex-DPI変種の実行ではseed 1と73で一致する。"
       },
       "review": {
         "status": "ai",
@@ -13345,8 +13351,8 @@
         ]
       },
       "note": {
-        "en": "These ordinary fixtures do not select the command-line DPI condition. In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_dpi_get_next_arg returns an empty string, so the command-line processor sees no arguments; the command-line condition could measure them.",
-        "ja": "この通常の検査系はcommand lineのDPIの実行条件を選んでいない。通常の実行のUVM_NO_DPIの構成では、固定版のuvm_dpi_get_next_argが空文字列を返すため、command line processorには引数が見えない。command lineの条件なら測れる。"
+        "en": "In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_dpi_get_next_arg returns an empty string, so the command-line processor sees no arguments. The difference is limited to that configuration: the regex-DPI variant run, which also links the command-line bridge, matches at seeds 1 and 73.",
+        "ja": "通常の実行のUVM_NO_DPIの構成では、固定版のuvm_dpi_get_next_argが空文字列を返すため、command line processorには引数が見えない。差はこの構成に限られ、command lineのbridgeもlinkするregex-DPI変種の実行ではseed 1と73で一致する。"
       },
       "review": {
         "status": "ai",
@@ -13372,8 +13378,8 @@
         ]
       },
       "note": {
-        "en": "These ordinary fixtures do not select the command-line DPI condition. In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_dpi_get_next_arg returns an empty string, so the command-line processor sees no arguments; the command-line condition could measure them.",
-        "ja": "この通常の検査系はcommand lineのDPIの実行条件を選んでいない。通常の実行のUVM_NO_DPIの構成では、固定版のuvm_dpi_get_next_argが空文字列を返すため、command line processorには引数が見えない。command lineの条件なら測れる。"
+        "en": "In the UVM_NO_DPI configuration of the ordinary run, the pinned uvm_dpi_get_next_arg returns an empty string, so the command-line processor sees no arguments. The difference is limited to that configuration: the regex-DPI variant run, which also links the command-line bridge, matches at seeds 1 and 73.",
+        "ja": "通常の実行のUVM_NO_DPIの構成では、固定版のuvm_dpi_get_next_argが空文字列を返すため、command line processorには引数が見えない。差はこの構成に限られ、command lineのbridgeもlinkするregex-DPI変種の実行ではseed 1と73で一致する。"
       },
       "review": {
         "status": "ai",

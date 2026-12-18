@@ -26,7 +26,7 @@ seed 1／73で一致しても検査系は1件と数え、設定で指定したse
 | Verilator 5.054・UVM 2020.3.1（12月13日までの固定版） | `pass` 2345件：runtime 2250（うち2件はタグなし）＋compile拒否95、`known` 473件 | runtime一致はseed 1／73。期待compiler拒否は実行時seedを実行しない |
 | Verilator 5.054・UVM 2020.3.1と2020.3.2・独自VPI HDL backend | `pass` 37件、`fail` 1件 | 重複する38件の別条件。一致はseed 1／73、差分はseed 1 |
 | Verilator 5.054・UVM 2020.3.1と2020.3.2・独自command-line VPI bridge・そのregex DPI | `pass` 20件、`known` 3件 | 重複する23件の別条件。一致はseed 1／73、差分はseed 1 |
-| Verilator 5.054・UVM 2020.3.1と2020.3.2・regex DPIとcommand-line DPIで再実行する通常検査系 | `pass` 26件 | `coverage/regex_dpi_variants.txt`による重複する26件の別条件。一致はseed 1／73 |
+| Verilator 5.054・UVM 2020.3.1と2020.3.2・regex DPIとcommand-line DPIで再実行する通常検査系 | `pass` 29件 | `coverage/regex_dpi_variants.txt`による重複する29件の別条件。一致はseed 1／73。12月19日に加えた3件は2020.3.2だけで測定 |
 | kirimasim 0.4.0（commit 4133d0dffc11）・UVM 2020.3.1 | 期待したコンパイル拒否99件、unsupported 2649件、fail 76件 | 12月2日の固定スナップショットと、変更後のFIFOテストを含む個別測定7件 |
 | kirimasim 開発ビルド `5fc42115`・UVM 2020.3.1 | 実行時一致2171件、期待したコンパイル拒否99件、失敗386件、未対応170件 | 12月6日に `27f6eee4` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
 | kirimasim リリース版0.5.0（commit `f4013f2c`）・UVM 2020.3.1 | 実行時一致2171件、期待したコンパイル拒否99件、失敗386件、未対応170件 | 12月5日に `2c0bff25` の2826入力をソースから測定。既定シード・DPI無効・1入力900秒 |
@@ -212,7 +212,7 @@ runtimeの出力差分では`reason`が最初に異なる選択行を示すた�
 不正design 5件はsubscriberのwrite、visitorのvisit、proxyのget_immediate_children、adapterのacceptの欠落、印字virtual builtin dispatcherの直接生成を受理し、拒否oracleを既知差分として保持します。
 受理されてもruntimeは実行せず、simulationの予期しないbuild 141件は別です。passには宣言した期待との一致が必要です。
 
-これらの差分の原因は、下の症状の分類とは別に[原因の記録](known-differences.ja.md#既知差分の原因)で割り当てます。library 330件、interpretation 66件、simulator 21件、DPIの実行条件57件で、未分類の記録はありません。
+これらの差分の原因は、下の症状の分類とは別に[原因の記録](known-differences.ja.md#既知差分の原因)で割り当てます。library 329件、interpretation 67件、simulator 21件、DPIの実行条件57件で、未分類の記録はありません。
 
 測定した2値でspecのみの474件は規格由来の出力またはcompile診断期待を保持し（4値のspecのみ8件にはVerilatorの記録がありません）、不正compiler受理5件とsimulation 469件です。simulationのうち2件は、VerilatorがIEEE 1800-2023と異なる動作によってだけ一致し、[1件](known-differences.ja.md#1つのリソースを待つ2つのプロセス)はプロセスの実行順によって一致します。
 実行時の検査328件とビルド失敗141件がsimulationの内訳です。[リソースプールの仮想メソッド](known-differences.ja.md#リソースプールの仮想メソッド)の修正後は、固定版で両シードの不一致を確認しました。レポートハンドラのリセット、シーケンサなしのライブラリ起動、繰り返しのバイトイネーブル、空のバイトイネーブル、転送長を短くした読み出し、取消後のポーリング、広幅レジスタ予測でのバイトイネーブル、仮想レジスタが使用中の領域の解放、再設定後のTHRIFTYとNEARBY、メモリ領域の直後の位置へのアクセス、広幅レジスタの最終ビート失敗後のミラー更新、RTLワードの個別にアクセスできるフィールドへの書き込みのバイトマスクは両シードで不一致です。下位履歴のGREEDYテストはseed 1・73で一致し、同じ条件のseed 2で不一致でした。 [レポートハンドラのリセット](history.ja.md#2026-11-28-レポートハンドラのリセットと重要度id別アクション) · [シーケンサなしでの起動](history.ja.md#2026-11-29-シーケンサなしでのライブラリ起動) · [繰り返しバイトイネーブル](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換) · [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量) · [取消後のポーリング](history.ja.md#2026-11-29-取消後のポーリング再開) · [広幅レジスタ予測のバイトイネーブル](history.ja.md#2026-11-29-広幅レジスタ予測のバイトイネーブル) · [広幅レジスタ読み出しの失敗ビート](history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート) · [RTLワードのバイトマスク](history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク) · [GREEDYの再測定](history.ja.md#2026-11-28-greedyの割り当て履歴) · [仮想レジスタ配列が使用中の領域の保護](history.ja.md#2026-11-29-仮想レジスタ配列が使用中の領域の保護)
@@ -450,7 +450,7 @@ pushの比較基準には、`main` 上で検証済みの最新の祖先コミッ
 
 [Regression](../.github/workflows/regression.yml)は手動実行と毎週（土曜17:23 UTC）に動きます。
 タグ付き通常検査2347件（seed 1／73のruntime 2252・実行時seedなしのcompiler拒否95）と2値でspecのみの474件を重複しない20 shard（142件が1、141件が19）へ分け、Checkや他のrepositoryがhostedのjob枠を使えるよう同時実行は最大4、各job上限は360分です。
-別条件の明示command-line 20件とregex-DPI変種26件はそれぞれ別jobで実行し、gateは3つすべての成功を要求します。新しい要求は実行中のrunを取り消さずに待ちます。待てる要求は1つだけなので、さらに要求が来ると、待っていた要求が置き換わります。手動の実行は`tests/`の下のdirectoryに絞れます（入力`directories`）。そのときは計画のjobが、指定directoryのファイルを使うタグ付きの通常検査を選び、115件ごとに1 shard（端数切り上げ、上限20）を割り当てます。command-lineとregex-DPIのjobにも同じ条件を適用し、共有helperを使う他のdirectoryのテストも対象にします。`directories=compat`では対象が0件になるため、[互換性検査と診断例はローカルで実行](accellera-pr1.ja.md#追加分の実行方法)します。毎週の実行は絞りません。
+別条件の明示command-line 20件とregex-DPI変種29件はそれぞれ別jobで実行し、gateは3つすべての成功を要求します。新しい要求は実行中のrunを取り消さずに待ちます。待てる要求は1つだけなので、さらに要求が来ると、待っていた要求が置き換わります。手動の実行は`tests/`の下のdirectoryに絞れます（入力`directories`）。そのときは計画のjobが、指定directoryのファイルを使うタグ付きの通常検査を選び、115件ごとに1 shard（端数切り上げ、上限20）を割り当てます。command-lineとregex-DPIのjobにも同じ条件を適用し、共有helperを使う他のdirectoryのテストも対象にします。`directories=compat`では対象が0件になるため、[互換性検査と診断例はローカルで実行](accellera-pr1.ja.md#追加分の実行方法)します。毎週の実行は絞りません。
 
 全体の実行は、[`tools/ci_select.py --all`](../tools/ci_select.py)で`run_verilator.py --all`と同じ選択をして、specのみのテストも選びます。runnerは、一致しないspecのみのテストを`known`と報告し、shardを失敗させるのは一致しないタグ付き検査だけです。4値のテスト8件は、Verilatorが2値のシミュレータなので実行しません。絞った実行はタグ付き検査だけを選びます。全体の実行では、タグ付き検査が失敗しても各shardが記録を残し、最後のjobが[`tools/merge_parts.py`](../tools/merge_parts.py)で20個の記録を1つにまとめて、成果物`verilator-regression`として90日間保ちます。`merge_parts.py`は、選んだテストがちょうど1回ずつ含まれることを求めます。specのみのテストは12月12日に加えました。それまでの全体の実行は約11.5時間で、加えたテストで各shardは約2割長くなります。
 

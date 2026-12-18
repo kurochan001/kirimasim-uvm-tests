@@ -36,7 +36,7 @@ Each row names the UVM release it was measured with; the first two rows and the 
 | Verilator 5.054, UVM 2020.3.1 (pinned until December 13) | 2345 `pass`: 2250 runtime (two of them untagged) + 95 compile rejection; 473 `known` | Runtime matches use seeds 1/73; expected compiler rejections execute no runtime seed |
 | Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original VPI HDL backend | 37 `pass`; 1 `fail` | Separate overlapping 38-case condition; matches at seeds 1/73, difference at seed 1 |
 | Verilator 5.054, UVM 2020.3.1 and 2020.3.2, original command-line VPI bridge and its regex DPI | 20 `pass`; 3 `known` | Separate overlapping 23-case condition; matches at seeds 1/73, differences at seed 1 |
-| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, listed ordinary fixtures with regex and command-line DPI | 26 `pass` | Separate overlapping 26-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73 |
+| Verilator 5.054, UVM 2020.3.1 and 2020.3.2, listed ordinary fixtures with regex and command-line DPI | 29 `pass` | Separate overlapping 29-case condition from `coverage/regex_dpi_variants.txt`; matches at seeds 1/73. Three inputs were added on December 19 and measured on 2020.3.2 only |
 | kirimasim 0.4.0 (commit 4133d0dffc11), UVM 2020.3.1 | 99 expected compiler rejections, 2649 unsupported, 76 failures | December 2 frozen suite plus seven targeted measurements, including the revised FIFO fixture |
 | kirimasim development build `5fc42115`, UVM 2020.3.1 | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 6 source run on all 2826 inputs at `27f6eee4`, default seed, DPI disabled and 900 seconds per input |
 | kirimasim 0.5.0 release (commit `f4013f2c`), UVM 2020.3.1 | 2171 runtime matches, 99 expected compiler rejections, 386 failures, 170 unsupported | December 5 source run on all 2826 inputs at `2c0bff25`, default seed, DPI disabled and 900 seconds per input |
@@ -228,7 +228,7 @@ differences without runtime, even when accepted. The 141 unexpected simulation
 builds remain separate. A pass requires the declared expectation.
 
 [The cause record](known-differences.md#causes-of-the-known-differences) assigns causes to these
-differences separately from the symptom categories below: 330 library, 66 interpretation,
+differences separately from the symptom categories below: 329 library, 67 interpretation,
 21 simulator and 57 DPI-condition causes, with no entry unassigned.
 
 The 474 measured two-state spec-only cases retain standard-derived output or compile-diagnostic
@@ -555,7 +555,7 @@ weekly (Saturdays 17:23 UTC). It runs all 2347 tagged ordinary checks (2252
 runtime cases at seeds 1/73 and 95 compiler rejections without runtime seeds)
 and the 474 two-state spec-only tests in 20 disjoint shards (one of 142 and nineteen of 141), at most 4 concurrent so
 that Check and other repositories keep hosted job slots, each limited to 360 minutes, the twenty explicit command-line checks in a
-separate job under their condition, and the twenty-six regex-DPI variants in another job. Its gate requires all three. A newer request
+separate job under their condition, and the twenty-nine regex-DPI variants in another job. Its gate requires all three. A newer request
 waits for a run in progress instead of cancelling it; only one request can wait, so a further request replaces the waiting one. A manual run can be
 narrowed to directories under `tests/` (input `directories`); a plan job then
 selects the tagged ordinary checks that use files from those directories and allocates one shard per 115 checks, rounded up, with a maximum of 20. The same input-file filter applies to the command-line and regex-DPI jobs, including tests elsewhere that use a shared helper. Setting `directories=compat` selects zero tests. Run the [compatibility check and diagnostic example locally](accellera-pr1.md#running-the-additions). The weekly run is never narrowed.

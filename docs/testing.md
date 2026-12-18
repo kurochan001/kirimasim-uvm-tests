@@ -786,7 +786,7 @@ python3 tools/run_verilator_regex.py --seeds 1 73 --build-jobs 2 -j 2 \
 ```
 
 The separate `verilator_regex` result identity hashes its runner independently,
-so changing it does not invalidate ordinary records. All 26 listed fixtures
+so changing it does not invalidate ordinary records. All 29 listed fixtures
 match both seeds, and Regression runs them in their own job after the
 command-line job, so the run uses no more hosted job slots at once.
 
@@ -1075,7 +1075,7 @@ Check runs a canary and selects tagged tests and the two files in
 [`tests/compat/`](accellera-pr1.md#running-the-additions) whose recorded inputs changed.
 When Check cannot cover a change, it warns and runs the canary alone.
 Regression runs all 2347 tagged checks and the 474 two-state spec-only tests in 20 disjoint shards, the 20
-command-line checks and the 26 regex-DPI variants, manually and weekly. [The CI section](results.md#continuous-integration)
+command-line checks and the 29 regex-DPI variants, manually and weekly. [The CI section](results.md#continuous-integration)
 gives the fallbacks and limits, and why the earlier 8-shard Check never finished.
 After a change to the runner, the library lock or many inputs, dispatch
 Regression rather than relying on Check. A manual Regression can be narrowed to

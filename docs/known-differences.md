@@ -641,13 +641,13 @@ A cause explains why a known difference does not reach its expectation; it never
 
 | Cause | Meaning | Evidence | Entries |
 | --- | --- | --- | --- |
-| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 330 |
-| interpretation | The cited text admits another reading, which the library follows | Cited clauses; the test's reading and the other one; the basis of the readings | 66 |
+| library | The pinned library differs from the cited clauses | Cited clauses; library files and the text in them | 329 |
+| interpretation | The cited text admits another reading, which the library follows | Cited clauses; the test's reading and the other one; the basis of the readings | 67 |
 | simulator | Verilator differs from IEEE 1800-2023 | A reproducer without UVM, for kirimasim-tests | 21 |
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
 | unassigned | Not diagnosed yet | None | 0 |
 
-![Three bars. By the Verilator 5.054 record, the 2829 tests are 2347 tagged, 474 spec-only two-state tests and 8 four-state tests. The 474 have the causes library 330, interpretation 66, simulator 21 and condition 57. By what a simulator's result measures, 2432 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 397 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
+![Three bars. By the Verilator 5.054 record, the 2829 tests are 2347 tagged, 474 spec-only two-state tests and 8 four-state tests. The 474 have the causes library 329, interpretation 67, simulator 21 and condition 57. By what a simulator's result measures, 2432 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 397 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
 
 The first batch classifies the 140 build differences and the five accepted illegal designs. Sixty-one builds need the HDL or command-line DPI condition, and 57 of them match there; the other 84 inputs have library, interpretation or simulator causes. The second batch classifies 54 runtime differences: all of those in u01, u06 to u11, u13, uD and uG, and three each in uC and uE. The third batch classifies the other 264 runtime differences, in u05, u12, u14 to u16, u18, u19, uB, uC, uE and uF, and the four DPI-condition inputs that still differ under their runner, which all have library causes; no entry is unassigned now. It adds 214 library, 41 interpretation and 13 simulator causes. Two ordinary fixtures read the command line and one matches a regular expression without selecting a DPI condition; in the UVM_NO_DPI configuration of the ordinary run, the pinned library returns no arguments and matches only globs, so they count as library causes that a DPI condition could measure. The build categories in [the result breakdown](results.md#interpretation) group symptoms, such as a missing API name, so their counts differ from these causes. Of the library causes, three are listed in the pinned library's DEVIATIONS.md: the two inputs of the default apply_config_settings mode (issue 3, 13.1.5.1) and the get_local_map input with a null map (issue 2, 18.4.3.6); its first issue, 18.2.3.4, concerns no known input.
 
@@ -655,7 +655,7 @@ The ten reproducers are a parameterized base class whose pure virtual method a c
 
 For the typedef-alias reproducer, the macOS build reports `Expected module parameterization`. The Ubuntu CI build terminates with `SIGSEGV` and the Verilator wrapper reports an internal fault. The record requires that combination for the Ubuntu outcome.
 
-An interpretation entry also names the basis of its two readings (`basis`). `printed` means that the test reads a declaration, a name or a format specifier as it is printed and another part of the standard indicates that the printed text is a misprint; there are 10 (the return type of `get_schedule`, `get_global` of the two specialized pools, `all_dropped` printed as a function, `is_auto_enabled_recording_enabled`, the map method without a return type, `uvm_report_db`, `NO_MEM_SHARED_ACCESS_TEST` and the two `%u` inputs). `printed-by-library` means that the library follows the printed text and the test the other part; it is the one `get_streams` input. `ambiguity` means that the text itself admits both readings; there are 55. A disagreement between an overview or a description and a declaration counts as `ambiguity`. The basis only separates the readings that depend on a probable misprint; whether the text is a misprint is left to a person. No entry with a library cause follows the printed text of the standard.
+An interpretation entry also names the basis of its two readings (`basis`). `printed` means that the test reads a declaration, a name or a format specifier as it is printed and another part of the standard indicates that the printed text is a misprint; there are 10 (the return type of `get_schedule`, `get_global` of the two specialized pools, `all_dropped` printed as a function, `is_auto_enabled_recording_enabled`, the map method without a return type, `uvm_report_db`, `NO_MEM_SHARED_ACCESS_TEST` and the two `%u` inputs). `printed-by-library` means that the library follows the printed text and the test the other part; it is the one `get_streams` input. `ambiguity` means that the text itself admits both readings; there are 56. A disagreement between an overview or a description and a declaration counts as `ambiguity`. The basis only separates the readings that depend on a probable misprint; whether the text is a misprint is left to a person. No entry with a library cause follows the printed text of the standard.
 
 A `static` entry carries the same evidence as a two-state entry, and its cause is library or interpretation. There is one now. [The queue test](../tests/u11/test_fourstate_queue_missing_entries_117.sv) expects a warning from `pop_front` and `pop_back` on an empty queue (11.3.2.8, 11.3.2.9), and the pinned methods only return the result of the built-in pop and issue no report. All seven other four-state tests matched their expectations in the November 24 Ghost pinned-library run at seeds 1 and 73.
 
@@ -974,8 +974,8 @@ normative expectation is retained with `:oracle: spec`.
   character. Clause F.3.3.1/Table F.1 requires one or more characters, so
   nodeXtail and nodeXYZtail must match node+tail. The normative case remains
   spec-only. Star, question and the tested literal characters match separately.
-  This finding is limited to the tested no-DPI configuration; it does not
-  establish POSIX-expression behavior or results with DPI enabled.
+  The difference is limited to the no-DPI configuration: the regex-DPI variant
+  run matches at seeds 1 and 73. It does not establish POSIX-expression behavior.
 
 - A register order policy changes physical read order, but the pinned library
   assembles returned bytes in that execution order rather than their logical
@@ -1321,7 +1321,8 @@ when user code tries to change a NO-locked quit limit. The limit correctly
 remains seven, but the pinned server emits INFO and the warning probe sees no
 warning. The YES control changes the limit to nine without a warning. This
 is a diagnostic-severity difference, not failed limit enforcement. The older
-two no-DPI argument cases remain unchanged ordinary runtime differences.
+two no-DPI argument cases remain ordinary runtime differences and match in the
+regex-DPI variant run.
 
 Memory backdoor lookup caches the inherited block handle; a later local-only
 get_backdoor(0) therefore returns it under the retained local-selection oracle.
@@ -1387,7 +1388,7 @@ and three actual-array memory inputs, plus the
 retained E.7 warning/no-transfer difference at seed 1. The separate command-line
 condition retains twenty matches, one quit-warning difference and two
 regular-expression differences, and the regex-DPI variant condition matches
-all twenty-six listed fixtures. These
+all twenty-nine listed fixtures. These
 overlapping conditions are not summed.
 
 Seven policy fixtures first differ at seed 1 without seed 73: the copier's

@@ -497,13 +497,13 @@ event deltaの6入力は最終tag付きで両seedに一致しますが、既知4
 
 | 原因 | 意味 | 根拠 | 件数 |
 | --- | --- | --- | --- |
-| library | 固定版libraryが、引用した条項と異なる | 引用した条項、libraryのファイルとその中の文字列 | 330 |
-| interpretation | 引用した文言には別の読み方があり、libraryはそちらに従う | 引用した条項、テストの読み方と別の読み方、読み方の根拠 | 66 |
+| library | 固定版libraryが、引用した条項と異なる | 引用した条項、libraryのファイルとその中の文字列 | 329 |
+| interpretation | 引用した文言には別の読み方があり、libraryはそちらに従う | 引用した条項、テストの読み方と別の読み方、読み方の根拠 | 67 |
 | simulator | VerilatorがIEEE 1800-2023と異なる | kirimasim-testsへ移す、UVMを使わない再現例 | 21 |
 | condition | テストが通常の実行ではlinkしないDPIの実行条件を必要とし、その条件では一致する | 実行条件とそのrunner | 57 |
 | unassigned | まだ診断していない | なし | 0 |
 
-![3本の帯。Verilator 5.054の記録では、2829件はタグ付き2347件、specのみの2値474件、4値8件に分かれる。474件の原因はlibrary 330件、interpretation 66件、simulator 21件、condition 57件。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、原因がsimulatorとconditionのもの、4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは397件（原因がlibraryとinterpretationのもの、4値1件）。](images/test-partition.ja.svg)
+![3本の帯。Verilator 5.054の記録では、2829件はタグ付き2347件、specのみの2値474件、4値8件に分かれる。474件の原因はlibrary 329件、interpretation 67件、simulator 21件、condition 57件。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、原因がsimulatorとconditionのもの、4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは397件（原因がlibraryとinterpretationのもの、4値1件）。](images/test-partition.ja.svg)
 
 最初のbatchでは、build差分140件と不正designの受理5件を分類しました。buildのうち61件はHDLまたはcommand lineのDPIの実行条件を必要とし、そのうち57件はその条件で一致します。残る84入力の原因はlibrary、interpretation、simulatorのいずれかです。2番目のbatchではruntime差分54件を分類しました。u01、u06〜u11、u13、uD、uGのすべてと、uCとuEの3件ずつです。3番目のbatchでは、残るruntime差分264件（u05、u12、u14〜u16、u18、u19、uB、uC、uE、uF）と、DPIの実行条件の下でも違いが残る4件を分類しました。後者の原因はどれもlibraryで、未分類の記録はなくなりました。このbatchで加えたのはlibrary 214件、interpretation 41件、simulator 13件です。通常の検査系のうち2件はcommand lineを読み、1件は正規表現で照合しますが、どれもDPIの実行条件を選んでいません。通常の実行のUVM_NO_DPIの構成では、固定版libraryは引数を返さず、globだけで照合するため、DPIの条件なら測れるlibraryの原因として数えます。[結果の内訳](results.ja.md#結果の解釈)のbuildの分類は、APIの名前がないといった症状でまとめたものなので、件数はここでの原因とは一致しません。libraryが原因のもののうち、固定版libraryのDEVIATIONS.mdに載っているのは3入力です。apply_config_settingsの既定のmodeの2入力（3番目、13.1.5.1）と、nullのmapを渡すget_local_mapの1入力（2番目、18.4.3.6）です。1番目の18.2.3.4は、どの既知入力にも関わりません。
 
@@ -511,7 +511,7 @@ event deltaの6入力は最終tag付きで両seedに一致しますが、既知4
 
 typedef aliasの再現例は、macOSでは `Expected module parameterization` を報告します。UbuntuのCIでは `SIGSEGV` で終了し、Verilatorのラッパーが内部障害を報告します。Ubuntuの結果を確認するときは、終了シグナルと診断の両方を照合します。
 
-interpretationの記録は、2つの読み方の根拠（`basis`）も持ちます。`printed`は、テストが宣言、名前、書式の指定を印刷されたとおりに読み、規格の別の箇所がその印刷を誤植と示すもので、10件です（`get_schedule`の戻り型、専用poolの`get_global`の2件、functionとして印刷された`all_dropped`、`is_auto_enabled_recording_enabled`、戻り型のないmapのmethod、`uvm_report_db`、`NO_MEM_SHARED_ACCESS_TEST`、`%u`の2件）。`printed-by-library`は、libraryが印刷に従いテストが別の箇所に従うもので、`get_streams`の1件です。`ambiguity`は、文言そのものが二通りに読めるもので、55件です。概要や説明文と宣言の食い違いは`ambiguity`に数えます。この区別は誤植に依存する読み方を分けるだけで、誤植かどうかの判断は人の照合に任せます。原因がlibraryの記録に、規格の印刷に従うものはありません。
+interpretationの記録は、2つの読み方の根拠（`basis`）も持ちます。`printed`は、テストが宣言、名前、書式の指定を印刷されたとおりに読み、規格の別の箇所がその印刷を誤植と示すもので、10件です（`get_schedule`の戻り型、専用poolの`get_global`の2件、functionとして印刷された`all_dropped`、`is_auto_enabled_recording_enabled`、戻り型のないmapのmethod、`uvm_report_db`、`NO_MEM_SHARED_ACCESS_TEST`、`%u`の2件）。`printed-by-library`は、libraryが印刷に従いテストが別の箇所に従うもので、`get_streams`の1件です。`ambiguity`は、文言そのものが二通りに読めるもので、56件です。概要や説明文と宣言の食い違いは`ambiguity`に数えます。この区別は誤植に依存する読み方を分けるだけで、誤植かどうかの判断は人の照合に任せます。原因がlibraryの記録に、規格の印刷に従うものはありません。
 
 `static`の記録は2値の記録と同じ根拠を持ち、原因はlibraryかinterpretationに限ります。現在は1件です。[queueのテスト](../tests/u11/test_fourstate_queue_missing_entries_117.sv)は、空のqueueの`pop_front`と`pop_back`にwarningを期待します（11.3.2.8、11.3.2.9）が、固定版のmethodは組込みのpopの結果を返すだけで、reportを出しません。ほかの4値テスト7件は、11月24日にGhostのライブラリ方式でシード1・73とも期待値に一致しました。
 
@@ -701,7 +701,7 @@ M1・M2・M3で、追加の制約と観測を確認しました。
 - no-DPIの照合fallbackは、簡易表記のplusをliteral文字として扱います。
   F.3.3.1／表F.1は1文字以上を要求するため、nodeXtailとnodeXYZtailはnode+tailに一致する必要があります。
   規範的な検査はspec-onlyを保持します。star、question、検査したliteral文字は別に一致します。
-  この知見は実測したno-DPI設定に限定し、POSIX式の動作やDPI有効時の結果は示しません。
+  この差はno-DPI設定に限られ、regex-DPI変種の実行ではseed 1／73で一致します。POSIX式の動作は示しません。
 
 - registerのorder policyは物理readの順序を変えますが、固定libraryは論理位置でなく実行順にbyteを合成します。
   18.4.2.4はreadの並べ替えを認め、18.4.4.10はregisterの論理値を保持します。
@@ -941,7 +941,7 @@ legacy memberや異なる名前のmethodへ置換しません。3件ともbuild�
 command-line 23検査系は別のVPI bridgeと固定regex DPIを明示要求し、通常runnerはlinkせず実行時結果のないbuild 23件として記録します。
 別command-line条件では20件が両seed一致し、2件は[正規表現の照合](#正規表現の照合)の差分を保持し、1件はNOでlockしたquit上限をuser codeが変える際のG.2.6の警告要求を保持します。
 上限は正しく7のままですが、固定serverはINFOを発行し、警告probeはWARNINGを観測しません。YESの比較対象は警告なしで9へ変わります。
-これは診断severityの差分で、上限の強制失敗ではありません。以前のno-DPI引数2件は未変更の通常実行時差分です。
+これは診断severityの差分で、上限の強制失敗ではありません。以前のno-DPI引数2件は通常の実行時差分のままで、regex-DPI変種の実行では一致します。
 
 memory backdoor照会は継承block handleをcacheするため、保持するlocal選択oracleに対して、後のlocal-only get_backdoor(0)もそのhandleを返します。
 そのspec-only fixture内の独自storage access、拒否、retry controlは一致します。coverageの利用可能性／有効化controlも一致しますが、memory setterは必要な以前maskではなく新maskを返します。
@@ -973,7 +973,7 @@ simulation build 141件には通常runtimeがなく、DPI未linkの61入力（HD
 不正compiler受理5件は別のruntimeなし条件です。120回目のユーザーpackageのprofile 5件は両seedで一致し、既知差分を増やしません。124回目の段階0の入力も同じです。
 
 別HDL条件は全38入力のうち、virtual register／field 4件、register 6件、正時間force_time 8件、primitive force／release 9件、実array memory 3件を含む37件が両seed一致し、保持するE.7 warning／転送なし差分1件はseed 1です。
-別command-line条件は20一致、quit-warning差分1件、正規表現の差分2件を保持し、regex-DPI変種の条件は一覧の26件すべてで一致し、重複条件を合算しません。
+別command-line条件は20一致、quit-warning差分1件、正規表現の差分2件を保持し、regex-DPI変種の条件は一覧の29件すべてで一致し、重複条件を合算しません。
 
 policy 7 fixtureはseed 1で最初に異なり、seed 73結果はありません。copierの省略名は空でなく、comparer threshold／copier recursion／recorder radixはflush後の規定既定値へ戻りません。
 stream最大超過のpack_fieldは要求errorをreportしません。SHALLOW field automationでは別handleの等値childを等値と比較し、copyで独立childを作ります。

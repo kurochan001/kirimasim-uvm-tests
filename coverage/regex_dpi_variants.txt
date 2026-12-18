@@ -1,9 +1,10 @@
 # Ordinary two-state fixtures rerun by tools/run_verilator_regex.py with the
 # pinned UVM regex DPI and the original command-line VPI bridge; HDL DPI
 # stays disabled.
-# Each fixture passes a simplified-notation pattern (*, + or ?) to a name
+# Most fixtures pass a simplified-notation pattern (*, + or ?) to a name
 # matcher that uses uvm_is_match (F.3.3.1), which the ordinary UVM_NO_DPI build
-# serves with a SystemVerilog glob fallback. A line is "<test id>", or
+# serves with a SystemVerilog glob fallback. Two query command-line arguments,
+# which that build does not supply. A line is "<test id>", or
 # "<test id> verilator@5.054" once both seeds match in this condition.
 u10/test_callback_add_by_name_glob_respects_search_root verilator@5.054
 u10/test_callback_delete_by_name_glob_preserves_outside_root verilator@5.054
@@ -25,9 +26,12 @@ uC/test_resource_db_writes_update_shared_scope_matches_no_creating_missing_entri
 uC/test_resource_pool_regex_literal_combines_exact_names_and_scope_visibility verilator@5.054
 uC/test_resource_pool_scope_collection_preserves_all_visible_named_types verilator@5.054
 uC/test_rtl_vif_config_db_116 verilator@5.054
+uF/test_is_match_plus_requires_at_least_one_character verilator@5.054
 uF/test_is_match_question_requires_exactly_one_character verilator@5.054
 uF/test_is_match_star_matches_empty_and_multiple_characters_across_hierarchy verilator@5.054
 uF/test_root_find_all_appends_and_repeated_calls_retain_the_caller_prefix verilator@5.054
 uF/test_root_find_all_glob_enumerates_leaf_members_without_sibling_order verilator@5.054
 uF/test_root_find_all_scoped_search_excludes_the_peer_branch verilator@5.054
 uF/test_root_find_unique_wildcard_matches_the_public_find_all_result verilator@5.054
+uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending verilator@5.054
+uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries verilator@5.054

@@ -1317,7 +1317,8 @@ including an empty input, while replacing prior queue contents. Command-line
 queries check literal suffix membership, no-match clearing and repeated
 replacement without assuming argument enumeration order. Their pinned-library
 run cannot enumerate passed arguments under `UVM_NO_DPI`; these remain
-spec-only. See the [database](../tests/u07/test_database_repeated_open_close_preserves_peer_state_and_hook_counts.sv),
+spec-only there and match in
+[the regex-DPI variant run](#q440-what-do-the-regex-dpi-variants-and-profiles-check). See the [database](../tests/u07/test_database_repeated_open_close_preserves_peer_state_and_hook_counts.sv),
 [pool](../tests/u11/test_pool_num_tracks_implicit_creation_deletion_and_instance_scope.sv),
 [agent](../tests/u13/test_agent_activity_uses_independent_enum_configuration.sv),
 [string](../tests/uF/test_string_split_preserves_consecutive_and_edge_empty_fields.sv) and
@@ -2201,8 +2202,9 @@ Simplified matching uses star for zero or more characters, plus for one or
 more, and question for exactly one. The fixtures check the complete string
 and literal dots/brackets/parentheses. The [plus case](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv)
 retains the standard expectation: the pinned no-DPI fallback treats plus
-literally. It remains spec-only; POSIX expressions and DPI-enabled execution
-are outside these fixtures.
+literally. It remains spec-only in the ordinary run and matches in
+[the regex-DPI variant run](#q440-what-do-the-regex-dpi-variants-and-profiles-check).
+POSIX expressions are outside these fixtures.
 
 Enum conversion requires exact case-sensitive names. Sparse signed values,
 lowercase/padded/extended/empty names, independent types and the default
@@ -3835,7 +3837,7 @@ A shard is one partition of the workflow's selected tests; [the CI guide](result
 No. Check runs a canary and selects tagged tests and the two [compatibility and diagnostic cases](accellera-pr1.md#running-the-additions) whose recorded inputs changed.
 When it cannot cover a change, it warns and runs the canary alone.
 A full Regression runs all 2347 tagged checks
-and the 474 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 26 regex-DPI variants in
+and the 474 two-state spec-only tests in 20 disjoint shards, at most 4 concurrent, and the 20 command-line checks and 29 regex-DPI variants in
 separate jobs. The earlier 8-shard Check never finished: its one uninterrupted
 run reached the 150-minute limit on every shard. Runtime seeds 1/73 and
 95 expected compiler rejections keep their original judgment. Partition
@@ -5919,10 +5921,10 @@ approval remain open.
 The ordinary condition defines UVM_NO_DPI, so uvm_is_match uses the library's
 SystemVerilog glob fallback and regular expressions are not evaluated.
 [The regex-DPI runner](testing.md#verilator-regex-dpi-variants) rebuilds the
-26 fixtures listed in `coverage/regex_dpi_variants.txt` with the pinned regex
+29 fixtures listed in `coverage/regex_dpi_variants.txt` with the pinned regex
 DPI and the original command-line VPI bridge, keeping their expected files.
-Each passes a simplified-notation pattern to a name matcher, and all 26 match
-seeds 1/73. Five new fixtures in the command-line condition check behavior that
+Twenty-seven pass a simplified-notation pattern to a name matcher, and two query
+command-line arguments. All 29 match seeds 1/73. Five new fixtures in the command-line condition check behavior that
 needs regular expressions: F.3.3.1 notation, regular-expression and plus scopes
 in configuration and resource lookups, component lookup and get_arg_matches.
 

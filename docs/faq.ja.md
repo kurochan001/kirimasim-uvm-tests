@@ -1079,7 +1079,7 @@ default値の検査では明示的な2状態の要素型を使います。agent�
 
 文字列の分割は、連続／先頭／末尾の空fieldと空入力を保ち、以前のqueue内容を置き換えます。
 command-lineの照会は、引数の列挙順を固定せず、literalなsuffixの所属、一致なしでの消去、繰り返しによる置換を検査します。
-固定ライブラリでは`UVM_NO_DPI`で渡した引数を列挙できず、specのみで保持します。
+固定ライブラリでは`UVM_NO_DPI`で渡した引数を列挙できないため、通常の実行ではspecのみで保持します。[regex-DPI変種の実行](#q440-regex-dpi変種とprofileは何を検査しますか)では一致します。
 [database](../tests/u07/test_database_repeated_open_close_preserves_peer_state_and_hook_counts.sv)、
 [pool](../tests/u11/test_pool_num_tracks_implicit_creation_deletion_and_instance_scope.sv)、
 [agent](../tests/u13/test_agent_activity_uses_independent_enum_configuration.sv)、
@@ -1778,7 +1778,7 @@ mirrorは、明示の不一致報告と既定のno-check動作を別々に検査
 簡易照合は、starが0文字以上、plusが1文字以上、questionがちょうど1文字を表します。
 検査系は文字列全体と、literalのdot／角括弧／丸括弧を検査します。
 [plusのケース](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv)は規格の期待を保持し、
-固定no-DPI fallbackがplusをliteralとして扱うためspec-onlyです。POSIX式とDPI有効時の実行は扱いません。
+固定no-DPI fallbackがplusをliteralとして扱うため、通常の実行ではspec-onlyです。[regex-DPI変種の実行](#q440-regex-dpi変種とprofileは何を検査しますか)では一致します。POSIX式は扱いません。
 
 enum変換は、大文字小文字を区別する正確な名前を要求します。疎なsigned値、小文字／空白付き／拡張／空の名前、
 独立した型、既定active／passive specializationを検査します。成功した呼出しだけ出力enumを観測します。
@@ -2943,7 +2943,7 @@ shardはworkflowが選んだテストを分割した1区画で、CheckとRegress
 ### Q268. Checkをshardへ分割すると必要なテスト範囲は減りますか？
 
 いいえ。Checkはcanaryに加え、タグ付きテストと[互換性検査・診断例](accellera-pr1.ja.md#追加分の実行方法)のうち、記録した入力が変わったものを実行します。変更を網羅できない場合は警告を出し、canaryだけを実行します。
-全体のRegressionはタグ付き2347検査と2値でspecのみの474件を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種26件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
+全体のRegressionはタグ付き2347検査と2値でspecのみの474件を重複しない20 shard（同時最大4）で、command-line 20検査とregex-DPI変種29件をそれぞれ別jobで実行します。以前の8 shard版Checkは完了せず、中断されなかった唯一の実行では全shardが150分の上限に達しました。
 runtime seed 1／73と期待compiler拒否95件は元の判定を保ちます。
 分割の検証でhosted CI成功や適合性は立証しません。現在の結果は各workflowのページで確認してください。既知差分474件は通常の既定CI選択に含めません。
 
@@ -4425,8 +4425,8 @@ specのみはこの7件を含めて465件です。guestは互換1081／未測定
 ### Q440. regex-DPI変種とprofileは何を検査しますか？
 
 通常条件はUVM_NO_DPIを定義するため、uvm_is_matchはlibraryのSystemVerilog glob代替を使い、正規表現を評価しません。
-[regex-DPI runner](testing.ja.md#verilatorのregex-dpi変種)は、`coverage/regex_dpi_variants.txt`に一覧した26検査系を、期待ファイルを変えずに固定版のregex DPIと独自のcommand-line VPI bridgeでbuildし直します。
-各検査系は名前の照合に簡略表記のpatternを渡し、26件すべてがseed 1／73で一致します。command-line条件の新しい5検査系は、正規表現を必要とする動作を検査します。F.3.3.1の表記、configurationとresourceの検索での正規表現とplusのscope、component検索、get_arg_matchesです。
+[regex-DPI runner](testing.ja.md#verilatorのregex-dpi変種)は、`coverage/regex_dpi_variants.txt`に一覧した29検査系を、期待ファイルを変えずに固定版のregex DPIと独自のcommand-line VPI bridgeでbuildし直します。
+27件は名前の照合に簡略表記のpatternを渡し、2件はcommand-line引数を照会します。29件すべてがseed 1／73で一致します。command-line条件の新しい5検査系は、正規表現を必要とする動作を検査します。F.3.3.1の表記、configurationとresourceの検索での正規表現とplusのscope、component検索、get_arg_matchesです。
 
 ### Q441. 正規表現の2 profileが既知差分なのはなぜですか？
 

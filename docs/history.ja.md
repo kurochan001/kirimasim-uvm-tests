@@ -4934,3 +4934,13 @@ UVM 2020.3.2を固定版にしたので、Ghostで `e68e039a` の全2,826入力�
 2つのプロセスが `wait_modified()` で待つ[テスト](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)の `verilator@5.054` タグを外し、原因を `library` として記録しました。固定版のタスクは、1つのプロセスが再開するとすぐに共有フラグを消します。もう1つが再開するかどうかは、IEEE 1800-2023が定めていないプロセスの実行順で決まります。6つのシミュレータのうち4つで一致しません。[原因と対照実験](known-differences.ja.md#1つのリソースを待つ2つのプロセス)
 
 期待値とレビュー状態は変えていません。2,829件のうちタグ付きは2,347件、specのみは482件（2値474件、4値8件）です。規格の期待値でシミュレータを測れるものは2,432件、固定版ライブラリまたは規格解釈に起因するものは397件です。12月14日の全体Regressionは、タグを外す前の記録です。
+
+## 2026-12-19 ライブラリとの差分4件をDPIありで測定
+
+[ライブラリで見つかった問題](uvm-findings.ja.md)を見直し、原因が`library`の4件を、ライブラリのコマンドラインと正規表現のDPIを有効にして測り直しました。Verilator 5.054、UVM 2020.3.2、シード1と73での結果です。
+
+3件は一致しました。コマンドライン引数の照会2件（[一致なしと繰り返し](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv)、[複数の一致](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)）と、[簡易表記の`+`](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv)です。この3件を[regex-DPI変種](testing.ja.md#verilatorのregex-dpi変種)に加え、変種は29件になりました。`UVM_NO_DPI`でライブラリが使うコードは引用した条項と異なるため、通常の実行での原因は`library`のままとし、差がこの構成に限られることを注記に書きました。
+
+残る1件の[正規表現によるリソースの検索](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv)は、DPIを有効にしても一致しません。C.2.4.4.7は引数を正規表現と呼びますが、スラッシュには触れていません。ライブラリはF.3.3.1に従い、スラッシュで囲まない式を簡易表記として扱います。スラッシュで囲んだ写しは一致しました。原因を`interpretation`に変えました。
+
+テストのファイルと期待値は変えていません。2値でspecのみの474件の原因は、library 329件、interpretation 67件、simulator 21件、condition 57件です。libraryとinterpretationの合計は397件のままです。
