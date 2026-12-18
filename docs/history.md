@@ -7339,13 +7339,13 @@ The M2 test starts a pull while the grab owner and an unrelated peer both have r
 
 An initial prototype used `#0` between grant and send. In Ghost, sending had already occurred when the controller observed the grant. The regression uses a same-time gate and records a zero send count before cancellation. Verilator 5.054 matches at seeds 1 and 73. Ghost's pinned-library runner crashed at both seeds, and direct runs of the same fixture also completed successfully. Eight repeat trials on the November 29 local build yielded two matches, five segmentation faults and one bus error. In every trial the owner reached `UVM_STOPPED` and released its grab before the pending pull could deliver an item.
 
-The standalone SystemVerilog reproducer in Ghost #3995 records a separate confirmed observation. The target's status becomes `KILLED`, and the class-task waiter remains blocked in `process::await()`. Four trials across seeds 1 and 73, and a default-options run, reached the watchdog. Verilator 5.054 returned from `await()` and reported no send. The relationship between this finding and the intermittent UVM crash remains open. Ghost #3995
+The standalone SystemVerilog reproducer in private Ghost issue #3995 records a separate confirmed observation. The target's status becomes `KILLED`, and the class-task waiter remains blocked in `process::await()`. Four trials across seeds 1 and 73, and a default-options run, reached the watchdog. Verilator 5.054 returned from `await()` and reported no send. The relationship between this finding and the intermittent UVM crash remains open.
 
 pyslang 12.1.0 elaborated the fixture. kirimasim 0.2.1 stopped before execution on the existing unsupported `uvm_object_wrapper` type. The requirement links all four observations, and the test is registered at bring-up stage 4. [Current measurements](results.md#current-snapshot)
 
 ## 2026-11-29 Sequencer cancellation fix verification
 
-The fix for #3995 makes the caller of a forked class task observe completion after a suspended `process::await()` returns. #3996 tracks the UVM crash independently. Its fix keeps the fork branch's execution state and scope across the next wait. Ghost #3995 · Ghost #3996
+The fix for #3995 makes the caller of a forked class task observe completion after a suspended `process::await()` returns. #3996 tracks the UVM crash independently. Its fix keeps the fork branch's execution state and scope across the next wait.
 
 On the same newer local build, the standalone reproducer and the original UVM fixture each passed eight trials. Both used seeds 1 and 73, with two attempts per seed in ordinary mode and two in strict mode. The standalone case reported `KILLED` and resumed its waiter. The library-mode driver received 22 and 23 in order with zero sends by the cancelled sequence, zero UVM errors or fatals and exit 0. These are targeted records on the newer build. Rerun results (local, `out/sequencer-recovery-retest-20261129/result.json`) · [Earlier cancellation fixture](#2026-11-29-cancellation-after-grant-and-driver-recovery)
 
@@ -7365,7 +7365,7 @@ Verilator 5.054 and Ghost in library mode matched at seeds 1 and 73. In a local 
 
 The library-mode retest on `eabbf093` covered the 15 fixtures affected by test-input changes since `ef3f1cf2`. On the November 29 build, both seeds 1 and 73 recorded 11 passes and the same four failures. Fixed Accellera UVM accounts for three differences: the action retained after a report-handler reset, the null-sequencer guard in the sequence library and GREEDY reuse of a released region. For the fourth, Ghost and Verilator 5.054 both retained the initiator provider binding after the invalid same-kind TLM2 connection. The expected absence of a binding is the suite's qualified interpretation. [Cause record](../coverage/known_causes.json) · Targeted retest (local, `out/ghost-recent-triage-20261129/triage-summary.json`)
 
-The original cases for #3985, #3995 and #3996 passed at both seeds in ordinary and strict modes. In the earlier cancellation prototype, the waiter still observed the send after the producer's `#0`. A standalone class-method fork reproduced the ordering difference in all four seed and mode combinations. Ghost sampled `sent=1` with `wait (ready)` and `sent=0` with `wait (this.ready)`. Verilator 5.054 sampled `sent=0` in both forms. The original #3850 reproducer passed on the same Ghost build. Ghost #4011
+The original cases for #3985, #3995 and #3996 passed at both seeds in ordinary and strict modes. In the earlier cancellation prototype, the waiter still observed the send after the producer's `#0`. A standalone class-method fork reproduced the ordering difference in all four seed and mode combinations. Ghost sampled `sent=1` with `wait (ready)` and `sent=0` with `wait (this.ready)`. Verilator 5.054 sampled `sent=0` in both forms. The original #3850 reproducer passed on the same Ghost build. Private Ghost issue #4011 (with the standalone reproducer)
 
 ## 2026-11-29 Repeating byte enables in bus2reg
 
@@ -7375,9 +7375,9 @@ Verilator 5.054 and Ghost with pinned Accellera UVM 2020.3.1 matched the explici
 
 ## 2026-11-29 Nested fork wait after the Ghost fix
 
-The updated local Ghost build passed all twelve standalone #4011 trials, including the qualified-member and positive-delay controls. The current UVM cancellation fixture passed at seeds 1 and 73 in both ordinary and strict modes. The earlier prototype with `#0` still sent the cancelled sequence's request before the observer woke in all four conditions. Ghost #4011 · Retest data (local, `out/ghost-wait-fix-retest-20261129/results.json`)
+The updated local Ghost build passed all twelve standalone #4011 trials, including the qualified-member and positive-delay controls. The current UVM cancellation fixture passed at seeds 1 and 73 in both ordinary and strict modes. The earlier prototype with `#0` still sent the cancelled sequence's request before the observer woke in all four conditions. Retest data (local, `out/ghost-wait-fix-retest-20261129/results.json`)
 
-A standalone reproducer retained the mismatch when a producer is launched inside a nested fork and a sibling waits through its class handle. Ghost sampled `sent=1` in all four conditions. Removing the inner fork or replacing `#0` with `#1` yielded `sent=0`. Adding `this` to the waiter expression retained the mismatch. Verilator 5.054 sampled `sent=0` with the inner fork present. Ghost #4026
+A standalone reproducer retained the mismatch when a producer is launched inside a nested fork and a sibling waits through its class handle. Ghost sampled `sent=1` in all four conditions. Removing the inner fork or replacing `#0` with `#1` yielded `sent=0`. Adding `this` to the waiter expression retained the mismatch. Verilator 5.054 sampled `sent=0` with the inner fork present. Private Ghost issue #4026 (with the standalone reproducer)
 
 ## 2026-11-29 Empty byte enables in bus2reg
 
@@ -7387,7 +7387,7 @@ Verilator 5.054 and Ghost in library mode agreed at seeds 1 and 73. The two expl
 
 ## 2026-11-29 Nested fork wait fix verification
 
-After the #4026 fix, the standalone reproducer and three controls all observed `sent=0` at the wait and `sent=1` after the fork. All 16 trials passed across seeds 1 and 73 and ordinary and strict modes. The earlier UVM cancellation prototype with `#0` passed in the same four conditions, as did the current cancellation test. In all eight UVM trials the pending peer delivered items 22 and 23, the cancelled sequence sent nothing, and there were zero UVM errors and fatals. Ghost #4026 · Retest data (local, `out/ghost-nested-wait-fix-retest-20261129/results.json`)
+After the #4026 fix, the standalone reproducer and three controls all observed `sent=0` at the wait and `sent=1` after the fork. All 16 trials passed across seeds 1 and 73 and ordinary and strict modes. The earlier UVM cancellation prototype with `#0` passed in the same four conditions, as did the current cancellation test. In all eight UVM trials the pending peer delivered items 22 and 23, the cancelled sequence sent nothing, and there were zero UVM errors and fatals. Retest data (local, `out/ghost-nested-wait-fix-retest-20261129/results.json`)
 
 ## 2026-11-29 Partial-byte write lane selection
 
@@ -7625,3 +7625,21 @@ The merged record was imported into the history of the `results` branch as a loc
 The remaining test in [Issue #2](https://github.com/kurochan001/kirimasim-uvm-tests/issues/2) now omits the optional `virtual` qualifier on the derived `lookup_regex` and `lookup_scope` methods. The expected output and review status are unchanged. The test loses the `verilator@5.054` tag and gains a runtime entry with cause `library`. [Pinned library and control runs](known-differences.md#virtual-methods-of-the-resource-pool)
 
 Of 2,826 tests, 2,346 are tagged and 480 are spec-only (472 two-state and eight four-state). The kirimasim targets are 2,431 measurable inputs and 395 with a library or interpretation cause. The December 14 full Regression measured the earlier fixture.
+
+## 2026-12-17 Tests from the comparison with Accellera uvm-tests PR #1
+
+The [comparison with the 27 proposed cases](accellera-pr1.md) found two behaviors that no standard test checked. [One new test](../tests/uF/test_first_init_selects_statically_constructed_core_service.sv) calls `uvm_init` for the first time with a core service built during static initialization and checks that this service and its factory are selected (F.3.1.3). [The other](../tests/u06/test_report_server_counts_repeated_errors_across_ids.sv) repeats an error ID and checks the severity total and the count of each ID (6.5.1.2.6, 6.5.1.2.8). Both match Verilator 5.054 at seeds 1 and 73 and carry its tag. The two files in `tests/compat/` stay outside the inventory. With these tests the suite had 2,828: 2,348 tagged and 480 spec-only.
+
+## 2026-12-18 Regression tests for the three Accellera reports
+
+The tests behind [issues #42 to #44](uvm-findings.md#regression-tests-for-the-three-reports) now observe the defects more directly. The [RTL field write](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) samples the byte enables at the clock edge where the DUT accepts the write. The [pre-abort order](../tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv) adds a child component and records what the callback reads. A [new packer test](../tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv) restores byte arrays of 4,087 to 4,096 bytes with a second packer; its entry in the cause record is an interpretation, like those of the two direct-unpack tests. The suite has 2,829 tests: 2,348 tagged and 481 spec-only (473 two-state and eight four-state). 2,433 of them measure a simulator against the standard, and the pinned library keeps 396 from their expectation.
+
+In pinned mode, [`run_ghost.py`](../tools/run_ghost.py) can now check the exact reports of a test whose expected errors change Ghost's exit code, listed in [`ghost_report_exits.json`](../coverage/ghost_report_exits.json) for 33 tests, and select options for each test. [Per-test options](testing.md#per-test-options-for-the-pinned-library)
+
+## 2026-12-18 Corrections from a review of the repository
+
+- Ghost issues are cited by number alone. The documents linked to their tracker, which readers cannot open. [`test_public_names.py`](../tools/test_public_names.py), which Check runs with the other unit tests, accepts links to the owner's public repositories only and the simulator names that the suite uses.
+- [`slang_elaborate.py`](../tools/slang_elaborate.py) and [`api_census.py`](../tools/api_census.py) quote each argument for slang. In a checkout whose path contains a space, slang had split the path and reported an error for every test.
+- The test count of annex B in [the root table](requirements.md#review-work-queue-and-root-totals) (246) and the number of spec-only tests in [the handoff](handoff.md#files-and-local-material) (481) follow the current suite.
+
+No test, expectation, runner or fingerprint changes.

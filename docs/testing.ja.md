@@ -33,6 +33,7 @@ tests/u01/                  APIをまたぐ共通の規則
 tests/uB/, uC/, uD/          付録テスト：マクロ、設定、callback
 tests/uE/                   組み込みregister／memoryテストsequence
 tests/uF/, uG/              文字列utility・command-lineの照会
+tests/compat/                集計に含めない互換性検査と診断例
 docs/testing*.md            テスト形式・実行・変更時の規則
 docs/results*.md            現在の測定条件と記録
 docs/requirements*.md       範囲の案・要求の対応付け・棚卸し
@@ -43,6 +44,7 @@ docs/glossary*.md            用語集
 docs/faq*.md                 よくある質問
 docs/known-differences*.md   現在の制約とspecのみの期待値
 docs/kirimasim-stages*.md   kirimasimの立ち上げ段階・短いセット・言語機能
+docs/uvm-findings*.md        Accelleraへの報告とライブラリの調査結果
 docs/handoff*.md            作業の引継ぎと再開手順
 docs/history*.md             過去の追加作業と測定
 third_party/uvm.lock         固定したライブラリ：リリース、取得元、コミット、指紋
@@ -58,6 +60,7 @@ tools/run_verilator_regex.py 一覧のテストをregex DPIで再実行するVer
 tools/run_iverilog.py        Icarus Verilogとiverilog-uvmの比較用のランナー
 tools/run_lyra.py            Lyraの比較用のランナー
 tools/run_xezim.py           Xezimの比較用のランナー
+tools/run_with_uvm.py        別の固定リリースのUVMでランナーを実行する
 tools/suite_results.py       判定と結果JSON（kirimasim-testsから写したもの）
 tools/lint_metadata.py       メタデータとテストの形式の検査
 tools/requirements.py        要求台帳の案の検査と棚卸し
@@ -68,6 +71,10 @@ tools/api_census.py          libraryが条項を注記した宣言ごとに、�
 tools/slang_elaborate.py     全テストをslangでelaborateし、coverage/slang_frontend.jsonと照合
 tools/full_output.py         出力の全体の保存と2組の比較（判定とは別）
 tools/code_identity.py       読みやすさの編集がcodeを保つことの検査と、指紋の持ち越し
+tools/merge_seeds.py         同じビルドをシードを変えて測った記録の合算
+tools/merge_parts.py         1回の実行を分けて測った記録の合算
+tools/results_history.py     夜間実行の履歴の管理とレポートの作成
+tools/results_ratchet.py     前回は一致し、今回は一致しないテストの一覧
 tools/ci_select.py           CIで実行する変更分またはshard分のタグ付き検査を選ぶ
 tools/ci_baseline.py         pushのCheckのために、検証済みのHEADの祖先で最も新しいものを探す
 tools/slang-requirements.txt slangの検査で使う固定版pyslang（ハッシュ付き）
@@ -799,7 +806,7 @@ python3 tools/merge_seeds.py --output "$run_dir/merged.json" "$run_dir/1.json" "
 1. 新旧の結果は別々に保存します。ビルドを比較する前に、UVMの供給元、入力指紋、シード、バックエンドをそろえます。シードごとに同じプロファイルを使います。 [記録の合算](results.ja.md#記録の合算)
 2. [2シードの測定手順](#ghost-を2シードで測定する)のGhostコマンドに対象の `.sv` のパスを追加し、同じプロファイルで両シードを実行します。シミュレーションでは最初に異なる `UT: ` 行、終了コード、期待したレポートを照合します。コンパイル拒否では診断が `:expected_stderr_regex:` と一致するか確認します。 [何を観測するか](#何を観測するか)
 3. テストIDと入力指紋で原因台帳を引きます。Ghostと参照シミュレータの両方で同じ不一致が出た場合は、固定版の実装やライブラリだけを変えた対照実験で原因を確認します。テストが限定した解釈を採る場合は、引用条項が要求する挙動を確認します。 [既知差分の原因](known-differences.ja.md#既知差分の原因)
-4. Ghostの不具合を報告するには、現行ビルドで再現し、最小例に絞ってからGhostの既報を調べます。実行コマンド、期待値と実測、元のテストを記載します。原因が確定するまでは、途中の観測を調査記録に残します。 [Issueの投稿方針とフォーム](provenance.ja.md#issueの投稿方針とフォーム)
+4. Ghostの不具合を報告するには、現行ビルドで再現し、最小例に絞ってからGhostの非公開Issueの既報を調べます。実行コマンド、期待値と実測、元のテストを記載します。原因が確定するまでは、途中の観測を調査記録に残します。 [Issueの投稿方針とフォーム](provenance.ja.md#issueの投稿方針とフォーム)
 
 11月30日の再検証では、直近のテストを以前の結果と比較し、ライブラリだけを変える対照実験も行いました。 [11月30日から12月4日までのライブラリ方式の再検証](ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証)
 
@@ -907,6 +914,10 @@ python3 tools/code_identity.py carry --base BASE --record OLD.json --output NEW.
 SVGは`docs/images/`に`.svg`と`.ja.svg`の対で置き、label、`title`、`desc`を翻訳します。
 SVGのソースを直接編集できるため、両版のnode、矢印、method名を対応させて維持します。
 埋め込む画像には、その言語で内容を説明するMarkdownの代替テキストを付けます。
+
+リンク先は公開リポジトリだけにし、GhostのIssueは番号だけで示します。
+[`test_public_names.py`](../tools/test_public_names.py)が、所有者のリポジトリへのリンクと
+シミュレータの名前を検査します。リポジトリを公開したら、その一覧に加えてください。
 
 READMEには現在の対象範囲、前提環境、コマンド、実行結果、未完の作業を記載します。
 追加作業の経緯と過去の測定は[履歴](history.ja.md)、現在の測定方法は[実行結果](results.ja.md)、

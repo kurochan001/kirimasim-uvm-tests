@@ -40,6 +40,7 @@ tests/u01/                  cross-API common rules
 tests/uB/, uC/, uD/          annex tests: macros, configuration, callbacks
 tests/uE/                   built-in register/memory test sequences
 tests/uF/, uG/              string utilities and command-line queries
+tests/compat/                compatibility and diagnostic checks outside the inventory
 docs/testing*.md            test format, execution and contribution rules
 docs/results*.md            current measurement conditions and evidence
 docs/requirements*.md       draft scope, requirement mapping and census
@@ -50,6 +51,7 @@ docs/glossary*.md            terminology
 docs/faq*.md                 common questions
 docs/known-differences*.md   current limitations and spec-only expectations
 docs/kirimasim-stages*.md   kirimasim bring-up stages, short sets and language features
+docs/uvm-findings*.md        reports to Accellera and other library findings
 docs/handoff*.md            development handoff and restart workflow
 docs/history*.md             earlier increments and measurements
 third_party/uvm.lock         the pinned library: release, source, commit, digest
@@ -65,6 +67,7 @@ tools/run_verilator_regex.py Verilator runner that reruns listed fixtures with t
 tools/run_iverilog.py        comparison runner for Icarus Verilog and iverilog-uvm
 tools/run_lyra.py            comparison runner for Lyra
 tools/run_xezim.py           comparison runner for Xezim
+tools/run_with_uvm.py        runs a runner with another locked UVM release
 tools/suite_results.py       judgment and result JSON, copied from kirimasim-tests
 tools/lint_metadata.py       checks of the metadata and the form of the tests
 tools/requirements.py        validates and inventories the draft requirement ledger
@@ -75,6 +78,10 @@ tools/api_census.py          counts the tests that use each declaration the libr
 tools/slang_elaborate.py     elaborates every test with slang against coverage/slang_frontend.json
 tools/full_output.py         saves whole outputs and compares two sets, apart from the verdicts
 tools/code_identity.py       checks that a readability edit keeps the code, moves fingerprints
+tools/merge_seeds.py         merges the records of one build with different seeds
+tools/merge_parts.py         merges the records of disjoint parts of one run
+tools/results_history.py     keeps the Nightly history and draws its report
+tools/results_ratchet.py     lists the tests that matched in the previous run and no longer do
 tools/ci_select.py           selects the changed or sharded tagged checks for CI
 tools/ci_baseline.py         finds the newest verified ancestor of HEAD for a push Check
 tools/slang-requirements.txt the pinned pyslang of the slang check, with hashes
@@ -1023,7 +1030,7 @@ Runs with differences return 1 and still write a record. A merged match requires
 1. Save the old and new results separately. Match the UVM source, input fingerprint, seed, and backend before comparing builds. Use the same profile for each corresponding seed. [Evidence assembly](results.md#evidence-assembly)
 2. Append the failing `.sv` path to the [two-seed command](#running-ghost-at-two-seeds) and use the same profile at both seeds. For a simulation, compare the first differing `UT: ` line, exit status and required reports. For a compile rejection, check whether the diagnostic matches `:expected_stderr_regex:`. [What is observed](#what-is-observed)
 3. Look up the test ID and input fingerprint in the cause record. When Ghost and an applicable reference simulator disagree with the same expectation, inspect the pinned implementation or use an isolated control to establish whether UVM causes the difference. For a qualified interpretation, read the cited clauses and check which part of the behavior they require. [Causes of the known differences](known-differences.md#causes-of-the-known-differences)
-4. To report a Ghost defect, reproduce it on the current build, reduce it to a minimal example, and check existing Ghost issues. Include the command, expected and observed behavior, and the original test reference. Keep uncertain results with the investigation until the cause is established. [Issue reporting policy and form](provenance.md#issue-reporting-policy-and-form)
+4. To report a Ghost defect, reproduce it on the current build, reduce it to a minimal example, and check the existing private Ghost issues. Include the command, expected and observed behavior, and the original test reference. Keep uncertain results with the investigation until the cause is established. [Issue reporting policy and form](provenance.md#issue-reporting-policy-and-form)
 
 The November 30 retest shows how to compare a recent selection with earlier results, including a control that changes only the pinned library. [Library-mode retests from November 30 to December 4](ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4)
 
@@ -1175,6 +1182,11 @@ Keep paired SVG assets in `docs/images/` (`.svg` and `.ja.svg`), with translated
 labels, a `title` and a `desc`. The SVG source is directly editable; keep the
 two versions' nodes, arrows and method names aligned. Give each embedded image
 descriptive Markdown alt text in its language.
+
+Link only to public repositories, and cite a Ghost issue by its number alone.
+[`test_public_names.py`](../tools/test_public_names.py) checks the links to the
+owner's repositories and the simulator names. Add a repository to its list
+once it is public.
 
 Keep the README about the current project: scope, prerequisites, commands,
 results and open work. Put increment narratives and superseded measurements
