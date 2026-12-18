@@ -107,15 +107,15 @@ The expression `flag_check & !$onehot(flag_check)` in `uvm_field_op.svh` applies
 
 ## Scope and reproduction
 
-At suite revision [`faceee3f`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/faceee3fbad9c7c352eefb7f5be4ff872934c396), the [cause records](../coverage/known_causes.json) classify **331 inputs** as `library` (260 runtime, 69 build, one accepted illegal input and one static analysis) and **66 inputs** as `interpretation`. Several inputs can exercise the same underlying problem. The first group includes #42 and #43. The second includes all three tests for #44. The classifications have AI review only. [Known differences](known-differences.md#causes-of-the-known-differences) explains the evidence and classification rules.
+At suite revision [`91962288`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/91962288360244d44cee23b177bf49097ecba3d0), the [cause records](../coverage/known_causes.json) classify **330 inputs** as `library` (259 runtime, 69 build, one accepted illegal input and one static analysis) and **67 inputs** as `interpretation`. Several inputs can exercise the same underlying problem. The first group includes #42 and #43. The second includes all three tests for #44. The classifications have AI review only. [Known differences](known-differences.md#causes-of-the-known-differences) explains the evidence and classification rules.
 
-The records describe the ordinary test run, which disables DPI with `UVM_NO_DPI`. **Four of the 331 inputs need a closer reading.** We ran them with the library's command-line and regular-expression DPI code enabled on December 19, 2026, using Verilator 5.054 at seeds 1 and 73.
+The records describe the ordinary test run, which disables DPI with `UVM_NO_DPI`. On December 19, 2026, we ran four tests again with the library's command-line and regular-expression DPI code enabled, using Verilator 5.054 at seeds 1 and 73.
 
-- Three tests match with DPI enabled and no other change. Two query command-line arguments ([no match and repeated queries](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv), [several matches](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)) and one checks [`+` in a name pattern](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv). Without DPI the library returns no arguments and treats `+` as a literal character.
-- One [resource lookup](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv) passes a regular expression without enclosing `/` characters. C.2.4.4.7 calls the argument a regular expression and does not mention them. The library applies the rule that F.3.3.1 gives for `uvm_is_match`, which treats a string without `/` as simplified notation. With DPI enabled, a copy of the test that adds the slashes matched. The clause allows either reading.
+- **Three of the 330 inputs match with DPI enabled.** Two query command-line arguments ([no match and repeated queries](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv), [several matches](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)) and one checks [`+` in a name pattern](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv). Without DPI the library returns no arguments and treats `+` as a literal character.
+- One [resource lookup](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv) passes a regular expression without enclosing `/` characters. C.2.4.4.7 calls the argument a regular expression and does not mention them. The library applies the rule that F.3.3.1 gives for `uvm_is_match`, which treats a string without `/` as simplified notation. With DPI enabled, a copy of the test that adds the slashes matched. The clause allows either reading, so this test now counts as `interpretation`.
 
 <details>
-<summary>Breakdown of the 331 inputs attributed to the library, with an example from each area</summary>
+<summary>Breakdown of the 330 inputs attributed to the library, with an example from each area</summary>
 
 | Test directory | Inputs | Examples of what the tests cover |
 | --- | ---: | --- |
@@ -136,7 +136,7 @@ The records describe the ordinary test run, which disables DPI with `UVM_NO_DPI`
 | [u18](../tests/u18) | 106 | [HDL path inheritance, register and memory access, allocation and address translation](../tests/u18/test_block_has_hdl_path_uses_nearest_explicit_ancestor_kind_without_changing_explicit_queries.sv) |
 | [u19](../tests/u19) | 19 | [Bus data assembly, prediction and adapter byte masks](../tests/u19/test_busop_access_memory_read_big_partial48.sv) |
 | [uB](../tests/uB) | 20 | [Callback, field and recording macros and capacity definitions](../tests/uB/test_callback_macro_unregistered_delete_instance_82.sv) |
-| [uC](../tests/uC) | 11 | [Configuration regex matching, precedence, waiting processes and virtual dispatch](../tests/uC/test_regex_config_db_scope_and_field_119.sv) |
+| [uC](../tests/uC) | 10 | [Configuration regex matching, precedence, waiting processes and virtual dispatch](../tests/uC/test_regex_config_db_scope_and_field_119.sv) |
 | [uE](../tests/uE) | 6 | [Built-in sequence construction and block exclusions](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv) |
 | [uF](../tests/uF) | 24 | [Phase iteration limits, reporting and shutdown](../tests/uF/test_core_phase_default_limit_bounds_real_ready_to_end_reentry.sv) |
 | [uG](../tests/uG) | 3 | [Missing warning on changing the quit limit](../tests/uG/test_command_max_quit_count_rejects_a_later_user_setting.sv) and the two argument queries above |

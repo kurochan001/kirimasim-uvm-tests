@@ -107,15 +107,15 @@ python3 tools/run_verilator.py --all --seed 1 \
 
 ## 調査範囲と再現方法
 
-このスイートの [`faceee3f`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/faceee3fbad9c7c352eefb7f5be4ff872934c396) 時点の[原因台帳](../coverage/known_causes.json)では、`library` が **331入力**（実行時260、ビルド時69、不正な入力の受理1、静的調査1）、`interpretation` が **66入力**です。複数の入力が同じ原因を調べます。件数は独立したバグ数を表しません。#42 と #43 は `library`、#44 の3入力は `interpretation` に含まれます。分類は AI による照合段階です。[既知差分](known-differences.ja.md#既知差分の原因)に根拠と分類方法があります。
+このスイートの [`91962288`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/91962288360244d44cee23b177bf49097ecba3d0) 時点の[原因台帳](../coverage/known_causes.json)では、`library` が **330入力**（実行時259、ビルド時69、不正な入力の受理1、静的調査1）、`interpretation` が **67入力**です。複数の入力が同じ原因を調べます。件数は独立したバグ数を表しません。#42 と #43 は `library`、#44 の3入力は `interpretation` に含まれます。分類は AI による照合段階です。[既知差分](known-differences.ja.md#既知差分の原因)に根拠と分類方法があります。
 
-台帳は、`UVM_NO_DPI` で DPI を無効にした通常の実行を対象にしています。**331入力のうち4つは、注意して読む必要があります。** 2026年12月19日に、ライブラリのコマンドラインと正規表現の DPI を有効にして、Verilator 5.054 のシード 1・73 で測りました。
+台帳は、`UVM_NO_DPI` で DPI を無効にした通常の実行を対象にしています。2026年12月19日に、ライブラリのコマンドラインと正規表現の DPI を有効にして、4つのテストを Verilator 5.054 のシード 1・73 で測り直しました。
 
-- 3つのテストは、DPI を有効にするだけで一致します。コマンドライン引数の取得が2つ（[一致なしと繰り返し](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv)、[複数の一致](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)）と、[名前のパターンの `+`](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv) です。DPI がないと、ライブラリは引数を返さず、`+` を文字どおりに扱います。
-- [リソースの検索](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv)の1つは、正規表現を `/` で囲まずに渡しています。C.2.4.4.7 は引数を正規表現と呼ぶだけで、`/` には触れていません。ライブラリは、F.3.3.1 が `uvm_is_match` について定める規則に従い、`/` で囲まない文字列を簡易表記として扱います。DPI を有効にし、`/` で囲んだ写しを実行すると一致しました。条項はどちらの読み方もできます。
+- **330入力のうち3つは、DPI を有効にすると一致します。** コマンドライン引数の取得が2つ（[一致なしと繰り返し](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv)、[複数の一致](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)）と、[名前のパターンの `+`](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv) です。DPI がないと、ライブラリは引数を返さず、`+` を文字どおりに扱います。
+- [リソースの検索](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv)の1つは、正規表現を `/` で囲まずに渡しています。C.2.4.4.7 は引数を正規表現と呼ぶだけで、`/` には触れていません。ライブラリは、F.3.3.1 が `uvm_is_match` について定める規則に従い、`/` で囲まない文字列を簡易表記として扱います。DPI を有効にし、`/` で囲んだ写しを実行すると一致しました。条項はどちらの読み方もできるため、このテストは `interpretation` に移しました。
 
 <details>
-<summary>ライブラリに起因すると分類した331入力の内訳と、各分野のテスト例</summary>
+<summary>ライブラリに起因すると分類した330入力の内訳と、各分野のテスト例</summary>
 
 | テストの所在 | 入力数 | 調べている問題の例 |
 | --- | ---: | --- |
@@ -136,7 +136,7 @@ python3 tools/run_verilator.py --all --seed 1 \
 | [u18](../tests/u18) | 106 | [HDL パスの継承、レジスタとメモリのアクセス、配置とアドレス変換](../tests/u18/test_block_has_hdl_path_uses_nearest_explicit_ancestor_kind_without_changing_explicit_queries.sv) |
 | [u19](../tests/u19) | 19 | [バスデータの組み立て、予測とアダプターのバイトマスク](../tests/u19/test_busop_access_memory_read_big_partial48.sv) |
 | [uB](../tests/uB) | 20 | [コールバック、フィールド、記録の各マクロと容量の定義](../tests/uB/test_callback_macro_unregistered_delete_instance_82.sv) |
-| [uC](../tests/uC) | 11 | [設定の正規表現照合、優先順位、待機するプロセスと仮想呼び出し](../tests/uC/test_regex_config_db_scope_and_field_119.sv) |
+| [uC](../tests/uC) | 10 | [設定の正規表現照合、優先順位、待機するプロセスと仮想呼び出し](../tests/uC/test_regex_config_db_scope_and_field_119.sv) |
 | [uE](../tests/uE) | 6 | [組み込みテストの生成と対象外ブロックの扱い](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv) |
 | [uF](../tests/uF) | 24 | [フェーズの繰り返し上限、レポートと終了処理](../tests/uF/test_core_phase_default_limit_bounds_real_ready_to_end_reentry.sv) |
 | [uG](../tests/uG) | 3 | [終了回数上限の再設定時に出ない警告](../tests/uG/test_command_max_quit_count_rejects_a_later_user_setting.sv)と、上に挙げた引数の取得2件 |
