@@ -77,7 +77,7 @@ python3 tools/run_verilator.py --all --seed 1 \
 | [複数回に分けた書き込みの予測](../tests/u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables.sv)（19.3.2.1） | 最後の転送のバイトマスクを結合後の値に適用します。下位から送った例で期待するミラー `0xDD2233AA` が `0x1122BB44` になりました。#43 の RTL 書き込みとは別にミラー更新を調べています。 |
 | [ビッグエンディアンの読み出し](../tests/u18/test_reg_frontdoor_big_endian_wide_read_preserves_returned_bus_words.sv)（17.2.2.4、18.4.4.10） | 2回の転送は成功扱いですが、読み出し値とミラーがともに 0 になります。期待値は `0x3C3C3C3C` です。 |
 | [転送順を変更した読み出し](../tests/u18/test_reg_order_policy_little_endian_read_uses_requested_bus_order.sv)（18.4.2.4、18.2.5.5） | アドレスの順序は指定どおりです。転送順に値を連結するため、`0x12345678` が `0x78563412` になります。 |
-| [バックドアの符号化](../tests/u18/test_user_backdoor_encode_chain_propagates_all_value_elements.sv)・[復号](../tests/u18/test_user_backdoor_decode_chain_propagates_all_value_elements.sv)（18.11.2.7–8） | 各コールバックが値の新しいコピーを受け取るため、先に実行した処理の変更が次の処理に伝わりません。 |
+| [バックドアの符号化](../tests/u18/test_user_backdoor_encode_single_propagates_all_value_elements.sv)・[復号](../tests/u18/test_user_backdoor_decode_single_propagates_all_value_elements.sv)（18.11.2.7–8） | コールバックの結果がどこにも保存されません。`0x13` を `0x0C` に符号化しても `0x13` のまま書き込まれ、`post_read()` には復号前の値が見えます。[符号化](../tests/u18/test_user_backdoor_encode_chain_propagates_all_value_elements.sv)や[復号](../tests/u18/test_user_backdoor_decode_chain_propagates_all_value_elements.sv)のコールバックを複数登録した場合も、それぞれが元の値から処理を始めるため、前の変更は失われます。 |
 | [フィールドとレジスタの書き込み前処理](../tests/u18/test_field_write_callbacks_follow_the_containing_register_and_reverse_post_hook_order.sv)（18.4.8.1） | フィールド側が先に動きます。呼び出し回数とステータスが合っても、処理順が変わります。 |
 | [FIFO レジスタの予測](../tests/u18/test_register_fifo_predict_updates_the_abstract_queue_for_selected_write_and_read_kinds.sv)（18.8） | 固定版は独自の `build()` で値フィールドを作ります。呼ばない場合、kirimasim は null 参照を報告し、Xezim も期待した順序を返しません。[`build()` を呼ぶ書き込み試験](../tests/u18/test_pinned_fifo_build_control_auto_predicted_transfer.sv) では別に `Needs Update` が発生します。 |
 
@@ -89,6 +89,7 @@ python3 tools/run_verilator.py --all --seed 1 \
 | [1つの変更を待つ2つのプロセス](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)（C.2.3.4、C.2.5.4.2） | `wait_modified()` は、1つのプロセスが再開するとすぐに共有フラグを消すため、もう1つが待ち続けることがあります。kirimasim と Verilator では両方が再開し、Xezim と iverilog-uvm では再開しませんでした。[原因と対照実験](known-differences.ja.md#1つのリソースを待つ2つのプロセス) |
 | [elaboration 終了時のエラー](../tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv)（F.7.3.6） | `uvm_root` がフェーズ開始時に件数を調べるため、その途中で増えたエラーを見落とし、シミュレーション開始まで進みます。[build 中のエラー](../tests/uF/test_root_guard_error_in_build_88.sv)では逆に早く停止します。 |
 | [空キューの取り出し](../tests/u11/test_queue_empty_pop_back_warns_returns_default_and_allows_refill.sv)（11.3.2.8–9） | `pop_back()` の既定値は正しくても、期待する UVM 警告がありません。 |
+| [未登録のコールバックの削除](../tests/uB/test_callback_macro_unregistered_delete_instance_82.sv)（B.4.1） | 対象のオブジェクトにコールバックのキューがないと、必要な警告を出す前に、null のハンドルで `size()` を呼びます。IEEE 1800-2023 の 8.4 はこの呼び出しの結果を不定としているため、シミュレータによって結果が変わります。Xezim は処理を続けて警告を出し、kirimasim と Verilator は null 参照で止まりました。 |
 | [HDL パスのスライス](../tests/u17/test_hdl_concat_standard_get_slices_returns_the_appended_most_to_least_order.sv)（17.2.3.3） | `uvm_hdl_path_concat` に `get_slices()` がなく、標準 API を使うテストがコンパイルできません。 |
 | [コアサービスの拡張](../tests/uF/test_core_service_all_declared_methods_dispatch_through_the_abstract_base_view.sv)（F.4.1） | 規格のメソッドを実装しても、固定版独自の純粋仮想メソッド `get_phase_hopper`、`get_test_runner`、`set_core_state`、`initialize` が必要です。 |
 | [組み込みシーケンスの直接生成](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv)（E.8.1） | `uvm_reg_mem_built_in_seq` の宣言に `virtual` がなく、拒否を期待する直接生成が受理されます。 |
@@ -96,20 +97,25 @@ python3 tools/run_verilator.py --all --seed 1 \
 
 ## 判断を保留した事例
 
-- **シミュレータごとに異なる結果**　[未登録のコールバックを削除するテスト](../tests/uB/test_callback_macro_unregistered_delete_instance_82.sv) は Xezim で警告を確認し、kirimasim では null 参照で止まりました。台帳は固定版のキュー参照を `library` に分類していますが、警告が出る経路の違いは要調査です。
 - **規格の解釈**　[分割読み出しの最終転送だけが失敗する例](../tests/u19/test_reg_predictor_wide_read_preserves_mirror_after_failed_beat.sv) で、両シミュレータともミラーが `0x11223344` から `0xCF77A53C` に変わりました。テストは元の値の保持を期待します。19.3.2.1 では転送ごとのステータスのまとめ方が明確でなく、台帳は `interpretation` に分類しています。
 
 ## 公表済みの差異と旧版からの改善
 
 - [`get_local_map(null)`](../tests/u18/test_register_local_map_null_uses_parent_default_even_with_one_registered_map.sv) は親ブロックの既定マップと異なる結果を返し得ます。Accellera は 2020.3.2 配布物の `DEVIATIONS.md` にこの件（[Mantis 7091](https://accellera.mantishub.io/view.php?id=7091)）、複数の親マップへの登録（[Mantis 4009](https://accellera.mantishub.io/view.php?id=4009)）、`apply_config_settings` の検索範囲を明記しています。
-- [2020.3.2 への移行記録](history.ja.md#2026-12-13-固定版のuvmを202032へ移す)では、ロック前のレジスタ名検索、子孫ブロックの検索、コールバックの削除、`pre_run_test` が観測する状態に関する6テストが一致するようになりました。改善したテストは現在の候補から外しています。
+- [メッセージ ID ごとの重大度の変更](../tests/u06/test_report_handler_reset_clears_pair_severity_override.sv)は、`reset_report_handler()` を呼んでも残ります。6.3.8.3 では解除されるはずの設定です。ほかの利用者が [#15](https://github.com/accellera-official/uvm-core/issues/15) で報告済みで、Accellera は2024年8月に Issue を閉じ、[Mantis 8478](https://accellera.mantishub.io/view.php?id=8478) で追跡しています。2020.3.2 でも直っていません。
+- [2020.3.2 への移行記録](history.ja.md#2026-12-13-固定版のuvmを202032へ移す)では、ロック前のレジスタ名検索、子孫ブロックの検索、コールバックの削除、`pre_run_test` が観測する状態に関する6テストが一致するようになりました。このうちブロックの検索は [#21](https://github.com/accellera-official/uvm-core/issues/21)、コールバックの削除は [#26](https://github.com/accellera-official/uvm-core/issues/26) で公開されていた問題です。改善した6テストは現在の候補から外しています。
 
 ## 調査範囲と再現方法
 
-このスイートの [`51e6c554`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/51e6c55450122944ae32620d268f5faa1cceb33d) 時点の[原因台帳](../coverage/known_causes.json)では、`library` が **330入力**（実行時259、ビルド時69、不正な入力の受理1、静的調査1）、`interpretation` が **65入力**です。複数の入力が同じ原因を調べます。件数は独立したバグ数を表しません。#42 と #43 は `library`、#44 の既存2入力は `interpretation` に含まれます。分類は AI による照合段階です。[既知差分](known-differences.ja.md#既知差分の原因)に根拠と分類方法があります。
+このスイートの [`faceee3f`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/faceee3fbad9c7c352eefb7f5be4ff872934c396) 時点の[原因台帳](../coverage/known_causes.json)では、`library` が **331入力**（実行時260、ビルド時69、不正な入力の受理1、静的調査1）、`interpretation` が **66入力**です。複数の入力が同じ原因を調べます。件数は独立したバグ数を表しません。#42 と #43 は `library`、#44 の3入力は `interpretation` に含まれます。分類は AI による照合段階です。[既知差分](known-differences.ja.md#既知差分の原因)に根拠と分類方法があります。
+
+台帳は、`UVM_NO_DPI` で DPI を無効にした通常の実行を対象にしています。**331入力のうち4つは、注意して読む必要があります。** 2026年12月19日に、ライブラリのコマンドラインと正規表現の DPI を有効にして、Verilator 5.054 のシード 1・73 で測りました。
+
+- 3つのテストは、DPI を有効にするだけで一致します。コマンドライン引数の取得が2つ（[一致なしと繰り返し](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv)、[複数の一致](../tests/uG/test_command_arg_values_collect_matching_suffixes_without_stale_entries.sv)）と、[名前のパターンの `+`](../tests/uF/test_is_match_plus_requires_at_least_one_character.sv) です。DPI がないと、ライブラリは引数を返さず、`+` を文字どおりに扱います。
+- [リソースの検索](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv)の1つは、正規表現を `/` で囲まずに渡しています。C.2.4.4.7 は引数を正規表現と呼ぶだけで、`/` には触れていません。ライブラリは、F.3.3.1 が `uvm_is_match` について定める規則に従い、`/` で囲まない文字列を簡易表記として扱います。DPI を有効にし、`/` で囲んだ写しを実行すると一致しました。条項はどちらの読み方もできます。
 
 <details>
-<summary>ライブラリに起因すると分類した330入力の内訳と、各分野のテスト例</summary>
+<summary>ライブラリに起因すると分類した331入力の内訳と、各分野のテスト例</summary>
 
 | テストの所在 | 入力数 | 調べている問題の例 |
 | --- | ---: | --- |
@@ -130,10 +136,10 @@ python3 tools/run_verilator.py --all --seed 1 \
 | [u18](../tests/u18) | 106 | [HDL パスの継承、レジスタとメモリのアクセス、配置とアドレス変換](../tests/u18/test_block_has_hdl_path_uses_nearest_explicit_ancestor_kind_without_changing_explicit_queries.sv) |
 | [u19](../tests/u19) | 19 | [バスデータの組み立て、予測とアダプターのバイトマスク](../tests/u19/test_busop_access_memory_read_big_partial48.sv) |
 | [uB](../tests/uB) | 20 | [コールバック、フィールド、記録の各マクロと容量の定義](../tests/uB/test_callback_macro_unregistered_delete_instance_82.sv) |
-| [uC](../tests/uC) | 10 | [設定の正規表現照合、優先順位と仮想呼び出し](../tests/uC/test_regex_config_db_scope_and_field_119.sv) |
+| [uC](../tests/uC) | 11 | [設定の正規表現照合、優先順位、待機するプロセスと仮想呼び出し](../tests/uC/test_regex_config_db_scope_and_field_119.sv) |
 | [uE](../tests/uE) | 6 | [組み込みテストの生成と対象外ブロックの扱い](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv) |
 | [uF](../tests/uF) | 24 | [フェーズの繰り返し上限、レポートと終了処理](../tests/uF/test_core_phase_default_limit_bounds_real_ready_to_end_reentry.sv) |
-| [uG](../tests/uG) | 3 | [コマンドライン引数の取得と終了回数上限の再設定時の警告](../tests/uG/test_command_arg_values_clear_on_no_match_and_repeat_without_appending.sv) |
+| [uG](../tests/uG) | 3 | [終了回数上限の再設定時に出ない警告](../tests/uG/test_command_max_quit_count_rejects_a_later_user_setting.sv)と、上に挙げた引数の取得2件 |
 
 </details>
 
