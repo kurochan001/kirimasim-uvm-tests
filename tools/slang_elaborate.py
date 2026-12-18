@@ -66,12 +66,13 @@ LIBRARY_CAUSES = ("library", "interpretation")
 # from being elaborated.
 ERROR = re.compile(r"^(?:(.*?):(\d+):(\d+): )?error: (.*)$", re.MULTILINE)
 CLAUSE = re.compile(r"[0-9A-Z]+(\.[0-9]+)*")
-# The child process: elaborate one command line and print the diagnostics.
+# The child process: elaborate the command line it is given and print the
+# diagnostics.
 ONE = """
 import sys, pyslang
 d = pyslang.driver.Driver()
 d.addStandardArgs()
-if not (d.parseCommandLine(" ".join(["slang"] + sys.argv[1:])) and d.processOptions()
+if not (d.parseCommandLine(sys.argv[1]) and d.processOptions()
         and d.parseAllSources()):
     sys.exit(2)
 d.reportCompilation(d.createCompilation(), True)
@@ -175,7 +176,6 @@ def validate(data, root=None):
 
 def command(test, options):
     """The slang arguments of a test: what the runners give their simulator."""
-    fields = suite_results.header(test)
     sources, include_dirs = suite_results.files(test)
     top = suite_results.top_module(test)
     return [*options,
@@ -185,10 +185,18 @@ def command(test, options):
             *map(str, uvm_common.sources()), *map(str, sources), str(test.resolve())]
 
 
+def command_line(arguments):
+    """The arguments as the one string that slang's driver takes and splits at
+    spaces. Each is quoted, so that a checkout path or a macro value with a
+    space stays one argument."""
+    return " ".join('"' + a.replace("\\", "\\\\").replace('"', '\\"') + '"'
+                    for a in ("slang", *arguments))
+
+
 def elaborate(test, options):
     """The diagnostics that slang prints for a test."""
     try:
-        r = subprocess.run([sys.executable, "-c", ONE, *command(test, options)],
+        r = subprocess.run([sys.executable, "-c", ONE, command_line(command(test, options))],
                            capture_output=True, text=True, errors="replace", timeout=600)
     except subprocess.TimeoutExpired as error:
         raise FrontendError(f"{suite_results.test_id(test)}: slang timed out "

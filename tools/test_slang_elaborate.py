@@ -6,6 +6,7 @@ import copy
 import io
 import json
 from pathlib import Path
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -126,6 +127,18 @@ class Frontend(unittest.TestCase):
                   mock.patch.object(slang_elaborate, "command", return_value=[])):
                 with self.assertRaises(slang_elaborate.FrontendError):
                     slang_elaborate.elaborate(self.root / "tests/u05/test_clean.sv", [])
+
+    def test_an_argument_with_a_space_or_a_quote_stays_one_argument(self):
+        # slang's driver takes one string and splits it at spaces, like a shell.
+        arguments = ["--timescale=1ns/1ps", "-I/home/a user/uvm/src", '-DTEXT="two words"',
+                     "-DVALUE=(A+17)", "/a\\b.sv"]
+        line = slang_elaborate.command_line(arguments)
+        self.assertEqual(shlex.split(line), ["slang", *arguments])
+        done = subprocess.CompletedProcess([], 0, "", "")
+        with (mock.patch.object(slang_elaborate.subprocess, "run", return_value=done) as run,
+              mock.patch.object(slang_elaborate, "command", return_value=arguments)):
+            slang_elaborate.elaborate(self.root / "tests/u05/test_clean.sv", [])
+        self.assertEqual(run.call_args.args[0][-1], line)
 
     def test_exit_two_with_a_locationless_diagnostic_is_a_result(self):
         test = self.root / "tests/u05/test_clean.sv"

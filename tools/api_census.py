@@ -40,7 +40,6 @@ the count of using tests for every declaration. See docs/requirements.md,
 """
 
 import argparse
-from collections import Counter
 import concurrent.futures
 import json
 import os
@@ -194,7 +193,7 @@ def resolved(test, options, root):
     ast = pyslang.ast
     driver = pyslang.driver.Driver()
     driver.addStandardArgs()
-    line = " ".join(["slang", *slang_elaborate.command(test, options)])
+    line = slang_elaborate.command_line(slang_elaborate.command(test, options))
     if not (driver.parseCommandLine(line) and driver.processOptions()
             and driver.parseAllSources()):
         return None

@@ -8,7 +8,6 @@ hold the two spellings, the condition runners' gates and the action together,
 so a migration that moves one and not the others fails here.
 """
 
-import contextlib
 import io
 import re
 import sys
