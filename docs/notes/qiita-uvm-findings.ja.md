@@ -57,7 +57,7 @@ reg_word.read(read_status, value, UVM_FRONTDOOR, mapping);
 | アダプター | `supports_byte_enable = 1`。`reg2bus()` で `rw.byte_en[1:0]` をそのまま渡す |
 | `high_field.is_indv_accessible(UVM_FRONTDOOR, mapping)` | `1` |
 
-[テストの全文（DUT、アダプター、driver、レジスタモデルを含む）](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv)を実行したときの、テストが表示した行です。
+[テストの全文（DUT、アダプター、driver、レジスタモデルを含む）](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv)を実行したときの、テストが表示した行です。
 
 ```text
 UT: field eligible 1 initial mirror c7
@@ -150,7 +150,7 @@ cs.set_core_state(UVM_CORE_ABORTED);
 
 図 1 は 2020.3.2 の呼び出し順です。2 つの処理の間にシミュレーション時刻の差はありません。ログに時刻を出すだけでは順序を判定できません。先に呼ばれるはずのほうで値を変えて、もう一方でその値を読むと、順序をテストできます。
 
-[Issue #42](https://github.com/accellera-official/uvm-core/issues/42) を出したときは Verilator と kirimasim で確認し、その後 Xezim と iverilog-uvm でも同じ順序になることを確かめました。このときの[スイートのテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv)では、コンポーネント 1 個とコールバック 1 個を使って、呼び出し順と、そのときのコアの状態を調べました。親子の間で値を受け渡すテストに広げた話は、まとめで紹介します。
+[Issue #42](https://github.com/accellera-official/uvm-core/issues/42) を出したときは Verilator と kirimasim で確認し、その後 Xezim と iverilog-uvm でも同じ順序になることを確かめました。このときの[スイートのテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv)では、コンポーネント 1 個とコールバック 1 個を使って、呼び出し順と、そのときのコアの状態を調べました。親子の間で値を受け渡すテストに広げた話は、まとめで紹介します。
 
 ## 3. 4,096 バイト詰めて、4,096 バイト取り出したら、最後の 8 バイトが違った
 
@@ -201,7 +201,7 @@ kirimasim の開発中ですから、この結果だけを見ると、幅の広�
 
 既定の格納領域は全部で 32,768 ビットです。ここから 64 ビットを引いて 8 で割ると、先ほどの 4,088 バイトになります。
 
-では、同じ packer から取り出したときに Verilator だけ合ったのはなぜでしょうか。[UVM を使わずに、同じ幅のベクターに範囲外の添字で書くテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/repro/2026-12-12/wide_vector_out_of_range_index.sv)も流しました。今回の Verilator では、末尾のすぐ外に書いた値が、先頭に現れました。先頭には、バイト配列を取り出すときに管理情報を書きます。直接取り出すときだけ値が残った理由の一つとして考えています。
+では、同じ packer から取り出したときに Verilator だけ合ったのはなぜでしょうか。[UVM を使わずに、同じ幅のベクターに範囲外の添字で書くテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/docs/repro/2026-12-12/wide_vector_out_of_range_index.sv)も流しました。今回の Verilator では、末尾のすぐ外に書いた値が、先頭に現れました。先頭には、バイト配列を取り出すときに管理情報を書きます。直接取り出すときだけ値が残った理由の一つとして考えています。
 
 ### 容量を 8 バイト増やしてみる
 
@@ -217,7 +217,7 @@ kirimasim の開発中ですから、この結果だけを見ると、幅の広�
 
 ### 2 回に分けて書いたレジスタのミラー値が、送った順で変わる
 
-実践編（前半）では、monitor が観測したバスのアクセスを `uvm_reg_predictor` に渡して、レジスタモデルのミラー値を更新しました。あのときは 1 回の転送でレジスタ全体を渡せました。今度は[32 ビットのレジスタを 16 ビットのバスで扱います](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables.sv)。
+実践編（前半）では、monitor が観測したバスのアクセスを `uvm_reg_predictor` に渡して、レジスタモデルのミラー値を更新しました。あのときは 1 回の転送でレジスタ全体を渡せました。今度は[32 ビットのレジスタを 16 ビットのバスで扱います](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u19/test_reg_predictor_wide_write_preserves_per_beat_byte_enables.sv)。
 
 最初のミラー値を `11 22 33 44` とします。下位のアドレスに `BB AA` を、上位のアドレスに `DD CC` を書いたという情報を、monitor の analysis port から predictor に渡します。ただし、有効にするのは両端の `DD` と `AA` だけです。
 
@@ -245,8 +245,8 @@ kirimasim では 2020.3.1、2020.3.2 ともこの結果です。1 行目で書�
 
 | 指定した操作 | 立つビット | 2020.3.1 | 2020.3.2 |
 | --- | --- | --- | --- |
-| [`UVM_COPY` と `UVM_COMPARE`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u05/test_field_op_rejects_combined_copy_compare_flags.sv) | 0、2 | 増えた | 増えた |
-| [`UVM_PACK` と `UVM_UNPACK`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u05/test_field_op_rejects_combined_pack_unpack_flags.sv) | 8、10 | 増えた | 増えなかった |
+| [`UVM_COPY` と `UVM_COMPARE`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u05/test_field_op_rejects_combined_copy_compare_flags.sv) | 0、2 | 増えた | 増えた |
+| [`UVM_PACK` と `UVM_UNPACK`](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u05/test_field_op_rejects_combined_pack_unpack_flags.sv) | 8、10 | 増えた | 増えなかった |
 
 2020.3.2 の `src/base/uvm_field_op.svh` には、次の条件があります。
 
@@ -267,13 +267,13 @@ PACK と UNPACK      0500 & 0001 = 0000
 
 | テスト | 2020.3.2 で観測したこと |
 | --- | --- |
-| [仮想レジスタが使用中のメモリ領域を解放する](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u18/test_mam_cannot_release_active_virtual_register_region.sv) | 仮想レジスタが領域を保持したまま、同じ範囲を再び予約できた |
-| [読み出しの転送順を変更する](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u18/test_reg_order_policy_little_endian_read_uses_requested_bus_order.sv) | アドレスは指定した順に出たが、`0x12345678` を期待した読み出しが `0x78563412` になった |
-| [バックドアの符号化処理を 2 つつなぐ](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/u18/test_user_backdoor_encode_chain_propagates_all_value_elements.sv) | 先に実行したコールバックが書き換えた値が、次のコールバックに渡らなかった |
-| [リソースプールを派生クラスに置き換える](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) | 基底クラスのハンドルから呼ぶと、派生側の `lookup_regex()` と `lookup_scope()` に届かなかった |
-| [`end_of_elaboration_phase` でエラーを出す](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv) | エラー件数を調べるタイミングが早く、そのフェーズで増えたエラーがあってもシミュレーション開始まで進んだ |
+| [仮想レジスタが使用中のメモリ領域を解放する](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u18/test_mam_cannot_release_active_virtual_register_region.sv) | 仮想レジスタが領域を保持したまま、同じ範囲を再び予約できた |
+| [読み出しの転送順を変更する](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u18/test_reg_order_policy_little_endian_read_uses_requested_bus_order.sv) | アドレスは指定した順に出たが、`0x12345678` を期待した読み出しが `0x78563412` になった |
+| [バックドアの符号化処理を 2 つつなぐ](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/u18/test_user_backdoor_encode_chain_propagates_all_value_elements.sv) | 先に実行したコールバックが書き換えた値が、次のコールバックに渡らなかった |
+| [リソースプールを派生クラスに置き換える](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) | 基底クラスのハンドルから呼ぶと、派生側の `lookup_regex()` と `lookup_scope()` に届かなかった |
+| [`end_of_elaboration_phase` でエラーを出す](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv) | エラー件数を調べるタイミングが早く、そのフェーズで増えたエラーがあってもシミュレーション開始まで進んだ |
 
-[Accellera UVM リファレンス実装で発見した問題の一覧](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/uvm-findings.ja.md)には、各テストで参照した規格の項目、判断を保留している例、配布物の `DEVIATIONS.md` にすでに載っている差異も分けて書きました。
+[Accellera UVM リファレンス実装で発見した問題の一覧](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/docs/uvm-findings.ja.md)には、各テストで参照した規格の項目、判断を保留している例、配布物の `DEVIATIONS.md` にすでに載っている差異も分けて書きました。
 
 ## 5. kirimasim のバグかどうかをどう調べたか
 
@@ -286,15 +286,15 @@ PACK と UNPACK      0500 & 0001 = 0000
 | 同じデータの渡し方を替える | 3 章では、シミュレータごとに結果が違っていたものが、バイト配列を渡すと同じ位置から不一致になった |
 | UVM を外す | 3 章では、範囲外への書き込みが先頭に現れる現象を、SystemVerilog のベクターだけで試せた |
 
-逆に、シミュレータで結果が違っていて、いったん判断を保留した例もあります。[`wait_modified()` で同じリソースの変更を 2 人が待つテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)です。kirimasim では 2 人とも再開し、Xezim では全員の再開を確認できませんでした。
+逆に、シミュレータで結果が違っていて、いったん判断を保留した例もあります。[`wait_modified()` で同じリソースの変更を 2 人が待つテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/uC/test_resource_modified_waiters_ignore_equal_values_and_all_wake_for_a_changed_write.sv)です。kirimasim では 2 人とも再開し、Xezim では全員の再開を確認できませんでした。
 
-共有のフラグを見て待っている場合、先に再開した側がすぐにフラグを下げると、もう一方が見たときには、すでに 0 かもしれません。[UVM を外した短い例](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/repro/2026-12-04/resource_modification_waiters.sv)で、フラグを下げるタイミングを変えて試せるようにしてあります。こういう場合に、手元のシミュレータでたまたま通ったことを、正しく実装できた根拠にするのは難しいです。
+共有のフラグを見て待っている場合、先に再開した側がすぐにフラグを下げると、もう一方が見たときには、すでに 0 かもしれません。[UVM を外した短い例](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/docs/repro/2026-12-04/resource_modification_waiters.sv)で、フラグを下げるタイミングを変えて試せるようにしてあります。こういう場合に、手元のシミュレータでたまたま通ったことを、正しく実装できた根拠にするのは難しいです。
 
 ### テストスイートの Fail の件数について
 
-テストは [kirimasim-uvm-tests](https://github.com/kurochan001/kirimasim-uvm-tests) で公開しています。この記事の調査に使った版（`6be5a233`）には 2,826 本あります。テストの先頭には、規格のどこを見て、どうしてその値を期待したのかを書いています。
+テストは [kirimasim-uvm-tests](https://github.com/kurochan001/kirimasim-uvm-tests) で公開しています。この記事の調査に使った版（`0ba1ef88`）には 2,826 本あります。テストの先頭には、規格のどこを見て、どうしてその値を期待したのかを書いています。
 
-例えば、3 章の packer の容量は、[8 ビットずつ詰めるテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)と [64 ビットずつ詰めるテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)の 2 本があります。1 か所の実装を見直して両方とも通れば、Fail は一度に 2 件減ります。
+例えば、3 章の packer の容量は、[8 ビットずつ詰めるテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/uB/test_size_version_packer_minimum_capacity_8_83.sv)と [64 ビットずつ詰めるテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/tests/uB/test_size_version_packer_minimum_capacity_64_83.sv)の 2 本があります。1 か所の実装を見直して両方とも通れば、Fail は一度に 2 件減ります。
 
 このため、[Nightly の結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を見るときには、テストの本数と原因の数を分けて考える必要があります。また、原因の分類には AI を使っており、規格の読み方やテストそのものが間違っている可能性もあります。1 章と 2 章のテストで不一致が出た場合は「Accellera UVM 実装」に、3 章の 2 本で不一致が出た場合は「規格解釈」に入れています。
 
@@ -334,7 +334,7 @@ PACK と UNPACK      0500 & 0001 = 0000
 ```sh
 git clone https://github.com/kurochan001/kirimasim-uvm-tests.git uvm-article
 cd uvm-article
-git switch --detach 6be5a233eff8d24d9d62998be8615f474d9c81aa
+git switch --detach 0ba1ef88ade3cbd3aecf7318426d4561e7272fac
 python3 tools/fetch_uvm.py
 python3 tools/fetch_uvm.py --lock third_party/uvm-2020.3.1.lock
 ```
@@ -480,6 +480,6 @@ n=4096 bits=32768 first=4089 errors=8 left=0
 
 - [Accellera の UVM 配布ページ](https://www.accellera.org/downloads/standards/uvm) ／ [uvm-core 2020.3.1 のソース](https://github.com/accellera-official/uvm-core/tree/78c06547a2a0a29b3dc9dcafae62b75b2ff61544)
 - Accellera に出した Issue　[#42 終了処理の順序](https://github.com/accellera-official/uvm-core/issues/42) ／ [#43 フィールドへの書き込み](https://github.com/accellera-official/uvm-core/issues/43) ／ [#44 packer の容量](https://github.com/accellera-official/uvm-core/issues/44)
-- [kirimasim-uvm-tests の調査記録](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/uvm-findings.ja.md) ／ [補足調査の 22 テストとシードごとの結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6be5a233eff8d24d9d62998be8615f474d9c81aa/docs/repro/2026-12-16/library-checks.tsv)
+- [kirimasim-uvm-tests の調査記録](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/docs/uvm-findings.ja.md) ／ [補足調査の 22 テストとシードごとの結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/0ba1ef88ade3cbd3aecf7318426d4561e7272fac/docs/repro/2026-12-16/library-checks.tsv)
 - [kirimasim を始めたときの開発記事](https://qiita.com/sukimaengineer/items/c7c3db97258b201fb169)
 - UVM 化できていない現場のための UVM 入門　[基礎編](https://qiita.com/sukimaengineer/items/ac92b4ba4830eeb6e18b) ／ [実践編（前半）](https://qiita.com/sukimaengineer/items/1fb074acc63fb61aea91) ／ [実践編（後半）](https://qiita.com/sukimaengineer/items/5bc4af399d766d2a53c3)

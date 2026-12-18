@@ -106,7 +106,7 @@ python3 tools/run_verilator.py --all --seed 1 \
 
 ## 調査範囲と再現方法
 
-このスイートの [`fc250b89`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/fc250b898db9753e10b19ce5575800e17ca6f2d6) 時点の[原因台帳](../coverage/known_causes.json)では、`library` が **330入力**（実行時259、ビルド時69、不正な入力の受理1、静的調査1）、`interpretation` が **65入力**です。複数の入力が同じ原因を調べます。件数は独立したバグ数を表しません。#42 と #43 は `library`、#44 の既存2入力は `interpretation` に含まれます。分類は AI による照合段階です。[既知差分](known-differences.ja.md#既知差分の原因)に根拠と分類方法があります。
+このスイートの [`51e6c554`](https://github.com/kurochan001/kirimasim-uvm-tests/tree/51e6c55450122944ae32620d268f5faa1cceb33d) 時点の[原因台帳](../coverage/known_causes.json)では、`library` が **330入力**（実行時259、ビルド時69、不正な入力の受理1、静的調査1）、`interpretation` が **65入力**です。複数の入力が同じ原因を調べます。件数は独立したバグ数を表しません。#42 と #43 は `library`、#44 の既存2入力は `interpretation` に含まれます。分類は AI による照合段階です。[既知差分](known-differences.ja.md#既知差分の原因)に根拠と分類方法があります。
 
 <details>
 <summary>ライブラリに起因すると分類した330入力の内訳と、各分野のテスト例</summary>

@@ -2,11 +2,11 @@
 
 [English](claude-code-handoff-2026-12-07.md)
 
-2026-12-07 に保守者の依頼で、コミット `0a16d71` の時点で、クラウドの作業環境の Claude Opus 5.5 のセッションが書きました。kirimasim シリーズの公開リポジトリのレビューを受けたもので、保守者はおすすめの方針を選び（「おすすめで」）、変更のプッシュを依頼しました。進行中の作業は引き続き [HANDOFF.md](../../HANDOFF.md) の日付ごとの記録にあります。このノートはレビューが残したことを加えます。
+2026-12-07 に保守者の依頼で、コミット `d1a43d9` の時点で、クラウドの作業環境の Claude Opus 5.5 のセッションが書きました。kirimasim シリーズの公開リポジトリのレビューを受けたもので、保守者はおすすめの方針を選び（「おすすめで」）、変更のプッシュを依頼しました。進行中の作業は引き続き [HANDOFF.md](../../HANDOFF.md) の日付ごとの記録にあります。このノートはレビューが残したことを加えます。
 
 ## レビューがここで変えたこと
 
-- README に kirimasim シリーズの表を足しました。シリーズのすべてのリポジトリと、kirimasim の[一緒に動かした版](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.ja.md)へリンクします。その表は、このリポジトリの最新の実行として、スイートの版 `e80f62d1` での kirimasim `5fc42115` のソースからの全件実行を示しています。
+- README に kirimasim シリーズの表を足しました。シリーズのすべてのリポジトリと、kirimasim の[一緒に動かした版](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.ja.md)へリンクします。その表は、このリポジトリの最新の実行として、スイートの版 `27f6eee4` での kirimasim `5fc42115` のソースからの全件実行を示しています。
 - 新しいファイル：`CODE_OF_CONDUCT.md`（kirimasim と同じ Contributor Covenant 2.1 と、その公式の日本語訳）、`SECURITY.md`、それらの日本語版、このノート。
 - 未実施：`SECURITY.md` が求める非公開の脆弱性報告は、まだ無効です。このセッションはリポジトリの設定を変えられなかったので、保守者が設定の Code security で有効にします。
 - 2026-12-07 の保守者の判断で、そのままにしたもの：Ghost と呼んでいるシミュレータの、それを必要とするファイルにある実名。名前を変えたり消したりしないでください。

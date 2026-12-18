@@ -2,11 +2,11 @@
 
 [日本語](claude-code-handoff-2026-12-07.ja.md)
 
-Written on 2026-12-07 at the maintainer's request, at commit `0a16d71`, by a Claude Opus 5.5 session in a cloud workspace. It follows a review of the public repositories of the kirimasim series, for which the maintainer chose the recommended direction ("おすすめで") and asked for the changes to be pushed. The dated log in [HANDOFF.md](../../HANDOFF.md) is still the place of the work in progress; this note adds what the review left.
+Written on 2026-12-07 at the maintainer's request, at commit `d1a43d9`, by a Claude Opus 5.5 session in a cloud workspace. It follows a review of the public repositories of the kirimasim series, for which the maintainer chose the recommended direction ("おすすめで") and asked for the changes to be pushed. The dated log in [HANDOFF.md](../../HANDOFF.md) is still the place of the work in progress; this note adds what the review left.
 
 ## What the review changed here
 
-- The README has a table of the kirimasim series, which links every repository of the series and kirimasim's [Revisions run together](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.md). That table names the full source run of kirimasim `5fc42115` at suite revision `e80f62d1` as this repository's latest.
+- The README has a table of the kirimasim series, which links every repository of the series and kirimasim's [Revisions run together](https://github.com/kurochan001/kirimasim/blob/main/docs/COMPATIBILITY.md). That table names the full source run of kirimasim `5fc42115` at suite revision `27f6eee4` as this repository's latest.
 - New files: `CODE_OF_CONDUCT.md`, the Contributor Covenant 2.1 as kirimasim has it, with its official Japanese translation; `SECURITY.md`; their Japanese versions; and this note.
 - Not done: private vulnerability reporting, which `SECURITY.md` asks for, is still off. The session could not change the repository's settings; the maintainer turns it on there, under Code security.
 - Left as it is, by the maintainer's decision of 2026-12-07: the real name of the simulator called Ghost, in the files that need it. Do not rename or remove it.

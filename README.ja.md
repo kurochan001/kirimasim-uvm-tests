@@ -152,9 +152,9 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
-- **Nightly と Ghost** はスイート `6be5a233`、UVM 2020.3.2 での測定です。Ghost はローカル実行で、シード1・73の両方で一致したものを数えます。失敗394件の内訳は UVM 実装327件、規格解釈65件、その他2件です。 [93件改善した理由](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
-- **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) は、`6f72b998` の2値テストを UVM 2020.3.2 で測定しました。実行時のシードは1・73です。一致2,350件には[当時のタグ付き2,347件](https://github.com/kurochan001/kirimasim-uvm-tests/blob/6f72b998c47ec72f12b3a610c6ecf1c701f73450/README.ja.md#スイートの実行)と `spec` のみの3件が含まれます。その後、[リソースプールの検査変更](docs/known-differences.ja.md#リソースプールの仮想メソッド)で1件のタグを外し、タグ付きの新規2件を加え、[2つのプロセスが待つテスト](docs/known-differences.ja.md#1つのリソースを待つ2つのプロセス)のタグも外したため、現在は2,347件です。
-- **Lyra** は `761b6441`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)では、公式版は UVM パッケージの処理中に停止しました。表の iverilog-uvm は別のフォークです。
+- **Nightly と Ghost** はスイート `0ba1ef88`、UVM 2020.3.2 での測定です。Ghost はローカル実行で、シード1・73の両方で一致したものを数えます。失敗394件の内訳は UVM 実装327件、規格解釈65件、その他2件です。 [93件改善した理由](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
+- **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) は、`e68e039a` の2値テストを UVM 2020.3.2 で測定しました。実行時のシードは1・73です。一致2,350件には[当時のタグ付き2,347件](https://github.com/kurochan001/kirimasim-uvm-tests/blob/e68e039a4a84191bf6de0e63322f33d52fcf165b/README.ja.md#スイートの実行)と `spec` のみの3件が含まれます。その後、[リソースプールの検査変更](docs/known-differences.ja.md#リソースプールの仮想メソッド)で1件のタグを外し、タグ付きの新規2件を加え、[2つのプロセスが待つテスト](docs/known-differences.ja.md#1つのリソースを待つ2つのプロセス)のタグも外したため、現在は2,347件です。
+- **Lyra** は `2c0bff25`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)では、公式版は UVM パッケージの処理中に停止しました。表の iverilog-uvm は別のフォークです。
 
 `known` と `unsupported` は一致に含めません。未測定のテストは一致にも失敗にも数えません。一致率だけで規格への適合性は判断できません。[過去の測定と別条件での実行結果](docs/results.ja.md#現在のスナップショット)には VPI と DPI を使った検査もあります。同じテストを条件を変えて測っているため、総数には加算しません。
 

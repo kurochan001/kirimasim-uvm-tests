@@ -2,7 +2,7 @@
 
 [日本語](accellera-pr1.ja.md) · [README](../README.md)
 
-We compared the 27 `test.sv` files in [Accellera uvm-tests PR #1](https://github.com/accellera-official/uvm-tests/pull/1) at [`c3c4e3a4`](https://github.com/accellera-official/uvm-tests/pull/1/commits/c3c4e3a48ddba52131ad57d6f0ca19c9cf904427) with the [2,826 original cases](https://github.com/kurochan001/kirimasim-uvm-tests/tree/6be5a233eff8d24d9d62998be8615f474d9c81aa). We compared each stimulus, observable result and failure condition with the [requirements ledger](../coverage/requirements.json), sources, expectations and runner judgments. The new checks are independent implementations. No PR source files, logs or scripts were imported.
+We compared the 27 `test.sv` files in [Accellera uvm-tests PR #1](https://github.com/accellera-official/uvm-tests/pull/1) at [`c3c4e3a4`](https://github.com/accellera-official/uvm-tests/pull/1/commits/c3c4e3a48ddba52131ad57d6f0ca19c9cf904427) with the [2,826 original cases](https://github.com/kurochan001/kirimasim-uvm-tests/tree/0ba1ef88ade3cbd3aecf7318426d4561e7272fac). We compared each stimulus, observable result and failure condition with the [requirements ledger](../coverage/requirements.json), sources, expectations and runner judgments. The new checks are independent implementations. No PR source files, logs or scripts were imported.
 
 Seven cases have existing checks. Two called for new standard tests, five share one compatibility check, ten map to new or strengthened runner checks, and three require features specific to Perl hooks. Rows can share a test. Only the two standard tests increase the IEEE 1800.2 inventory to 2,828. This comparison makes no claim of Accellera certification or execution of the proposed suite on vendor tools.
 

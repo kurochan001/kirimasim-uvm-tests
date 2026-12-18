@@ -139,7 +139,7 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 
 | Simulator / library | Recorded result |
 | --- | --- |
-| Verilator 5.054 / UVM 2020.3.2, [December 14 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | 2,350 matches, 468 known differences and no failures at `6f72b998`, before the resource pool test change |
+| Verilator 5.054 / UVM 2020.3.2, [December 14 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | 2,350 matches, 468 known differences and no failures at `e68e039a`, before the resource pool test change |
 | Verilator 5.054 / UVM 2020.3.2, before the switch (WSL2, December 12–13) | 2254 runtime passes at seeds 1/73; 95 expected compile rejections; 466 known; 3 failures, which the switch turned into two library causes and one completed helper. |
 | Verilator 5.054 / UVM 2020.3.1 (pinned until December 13) | 2250 runtime passes at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known |
 | Verilator 5.054 / original VPI HDL backend | Separate thirty-eight-case condition: thirty-seven pass at both seeds, one fails at seed 1 |
@@ -147,7 +147,7 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 26-case condition: 26 pass both seeds |
 | kirimasim `5fc42115` (after 0.5.0) / UVM 2020.3.1 | December 6 source run of all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of the 0.5.0 release commit `f4013f2c` |
 | Ghost / bundled UVM | 1077 unchanged cases: 205 pass and 872 fail at each seed; 1749 inputs unmeasured |
-| Ghost / UVM 2020.3.2 | The [December 16 retest](ghost-dual-handoff.md#december-16-library-mode-retest) covered all 2,826 inputs at `6be5a233`. Each seed (1 and 73) had 2,432 passes and 394 failures. Revised runner options and exit checks accounted for 93 more passes than on December 14. |
+| Ghost / UVM 2020.3.2 | The [December 16 retest](ghost-dual-handoff.md#december-16-library-mode-retest) covered all 2,826 inputs at `0ba1ef88`. Each seed (1 and 73) had 2,432 passes and 394 failures. Revised runner options and exit checks accounted for 93 more passes than on December 14. |
 | Ghost / UVM 2020.3.1 (pinned until December 13) | December 4 sweep of all 2826 inputs: 2334 pass and 492 fail at each seed |
 | iverilog-uvm `ab8fcba0` / UVM 2020.3.1 | December 5 run of all 2826 inputs on seeds 1 and 73: 2244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported |
 | Icarus Verilog master `df626f7b` and 13.0 / UVM 2020.3.1 | December 5 runs of all 2826 inputs: master has 2826 unsupported and 13.0 has 2765 failures and 61 unsupported; neither reaches the code of a test |

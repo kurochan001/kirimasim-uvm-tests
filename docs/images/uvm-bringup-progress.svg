@@ -46,5 +46,5 @@
   <text x="652" y="182" class="detail">UVM 2020.3.2</text>
   <text x="652" y="205" class="total">2,277 / 2,826 matched</text>
   <text x="28" y="252" class="total">Dec 17 · 2,178 runtime matches + 99 expected rejections = 2,277 matches (80.6%)</text>
-  <text x="28" y="280" class="detail">Suite 6be5a233 · 2,826 tests in total, 379 failures and 170 unsupported, including 61 requiring DPI</text>
+  <text x="28" y="280" class="detail">Suite 0ba1ef88 · 2,826 tests in total, 379 failures and 170 unsupported, including 61 requiring DPI</text>
 </svg>

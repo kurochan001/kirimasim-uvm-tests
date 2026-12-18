@@ -2,7 +2,7 @@
 
 [English](accellera-pr1.md) · [README](../README.ja.md)
 
-[Accellera uvm-tests PR #1](https://github.com/accellera-official/uvm-tests/pull/1) の [`c3c4e3a4`](https://github.com/accellera-official/uvm-tests/pull/1/commits/c3c4e3a48ddba52131ad57d6f0ca19c9cf904427) にある `test.sv` 27本を、[追加前の2,826本](https://github.com/kurochan001/kirimasim-uvm-tests/tree/6be5a233eff8d24d9d62998be8615f474d9c81aa) と照合しました。各ケースの刺激、期待する観測、失敗条件を、[要求台帳](../coverage/requirements.json)、既存の入力と期待値、ランナーの判定に照らして比較しました。PR のコード、ログ、実行スクリプトは取り込まず、必要な検査を独自に作成しました。
+[Accellera uvm-tests PR #1](https://github.com/accellera-official/uvm-tests/pull/1) の [`c3c4e3a4`](https://github.com/accellera-official/uvm-tests/pull/1/commits/c3c4e3a48ddba52131ad57d6f0ca19c9cf904427) にある `test.sv` 27本を、[追加前の2,826本](https://github.com/kurochan001/kirimasim-uvm-tests/tree/0ba1ef88ade3cbd3aecf7318426d4561e7272fac) と照合しました。各ケースの刺激、期待する観測、失敗条件を、[要求台帳](../coverage/requirements.json)、既存の入力と期待値、ランナーの判定に照らして比較しました。PR のコード、ログ、実行スクリプトは取り込まず、必要な検査を独自に作成しました。
 
 27本のうち、既存で確認できるものが7本、規格テストの追加が2本、互換性検査にまとめたものが5本、ランナーの単体テストで扱うものが10本、Perl固有で対象外のものが3本です。複数の行が同じテストを参照します。IEEE 1800.2 の集計には2本だけを加え、合計2,828本としました。PR の27本を各社ツールで実行した結果や、Accellera による認証を示す表ではありません。
 

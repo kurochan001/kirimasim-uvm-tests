@@ -46,5 +46,5 @@
   <text x="652" y="182" class="detail">UVM 2020.3.2</text>
   <text x="652" y="205" class="total">2,277 / 2,826 件一致</text>
   <text x="28" y="252" class="total">12月17日　実行時一致 2,178 ＋ 期待どおりのコンパイル拒否 99 ＝ 一致 2,277 件（80.6%）</text>
-  <text x="28" y="280" class="detail">スイート 6be5a233　全 2,826 件のうち、失敗 379 件、未対応 170 件（DPI 必須 61 件を含む）</text>
+  <text x="28" y="280" class="detail">スイート 0ba1ef88　全 2,826 件のうち、失敗 379 件、未対応 170 件（DPI 必須 61 件を含む）</text>
 </svg>
