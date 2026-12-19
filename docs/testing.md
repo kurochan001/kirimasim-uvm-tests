@@ -84,6 +84,7 @@ tools/results_history.py     keeps the Nightly history and draws its report
 tools/results_ratchet.py     lists the tests that matched in the previous run and no longer do
 tools/ci_select.py           selects the changed or sharded tagged checks for CI
 tools/ci_baseline.py         finds the newest verified ancestor of HEAD for a push Check
+tools/verilator_release.py   warns when Verilator has a newer release than the pinned one
 tools/slang-requirements.txt the pinned pyslang of the slang check, with hashes
 tools/sv_lifetimes.py        lexical guard for initialized procedural locals
 tools/clauses_1800_2.txt     clause numbers of 1800.2-2020 (numbers only)

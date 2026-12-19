@@ -21,6 +21,9 @@ name: Regression
 # (tools/merge_parts.py) into the artifact verilator-regression, which the
 # Nightly workflow adds to the history on the results branch, so that the
 # Nightly report shows Verilator 5.054 with the date of its latest full run.
+#
+# Every run also compares the pinned release with the release tags of Verilator
+# and shows a warning when there is a newer one (tools/verilator_release.py).
 
 on:
   workflow_dispatch:
@@ -66,6 +69,12 @@ jobs:
           if [ -z "${DIRECTORIES// /}" ]; then all=(--all); fi
           python3 tools/ci_select.py --plan "${all[@]}" --directories "$DIRECTORIES" \
             --output "$GITHUB_OUTPUT"
+
+      # Information only: neither a newer release nor an unreachable
+      # repository stops the run, which measures the pinned release.
+      - name: Compare the pinned Verilator with the newest release
+        continue-on-error: true
+        run: python3 tools/verilator_release.py
 
   cmdline:
     name: command-line checks

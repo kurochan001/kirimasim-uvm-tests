@@ -452,6 +452,8 @@ pushの比較基準には、`main` 上で検証済みの最新の祖先コミッ
 タグ付き通常検査2347件（seed 1／73のruntime 2252・実行時seedなしのcompiler拒否95）と2値でspecのみの474件を重複しない20 shard（142件が1、141件が19）へ分け、Checkや他のrepositoryがhostedのjob枠を使えるよう同時実行は最大4、各job上限は360分です。
 別条件の明示command-line 20件とregex-DPI変種29件はそれぞれ別jobで実行し、gateは3つすべての成功を要求します。新しい要求は実行中のrunを取り消さずに待ちます。待てる要求は1つだけなので、さらに要求が来ると、待っていた要求が置き換わります。手動の実行は`tests/`の下のdirectoryに絞れます（入力`directories`）。そのときは計画のjobが、指定directoryのファイルを使うタグ付きの通常検査を選び、115件ごとに1 shard（端数切り上げ、上限20）を割り当てます。command-lineとregex-DPIのjobにも同じ条件を適用し、共有helperを使う他のdirectoryのテストも対象にします。`directories=compat`では対象が0件になるため、[互換性検査と診断例はローカルで実行](accellera-pr1.ja.md#追加分の実行方法)します。毎週の実行は絞りません。
 
+Regressionの計画のjobは、固定版のVerilatorを[Verilatorのリポジトリ](https://github.com/verilator/verilator)の正式版のtagとも比べます（[`tools/verilator_release.py`](../tools/verilator_release.py)）。新しい正式版があれば、runのページに警告を出します。警告が出てもrunは失敗せず、固定版も変わりません。開発版は対象外です。
+
 全体の実行は、[`tools/ci_select.py --all`](../tools/ci_select.py)で`run_verilator.py --all`と同じ選択をして、specのみのテストも選びます。runnerは、一致しないspecのみのテストを`known`と報告し、shardを失敗させるのは一致しないタグ付き検査だけです。4値のテスト8件は、Verilatorが2値のシミュレータなので実行しません。絞った実行はタグ付き検査だけを選びます。全体の実行では、タグ付き検査が失敗しても各shardが記録を残し、最後のjobが[`tools/merge_parts.py`](../tools/merge_parts.py)で20個の記録を1つにまとめて、成果物`verilator-regression`として90日間保ちます。`merge_parts.py`は、選んだテストがちょうど1回ずつ含まれることを求めます。specのみのテストは12月12日に加えました。それまでの全体の実行は約11.5時間で、加えたテストで各shardは約2割長くなります。
 
 以前の単一Checkはpushごとに全選択を実行していました。分割前の[実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/41976785278)は150分のjob上限を超え、その後の8 shard版も完了していません。

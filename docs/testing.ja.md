@@ -77,6 +77,7 @@ tools/results_history.py     夜間実行の履歴の管理とレポートの作
 tools/results_ratchet.py     前回は一致し、今回は一致しないテストの一覧
 tools/ci_select.py           CIで実行する変更分またはshard分のタグ付き検査を選ぶ
 tools/ci_baseline.py         pushのCheckのために、検証済みのHEADの祖先で最も新しいものを探す
+tools/verilator_release.py   固定版より新しいVerilatorの正式版があれば警告する
 tools/slang-requirements.txt slangの検査で使う固定版pyslang（ハッシュ付き）
 tools/sv_lifetimes.py        初期化付き手続き内ローカル変数の字句チェック
 tools/clauses_1800_2.txt     1800.2-2020の条項番号（番号だけ）
