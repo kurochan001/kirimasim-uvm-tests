@@ -5,17 +5,17 @@
 <text x="20.0" y="28.0" class="title" text-anchor="start">Matching tests by clause and annex</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Latest recorded result for each simulator; dates and suite commits can differ</text>
 <text x="237.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
-<text x="237.0" y="86.0" class="muted" text-anchor="middle">8fa0b9215</text>
-<text x="237.0" y="102.0" class="muted" text-anchor="middle">2026-12-18 21:51 UTC</text>
-<text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite faceee3 / nightly</text>
+<text x="237.0" y="86.0" class="muted" text-anchor="middle">18b858aad</text>
+<text x="237.0" y="102.0" class="muted" text-anchor="middle">2026-12-19 21:05 UTC</text>
+<text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite c033dfd / nightly</text>
 <text x="427.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
-<text x="427.0" y="86.0" class="muted" text-anchor="middle">62db56b87</text>
-<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-18 21:51 UTC</text>
-<text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite faceee3 / nightly</text>
+<text x="427.0" y="86.0" class="muted" text-anchor="middle">069a43a4d</text>
+<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-19 21:05 UTC</text>
+<text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite c033dfd / nightly</text>
 <text x="617.0" y="70.0" text-anchor="middle" font-weight="600">xezim</text>
-<text x="617.0" y="86.0" class="muted" text-anchor="middle">58d6311f3</text>
-<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-18 21:51 UTC</text>
-<text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite faceee3 / nightly</text>
+<text x="617.0" y="86.0" class="muted" text-anchor="middle">50678682c</text>
+<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-19 21:05 UTC</text>
+<text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite c033dfd / nightly</text>
 <text x="807.0" y="70.0" text-anchor="middle" font-weight="600">Verilator</text>
 <text x="807.0" y="86.0" class="muted" text-anchor="middle">5.054</text>
 <text x="807.0" y="102.0" class="muted" text-anchor="middle">2026-12-14 12:04 UTC</text>
@@ -29,8 +29,8 @@
 <text x="1187.0" y="102.0" class="muted" text-anchor="middle">2026-12-16 12:59 UTC</text>
 <text x="1187.0" y="118.0" class="muted" text-anchor="middle">Suite 0ba1ef8 / local</text>
 <text x="20.0" y="149.0" text-anchor="start">u01  Clause 1</text>
-<rect x="144" y="136" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
-<text x="237.0" y="149.0" text-anchor="middle">33/39  85%</text>
+<rect x="144" y="136" width="186" height="18" rx="3" style="fill:hsl(65,70%,45%);fill-opacity:0.35"/>
+<text x="237.0" y="149.0" text-anchor="middle">21/39  54%</text>
 <rect x="334" y="136" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
 <text x="427.0" y="149.0" text-anchor="middle">32/39  82%</text>
 <rect x="524" y="136" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
@@ -211,8 +211,8 @@
 <rect x="1094" y="422" width="186" height="18" rx="3" style="fill:hsl(76,70%,45%);fill-opacity:0.35"/>
 <text x="1187.0" y="435.0" text-anchor="middle">7/11  64%</text>
 <text x="20.0" y="457.0" text-anchor="start">u18  Clause 18</text>
-<rect x="144" y="444" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
-<text x="237.0" y="457.0" text-anchor="middle">511/667  77%</text>
+<rect x="144" y="444" width="186" height="18" rx="3" style="fill:hsl(43,70%,45%);fill-opacity:0.35"/>
+<text x="237.0" y="457.0" text-anchor="middle">241/667  36%</text>
 <rect x="334" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="427.0" y="457.0" text-anchor="middle">530/667  79%</text>
 <rect x="524" y="444" width="186" height="18" rx="3" style="fill:hsl(93,70%,45%);fill-opacity:0.35"/>
@@ -224,8 +224,8 @@
 <rect x="1094" y="444" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
 <text x="1187.0" y="457.0" text-anchor="middle">545/667  82%</text>
 <text x="20.0" y="479.0" text-anchor="start">u19  Clause 19</text>
-<rect x="144" y="466" width="186" height="18" rx="3" style="fill:hsl(90,70%,45%);fill-opacity:0.35"/>
-<text x="237.0" y="479.0" text-anchor="middle">134/179  75%</text>
+<rect x="144" y="466" width="186" height="18" rx="3" style="fill:hsl(88,70%,45%);fill-opacity:0.35"/>
+<text x="237.0" y="479.0" text-anchor="middle">132/179  74%</text>
 <rect x="334" y="466" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
 <text x="427.0" y="479.0" text-anchor="middle">129/179  72%</text>
 <rect x="524" y="466" width="186" height="18" rx="3" style="fill:hsl(89,70%,45%);fill-opacity:0.35"/>
@@ -237,8 +237,8 @@
 <rect x="1094" y="466" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
 <text x="1187.0" y="479.0" text-anchor="middle">154/179  86%</text>
 <text x="20.0" y="501.0" text-anchor="start">uB  Annex B</text>
-<rect x="144" y="488" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
-<text x="237.0" y="501.0" text-anchor="middle">196/246  80%</text>
+<rect x="144" y="488" width="186" height="18" rx="3" style="fill:hsl(97,70%,45%);fill-opacity:0.35"/>
+<text x="237.0" y="501.0" text-anchor="middle">198/246  80%</text>
 <rect x="334" y="488" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="427.0" y="501.0" text-anchor="middle">209/246  85%</text>
 <rect x="524" y="488" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
@@ -263,8 +263,8 @@
 <rect x="1094" y="510" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="1187.0" y="523.0" text-anchor="middle">66/78  85%</text>
 <text x="20.0" y="545.0" text-anchor="start">uD  Annex D</text>
-<rect x="144" y="532" width="186" height="18" rx="3" style="fill:hsl(107,70%,45%);fill-opacity:0.35"/>
-<text x="237.0" y="545.0" text-anchor="middle">25/28  89%</text>
+<rect x="144" y="532" width="186" height="18" rx="3" style="fill:hsl(90,70%,45%);fill-opacity:0.35"/>
+<text x="237.0" y="545.0" text-anchor="middle">21/28  75%</text>
 <rect x="334" y="532" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
 <text x="427.0" y="545.0" text-anchor="middle">24/28  86%</text>
 <rect x="524" y="532" width="186" height="18" rx="3" style="fill:hsl(103,70%,45%);fill-opacity:0.35"/>
