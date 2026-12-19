@@ -4944,3 +4944,28 @@ UVM 2020.3.2を固定版にしたので、Ghostで `e68e039a` の全2,826入力�
 残る1件の[正規表現によるリソースの検索](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv)は、DPIを有効にしても一致しません。C.2.4.4.7は引数を正規表現と呼びますが、スラッシュには触れていません。ライブラリはF.3.3.1に従い、スラッシュで囲まない式を簡易表記として扱います。スラッシュで囲んだ写しは一致しました。原因を`interpretation`に変えました。
 
 テストのファイルと期待値は変えていません。2値でspecのみの474件の原因は、library 329件、interpretation 67件、simulator 21件、condition 57件です。libraryとinterpretationの合計は397件のままです。
+
+## 2026-12-20 Verilator開発版の調査
+
+Verilatorの最新の正式版は、5.054のままです。次の版に備えて、開発版5.055（[`3dd6e3d4`](https://github.com/verilator/verilator/commit/3dd6e3d4668a404ba1742dc7b4274220f5b606d1)）で2値のテスト2821件すべてを、UVM 2020.3.2、シード1と73で測りました（[全件の実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50402783897)、12月19日に終了）。command-lineの検査20件とregex-DPI変種29件は実行していません。
+
+- `verilator@5.054`のtagを持つ2347件は、すべて一致しました。
+- 原因が`simulator`の21件は、13件が一致し、2件は別の理由で止まり、6件は前と同じ不一致です。
+- [再現例](known-differences.ja.md#既知差分の原因)10個のうち6個で、不具合が現れなくなりました（同じビルドでの[別の実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50397555190)）。
+
+| 再現例 | 不具合が残るか | テスト数 | テストの結果 |
+|---|---|---|---|
+| `typedef-through-specialization-alias` | 残らない | 1 | 一致 |
+| `class-event-trigger-then-wait` | 残らない | 1 | 一致 |
+| `parameterized-base-pure-virtual` | 残らない | 4 | 一致 |
+| `package-class-cast` | 残らない | 4 | 一致 |
+| `finish-stops-the-caller` | 残らない | 3 | 一致 |
+| `post-randomize-after-failure` | 残らない | 2 | 出力は期待値どおり。宣言のない`UVM_ERROR`が残る |
+| `dependent-type-parameter-default` | 残る | 3 | 不一致のまま |
+| `class-event-merge-old-waiter` | 残る | 2 | 不一致のまま |
+| `class-event-trigger-then-reassign` | 残る | 1 | 不一致のまま |
+| `wide-vector-out-of-range-index` | 残る | 2 | この不具合によってだけ一致するまま |
+
+矛盾した割り当てポリシーのテスト2件（[0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv)、[1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)）は、シード1で期待値どおりの行を出力するようになりました。ただし、`UVM_ERROR [RegModel] Unable to randomize policy`で止まります。この2件には、[reportの宣言](testing.ja.md#時間単位とreportの宣言)がないためです。IEEE 1800.2-2020の18.12.5.2が求めるのはnullを返すことで、reportには触れていません。宣言を加えるかどうかは、新しい版へ移るときに決めます。
+
+固定版は5.054のままです。tag、期待値、原因の記録、再現例は変えていません。5.055の正式版が出たら、改めて全件を測る必要があります。固定版より新しい正式版があれば、[Regression](results.ja.md#継続的インテグレーション)が警告を出すようになりました。

@@ -7659,3 +7659,28 @@ Three match there: two argument queries ([no match and repeated queries](../test
 The fourth, [a resource lookup with a regular expression](../tests/uC/test_resource_pool_regex_alternation_filters_names_and_scopes_without_queue_order.sv), still differs. C.2.4.4.7 calls the argument a regular expression and does not mention slashes. The library follows F.3.3.1, which treats an expression without slashes as simplified notation. A copy of the test that adds the slashes matches. Its cause is now `interpretation`.
 
 No test file or expected output changed. The 474 two-state spec-only tests now have the causes library 329, interpretation 67, simulator 21 and condition 57. The library and interpretation causes together still cover 397 tests.
+
+## 2026-12-20 Survey of a Verilator development build
+
+Verilator 5.054 is still the newest release. To prepare for the next one, all 2,821 two-state tests ran with the development build 5.055 at [`3dd6e3d4`](https://github.com/verilator/verilator/commit/3dd6e3d4668a404ba1742dc7b4274220f5b606d1), with UVM 2020.3.2 and seeds 1 and 73 ([full run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50402783897), finished on December 19). The twenty command-line checks and the twenty-nine regex-DPI variants were not run.
+
+- All 2,347 tests tagged `verilator@5.054` match.
+- Of the 21 tests with the cause `simulator`, 13 match, two stop for another reason and six differ as before.
+- Six of the ten [reproducers](known-differences.md#causes-of-the-known-differences) no longer show their defect ([separate run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50397555190) of the same build).
+
+| Reproducer | Defect still shown | Tests | Result of the tests |
+|---|---|---|---|
+| `typedef-through-specialization-alias` | no | 1 | match |
+| `class-event-trigger-then-wait` | no | 1 | match |
+| `parameterized-base-pure-virtual` | no | 4 | match |
+| `package-class-cast` | no | 4 | match |
+| `finish-stops-the-caller` | no | 3 | match |
+| `post-randomize-after-failure` | no | 2 | expected rows, but an undeclared `UVM_ERROR` |
+| `dependent-type-parameter-default` | yes | 3 | still differ |
+| `class-event-merge-old-waiter` | yes | 2 | still differ |
+| `class-event-trigger-then-reassign` | yes | 1 | still differ |
+| `wide-vector-out-of-range-index` | yes | 2 | still match only through this defect |
+
+The two tests of a contradictory allocation policy ([0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv), [1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)) now print the expected rows at seed 1. They stop at `UVM_ERROR [RegModel] Unable to randomize policy`, which [the report declarations](testing.md#time-unit-and-report-declarations) do not allow for them. IEEE 1800.2-2020 18.12.5.2 requires the null result and does not mention a report. Whether to declare it remains open until the suite moves to a newer release.
+
+The suite stays on 5.054. No tag, expected output, cause or reproducer changes, and a release of 5.055 needs its own full measurement. [Every Regression](results.md#continuous-integration) now warns when Verilator has a release newer than the pinned one.
