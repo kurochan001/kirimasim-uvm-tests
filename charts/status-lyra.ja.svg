@@ -23,23 +23,13 @@
 <line class="grid" x1="64" x2="856" y1="92.0" y2="92.0"/>
 <text x="56.0" y="96.0" class="muted" text-anchor="end">3000</text>
 <line class="axis" x1="64" x2="856" y1="300" y2="300"/>
-<line class="axis" x1="88.2" x2="88.2" y1="300" y2="304"/>
-<text x="88.2" y="318.0" class="muted" text-anchor="middle">12-04</text>
-<line class="axis" x1="186.0" x2="186.0" y1="300" y2="304"/>
-<text x="186.0" y="318.0" class="muted" text-anchor="middle">12-06</text>
-<line class="axis" x1="283.8" x2="283.8" y1="300" y2="304"/>
-<text x="283.8" y="318.0" class="muted" text-anchor="middle">12-08</text>
-<line class="axis" x1="381.5" x2="381.5" y1="300" y2="304"/>
-<text x="381.5" y="318.0" class="muted" text-anchor="middle">12-10</text>
-<line class="axis" x1="479.3" x2="479.3" y1="300" y2="304"/>
-<text x="479.3" y="318.0" class="muted" text-anchor="middle">12-12</text>
-<line class="axis" x1="577.1" x2="577.1" y1="300" y2="304"/>
-<text x="577.1" y="318.0" class="muted" text-anchor="middle">12-14</text>
-<line class="axis" x1="674.8" x2="674.8" y1="300" y2="304"/>
-<text x="674.8" y="318.0" class="muted" text-anchor="middle">12-16</text>
-<line class="axis" x1="772.6" x2="772.6" y1="300" y2="304"/>
-<text x="772.6" y="318.0" class="muted" text-anchor="middle">12-18</text>
-<rect class="c-pass" x="138.9" y="136.4" width="2.4" height="163.6"/>
-<rect class="c-fail" x="138.9" y="108.7" width="2.4" height="27.7"/>
-<rect class="c-unsupported" x="138.9" y="104.1" width="2.4" height="4.6"/>
+<line class="axis" x1="87.7" x2="87.7" y1="300" y2="304"/>
+<text x="87.7" y="318.0" class="muted" text-anchor="middle">12-04</text>
+<line class="axis" x1="408.4" x2="408.4" y1="300" y2="304"/>
+<text x="408.4" y="318.0" class="muted" text-anchor="middle">12-11</text>
+<line class="axis" x1="729.1" x2="729.1" y1="300" y2="304"/>
+<text x="729.1" y="318.0" class="muted" text-anchor="middle">12-18</text>
+<rect class="c-pass" x="135.2" y="136.4" width="2.2" height="163.6"/>
+<rect class="c-fail" x="135.2" y="108.7" width="2.2" height="27.7"/>
+<rect class="c-unsupported" x="135.2" y="104.1" width="2.2" height="4.6"/>
 </svg>

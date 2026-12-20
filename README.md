@@ -6,24 +6,24 @@ The [Nightly workflow](https://github.com/kurochan001/kirimasim-uvm-tests/action
 
 The pinned library has been UVM 2020.3.2 since the run of 2026-12-14; earlier runs used UVM 2020.3.1, and a row measured with another release names it.
 
-Latest run: 2026-12-19 21:05 UTC, suite commit [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50532782627).
+Latest run: 2026-12-20 22:06 UTC, suite commit [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50674933615).
 
-![Latest results of each simulator](charts/summary.svg?v=20261219T210526)
+![Latest results of each simulator](charts/summary.svg?v=20261220T220606)
 
 ## Latest results per simulator
 
 Each row uses that simulator's most recent recorded run. Dates, suite commits and test counts can differ; older results keep their own dates.
 
-A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/c033dfd97fdb4ce859d51c1c594e62e55d55aff4/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/c033dfd97fdb4ce859d51c1c594e62e55d55aff4/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts tests that use features the simulator reports as unsupported and tests skipped because the runner provides no DPI backend. The number in parentheses counts only those skipped tests.
+A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts tests that use features the simulator reports as unsupported and tests skipped because the runner provides no DPI backend. The number in parentheses counts only those skipped tests.
 
-**Fail total** includes all three categories. Each row uses the suite's [cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/c033dfd97fdb4ce859d51c1c594e62e55d55aff4/docs/known-differences.md#causes-of-the-known-differences) at the time of the run. Accellera UVM implementation (`library`) and spec interpretation (`interpretation`) count failing tests with those labels. Other failures include unclassified tests and may depend on the runner. These counts alone cannot establish a simulator bug. Legacy rows show the combined count where available. A dash means no separate count.
+**Fail total** includes all three categories. Each row uses the suite's [cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/known-differences.md#causes-of-the-known-differences) at the time of the run. Accellera UVM implementation (`library`) and spec interpretation (`interpretation`) count failing tests with those labels. Other failures include unclassified tests and may depend on the runner. These counts alone cannot establish a simulator bug. Legacy rows show the combined count where available. A dash means no separate count.
 
 | Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Fail total | Accellera UVM implementation | Spec interpretation | UVM + spec (legacy) | Other failures | Known differences | Unsupported (needs DPI) |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.7.0 (commit 18b858aad742), built with GNU 13.3.0, [`18b858aad`](https://github.com/kurochan001/kirimasim/commit/18b858aad742d3d4e63481493ce061c53a5fa1f7) | 2026-12-19 21:05 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | default | 1993 (70.4%) | 1894 / 99 | 668 | 313 | 67 | — | 288 | 0 | 168 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (069a43a4), [`069a43a4d`](https://github.com/dsellerbrock/iverilog-uvm/commit/069a43a4d1a47d405b7f91867685de3cdafbc317) | 2026-12-19 21:05 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
-| xezim | xezim version 0.11.8 (git 5067868), [`50678682c`](https://github.com/aionhw/xezim/commit/50678682cbc74c54781425c47a9d8290f502e483) | 2026-12-19 21:05 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 1, 73 | 2245 (79.4%) | 2225 / 20 | 523 | 311 | 59 | — | 153 | 0 | 61 (61) |
-| Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-14 12:04 | [`e68e039`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/e68e039a4a84191bf6de0e63322f33d52fcf165b) | 1, 73 | 2350 (83.4%) | 2255 / 95 | 0 | 0 | 0 | — | 0 | 468 | 0 (0) |
+| kirimasim | kirimasim 0.7.0 (commit 1e2a3d39651f), built with GNU 13.3.0, [`1e2a3d396`](https://github.com/kurochan001/kirimasim/commit/1e2a3d39651f7fdcf874b6d778a6e97d9cd46cfb) | 2026-12-20 22:06 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | default | 2316 (81.9%) | 2217 / 99 | 381 | 314 | 67 | — | 0 | 0 | 132 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (069a43a4), [`069a43a4d`](https://github.com/dsellerbrock/iverilog-uvm/commit/069a43a4d1a47d405b7f91867685de3cdafbc317) | 2026-12-20 22:06 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
+| xezim | xezim version 0.11.8 (git 5b13f04), [`5b13f0493`](https://github.com/aionhw/xezim/commit/5b13f04931ea09dcaa96a9fd874efb6f00e908f8) | 2026-12-20 22:06 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2245 (79.4%) | 2225 / 20 | 523 | 311 | 59 | — | 153 | 0 | 61 (61) |
+| Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-20 11:44 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 1, 73 | 2351 (83.3%) | 2256 / 95 | 0 | 0 | 0 | — | 0 | 470 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`2c0bff2`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2c0bff25f02b046063ad7de3e5e4014c26d1c67d) | default | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 | Ghost | private build 9907f8ca59de | 2026-12-16 12:59 (local) | [`0ba1ef8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/0ba1ef88ade3cbd3aecf7318426d4561e7272fac) | 1, 73 | 2432 (86.1%) | 2333 / 99 | 394 | 327 | 65 | — | 2 | 0 | 0 (0) |
 
@@ -37,9 +37,9 @@ The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took
 
 Ghost is an unreleased simulator that takes part under an alias; its executable cannot run on the Nightly's runners. Its results are those of a local run with the library pinned at the time of the run, marked local; a test matches only when it matches on both seeds 1 and 73.
 
-![Tests that match their expected results](charts/overview.svg?v=20261219T210526)
+![Tests that match their expected results](charts/overview.svg?v=20261220T220606)
 
-![Share of the tests that match](charts/rate.svg?v=20261219T210526)
+![Share of the tests that match](charts/rate.svg?v=20261220T220606)
 
 ## Changes in the latest run
 
@@ -47,124 +47,20 @@ Tests that match now but did not in the previous run of the same simulator, and 
 
 ### kirimasim
 
-Newly match (2): `uB/test_event_0_94`, `uB/test_event_1_94`
-
-No longer match (288):
-
-- `u01/test_boolean_return_lock_0_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 lock 0 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_lock_1_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 lock 1 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_memory_0_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 memory 0 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_memory_1_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 memory 1 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_register_0_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 register 0 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_register_1_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 register 1 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_virtual_0_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 virtual 0 initial selected 0 0 peer 0 0'
-- `u01/test_boolean_return_virtual_1_98`: differ — output differs (exit 3): line 1 is missing, expected 'UT: return98 virtual 1 initial selected 0 0 peer 0 0'
-- `u01/test_case_sensitive_memory_0_101`: differ — output differs (exit 3): line 1 is missing, expected 'UT: case101 model 1 0 stage 0 names 1 missing 1 scope 1'
-- `u01/test_case_sensitive_memory_1_101`: differ — output differs (exit 3): line 1 is missing, expected 'UT: case101 model 1 1 stage 0 names 1 missing 1 scope 1'
-- `u01/test_case_sensitive_register_0_101`: differ — output differs (exit 3): line 1 is missing, expected 'UT: case101 model 0 0 stage 0 names 1 missing 1 scope 1'
-- `u01/test_case_sensitive_register_1_101`: differ — output differs (exit 3): line 1 is missing, expected 'UT: case101 model 0 1 stage 0 names 1 missing 1 scope 1'
-- `u18/test_block_absolute_hdl_root_overrides_ancestor_and_incremental_paths_for_one_kind`: differ — output differs (exit 3): line 1 is missing, expected 'UT: before paths 1 value dut.sub.leaf'
-- `u18/test_block_arbitrary_hdl_kinds_preserve_duplicates_and_local_default_selection`: differ — output differs (exit 3): line 1 is missing, expected 'UT: hdl_kinds default_exact 1 duplicate_count 2 members 1'
-- `u18/test_block_backdoor_selection_drives_real_register_poke_peek_with_debug_and_failure_controls`: differ — output differs (exit 3): line 1 is missing, expected 'UT: backdoor_access debug 0 status_and_data 1 roots 1 bra...'
-- `u18/test_block_build_coverage_intersects_requested_models_with_exact_scope_inclusion`: differ — output differs (exit 3): line 1 is missing, expected 'UT: build_coverage scope 1 requested_subset 1'
-- `u18/test_block_configure_records_parent_and_omits_flattened_intermediate_hdl_segments`: differ — output differs (exit 3): line 1 is missing, expected 'UT: configure parents root 1 flat 1 leaf 1 peer 1'
-- `u18/test_block_constructor_add_coverage_unions_models_and_has_coverage_requires_all_bits`: differ — output differs (exit 3): line 1 is missing, expected 'UT: add_coverage original 1 added 1 union 1'
-- `u18/test_block_constructor_preserves_names_object_identity_and_available_coverage_defaults`: differ — output differs (exit 3): line 1 is missing, expected 'UT: constructor unnamed 1 named 1 distinct 1'
-- `u18/test_block_create_map_preserves_bus_width_endianness_base_and_address_units`: differ — output differs (exit 3): line 1 is missing, expected 'UT: word parent 1 name words base 256 width 4 big_endian ...'
-- `u18/test_block_default_door_replacement_is_immediate_and_local_to_the_selected_block`: differ — output differs (exit 3): line 1 is missing, expected 'UT: first selected_backdoor 1 peer_frontdoor 1'
-- `u18/test_block_field_enumeration_includes_each_local_and_descendant_field`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local count 3 members 7'
-- `u18/test_block_field_name_lookup_finds_deep_fields_without_searching_ancestors`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local 1 regfile 1 deep 1'
-- `u18/test_block_full_hdl_paths_expand_parent_duplicates_and_preserve_a_custom_separator`: differ — output differs (exit 3): line 1 is missing, expected 'UT: dotted paths 8 unique 8 combinations 1'
-- `u18/test_block_get_backdoor_selects_nearest_explicit_override_and_distinguishes_noninherited_query`: differ — output differs (exit 3): line 1 is missing, expected 'UT: backdoor initial root_null 1 child_null 1'
-- `u18/test_block_get_coverage_checks_all_requested_enabled_models_and_default_all_mask`: differ — output differs (exit 3): line 1 is missing, expected 'UT: get_coverage subset enabled 1 combined_off 1 default_...'
-- `u18/test_block_glob_search_distinguishes_absolute_and_root_relative_names`: differ — output differs (exit 3): line 1 is missing, expected 'UT: absolute count 2 exact_membership 1 peer_excluded 1'
-- `u18/test_block_hdl_clear_is_kind_local_and_preserves_sibling_incremental_paths`: differ — output differs (exit 3): line 1 is missing, expected 'UT: clear_rtl absent 1 default_present 1 paths 2 members 1'
-- `u18/test_block_inherited_backdoor_queries_follow_later_ancestor_replacement_without_local_assignment`: differ — output differs (exit 3): line 1 is missing, expected 'UT: backdoor_replace first_child 1 first_deep 1'
-- `u18/test_block_lock_model_recurses_and_builds_nested_address_lookups`: differ — output differs (exit 3): line 1 is missing, expected 'UT: before root 0 child 0'
-- `u18/test_block_map_listing_is_local_and_default_selection_tracks_the_latest_explicit_map`: differ — output differs (exit 3): line 1 is missing, expected 'UT: initially_null 1'
-- `u18/test_block_memory_enumeration_keeps_peer_roots_outside_recursive_results`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local count 1 members 1'
-- `u18/test_block_memory_name_lookup_prefers_local_scope_and_finds_descendants`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local_precedence root 1 child 1'
-- `u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots`: differ — output differs (exit 3): line 1 is missing, expected 'UT: descendants child 1 deep 1 nested 1'
-- `u18/test_block_needs_update_aggregates_local_and_descendant_desired_state_without_changing_values`: differ — output differs (exit 3): line 1 is missing, expected 'UT: block_needs baseline root 0 child 0'
-- `u18/test_block_register_enumeration_includes_regfiles_and_controls_recursion`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local count 2 members 3'
-- `u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local_precedence root 1 child 1'
-- `u18/test_block_root_listing_contains_independent_roots_and_excludes_descendants`: differ — output differs (exit 3): line 1 is missing, expected 'UT: roots_present 1 1 descendants_excluded 1 1'
-- `u18/test_block_set_lock_changes_all_descendants_and_preserves_an_independent_root`: differ — output differs (exit 3): line 1 is missing, expected 'UT: enabled 1 1 1 peer 1'
-- `u18/test_block_subblock_enumeration_distinguishes_direct_and_recursive_children`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local count 2 members 3'
-- `u18/test_block_unlock_model_allows_structural_additions_before_rebuilding_lookups`: differ — output differs (exit 3): line 1 is missing, expected 'UT: initial locked 1 lookup 1'
-- `u18/test_block_unregister_preserves_a_same_named_map_and_register_in_a_child_block`: differ — output differs (exit 3): line 1 is missing, expected 'UT: owner_maps 0 owner_registers 0 child_map_kept 1'
-- `u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map`: differ — output differs (exit 3): line 1 is missing, expected 'UT: maps count 1 exact_kept 1'
-- `u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory`: differ — output differs (exit 3): line 1 is missing, expected 'UT: before_count 2'
-- `u18/test_block_virtual_field_listing_distinguishes_local_explicit_and_default_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local count 3 members 7'
-- `u18/test_block_virtual_field_name_lookup_follows_local_precedence_and_descendant_scope`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local root 1 child 1'
-- `u18/test_block_virtual_register_lookup_prefers_local_and_finds_unique_descendants`: differ — output differs (exit 3): line 1 is missing, expected 'UT: local root 1 child 1'
-- `u18/test_block_wait_for_lock_blocks_before_locking_and_returns_for_a_locked_model`: differ — output differs (exit 3): line 1 is missing, expected 'UT: before_lock blocked 1'
-- `u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree`: differ — output differs (exit 3): line 1 is missing, expected 'UT: root_call root 1 child 1 grandchild 1 local 1 deep 1 ...'
-- `u18/test_mam_broad_explicit_interior_high_89`: differ — output differs (exit 3): line 1 is missing, expected 'UT: mam89 mam_broad_explicit_interior_high trial 0 contro...'
-- `u18/test_mam_broad_explicit_interior_low_89`: differ — output differs (exit 3): line 1 is missing, expected 'UT: mam89 mam_broad_explicit_interior_low trial 0 control...'
-- `u18/test_mam_cfg_modes_forward_89`: differ — output differs (exit 3): line 1 is missing, expected 'UT: mam89 mam_cfg_modes_forward initial 1 previous 1 curr...'
-- `u18/test_mam_cfg_modes_reverse_89`: differ — output differs (exit 3): line 1 is missing, expected 'UT: mam89 mam_cfg_modes_reverse initial 1 previous 1 curr...'
-- `u18/test_mam_description_states_0_90`: differ — output differs (exit 3): line 1 is missing, expected 'UT: description90 mam_description_states_0 string_type 1 ...'
-- `u18/test_mam_description_states_1_90`: differ — output differs (exit 3): line 1 is missing, expected 'UT: description90 mam_description_states_1 string_type 1 ...'
-- `u18/test_mam_reconfigure_keeps_location_width`: differ — output differs (exit 3): line 1 is missing, expected 'UT: width 2 to 4 now 2 start 4 end 6 len 3 bytes 6'
-- `u18/test_mam_reconfigure_switches_bounds_and_allocation_settings`: differ — output differs (exit 3): line 1 is missing, expected 'UT: shifted config previous 1 current 1 retained 1'
-- `u18/test_mam_stale_descriptor_cannot_release_replacement`: differ — output differs (exit 3): line 1 is missing, expected 'UT: replacement distinct 1 start 8 end 11 length 4'
-- `u18/test_mam_stale_request_manager_release_114`: differ — output differs (exit 3): line 1 is missing, expected 'UT: setup members 1 distinct 1 descriptor 1'
-- `u18/test_mam_stale_request_region_release_114`: differ — output differs (exit 3): line 1 is missing, expected 'UT: setup members 1 distinct 1 descriptor 1'
-- `u18/test_mam_stale_vreg_allocate_release_114`: differ — output differs (exit 3): line 1 is missing, expected 'UT: setup members 1 distinct 1 descriptor 1'
-- `u18/test_mam_stale_vreg_implement_release_114`: differ — output differs (exit 3): line 1 is missing, expected 'UT: setup members 1 distinct 1 descriptor 1'
-- `u18/test_map_clone_and_update_accepts_rights_and_preserves_the_original_map_contract`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_clone requested RO source_rights RW source_member...'
-- `u18/test_map_direct_configure_sets_parent_base_address_bus_width_endianness_and_units`: differ — output differs (exit 3): line 1 is missing, expected 'UT: byte_map parent 1 base 1000 bytes 4 big 1 unit 1'
-- `u18/test_map_endianness_queries_distinguish_local_settings_and_default_system_level`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_endian local_root 1 local_child 1 local_leaf 1'
-- `u18/test_map_fields_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_fields local_count 2 local_members 3'
-- `u18/test_map_memories_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_memories local_count 1 local_members 1'
-- `u18/test_map_memory_lookup_byte_units_cover_interior_and_last_locations_and_exclude_gaps`: differ — output differs (exit 3): line 1 is missing, expected 'UT: mem_lookup_byte first 1 interior 1 last 1'
-- `u18/test_map_memory_lookup_word_units_cover_interior_and_last_locations_and_exclude_gaps`: differ — output differs (exit 3): line 1 is missing, expected 'UT: mem_lookup_word first 1 interior 1 last 1'
-- `u18/test_map_registers_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_registers local_count 1 local_members 1'
-- `u18/test_map_sequencer_and_adapter_queries_keep_local_and_system_settings_distinct_after_replacement`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_bus local_sequence 1 local_adapter 1 omitted_adap...'
-- `u18/test_map_submaps_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_submaps local_count 1 local_members 1'
-- `u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer`: differ — output differs (exit 3): line 1 is missing, expected 'UT: removed registers 0 memories 0 submaps 0'
-- `u18/test_map_virtual_fields_enumeration_restricts_membership_to_selected_map_and_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_virtual_fields local_count 1 local_members 1'
-- `u18/test_map_virtual_registers_enumeration_restricts_membership_to_selected_map_and_hierarchy`: differ — output differs (exit 3): line 1 is missing, expected 'UT: map_virtual_registers local_count 1 local_members 1'
-- `u18/test_mem_big_endian_wide_location_lists_addresses_in_data_order`: differ — output differs (exit 3): line 1 is missing, expected 'UT: transfer 2 count 2'
-- `u18/test_mem_constructor_reports_location_count_rounded_width_and_parent`: differ — output differs (exit 3): line 1 is missing, expected 'UT: parent 1 size 5 bits 13 bytes 2'
-- `u18/test_mem_hdl_path_default_kind_and_rtl_clear_preserve_the_other_abstraction`: differ — output differs (exit 3): line 1 is missing, expected 'UT: before default_present 1 paths 1 kinds 2 members 1'
-- `u18/test_mem_set_offset_relocates_addresses_and_locked_lookup_range`: differ — output differs (exit 3): line 1 is missing, expected 'UT: before 12 lookup 1'
-- `u18/test_mem_single_map_membership_preserves_the_registered_map_handle`: differ — output differs (exit 3): line 1 is missing, expected 'UT: count 1 listed 1 handle 1 member 1 other_member 0 nul...'
-- `u18/test_mem_two_interface_maps_preserve_membership_addresses_and_rights`: differ — output differs (exit 3): line 1 is missing, expected 'UT: maps 2 listed 2 members 1 1 errors 0'
-- `u18/test_mem_word_addressing_advances_one_bus_word_per_location`: differ — output differs (exit 3): line 1 is missing, expected 'UT: unit 4 transfer 4 count 1'
-- `u18/test_memory_address_omitted_map_selects_the_sole_member_despite_another_parent_default`: differ — output differs (exit 3): line 1 is missing, expected 'UT: memory_sole default_other 1 one_member 1 explicit 1'
-- `u18/test_memory_address_omitted_map_uses_the_parent_default_for_shared_storage`: differ — output differs (exit 3): line 1 is missing, expected 'UT: memory_shared explicit 1 default_selected 1 rights 1'
-- `u18/test_memory_address_query_reports_a_warning_for_an_unrelated_map`: differ — output differs (exit 3): line 1 is missing, expected 'UT: valid_memory_map address 1'
-- `u18/test_memory_addresses_query_reports_a_warning_for_an_unrelated_map`: differ — output differs (exit 3): line 1 is missing, expected 'UT: valid_memory_map address 1'
-- `u18/test_memory_backdoor_read_only_write_preserves_storage_while_poke_deposits`: differ — output differs (exit 3): line 1 is missing, expected 'UT: rom_write unchanged 1 peer 1'
-- `u18/test_memory_coverage_builder_intersects_requested_models_with_hierarchical_resource_selection`: differ — output differs (exit 3): line 1 is missing, expected 'UT: coverage_builder selected 1 intersection 1 excluded 1'
-- `u18/test_memory_direct_construction_defaults_and_explicit_rom_keep_distinct_configuration`: differ — output differs (exit 3): line 1 is missing, expected 'UT: concrete name 1 object 1 parent 1'
-- `u18/test_memory_explicit_access_policy_2_104`: differ — output differs (exit 3): line 1 is missing, expected 'UT: access104 2 stage 0 A access RO rights RO maps 2 defa...'
-- `u18/test_memory_explicit_access_policy_3_104`: differ — output differs (exit 3): line 1 is missing, expected 'UT: access104 3 stage 0 A access WO rights WO maps 2 defa...'
-- `u18/test_memory_explicit_access_policy_4_104`: differ — output differs (exit 3): line 1 is missing, expected 'UT: access104 4 stage 0 A access RO rights RW maps 1 defa...'
-- `u18/test_memory_explicit_access_policy_5_104`: differ — output differs (exit 3): line 1 is missing, expected 'UT: access104 5 stage 0 A access RO rights RO maps 2 defa...'
-- `u18/test_memory_full_hdl_paths_expand_ancestor_duplicates_and_custom_separators`: differ — output differs (exit 3): line 1 is missing, expected 'UT: full_paths count 4 cross_product 1 coordinates 1'
-- `u18/test_memory_hdl_concatenations_keep_slice_coordinates_and_duplicate_implementations`: differ — output differs (exit 3): line 1 is missing, expected 'UT: concatenations paths 2 coordinates 1 duplicate 1'
-- `u18/test_memory_manager_configuration_query_and_compatible_shrink_preserve_active_regions`: differ — output differs (exit 3): line 1 is missing, expected 'UT: config_query omitted 1 explicit_null 1 unchanged 1'
-- `u18/test_memory_manager_default_policy_is_used_only_when_no_explicit_policy_is_supplied`: differ — output differs (exit 3): line 1 is missing, expected 'UT: starts 8 16 calls 1 1 default_retained 1'
-- `u18/test_memory_manager_explicit_release_makes_the_same_range_available`: differ — output differs (exit 3): line 1 is missing, expected 'UT: available 1 active 1'
-- `u18/test_memory_manager_failed_policy_and_oversize_requests_reserve_no_region`: differ — output differs (exit 3): line 1 is missing, expected 'UT: failed_request contradiction 1 empty 1'
-- `u18/test_memory_manager_iteration_visits_each_region_once_without_assuming_order`: differ — output differs (exit 3): line 1 is missing, expected 'UT: count 3 visits 1 1 1 reset_nonnull 1'
-- and 188 more
+Newly match (323): `u01/test_boolean_return_lock_0_98`, `u01/test_boolean_return_lock_1_98`, `u01/test_boolean_return_memory_0_98`, `u01/test_boolean_return_memory_1_98`, `u01/test_boolean_return_register_0_98`, `u01/test_boolean_return_register_1_98`, `u01/test_boolean_return_virtual_0_98`, `u01/test_boolean_return_virtual_1_98`, `u01/test_case_sensitive_memory_0_101`, `u01/test_case_sensitive_memory_1_101`, `u01/test_case_sensitive_register_0_101`, `u01/test_case_sensitive_register_1_101`, `u15/test_sequencer_response_history_shares_exact_handles_without_affecting_a_peer`, `u15/test_sequencer_zero_response_history_keeps_delivery_and_can_be_reenabled`, `u18/test_block_absolute_hdl_root_overrides_ancestor_and_incremental_paths_for_one_kind`, `u18/test_block_arbitrary_hdl_kinds_preserve_duplicates_and_local_default_selection`, `u18/test_block_backdoor_selection_drives_real_register_poke_peek_with_debug_and_failure_controls`, `u18/test_block_build_coverage_intersects_requested_models_with_exact_scope_inclusion`, `u18/test_block_configure_records_parent_and_omits_flattened_intermediate_hdl_segments`, `u18/test_block_constructor_add_coverage_unions_models_and_has_coverage_requires_all_bits`, `u18/test_block_constructor_preserves_names_object_identity_and_available_coverage_defaults`, `u18/test_block_create_map_preserves_bus_width_endianness_base_and_address_units`, `u18/test_block_default_door_replacement_is_immediate_and_local_to_the_selected_block`, `u18/test_block_field_enumeration_includes_each_local_and_descendant_field`, `u18/test_block_field_name_lookup_finds_deep_fields_without_searching_ancestors`, `u18/test_block_full_hdl_paths_expand_parent_duplicates_and_preserve_a_custom_separator`, `u18/test_block_get_backdoor_selects_nearest_explicit_override_and_distinguishes_noninherited_query`, `u18/test_block_get_coverage_checks_all_requested_enabled_models_and_default_all_mask`, `u18/test_block_glob_search_distinguishes_absolute_and_root_relative_names`, `u18/test_block_hdl_clear_is_kind_local_and_preserves_sibling_incremental_paths`, `u18/test_block_inherited_backdoor_queries_follow_later_ancestor_replacement_without_local_assignment`, `u18/test_block_lock_model_recurses_and_builds_nested_address_lookups`, `u18/test_block_map_listing_is_local_and_default_selection_tracks_the_latest_explicit_map`, `u18/test_block_memory_enumeration_keeps_peer_roots_outside_recursive_results`, `u18/test_block_memory_name_lookup_prefers_local_scope_and_finds_descendants`, `u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots`, `u18/test_block_needs_update_aggregates_local_and_descendant_desired_state_without_changing_values`, `u18/test_block_register_enumeration_includes_regfiles_and_controls_recursion`, `u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants`, `u18/test_block_root_listing_contains_independent_roots_and_excludes_descendants`, `u18/test_block_set_lock_changes_all_descendants_and_preserves_an_independent_root`, `u18/test_block_subblock_enumeration_distinguishes_direct_and_recursive_children`, `u18/test_block_unlock_model_allows_structural_additions_before_rebuilding_lookups`, `u18/test_block_unregister_preserves_a_same_named_map_and_register_in_a_child_block`, `u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map`, `u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory`, `u18/test_block_virtual_field_listing_distinguishes_local_explicit_and_default_hierarchy`, `u18/test_block_virtual_field_name_lookup_follows_local_precedence_and_descendant_scope`, `u18/test_block_virtual_register_lookup_prefers_local_and_finds_unique_descendants`, `u18/test_block_wait_for_lock_blocks_before_locking_and_returns_for_a_locked_model`, `u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree`, `u18/test_indirect_register_base_view_routes_selected_real_writes_and_reads`, `u18/test_indirect_register_failed_data_read_keeps_prediction_until_a_successful_retry`, `u18/test_indirect_register_failed_data_write_preserves_storage_and_mirror_before_retry`, `u18/test_indirect_register_pairs_keep_separate_indexes_storage_and_prediction_targets`, `u18/test_indirect_register_read_returns_and_predicts_the_selected_array_value`, `u18/test_indirect_register_read_uses_the_latest_of_two_completed_index_writes`, `u18/test_indirect_register_regfile_placement_preserves_block_parent_and_selected_transfer`, `u18/test_indirect_register_reselection_preserves_other_slots_and_previous_writes`, `u18/test_indirect_register_write_updates_only_the_index_selected_array_element`, `u18/test_mam_broad_explicit_interior_high_89`, `u18/test_mam_broad_explicit_interior_low_89`, `u18/test_mam_cfg_modes_forward_89`, `u18/test_mam_cfg_modes_reverse_89`, `u18/test_mam_description_states_0_90`, `u18/test_mam_description_states_1_90`, `u18/test_mam_reconfigure_keeps_location_width`, `u18/test_mam_reconfigure_switches_bounds_and_allocation_settings`, `u18/test_mam_stale_descriptor_cannot_release_replacement`, `u18/test_mam_stale_request_manager_release_114`, `u18/test_mam_stale_request_region_release_114`, `u18/test_mam_stale_vreg_allocate_release_114`, `u18/test_mam_stale_vreg_implement_release_114`, `u18/test_map_clone_and_update_accepts_rights_and_preserves_the_original_map_contract`, `u18/test_map_direct_configure_sets_parent_base_address_bus_width_endianness_and_units`, `u18/test_map_endianness_queries_distinguish_local_settings_and_default_system_level`, `u18/test_map_fields_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_memories_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_memory_lookup_byte_units_cover_interior_and_last_locations_and_exclude_gaps`, `u18/test_map_memory_lookup_word_units_cover_interior_and_last_locations_and_exclude_gaps`, `u18/test_map_registers_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_sequencer_and_adapter_queries_keep_local_and_system_settings_distinct_after_replacement`, `u18/test_map_submaps_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer`, `u18/test_map_virtual_fields_enumeration_restricts_membership_to_selected_map_and_hierarchy`, `u18/test_map_virtual_registers_enumeration_restricts_membership_to_selected_map_and_hierarchy`, `u18/test_mem_big_endian_wide_location_lists_addresses_in_data_order`, `u18/test_mem_constructor_reports_location_count_rounded_width_and_parent`, `u18/test_mem_hdl_path_default_kind_and_rtl_clear_preserve_the_other_abstraction`, `u18/test_mem_set_offset_relocates_addresses_and_locked_lookup_range`, `u18/test_mem_single_map_membership_preserves_the_registered_map_handle`, `u18/test_mem_two_interface_maps_preserve_membership_addresses_and_rights`, `u18/test_mem_word_addressing_advances_one_bus_word_per_location`, `u18/test_memory_address_omitted_map_selects_the_sole_member_despite_another_parent_default`, `u18/test_memory_address_omitted_map_uses_the_parent_default_for_shared_storage`, `u18/test_memory_address_query_reports_a_warning_for_an_unrelated_map`, `u18/test_memory_addresses_query_reports_a_warning_for_an_unrelated_map`, `u18/test_memory_backdoor_read_only_write_preserves_storage_while_poke_deposits`, `u18/test_memory_coverage_builder_intersects_requested_models_with_hierarchical_resource_selection`, `u18/test_memory_direct_construction_defaults_and_explicit_rom_keep_distinct_configuration` and 223 more
 
 
 ## By kirimasim bring-up stage
 
-Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/c033dfd97fdb4ce859d51c1c594e62e55d55aff4/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
+Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
 
-![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261219T210526)
+![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261220T220606)
 
 ## By clause and annex
 
 Each test directory holds the tests of one clause or annex of IEEE 1800.2-2020: u05 for clause 5, uB for annex B. Cells show matching tests / recorded results.
 
-![Matching tests by clause and annex](charts/chapters.svg?v=20261219T210526)
+![Matching tests by clause and annex](charts/chapters.svg?v=20261220T220606)
 
 ## Most frequent reasons
 
@@ -176,23 +72,6 @@ The reasons that two or more tests share in each simulator's latest result, most
 | --- | ---: |
 | `associative array assignment pattern or user-defined default (not implemented yet)` | 42 |
 | `class built-in method 'pre_randomize' (not implemented yet)` | 28 |
-| `comparison of these types (not implemented yet)` | 16 |
-| `assignment of this unpacked array value (not implemented yet)` | 15 |
-| `a class property as a ref argument of a task (not implemented yet)` | 2 |
-| `aggregate assignment target (not implemented yet)` | 2 |
-
-| Differ: reason | Tests |
-| --- | ---: |
-| `output differs (exit 3): line 1 is missing, expected 'UT: setup members 1 distinct 1 descriptor 1'` | 4 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: valid_memory_map address 1'` | 3 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: 1 w ok 1 desired 3c mirror 3c peer 69 assembled 693c'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: before default_present 1 paths 1 kinds 2 members 1'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: invalid_release_error 1'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: local count 2 members 3'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: local count 3 members 7'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: local root 1 child 1'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: local_precedence root 1 child 1'` | 2 |
-| `output differs (exit 3): line 1 is missing, expected 'UT: memory_null 1 region_null 1 available 1 active 1'` | 2 |
 
 ### iverilog-uvm
 
@@ -238,17 +117,17 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ## Each simulator over time
 
-![kirimasim: results by status](charts/status-kirimasim.svg?v=20261219T210526)
+![kirimasim: results by status](charts/status-kirimasim.svg?v=20261220T220606)
 
-![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261219T210526)
+![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261220T220606)
 
-![xezim: results by status](charts/status-xezim.svg?v=20261219T210526)
+![xezim: results by status](charts/status-xezim.svg?v=20261220T220606)
 
-![Verilator: results by status](charts/status-verilator.svg?v=20261219T210526)
+![Verilator: results by status](charts/status-verilator.svg?v=20261220T220606)
 
-![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261219T210526)
+![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261220T220606)
 
-![Ghost: results by status](charts/status-ghost.svg?v=20261219T210526)
+![Ghost: results by status](charts/status-ghost.svg?v=20261220T220606)
 
 ## Recent runs
 
@@ -256,6 +135,8 @@ Matching tests of each simulator, with the change since its previous run. The bu
 
 | Run (UTC) | Suite | Tests | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-20 22:06](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50674933615) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 (+323 −0) `1e2a3d396` | 2251 | 2245 `5b13f0493` | — | — | — |
+| [2026-12-20 11:44](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50535444208) | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 2829 | — | — | — | 2351 (+2 −1) | — | — |
 | [2026-12-19 21:05](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50532782627) | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 2829 | 1993 (+2 −288) `18b858aad` | 2251 `069a43a4d` | 2245 `50678682c` | — | — | — |
 | [2026-12-18 21:51](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50385446918) | [`faceee3`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/faceee3fbad9c7c352eefb7f5be4ff872934c396) | 2829 | 2279 `8fa0b9215` | 2251 `62db56b87` | 2245 (+0 −2) `58d6311f3` | — | — | — |
 | [2026-12-17 22:13](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50154166168) | [`5ff2fa4`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/5ff2fa4d36bf9cef3b0718cf43512df27826a1f5) | 2829 | 2279 (+2 −0) `59af0d0bf` | 2251 (+2 −0) | 2247 (+3 −0) `6e22fbac6` | — | — | — |
