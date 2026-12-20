@@ -4969,3 +4969,19 @@ Verilatorの最新の正式版は、5.054のままです。次の版に備えて
 矛盾した割り当てポリシーのテスト2件（[0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv)、[1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)）は、シード1で期待値どおりの行を出力するようになりました。ただし、`UVM_ERROR [RegModel] Unable to randomize policy`で止まります。この2件には、[reportの宣言](testing.ja.md#時間単位とreportの宣言)がないためです。IEEE 1800.2-2020の18.12.5.2が求めるのはnullを返すことで、reportには触れていません。宣言を加えるかどうかは、新しい版へ移るときに決めます。
 
 固定版は5.054のままです。tag、期待値、原因の記録、再現例は変えていません。5.055の正式版が出たら、改めて全件を測る必要があります。固定版より新しい正式版があれば、[Regression](results.ja.md#継続的インテグレーション)が警告を出すようになりました。
+
+## 2026-12-20 kirimasim の Nightly で新たに失敗した288件
+
+[12月19日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50532782627/job/155922853298) で、[前夜](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50385446918)に一致した288件が失敗しました。kirimasim は 0.6.2（`8fa0b92152c8`）から 0.7.0（`18b858aad742`）に変わりました。UVM 2020.3.2、DPI 無効、既定シードの条件は同じで、全2,829件の入力指紋とランナーの指紋も一致しました。
+
+[公開結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/ccd416e8a4a3499abdac41e9579b28d48990840d/README.ja.md)は一致1,993件、失敗668件、未対応168件です。失敗を[既知差分の原因](known-differences.ja.md#既知差分の原因)と照合すると、今回の終了コード3は3区分にまたがります。
+
+| 今回の症状 | UVM 実装 | 規格解釈 | その他 | 合計 |
+|---|---:|---:|---:|---:|
+| 終了コード3で最初の `UT:` 行が出ない | 51 | 5 | 288 | 344 |
+| 記録された失敗理由が前夜と同じ | 262 | 62 | 0 | 324 |
+| 合計 | 313 | 67 | 288 | 668 |
+
+Linux の記録には標準エラーの全文が残っていません。Nightly との差が文書だけの macOS ビルド（`bbabd4ab5d5e`）で344件を再実行すると、全件で `add_map` の書き込みと `unregister` の削除が SIR の検証中に `invalid associative receiver` で止まりました。クラスを添字にした連想配列で、変数の宣言順だけで結果が変わる再現例を [kirimasim #330](https://github.com/kurochan001/kirimasim/issues/330) に報告しました。
+
+対照実験で未使用の `uvm_reg_map` ハンドルを先に宣言すると、288件は再び一致し、残る56件は前夜と同じ理由で失敗しました。修正の確認では元の入力でこの2群を別々に追います。テスト、期待値、原因の記録は変えていません。
