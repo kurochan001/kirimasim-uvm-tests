@@ -7684,19 +7684,3 @@ Verilator 5.054 is still the newest release. To prepare for the next one, all 2,
 The two tests of a contradictory allocation policy ([0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv), [1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)) now print the expected rows at seed 1. They stop at `UVM_ERROR [RegModel] Unable to randomize policy`, which [the report declarations](testing.md#time-unit-and-report-declarations) do not allow for them. IEEE 1800.2-2020 18.12.5.2 requires the null result and does not mention a report. Whether to declare it remains open until the suite moves to a newer release.
 
 The suite stays on 5.054. No tag, expected output, cause or reproducer changes, and a release of 5.055 needs its own full measurement. [Every Regression](results.md#continuous-integration) now warns when Verilator has a release newer than the pinned one.
-
-## 2026-12-20 The 288 new kirimasim failures in Nightly
-
-In the [December 19 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50532782627/job/155922853298), 288 tests that had matched [the previous night](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50385446918) failed. kirimasim changed from 0.6.2 (`8fa0b92152c8`) to 0.7.0 (`18b858aad742`). Both runs used UVM 2020.3.2 with DPI disabled and the default seed. The runner fingerprint and the input fingerprints of all 2,829 tests were identical.
-
-The [published results](https://github.com/kurochan001/kirimasim-uvm-tests/blob/ccd416e8a4a3499abdac41e9579b28d48990840d/README.md) show 1,993 matches, 668 failures and 168 unsupported tests. Comparing the failures with the [record of known differences](known-differences.md#causes-of-the-known-differences) shows that exit code 3 affected all three categories.
-
-| Symptom in this run | UVM implementation | Interpretation | Other | Total |
-|---|---:|---:|---:|---:|
-| Exit code 3 before the first `UT:` line | 51 | 5 | 288 | 344 |
-| Same recorded failure reason as the previous night | 262 | 62 | 0 | 324 |
-| Total | 313 | 67 | 288 | 668 |
-
-The Linux job did not retain the full standard error output. On a macOS build (`bbabd4ab5d5e`) that differed from the Nightly revision only in documentation, all 344 tests stopped during SIR verification with `invalid associative receiver` on a write in `add_map` and a deletion in `unregister`. [kirimasim #330](https://github.com/kurochan001/kirimasim/issues/330) reports a reproducer with a class-indexed associative array where changing only the variable declaration order changes the result.
-
-In a control run that declared an unused `uvm_reg_map` handle first, 288 tests matched again and the other 56 failed for the same reasons as the previous night. Verifying a fix requires checking these two groups separately with the original inputs. The tests, expectations and cause record are unchanged.
