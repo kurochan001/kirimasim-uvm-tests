@@ -6,9 +6,9 @@
 
 固定版ライブラリは、2026-12-14 の実行から UVM 2020.3.2 です。それより前の実行は UVM 2020.3.1 を使いました。固定版と違う版で測った行には、その版を記します。
 
-最新の実行: 2026-12-20 22:06 UTC、スイートのコミット [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95)、テスト2829件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50674933615)。
+最新の実行: 2026-12-22 00:47 UTC、スイートのコミット [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95)、テスト2829件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50923120389)。
 
-![各シミュレータの最新結果](charts/summary.ja.svg?v=20261220T220606)
+![各シミュレータの最新結果](charts/summary.ja.svg?v=20261222T004700)
 
 ## シミュレータごとの最新結果
 
@@ -20,9 +20,9 @@ workflowが緑でも全テストが一致したわけではありません。ま
 
 | シミュレータ | ビルド | 実行 (UTC) | スイート | seed | 一致 | 実行 / 拒否 | Fail 合計 | Accellera UVM 実装 | 規格解釈 | 実装＋解釈（旧集計） | その他の不一致 | 既知の差異 | 未対応（うちDPIが必要） |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.7.0 (commit 1e2a3d39651f), built with GNU 13.3.0, [`1e2a3d396`](https://github.com/kurochan001/kirimasim/commit/1e2a3d39651f7fdcf874b6d778a6e97d9cd46cfb) | 2026-12-20 22:06 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 既定 | 2316 (81.9%) | 2217 / 99 | 381 | 314 | 67 | — | 0 | 0 | 132 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (069a43a4), [`069a43a4d`](https://github.com/dsellerbrock/iverilog-uvm/commit/069a43a4d1a47d405b7f91867685de3cdafbc317) | 2026-12-20 22:06 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
-| xezim | xezim version 0.11.8 (git 5b13f04), [`5b13f0493`](https://github.com/aionhw/xezim/commit/5b13f04931ea09dcaa96a9fd874efb6f00e908f8) | 2026-12-20 22:06 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2245 (79.4%) | 2225 / 20 | 523 | 311 | 59 | — | 153 | 0 | 61 (61) |
+| kirimasim | kirimasim 0.7.1 (commit f830f1f46e11), built with GNU 13.3.0, [`f830f1f46`](https://github.com/kurochan001/kirimasim/commit/f830f1f46e11e1d128e94162fbb62af76a263319) | 2026-12-22 00:47 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 既定 | 2316 (81.9%) | 2217 / 99 | 381 | 314 | 67 | — | 0 | 0 | 132 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (5ac6c071), [`5ac6c0717`](https://github.com/dsellerbrock/iverilog-uvm/commit/5ac6c0717d626f3ac2b331d60e264c9665169ed0) | 2026-12-22 00:47 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
+| xezim | xezim version 0.11.8 (git b82321c), [`b82321cd0`](https://github.com/aionhw/xezim/commit/b82321cd08972af3626eca880bee685a082d07d7) | 2026-12-22 00:47 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2237 (79.1%) | 2217 / 20 | 531 | 311 | 59 | — | 161 | 0 | 61 (61) |
 | Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-20 11:44 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 1, 73 | 2351 (83.3%) | 2256 / 95 | 0 | 0 | 0 | — | 0 | 470 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`2c0bff2`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2c0bff25f02b046063ad7de3e5e4014c26d1c67d) | 既定 | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 | Ghost | private build 9907f8ca59de | 2026-12-16 12:59 (local) | [`0ba1ef8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/0ba1ef88ade3cbd3aecf7318426d4561e7272fac) | 1, 73 | 2432 (86.1%) | 2333 / 99 | 394 | 327 | 65 | — | 2 | 0 | 0 (0) |
@@ -37,30 +37,39 @@ Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、�
 
 Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは夜間実行の runner では動かせません。結果は、実行の時点の固定版ライブラリを使ったローカル実行のもので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
-![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261220T220606)
+![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261222T004700)
 
-![一致したテストの割合](charts/rate.ja.svg?v=20261220T220606)
+![一致したテストの割合](charts/rate.ja.svg?v=20261222T004700)
 
 ## 最新の実行での変化
 
 同じシミュレータの前回の実行では一致せず今回は一致したテストと、前回は一致したものの今回は一致しなくなったテストです。スイートに追加されたテストは「最近の実行」の表で数えます。
 
-### kirimasim
+### xezim
 
-新たに一致（323件）: `u01/test_boolean_return_lock_0_98`, `u01/test_boolean_return_lock_1_98`, `u01/test_boolean_return_memory_0_98`, `u01/test_boolean_return_memory_1_98`, `u01/test_boolean_return_register_0_98`, `u01/test_boolean_return_register_1_98`, `u01/test_boolean_return_virtual_0_98`, `u01/test_boolean_return_virtual_1_98`, `u01/test_case_sensitive_memory_0_101`, `u01/test_case_sensitive_memory_1_101`, `u01/test_case_sensitive_register_0_101`, `u01/test_case_sensitive_register_1_101`, `u15/test_sequencer_response_history_shares_exact_handles_without_affecting_a_peer`, `u15/test_sequencer_zero_response_history_keeps_delivery_and_can_be_reenabled`, `u18/test_block_absolute_hdl_root_overrides_ancestor_and_incremental_paths_for_one_kind`, `u18/test_block_arbitrary_hdl_kinds_preserve_duplicates_and_local_default_selection`, `u18/test_block_backdoor_selection_drives_real_register_poke_peek_with_debug_and_failure_controls`, `u18/test_block_build_coverage_intersects_requested_models_with_exact_scope_inclusion`, `u18/test_block_configure_records_parent_and_omits_flattened_intermediate_hdl_segments`, `u18/test_block_constructor_add_coverage_unions_models_and_has_coverage_requires_all_bits`, `u18/test_block_constructor_preserves_names_object_identity_and_available_coverage_defaults`, `u18/test_block_create_map_preserves_bus_width_endianness_base_and_address_units`, `u18/test_block_default_door_replacement_is_immediate_and_local_to_the_selected_block`, `u18/test_block_field_enumeration_includes_each_local_and_descendant_field`, `u18/test_block_field_name_lookup_finds_deep_fields_without_searching_ancestors`, `u18/test_block_full_hdl_paths_expand_parent_duplicates_and_preserve_a_custom_separator`, `u18/test_block_get_backdoor_selects_nearest_explicit_override_and_distinguishes_noninherited_query`, `u18/test_block_get_coverage_checks_all_requested_enabled_models_and_default_all_mask`, `u18/test_block_glob_search_distinguishes_absolute_and_root_relative_names`, `u18/test_block_hdl_clear_is_kind_local_and_preserves_sibling_incremental_paths`, `u18/test_block_inherited_backdoor_queries_follow_later_ancestor_replacement_without_local_assignment`, `u18/test_block_lock_model_recurses_and_builds_nested_address_lookups`, `u18/test_block_map_listing_is_local_and_default_selection_tracks_the_latest_explicit_map`, `u18/test_block_memory_enumeration_keeps_peer_roots_outside_recursive_results`, `u18/test_block_memory_name_lookup_prefers_local_scope_and_finds_descendants`, `u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots`, `u18/test_block_needs_update_aggregates_local_and_descendant_desired_state_without_changing_values`, `u18/test_block_register_enumeration_includes_regfiles_and_controls_recursion`, `u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants`, `u18/test_block_root_listing_contains_independent_roots_and_excludes_descendants`, `u18/test_block_set_lock_changes_all_descendants_and_preserves_an_independent_root`, `u18/test_block_subblock_enumeration_distinguishes_direct_and_recursive_children`, `u18/test_block_unlock_model_allows_structural_additions_before_rebuilding_lookups`, `u18/test_block_unregister_preserves_a_same_named_map_and_register_in_a_child_block`, `u18/test_block_unregister_removes_one_maps_registers_and_memories_and_preserves_another_map`, `u18/test_block_unregister_removes_virtual_registers_backed_by_the_selected_maps_memory`, `u18/test_block_virtual_field_listing_distinguishes_local_explicit_and_default_hierarchy`, `u18/test_block_virtual_field_name_lookup_follows_local_precedence_and_descendant_scope`, `u18/test_block_virtual_register_lookup_prefers_local_and_finds_unique_descendants`, `u18/test_block_wait_for_lock_blocks_before_locking_and_returns_for_a_locked_model`, `u18/test_coverage_sample_values_recurses_only_through_the_selected_subtree`, `u18/test_indirect_register_base_view_routes_selected_real_writes_and_reads`, `u18/test_indirect_register_failed_data_read_keeps_prediction_until_a_successful_retry`, `u18/test_indirect_register_failed_data_write_preserves_storage_and_mirror_before_retry`, `u18/test_indirect_register_pairs_keep_separate_indexes_storage_and_prediction_targets`, `u18/test_indirect_register_read_returns_and_predicts_the_selected_array_value`, `u18/test_indirect_register_read_uses_the_latest_of_two_completed_index_writes`, `u18/test_indirect_register_regfile_placement_preserves_block_parent_and_selected_transfer`, `u18/test_indirect_register_reselection_preserves_other_slots_and_previous_writes`, `u18/test_indirect_register_write_updates_only_the_index_selected_array_element`, `u18/test_mam_broad_explicit_interior_high_89`, `u18/test_mam_broad_explicit_interior_low_89`, `u18/test_mam_cfg_modes_forward_89`, `u18/test_mam_cfg_modes_reverse_89`, `u18/test_mam_description_states_0_90`, `u18/test_mam_description_states_1_90`, `u18/test_mam_reconfigure_keeps_location_width`, `u18/test_mam_reconfigure_switches_bounds_and_allocation_settings`, `u18/test_mam_stale_descriptor_cannot_release_replacement`, `u18/test_mam_stale_request_manager_release_114`, `u18/test_mam_stale_request_region_release_114`, `u18/test_mam_stale_vreg_allocate_release_114`, `u18/test_mam_stale_vreg_implement_release_114`, `u18/test_map_clone_and_update_accepts_rights_and_preserves_the_original_map_contract`, `u18/test_map_direct_configure_sets_parent_base_address_bus_width_endianness_and_units`, `u18/test_map_endianness_queries_distinguish_local_settings_and_default_system_level`, `u18/test_map_fields_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_memories_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_memory_lookup_byte_units_cover_interior_and_last_locations_and_exclude_gaps`, `u18/test_map_memory_lookup_word_units_cover_interior_and_last_locations_and_exclude_gaps`, `u18/test_map_registers_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_sequencer_and_adapter_queries_keep_local_and_system_settings_distinct_after_replacement`, `u18/test_map_submaps_enumeration_restricts_membership_to_selected_map_and_requested_hierarchy`, `u18/test_map_unregister_disassociates_registers_memories_and_submaps_without_touching_a_peer`, `u18/test_map_virtual_fields_enumeration_restricts_membership_to_selected_map_and_hierarchy`, `u18/test_map_virtual_registers_enumeration_restricts_membership_to_selected_map_and_hierarchy`, `u18/test_mem_big_endian_wide_location_lists_addresses_in_data_order`, `u18/test_mem_constructor_reports_location_count_rounded_width_and_parent`, `u18/test_mem_hdl_path_default_kind_and_rtl_clear_preserve_the_other_abstraction`, `u18/test_mem_set_offset_relocates_addresses_and_locked_lookup_range`, `u18/test_mem_single_map_membership_preserves_the_registered_map_handle`, `u18/test_mem_two_interface_maps_preserve_membership_addresses_and_rights`, `u18/test_mem_word_addressing_advances_one_bus_word_per_location`, `u18/test_memory_address_omitted_map_selects_the_sole_member_despite_another_parent_default`, `u18/test_memory_address_omitted_map_uses_the_parent_default_for_shared_storage`, `u18/test_memory_address_query_reports_a_warning_for_an_unrelated_map`, `u18/test_memory_addresses_query_reports_a_warning_for_an_unrelated_map`, `u18/test_memory_backdoor_read_only_write_preserves_storage_while_poke_deposits`, `u18/test_memory_coverage_builder_intersects_requested_models_with_hierarchical_resource_selection`, `u18/test_memory_direct_construction_defaults_and_explicit_rom_keep_distinct_configuration`、ほか223件
+一致しなくなったテスト（8件）:
+
+- `u12/test_payload_unpack_base_data_112`: 不一致 (fail) — exit code 1, expected 0
+- `u12/test_payload_unpack_base_empty_112`: 不一致 (fail) — exit code 1, expected 0
+- `u12/test_tlm2_payload_pack_does_not_serialize_source_extensions`: 不一致 (fail) — exit code 1, expected 0
+- `u12/test_tlm2_payload_pack_uses_only_active_byte_enable_prefix`: 不一致 (fail) — exit code 1, expected 0
+- `u12/test_tlm2_payload_pack_uses_only_active_data_prefix`: 不一致 (fail) — exit code 1, expected 0
+- `u12/test_tlm2_payload_unpack_leaves_existing_destination_extension_untouched`: 不一致 (fail) — exit code 1, expected 0
+- `u12/test_tlm2_payload_unpack_roundtrip_preserves_scalar_fields`: 不一致 (fail) — exit code 1, expected 0
+- `uB/test_unpack_macro_enumn_interoperates_with_an_independent_scalar_api`: 不一致 (fail) — exit code 1, expected 0
 
 
 ## kirimasimの立ち上げ段階別
 
 各テストには、使うUVMの部分に応じた[立ち上げ段階](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/kirimasim-stages.ja.md)（0：uvm_pkgだけ〜6：register層）があります。各セルは一致数／結果の件数です。
 
-![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261220T220606)
+![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261222T004700)
 
 ## 章・附属書別
 
 テストのディレクトリは IEEE 1800.2-2020 の章または附属書ごとです（u05 は第5章、uB は附属書B）。各セルは一致数／結果の件数です。
 
-![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261220T220606)
+![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261222T004700)
 
 ## 多い理由
 
@@ -88,6 +97,7 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 | 不一致 (fail)の理由 | テスト数 |
 | --- | ---: |
+| `exit code 1, expected 0` | 8 |
 | `the design was accepted, but it is illegal` | 5 |
 | `output differs (exit 1): line 8 is missing, expected 'UT: round 2 nba_queued pending 1'` | 4 |
 | `output differs (exit 1): line 4 is 'UT: round 1 already child 1 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 1 same_time 1 desired 1 n` | 2 |
@@ -117,17 +127,17 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 ## シミュレータごとの推移
 
-![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261220T220606)
+![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261222T004700)
 
-![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261220T220606)
+![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261222T004700)
 
-![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261220T220606)
+![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261222T004700)
 
-![Verilator：ステータス別の結果](charts/status-verilator.ja.svg?v=20261220T220606)
+![Verilator：ステータス別の結果](charts/status-verilator.ja.svg?v=20261222T004700)
 
-![lyra (UVM 2020.3.1)：ステータス別の結果](charts/status-lyra.ja.svg?v=20261220T220606)
+![lyra (UVM 2020.3.1)：ステータス別の結果](charts/status-lyra.ja.svg?v=20261222T004700)
 
-![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261220T220606)
+![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261222T004700)
 
 ## 最近の実行
 
@@ -135,6 +145,7 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 | 実行 (UTC) | スイート | テスト数 | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-22 00:47](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50923120389) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 `f830f1f46` | 2251 `5ac6c0717` | 2237 (+0 −8) `b82321cd0` | — | — | — |
 | [2026-12-20 22:06](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50674933615) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 (+323 −0) `1e2a3d396` | 2251 | 2245 `5b13f0493` | — | — | — |
 | [2026-12-20 11:44](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50535444208) | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 2829 | — | — | — | 2351 (+2 −1) | — | — |
 | [2026-12-19 21:05](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50532782627) | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 2829 | 1993 (+2 −288) `18b858aad` | 2251 `069a43a4d` | 2245 `50678682c` | — | — | — |
