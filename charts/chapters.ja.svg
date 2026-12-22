@@ -5,16 +5,16 @@
 <text x="20.0" y="28.0" class="title" text-anchor="start">章・附属書別の一致テスト数</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">各シミュレータの最新記録（日付・スイートのコミットは列ごとに異なる場合があります）</text>
 <text x="235.0" y="70.0" text-anchor="middle" font-weight="600">kirimasim</text>
-<text x="235.0" y="86.0" class="muted" text-anchor="middle">f830f1f46</text>
-<text x="235.0" y="102.0" class="muted" text-anchor="middle">2026-12-22 00:47 UTC</text>
+<text x="235.0" y="86.0" class="muted" text-anchor="middle">ab81fb458</text>
+<text x="235.0" y="102.0" class="muted" text-anchor="middle">2026-12-22 22:40 UTC</text>
 <text x="235.0" y="118.0" class="muted" text-anchor="middle">スイート 8af47fc / nightly</text>
 <text x="425.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
 <text x="425.0" y="86.0" class="muted" text-anchor="middle">5ac6c0717</text>
-<text x="425.0" y="102.0" class="muted" text-anchor="middle">2026-12-22 00:47 UTC</text>
+<text x="425.0" y="102.0" class="muted" text-anchor="middle">2026-12-22 22:40 UTC</text>
 <text x="425.0" y="118.0" class="muted" text-anchor="middle">スイート 8af47fc / nightly</text>
 <text x="615.0" y="70.0" text-anchor="middle" font-weight="600">xezim</text>
-<text x="615.0" y="86.0" class="muted" text-anchor="middle">b82321cd0</text>
-<text x="615.0" y="102.0" class="muted" text-anchor="middle">2026-12-22 00:47 UTC</text>
+<text x="615.0" y="86.0" class="muted" text-anchor="middle">81bced4c2</text>
+<text x="615.0" y="102.0" class="muted" text-anchor="middle">2026-12-22 22:40 UTC</text>
 <text x="615.0" y="118.0" class="muted" text-anchor="middle">スイート 8af47fc / nightly</text>
 <text x="805.0" y="70.0" text-anchor="middle" font-weight="600">Verilator</text>
 <text x="805.0" y="86.0" class="muted" text-anchor="middle">5.054</text>
@@ -137,8 +137,8 @@
 <text x="235.0" y="325.0" text-anchor="middle">192/208  92%</text>
 <rect x="332" y="312" width="186" height="18" rx="3" style="fill:hsl(108,70%,45%);fill-opacity:0.35"/>
 <text x="425.0" y="325.0" text-anchor="middle">188/208  90%</text>
-<rect x="522" y="312" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
-<text x="615.0" y="325.0" text-anchor="middle">159/208  76%</text>
+<rect x="522" y="312" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
+<text x="615.0" y="325.0" text-anchor="middle">180/208  87%</text>
 <rect x="712" y="312" width="186" height="18" rx="3" style="fill:hsl(111,70%,45%);fill-opacity:0.35"/>
 <text x="805.0" y="325.0" text-anchor="middle">191/207  92%</text>
 <rect x="902" y="312" width="186" height="18" rx="3" style="fill:hsl(111,70%,45%);fill-opacity:0.35"/>
@@ -150,8 +150,8 @@
 <text x="235.0" y="347.0" text-anchor="middle">52/59  88%</text>
 <rect x="332" y="334" width="186" height="18" rx="3" style="fill:hsl(92,70%,45%);fill-opacity:0.35"/>
 <text x="425.0" y="347.0" text-anchor="middle">45/59  76%</text>
-<rect x="522" y="334" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
-<text x="615.0" y="347.0" text-anchor="middle">49/59  83%</text>
+<rect x="522" y="334" width="186" height="18" rx="3" style="fill:hsl(98,70%,45%);fill-opacity:0.35"/>
+<text x="615.0" y="347.0" text-anchor="middle">48/59  81%</text>
 <rect x="712" y="334" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
 <text x="805.0" y="347.0" text-anchor="middle">51/59  86%</text>
 <rect x="902" y="334" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
@@ -241,8 +241,8 @@
 <text x="235.0" y="501.0" text-anchor="middle">218/246  89%</text>
 <rect x="332" y="488" width="186" height="18" rx="3" style="fill:hsl(102,70%,45%);fill-opacity:0.35"/>
 <text x="425.0" y="501.0" text-anchor="middle">209/246  85%</text>
-<rect x="522" y="488" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
-<text x="615.0" y="501.0" text-anchor="middle">215/246  87%</text>
+<rect x="522" y="488" width="186" height="18" rx="3" style="fill:hsl(106,70%,45%);fill-opacity:0.35"/>
+<text x="615.0" y="501.0" text-anchor="middle">217/246  88%</text>
 <rect x="712" y="488" width="186" height="18" rx="3" style="fill:hsl(104,70%,45%);fill-opacity:0.35"/>
 <text x="805.0" y="501.0" text-anchor="middle">213/245  87%</text>
 <rect x="902" y="488" width="186" height="18" rx="3" style="fill:hsl(105,70%,45%);fill-opacity:0.35"/>
@@ -254,8 +254,8 @@
 <text x="235.0" y="523.0" text-anchor="middle">66/78  85%</text>
 <rect x="332" y="510" width="186" height="18" rx="3" style="fill:hsl(86,70%,45%);fill-opacity:0.35"/>
 <text x="425.0" y="523.0" text-anchor="middle">56/78  72%</text>
-<rect x="522" y="510" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
-<text x="615.0" y="523.0" text-anchor="middle">61/78  78%</text>
+<rect x="522" y="510" width="186" height="18" rx="3" style="fill:hsl(89,70%,45%);fill-opacity:0.35"/>
+<text x="615.0" y="523.0" text-anchor="middle">58/78  74%</text>
 <rect x="712" y="510" width="186" height="18" rx="3" style="fill:hsl(101,70%,45%);fill-opacity:0.35"/>
 <text x="805.0" y="523.0" text-anchor="middle">64/76  84%</text>
 <rect x="902" y="510" width="186" height="18" rx="3" style="fill:hsl(100,70%,45%);fill-opacity:0.35"/>
