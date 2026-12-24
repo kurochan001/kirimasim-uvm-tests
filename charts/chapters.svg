@@ -10,11 +10,11 @@
 <text x="237.0" y="118.0" class="muted" text-anchor="middle">Suite 8af47fc / nightly</text>
 <text x="427.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
 <text x="427.0" y="86.0" class="muted" text-anchor="middle">91979dc3d</text>
-<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-23 22:40 UTC</text>
+<text x="427.0" y="102.0" class="muted" text-anchor="middle">2026-12-24 23:01 UTC</text>
 <text x="427.0" y="118.0" class="muted" text-anchor="middle">Suite 8af47fc / nightly</text>
 <text x="617.0" y="70.0" text-anchor="middle" font-weight="600">xezim</text>
-<text x="617.0" y="86.0" class="muted" text-anchor="middle">7509558ca</text>
-<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-23 22:40 UTC</text>
+<text x="617.0" y="86.0" class="muted" text-anchor="middle">b51bd3be7</text>
+<text x="617.0" y="102.0" class="muted" text-anchor="middle">2026-12-24 23:01 UTC</text>
 <text x="617.0" y="118.0" class="muted" text-anchor="middle">Suite 8af47fc / nightly</text>
 <text x="807.0" y="70.0" text-anchor="middle" font-weight="600">Verilator</text>
 <text x="807.0" y="86.0" class="muted" text-anchor="middle">5.054</text>
@@ -216,7 +216,7 @@
 <rect x="334" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="427.0" y="457.0" text-anchor="middle">530/667  79%</text>
 <rect x="524" y="444" width="186" height="18" rx="3" style="fill:hsl(93,70%,45%);fill-opacity:0.35"/>
-<text x="617.0" y="457.0" text-anchor="middle">515/667  77%</text>
+<text x="617.0" y="457.0" text-anchor="middle">518/667  78%</text>
 <rect x="714" y="444" width="186" height="18" rx="3" style="fill:hsl(96,70%,45%);fill-opacity:0.35"/>
 <text x="807.0" y="457.0" text-anchor="middle">531/667  80%</text>
 <rect x="904" y="444" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>

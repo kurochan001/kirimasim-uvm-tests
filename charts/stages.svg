@@ -10,11 +10,11 @@
 <text x="314.0" y="118.0" class="muted" text-anchor="middle">Suite 8af47fc / nightly</text>
 <text x="504.0" y="70.0" text-anchor="middle" font-weight="600">iverilog-uvm</text>
 <text x="504.0" y="86.0" class="muted" text-anchor="middle">91979dc3d</text>
-<text x="504.0" y="102.0" class="muted" text-anchor="middle">2026-12-23 22:40 UTC</text>
+<text x="504.0" y="102.0" class="muted" text-anchor="middle">2026-12-24 23:01 UTC</text>
 <text x="504.0" y="118.0" class="muted" text-anchor="middle">Suite 8af47fc / nightly</text>
 <text x="694.0" y="70.0" text-anchor="middle" font-weight="600">xezim</text>
-<text x="694.0" y="86.0" class="muted" text-anchor="middle">7509558ca</text>
-<text x="694.0" y="102.0" class="muted" text-anchor="middle">2026-12-23 22:40 UTC</text>
+<text x="694.0" y="86.0" class="muted" text-anchor="middle">b51bd3be7</text>
+<text x="694.0" y="102.0" class="muted" text-anchor="middle">2026-12-24 23:01 UTC</text>
 <text x="694.0" y="118.0" class="muted" text-anchor="middle">Suite 8af47fc / nightly</text>
 <text x="884.0" y="70.0" text-anchor="middle" font-weight="600">Verilator</text>
 <text x="884.0" y="86.0" class="muted" text-anchor="middle">5.054</text>
@@ -111,8 +111,8 @@
 <text x="314.0" y="281.0" text-anchor="middle">768/981  78%</text>
 <rect x="411" y="268" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
 <text x="504.0" y="281.0" text-anchor="middle">772/981  79%</text>
-<rect x="601" y="268" width="186" height="18" rx="3" style="fill:hsl(93,70%,45%);fill-opacity:0.35"/>
-<text x="694.0" y="281.0" text-anchor="middle">763/981  78%</text>
+<rect x="601" y="268" width="186" height="18" rx="3" style="fill:hsl(94,70%,45%);fill-opacity:0.35"/>
+<text x="694.0" y="281.0" text-anchor="middle">766/981  78%</text>
 <rect x="791" y="268" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>
 <text x="884.0" y="281.0" text-anchor="middle">779/981  79%</text>
 <rect x="981" y="268" width="186" height="18" rx="3" style="fill:hsl(95,70%,45%);fill-opacity:0.35"/>

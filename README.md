@@ -6,9 +6,9 @@ The [Nightly workflow](https://github.com/kurochan001/kirimasim-uvm-tests/action
 
 The pinned library has been UVM 2020.3.2 since the run of 2026-12-14; earlier runs used UVM 2020.3.1, and a row measured with another release names it.
 
-Latest run: 2026-12-23 22:40 UTC, suite commit [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51443725506).
+Latest run: 2026-12-24 23:01 UTC, suite commit [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51670913846).
 
-![Latest results of each simulator](charts/summary.svg?v=20261223T224002)
+![Latest results of each simulator](charts/summary.svg?v=20261224T230134)
 
 ## Latest results per simulator
 
@@ -21,8 +21,8 @@ A green workflow does not mean every test matched, and a match is a check of the
 | Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Fail total | Accellera UVM implementation | Spec interpretation | UVM + spec (legacy) | Other failures | Known differences | Unsupported (needs DPI) |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | kirimasim | kirimasim 0.7.2 (commit 1a0fe8abd877), built with GNU 13.3.0, [`1a0fe8abd`](https://github.com/kurochan001/kirimasim/commit/1a0fe8abd877b9b5a64ffc1f85d5c145187af25c) | 2026-12-23 22:40 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | default | 2316 (81.9%) | 2217 / 99 | 381 | 314 | 67 | — | 0 | 0 | 132 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (91979dc3), [`91979dc3d`](https://github.com/dsellerbrock/iverilog-uvm/commit/91979dc3dfa8d8567b0377ac77ed094b7112624b) | 2026-12-23 22:40 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
-| xezim | xezim version 0.11.8 (git 7509558), [`7509558ca`](https://github.com/aionhw/xezim/commit/7509558ca0b46287fd3a9d6dba686af16ffbf20c) | 2026-12-23 22:40 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2255 (79.7%) | 2235 / 20 | 513 | 312 | 59 | — | 142 | 0 | 61 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (91979dc3), [`91979dc3d`](https://github.com/dsellerbrock/iverilog-uvm/commit/91979dc3dfa8d8567b0377ac77ed094b7112624b) | 2026-12-24 23:01 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
+| xezim | xezim version 0.11.8 (git b51bd3b), [`b51bd3be7`](https://github.com/aionhw/xezim/commit/b51bd3be70b880b74e89b40d7edef7e75ee29842) | 2026-12-24 23:01 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2258 (79.8%) | 2238 / 20 | 510 | 312 | 59 | — | 139 | 0 | 61 (61) |
 | Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-20 11:44 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 1, 73 | 2351 (83.3%) | 2256 / 95 | 0 | 0 | 0 | — | 0 | 470 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`2c0bff2`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2c0bff25f02b046063ad7de3e5e4014c26d1c67d) | default | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 | Ghost | private build 9907f8ca59de | 2026-12-16 12:59 (local) | [`0ba1ef8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/0ba1ef88ade3cbd3aecf7318426d4561e7272fac) | 1, 73 | 2432 (86.1%) | 2333 / 99 | 394 | 327 | 65 | — | 2 | 0 | 0 (0) |
@@ -37,9 +37,9 @@ The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took
 
 Ghost is an unreleased simulator that takes part under an alias; its executable cannot run on the Nightly's runners. Its results are those of a local run with the library pinned at the time of the run, marked local; a test matches only when it matches on both seeds 1 and 73.
 
-![Tests that match their expected results](charts/overview.svg?v=20261223T224002)
+![Tests that match their expected results](charts/overview.svg?v=20261224T230134)
 
-![Share of the tests that match](charts/rate.svg?v=20261223T224002)
+![Share of the tests that match](charts/rate.svg?v=20261224T230134)
 
 ## Changes in the latest run
 
@@ -47,28 +47,20 @@ Tests that match now but did not in the previous run of the same simulator, and 
 
 ### xezim
 
-Newly match (4): `u10/test_event_wait_off_delta_omitted_110`, `u10/test_event_wait_off_delta_zero_110`, `u10/test_event_wait_on_delta_omitted_110`, `u10/test_event_wait_on_delta_zero_110`
-
-No longer match (5):
-
-- `u12/test_tlm2_time_standard_default_resolution_api_constructs_delay`: differ — elaboration failed: Simulation error: tests/u12/test_tlm2_time_standard_default_resolution_api_constructs_delay.sv:42:15: 'set_default_time_resolution' is not a member of class 'uvm_time' or its base classes (IEEE 1800-2017 §8.4, §8.6); tests/u12/test_tlm2_time_standard_default_resolution_api_constructs_delay.sv:46:15: 'set_default_time_resolution' is not a member of class 'uvm_time' or its base classes (IEEE 1800-2017 §8.4, §8.6)
-- `u18/test_map_memory_lookup_byte_units_cover_interior_and_last_locations_and_exclude_gaps`: differ — output differs: line 1 is 'UT: mem_lookup_byte first 0 interior 0 last 0', expected 'UT: mem_lookup_byte first 1 interior 1 last 1'
-- `u18/test_map_memory_lookup_word_units_cover_interior_and_last_locations_and_exclude_gaps`: differ — output differs: line 1 is 'UT: mem_lookup_word first 0 interior 0 last 0', expected 'UT: mem_lookup_word first 1 interior 1 last 1'
-- `u18/test_map_unmapped_memory_uses_custom_frontdoor_and_ignores_its_nominal_physical_offset`: differ — output differs: line 2 is 'UT: unmapped_memory physical_only 0 after_null 1 default_...', expected 'UT: unmapped_memory physical_only 1 after_null 1 default_...'
-- `u18/test_mem_set_offset_relocates_addresses_and_locked_lookup_range`: differ — output differs: line 1 is 'UT: before 12 lookup 0', expected 'UT: before 12 lookup 1'
+Newly match (3): `u18/test_coverage_failed_write_does_not_sample_block_until_successful_retry`, `u18/test_coverage_register_read_samples_after_bus_completion_before_mirror_update`, `u18/test_coverage_register_write_samples_after_bus_completion_before_mirror_update`
 
 
 ## By kirimasim bring-up stage
 
 Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
 
-![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261223T224002)
+![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261224T230134)
 
 ## By clause and annex
 
 Each test directory holds the tests of one clause or annex of IEEE 1800.2-2020: u05 for clause 5, uB for annex B. Cells show matching tests / recorded results.
 
-![Matching tests by clause and annex](charts/chapters.svg?v=20261223T224002)
+![Matching tests by clause and annex](charts/chapters.svg?v=20261224T230134)
 
 ## Most frequent reasons
 
@@ -123,17 +115,17 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ## Each simulator over time
 
-![kirimasim: results by status](charts/status-kirimasim.svg?v=20261223T224002)
+![kirimasim: results by status](charts/status-kirimasim.svg?v=20261224T230134)
 
-![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261223T224002)
+![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261224T230134)
 
-![xezim: results by status](charts/status-xezim.svg?v=20261223T224002)
+![xezim: results by status](charts/status-xezim.svg?v=20261224T230134)
 
-![Verilator: results by status](charts/status-verilator.svg?v=20261223T224002)
+![Verilator: results by status](charts/status-verilator.svg?v=20261224T230134)
 
-![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261223T224002)
+![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261224T230134)
 
-![Ghost: results by status](charts/status-ghost.svg?v=20261223T224002)
+![Ghost: results by status](charts/status-ghost.svg?v=20261224T230134)
 
 ## Recent runs
 
@@ -141,6 +133,7 @@ Matching tests of each simulator, with the change since its previous run. The bu
 
 | Run (UTC) | Suite | Tests | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-24 23:01](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51670913846) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | — | 2251 | 2258 (+3 −0) `b51bd3be7` | — | — | — |
 | [2026-12-23 22:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51443725506) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 `1a0fe8abd` | 2251 `91979dc3d` | 2255 (+4 −5) `7509558ca` | — | — | — |
 | [2026-12-22 22:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51177184369) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 `ab81fb458` | 2251 | 2256 (+23 −4) `81bced4c2` | — | — | — |
 | [2026-12-22 00:47](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/50923120389) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 `f830f1f46` | 2251 `5ac6c0717` | 2237 (+0 −8) `b82321cd0` | — | — | — |
