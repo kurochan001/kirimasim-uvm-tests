@@ -6,9 +6,9 @@ The [Nightly workflow](https://github.com/kurochan001/kirimasim-uvm-tests/action
 
 The pinned library has been UVM 2020.3.2 since the run of 2026-12-14; earlier runs used UVM 2020.3.1, and a row measured with another release names it.
 
-Latest run: 2026-12-24 23:01 UTC, suite commit [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51670913846).
+Latest run: 2026-12-25 23:11 UTC, suite commit [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51851694606).
 
-![Latest results of each simulator](charts/summary.svg?v=20261224T230134)
+![Latest results of each simulator](charts/summary.svg?v=20261225T231141)
 
 ## Latest results per simulator
 
@@ -20,9 +20,9 @@ A green workflow does not mean every test matched, and a match is a check of the
 
 | Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Fail total | Accellera UVM implementation | Spec interpretation | UVM + spec (legacy) | Other failures | Known differences | Unsupported (needs DPI) |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.7.2 (commit 1a0fe8abd877), built with GNU 13.3.0, [`1a0fe8abd`](https://github.com/kurochan001/kirimasim/commit/1a0fe8abd877b9b5a64ffc1f85d5c145187af25c) | 2026-12-23 22:40 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | default | 2316 (81.9%) | 2217 / 99 | 381 | 314 | 67 | — | 0 | 0 | 132 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (91979dc3), [`91979dc3d`](https://github.com/dsellerbrock/iverilog-uvm/commit/91979dc3dfa8d8567b0377ac77ed094b7112624b) | 2026-12-24 23:01 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
-| xezim | xezim version 0.11.8 (git b51bd3b), [`b51bd3be7`](https://github.com/aionhw/xezim/commit/b51bd3be70b880b74e89b40d7edef7e75ee29842) | 2026-12-24 23:01 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2258 (79.8%) | 2238 / 20 | 510 | 312 | 59 | — | 139 | 0 | 61 (61) |
+| kirimasim | kirimasim 0.7.3 (commit 519e542a748c), built with GNU 13.3.0, [`519e542a7`](https://github.com/kurochan001/kirimasim/commit/519e542a748c5f045737d1ccad9d5bf77dbeb86b) | 2026-12-25 23:11 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | default | 2373 (83.9%) | 2274 / 99 | 394 | 325 | 67 | — | 2 | 0 | 62 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (d9cfef74), [`d9cfef742`](https://github.com/dsellerbrock/iverilog-uvm/commit/d9cfef7429093037aa13212dd6027d7ca2835fb6) | 2026-12-25 23:11 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2251 (79.6%) | 2249 / 2 | 517 | 319 | 63 | — | 135 | 0 | 61 (61) |
+| xezim | xezim version 0.11.8 (git a8354f6), [`a8354f67b`](https://github.com/aionhw/xezim/commit/a8354f67b77e960bdf29a78b33a01eadfaf56107) | 2026-12-25 23:11 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2273 (80.3%) | 2253 / 20 | 495 | 312 | 59 | — | 124 | 0 | 61 (61) |
 | Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-20 11:44 | [`c033dfd`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/c033dfd97fdb4ce859d51c1c594e62e55d55aff4) | 1, 73 | 2351 (83.3%) | 2256 / 95 | 0 | 0 | 0 | — | 0 | 470 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`2c0bff2`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2c0bff25f02b046063ad7de3e5e4014c26d1c67d) | default | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 | Ghost | private build 9907f8ca59de | 2026-12-16 12:59 (local) | [`0ba1ef8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/0ba1ef88ade3cbd3aecf7318426d4561e7272fac) | 1, 73 | 2432 (86.1%) | 2333 / 99 | 394 | 327 | 65 | — | 2 | 0 | 0 (0) |
@@ -37,30 +37,34 @@ The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took
 
 Ghost is an unreleased simulator that takes part under an alias; its executable cannot run on the Nightly's runners. Its results are those of a local run with the library pinned at the time of the run, marked local; a test matches only when it matches on both seeds 1 and 73.
 
-![Tests that match their expected results](charts/overview.svg?v=20261224T230134)
+![Tests that match their expected results](charts/overview.svg?v=20261225T231141)
 
-![Share of the tests that match](charts/rate.svg?v=20261224T230134)
+![Share of the tests that match](charts/rate.svg?v=20261225T231141)
 
 ## Changes in the latest run
 
 Tests that match now but did not in the previous run of the same simulator, and tests that matched then but do not now. Tests added to the suite are counted in the table of recent runs.
 
+### kirimasim
+
+Newly match (57): `u14/test_sequence_library_add_sequence_ignores_duplicate_wrappers`, `u14/test_sequence_library_add_sequences_deduplicates_without_changing_input_queue`, `u14/test_sequence_library_constructor_distinguishes_omitted_and_explicit_names`, `u14/test_sequence_library_default_rand_delivers_items_from_members`, `u14/test_sequence_library_default_rand_executes_alpha_selection`, `u14/test_sequence_library_default_rand_executes_beta_selection`, `u14/test_sequence_library_default_rand_executes_single_selection`, `u14/test_sequence_library_default_rand_executes_unforced_selection`, `u14/test_sequence_library_default_selector_increments_and_wraps_at_inclusive_max`, `u14/test_sequence_library_default_selectors_have_independent_positions`, `u14/test_sequence_library_get_sequences_appends_after_caller_prefix`, `u14/test_sequence_library_index_invalid_probes_preserve_valid_types`, `u14/test_sequence_library_index_lookup_matches_public_enumeration_and_repeated_identity`, `u14/test_sequence_library_index_lookup_tracks_instance_removal_without_changing_a_peer`, `u14/test_sequence_library_index_membership_is_local_to_each_library_instance`, `u14/test_sequence_library_inherits_the_selected_request_and_response_sequence_type`, `u14/test_sequence_library_item_mode_delivers_requests_without_starting_members`, `u14/test_sequence_library_protected_counter_excludes_gated_children_and_preserves_a_peer`, `u14/test_sequence_library_protected_counter_excludes_timed_children_and_preserves_a_peer`, `u14/test_sequence_library_randc_field_preserves_cycles_for_subset`, `u14/test_sequence_library_randc_mode_delivers_each_member_per_cycle`, `u14/test_sequence_library_remove_instance_type_preserves_other_library`, `u14/test_sequence_library_typewide_queue_registration_deduplicates_future_membership`, `u14/test_sequence_library_typewide_registration_affects_only_future_instances`, `u14/test_sequence_library_user_mode_executes_selected_members`, `u15/test_default_sequence_equal_precedence_keeps_instance_first_after_filter`, `u15/test_default_sequence_equal_precedence_keeps_wrapper_first_after_filter`, `u15/test_default_sequence_factory_override_uses_required_creation_context`, `u15/test_default_sequence_filters_higher_precedence_integer_resource`, `u15/test_default_sequence_filters_unrelated_null_object_resource`, `u15/test_default_sequence_higher_precedence_instance_beats_wrapper`, `u15/test_default_sequence_higher_precedence_null_disables_lower_wrapper`, `u15/test_default_sequence_higher_precedence_null_wrapper_disables_instance`, `u15/test_default_sequence_higher_precedence_wrapper_beats_instance`, `u15/test_default_sequence_ignores_resources_with_a_different_name`, `u15/test_default_sequence_instance_keeps_context_and_disables_randomization`, `u15/test_default_sequence_is_killed_when_its_phase_ends`, `u15/test_default_sequence_resources_select_independent_phase_instances`, `u15/test_default_sequence_wrapper_creates_randomizes_and_sets_context`, `u18/test_mam_policy_default_repeated_0_90`, `u18/test_mam_policy_default_repeated_1_90`, `u18/test_mam_policy_default_replaced_0_90`, `u18/test_mam_policy_default_replaced_1_90`, `u18/test_mam_policy_explicit_overrides_default_0_90`, `u18/test_mam_policy_explicit_overrides_default_1_90`, `u18/test_mam_reconfigure_expand_request_115`, `u18/test_mam_reconfigure_expand_reserve_115`, `u18/test_mam_reconfigure_shrink_request_115`, `u18/test_mam_reconfigure_shrink_reserve_115`, `uF/test_library_default_rand_0_92`, `uF/test_library_default_rand_1_92`, `uF/test_library_legacy_item_0_92`, `uF/test_library_legacy_item_1_92`, `uF/test_library_legacy_randc_0_92`, `uF/test_library_legacy_randc_1_92`, `uF/test_library_legacy_user_0_92`, `uF/test_library_legacy_user_1_92`
+
 ### xezim
 
-Newly match (3): `u18/test_coverage_failed_write_does_not_sample_block_until_successful_retry`, `u18/test_coverage_register_read_samples_after_bus_completion_before_mirror_update`, `u18/test_coverage_register_write_samples_after_bus_completion_before_mirror_update`
+Newly match (15): `u05/test_transaction_parent_profile_0_0_100`, `u05/test_transaction_parent_profile_0_1_100`, `u05/test_transaction_parent_profile_1_0_100`, `u05/test_transaction_parent_profile_1_1_100`, `u05/test_transaction_parent_profile_2_0_100`, `u05/test_transaction_parent_profile_2_1_100`, `u05/test_transaction_parent_profile_3_0_100`, `u05/test_transaction_parent_profile_3_1_100`, `u13/test_agent_activity_uses_independent_enum_configuration`, `u18/test_map_memory_lookup_byte_units_cover_interior_and_last_locations_and_exclude_gaps`, `u18/test_map_memory_lookup_word_units_cover_interior_and_last_locations_and_exclude_gaps`, `u18/test_map_unmapped_memory_uses_custom_frontdoor_and_ignores_its_nominal_physical_offset`, `u18/test_mem_set_offset_relocates_addresses_and_locked_lookup_range`, `uC/test_fourstate_config_db_values_117`, `uC/test_resource_read_only_failure_does_not_notify_a_pending_modification_waiter`
 
 
 ## By kirimasim bring-up stage
 
 Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/8af47fc776af383b0223c50a863c46a0d72d7f95/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
 
-![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261224T230134)
+![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261225T231141)
 
 ## By clause and annex
 
 Each test directory holds the tests of one clause or annex of IEEE 1800.2-2020: u05 for clause 5, uB for annex B. Cells show matching tests / recorded results.
 
-![Matching tests by clause and annex](charts/chapters.svg?v=20261224T230134)
+![Matching tests by clause and annex](charts/chapters.svg?v=20261225T231141)
 
 ## Most frequent reasons
 
@@ -68,10 +72,9 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ### kirimasim
 
-| Unsupported: reason | Tests |
+| Differ: reason | Tests |
 | --- | ---: |
-| `associative array assignment pattern or user-defined default (not implemented yet)` | 42 |
-| `class built-in method 'pre_randomize' (not implemented yet)` | 28 |
+| `undeclared UVM_ERROR: UVM_ERROR [RegModel] Unable to randomize policy` | 2 |
 
 ### iverilog-uvm
 
@@ -115,17 +118,17 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ## Each simulator over time
 
-![kirimasim: results by status](charts/status-kirimasim.svg?v=20261224T230134)
+![kirimasim: results by status](charts/status-kirimasim.svg?v=20261225T231141)
 
-![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261224T230134)
+![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261225T231141)
 
-![xezim: results by status](charts/status-xezim.svg?v=20261224T230134)
+![xezim: results by status](charts/status-xezim.svg?v=20261225T231141)
 
-![Verilator: results by status](charts/status-verilator.svg?v=20261224T230134)
+![Verilator: results by status](charts/status-verilator.svg?v=20261225T231141)
 
-![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261224T230134)
+![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261225T231141)
 
-![Ghost: results by status](charts/status-ghost.svg?v=20261224T230134)
+![Ghost: results by status](charts/status-ghost.svg?v=20261225T231141)
 
 ## Recent runs
 
@@ -133,6 +136,7 @@ Matching tests of each simulator, with the change since its previous run. The bu
 
 | Run (UTC) | Suite | Tests | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-25 23:11](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51851694606) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2373 (+57 −0) `519e542a7` | 2251 `d9cfef742` | 2273 (+15 −0) `a8354f67b` | — | — | — |
 | [2026-12-24 23:01](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51670913846) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | — | 2251 | 2258 (+3 −0) `b51bd3be7` | — | — | — |
 | [2026-12-23 22:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51443725506) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 `1a0fe8abd` | 2251 `91979dc3d` | 2255 (+4 −5) `7509558ca` | — | — | — |
 | [2026-12-22 22:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/51177184369) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2316 `ab81fb458` | 2251 | 2256 (+23 −4) `81bced4c2` | — | — | — |
