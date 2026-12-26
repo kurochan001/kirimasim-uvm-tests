@@ -4969,3 +4969,38 @@ Verilatorの最新の正式版は、5.054のままです。次の版に備えて
 矛盾した割り当てポリシーのテスト2件（[0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv)、[1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)）は、シード1で期待値どおりの行を出力するようになりました。ただし、`UVM_ERROR [RegModel] Unable to randomize policy`で止まります。この2件には、[reportの宣言](testing.ja.md#時間単位とreportの宣言)がないためです。IEEE 1800.2-2020の18.12.5.2が求めるのはnullを返すことで、reportには触れていません。宣言を加えるかどうかは、新しい版へ移るときに決めます。
 
 固定版は5.054のままです。tag、期待値、原因の記録、再現例は変えていません。5.055の正式版が出たら、改めて全件を測る必要があります。固定版より新しい正式版があれば、[Regression](results.ja.md#継続的インテグレーション)が警告を出すようになりました。
+
+## 2026-12-27 Kirima UVMの二つのモードでの全件実行
+
+[Kirima UVM](https://github.com/kurochan001/kirima-uvm)は、UVM 2020.3.2を変更したライブラリです。1つのソースから二つのモードを作ります。互換モードは公式版の出力を保つことを目指し、修正モードは規格に合わせる修正を加えます。テスト2829件すべてを、kirimasim [0.7.4](https://github.com/kurochan001/kirimasim/commit/52b90da9e71db162c4394e8cb304a5aff1f72f81)（macOS arm64のReleaseビルド）で3回実行しました。固定版のUVM 2020.3.2と、リリース[v2020.3.2-1](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-1)（パッチ0001〜0135）の二つのモードです。設定は[夜間実行](results.ja.md#夜間実行)と同じで、既定のシード、`UVM_NO_DPI`、1件あたり900秒です。互換モードは、公開された配布物そのものです。ランナーはマクロを足せないので、修正モードは同じツリーの`src/kirima/mode.svh`のガードの下に`` `define KIRIMA_UVM_FIX_ALL ``を加えたものです。Kirima UVM自身の準備ツールも、この方法でモードを選びます。それぞれのビルドにlockを作り、[`run_with_uvm.py`](../tools/run_with_uvm.py)で[`run_kirimasim.py`](../tools/run_kirimasim.py)を実行しました。
+
+| | UVM 2020.3.2 | 互換モード | 修正モード |
+|---|---:|---:|---:|
+| 一致 | 2373 | 2373 | 2702 |
+| うち期待どおりのコンパイル時の拒否 | 99 | 99 | 100 |
+| 失敗 | 394 | 394 | 65 |
+| kirimasimが未対応 | 62 | 62 | 62 |
+
+- 互換モードでは、すべてのテストの判定と記録された理由が、UVM 2020.3.2と同じでした。ランナーが残すのは、比べる`UT:`行と最初の違いだけです。出力全体が同じことは、これでは分かりません。
+- 修正モードでは、失敗していた329件が一致に変わりました。[組み込みの仮想シーケンスを直接作ることの拒否](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv)もその1件です。一致していたテストで失敗に変わったものはなく、未対応のテストも同じです。クラッシュや時間切れはありませんでした。
+
+[原因の記録](known-differences.ja.md#既知差分の原因)の区分ごとの結果です。区分は、Verilator 5.054とUVM 2020.3.2で割り当てたものです。
+
+| 区分 | テスト | 2020.3.2で一致 | 互換モードで一致 | 修正モードで一致 |
+|---|---:|---:|---:|---:|
+| `library` | 330 | 1 | 1 | 297 |
+| `interpretation` | 67 | 0 | 0 | 33 |
+| `simulator` | 21 | 19 | 19 | 19 |
+| `condition` | 57 | 0 | 0 | 0 |
+| なし | 2354 | 2353 | 2353 | 2353 |
+
+`interpretation`のテストが一致したことは、そのビルドがテストと同じ読み方を採ることを示すだけです。読み方そのものは決まりません。
+
+修正モードでまだ失敗する65件の区分は、`interpretation`が34件、`library`が29件、`simulator`が2件です。このうち9件は、期待どおりの行を出力し、終了コードも期待どおりです。失敗の理由は、[reportの宣言](testing.ja.md#時間単位とreportの宣言)が許していない`UVM_ERROR`の行だけです。
+
+- 区分が`library`の7件は、エラーが報告されることを期待していますが、宣言がありません。[report handlerのリセット](../tests/u06/test_report_handler_reset_clears_pair_severity_override.sv)、応答キューの深さ2件（[応答2個より小さく](../tests/u14/test_sequence_response_depth_shrink_below_two_replies_reports_error.sv)、[0に](../tests/u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error.sv)）、既定のシーケンス2件（[objectのwrapper](../tests/u15/test_default_sequence_rejects_object_wrapper_with_required_error.sv)、[sequence itemのwrapper](../tests/u15/test_default_sequence_rejects_sequence_item_wrapper_with_required_error.sv)）、rootのガード2件（[build](../tests/uF/test_root_guard_error_in_build_88.sv)、[end of elaboration](../tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv)）です。UVM 2020.3.2ではもっと前で違いが出るので、宣言の不足は表に出ませんでした。
+- 矛盾した割り当てポリシーのテスト2件は、3つのビルドすべてで`UVM_ERROR [RegModel] Unable to randomize policy`で止まります。[Verilatorの開発版](#2026-12-20-verilator開発版の調査)と同じです。
+
+[Kirima UVM自身の評価](https://github.com/kurochan001/kirima-uvm/blob/v2020.3.2-1/docs/fix-build.ja.md)では、kirimasim 0.7.0で修正モードが2620件一致し、未対応は148件でした。0.7.4では未対応が62件です。
+
+実行は手元で行い、記録は公開していません。テスト、期待値、宣言、原因の記録、workflowは変えていません。夜間実行は、これまでどおりUVM 2020.3.2だけを使います。7件のreportを宣言するかどうかは、まだ決めていません。

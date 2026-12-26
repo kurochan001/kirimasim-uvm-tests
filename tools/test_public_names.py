@@ -18,7 +18,7 @@ import unittest
 import suite_results
 
 ROOT = suite_results.ROOT
-PUBLIC = {"kirima-meta", "kirimasim", "kirimasim-ams", "kirimasim-bench", "kirimasim-fmi",
+PUBLIC = {"kirima-meta", "kirima-uvm", "kirimasim", "kirimasim-ams", "kirimasim-bench", "kirimasim-fmi",
           "kirimasim-formal", "kirimasim-formal-native", "kirimasim-formal-tests",
           "kirimasim-regress", "kirimasim-tests", "kirimasim-unr", "kirimasim-uvm-tests",
           "kirimasim-vscode", "kirimaspice", "lsi-verification-handbook", "slang"}

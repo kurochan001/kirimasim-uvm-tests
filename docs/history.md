@@ -7684,3 +7684,38 @@ Verilator 5.054 is still the newest release. To prepare for the next one, all 2,
 The two tests of a contradictory allocation policy ([0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv), [1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)) now print the expected rows at seed 1. They stop at `UVM_ERROR [RegModel] Unable to randomize policy`, which [the report declarations](testing.md#time-unit-and-report-declarations) do not allow for them. IEEE 1800.2-2020 18.12.5.2 requires the null result and does not mention a report. Whether to declare it remains open until the suite moves to a newer release.
 
 The suite stays on 5.054. No tag, expected output, cause or reproducer changes, and a release of 5.055 needs its own full measurement. [Every Regression](results.md#continuous-integration) now warns when Verilator has a release newer than the pinned one.
+
+## 2026-12-27 The suite with the two modes of Kirima UVM
+
+[Kirima UVM](https://github.com/kurochan001/kirima-uvm) is a modified UVM 2020.3.2 that builds two modes from one source: a compatible mode meant to keep the output of the official release, and a fix mode that adds corrections toward the standard. All 2,829 tests ran three times with kirimasim [0.7.4](https://github.com/kurochan001/kirimasim/commit/52b90da9e71db162c4394e8cb304a5aff1f72f81), a Release build on macOS arm64: with the pinned UVM 2020.3.2, and with each mode of the release [v2020.3.2-1](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-1) (patches 0001 to 0135). The runs had the settings of [the Nightly](results.md#nightly): the default seed, `UVM_NO_DPI` and 900 seconds per test. The compatible mode is the release archive as published. The runners pass no extra macro, so the fix mode is the same tree with `` `define KIRIMA_UVM_FIX_ALL `` below the guard of `src/kirima/mode.svh`, which is how the project's own preparation tool selects that mode. Each build had its own lock, and [`run_with_uvm.py`](../tools/run_with_uvm.py) ran [`run_kirimasim.py`](../tools/run_kirimasim.py) with it.
+
+| | UVM 2020.3.2 | Compatible mode | Fix mode |
+|---|---:|---:|---:|
+| Match | 2,373 | 2,373 | 2,702 |
+| of which expected compiler rejections | 99 | 99 | 100 |
+| Fail | 394 | 394 | 65 |
+| Unsupported by kirimasim | 62 | 62 | 62 |
+
+- The compatible mode gives every test the status and the recorded reason of UVM 2020.3.2. The runner keeps only the `UT:` lines it compares and the first difference, so this does not show that the whole output is the same.
+- With the fix mode, 329 tests that failed now match, among them the rejection of [direct construction of a virtual built-in sequence](../tests/uE/test_builtin_dispatcher_virtual_class_rejects_direct_construction.sv). No test that matched fails, and the unsupported tests are the same. No run crashed or ran out of time.
+
+By the causes of [the cause record](known-differences.md#causes-of-the-known-differences), which were assigned with Verilator 5.054 and UVM 2020.3.2:
+
+| Cause | Tests | Match with 2020.3.2 | Compatible mode | Fix mode |
+|---|---:|---:|---:|---:|
+| `library` | 330 | 1 | 1 | 297 |
+| `interpretation` | 67 | 0 | 0 | 33 |
+| `simulator` | 21 | 19 | 19 | 19 |
+| `condition` | 57 | 0 | 0 | 0 |
+| none | 2,354 | 2,353 | 2,353 | 2,353 |
+
+A match of an `interpretation` test shows that the build takes the reading of the test; it does not settle the reading.
+
+Of the 65 tests that still fail with the fix mode, 34 have the cause `interpretation`, 29 `library` and 2 `simulator`. Nine of them print the expected rows with the expected exit, and fail only on a `UVM_ERROR` line that [the report declarations](testing.md#time-unit-and-report-declarations) do not allow for them:
+
+- Seven tests with the cause `library` expect an error report and have no declaration: [a report handler reset](../tests/u06/test_report_handler_reset_clears_pair_severity_override.sv), two response queue depths ([below two replies](../tests/u14/test_sequence_response_depth_shrink_below_two_replies_reports_error.sv), [to zero](../tests/u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error.sv)), two default sequences ([object wrapper](../tests/u15/test_default_sequence_rejects_object_wrapper_with_required_error.sv), [sequence item wrapper](../tests/u15/test_default_sequence_rejects_sequence_item_wrapper_with_required_error.sv)) and two root guards ([build](../tests/uF/test_root_guard_error_in_build_88.sv), [end of elaboration](../tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv)). With UVM 2020.3.2 they differ earlier, so the missing declarations did not show.
+- The two tests of a contradictory allocation policy stop at `UVM_ERROR [RegModel] Unable to randomize policy` with all three builds, as with [the Verilator development build](#2026-12-20-survey-of-a-verilator-development-build).
+
+[Kirima UVM's own evaluation](https://github.com/kurochan001/kirima-uvm/blob/v2020.3.2-1/docs/fix-build.md) counts 2,620 matches for the fix mode with kirimasim 0.7.0, which left 148 tests unsupported; 0.7.4 leaves 62.
+
+The runs are local, and their records are not published. No test, expected output, declaration, cause or workflow changed, and the Nightly still runs only UVM 2020.3.2. Whether to declare the seven reports is open.
