@@ -5004,3 +5004,20 @@ Verilatorの最新の正式版は、5.054のままです。次の版に備えて
 [Kirima UVM自身の評価](https://github.com/kurochan001/kirima-uvm/blob/v2020.3.2-1/docs/fix-build.ja.md)では、kirimasim 0.7.0で修正モードが2620件一致し、未対応は148件でした。0.7.4では未対応が62件です。
 
 実行は手元で行い、記録は公開していません。テスト、期待値、宣言、原因の記録、workflowは変えていません。夜間実行は、これまでどおりUVM 2020.3.2だけを使います。7件のreportを宣言するかどうかは、まだ決めていません。
+
+## 2026-12-27 期待どおりのreport 7件の宣言
+
+[Kirima UVMでの全件実行](#2026-12-27-kirima-uvmの二つのモードでの全件実行)で見つかった7件のreportを、ユーザーの判断で宣言しました。どのテストも、`:lrm:`に挙げた条項が求めるreportを期待しています。[reportの宣言](testing.ja.md#時間単位とreportの宣言)は、その条項を根拠に、このreportを許すようになりました。
+
+| テスト | `UVM_ERROR` | `UVM_FATAL` | 1800.2-2020での根拠 |
+|---|---|---|---|
+| [report handlerのリセット](../tests/u06/test_report_handler_reset_clears_pair_severity_override.sv) | 許す | 許さない | 6.3.8.3：リセットでseverityの上書きが消えるので、テスト自身のエラーのreportはエラーのまま |
+| 応答キューの深さ（[応答2個より小さく](../tests/u14/test_sequence_response_depth_shrink_below_two_replies_reports_error.sv)、[0に](../tests/u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error.sv)） | 許す | 許さない | 14.2.7.7：最大の深さを、キューにある応答の数より小さくするとエラー |
+| 既定のシーケンス（[objectのwrapper](../tests/u15/test_default_sequence_rejects_object_wrapper_with_required_error.sv)、[sequence itemのwrapper](../tests/u15/test_default_sequence_rejects_sequence_item_wrapper_with_required_error.sv)） | 許す | 許さない | 15.3.5：wrapperが作るobjectがシーケンスでなければエラー |
+| rootのガード（[build](../tests/uF/test_root_guard_error_in_build_88.sv)、[end of elaboration](../tests/uF/test_root_guard_error_in_end_of_elaboration_88.sv)） | 許す | 許す | F.7.3.6：end of elaborationまでに既定のサーバーがエラーを数えていれば、rootがfatalを出す。エラーはテスト自身のreport。[同じfixtureの対照](../tests/uF/test_root_guard_build_before_start_control_88.sv)には、両方の宣言がすでにあった |
+
+kirimasim 0.7.4で、この7件を同じ3つのビルドでもう一度実行しました。修正モードでは7件すべてが一致します。rootのガード2件からfatalの許可を外すと、2件とも`UVM_FATAL [BUILDERR]`で失敗したので、この許可も必要です。UVM 2020.3.2と互換モードでは、7件は前と同じ最初の違いで失敗し、対照は3つのビルドすべてで一致します。宣言は行を許すだけなので、ほかのテストを失敗させることはありません。修正モードは全体で2709件一致、58件失敗になるはずですが、全件はもう一度は実行していません。
+
+矛盾した割り当てポリシーのテスト2件は宣言しません。18.12.5.2はnullを返すことを求めていて、reportには触れていません。`release_region`にエラーを求める18.12.5.3とは違い、2件が挙げている条項にもreportを求めるものはありません。ただし、宣言済みの3件が、同じ`UVM_ERROR [RegModel] Unable to randomize policy`をすでに許しています。宣言を外すと、kirimasim 0.7.4とUVM 2020.3.2で、3件ともこの行で失敗しました。根拠は、18.12.5.2と18.12.8.2.2（管理する範囲を[広げた](../tests/u18/test_mam_reconfigure_expand_request_115.sv)後、[狭めた](../tests/u18/test_mam_reconfigure_shrink_request_115.sv)後の要求）、18.9.1.1.4と18.12.8.2.2（[virtual registerの配列](../tests/u18/test_vreg_allocate_returns_null_when_its_policy_has_no_free_start.sv)）で、どれもreportを求めていません。[Issue #4](https://github.com/kurochan001/kirimasim-uvm-tests/issues/4)は、2件にも同じ宣言を加える案です。書かれた決まりとこの3件の宣言は食い違っていて、[2026-12-20](#2026-12-20-verilator開発版の調査)の記録のとおり未決のままです。
+
+テスト、期待値、原因の記録、workflowは変えていません。夜間実行は、これまでどおりUVM 2020.3.2だけを使います。`coverage/uvm_reports.json`が変わると、CheckのVerilatorの部分は確認用の1件だけになります（[`ci_select.py`](../tools/ci_select.py)）。新しいファイルで2値の全テストを実行するのは、週1回のRegressionです。

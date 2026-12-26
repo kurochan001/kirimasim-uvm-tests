@@ -63,6 +63,13 @@
         "1800.2-2020 6.6.6.1"
       ]
     },
+    "u06/test_report_handler_reset_clears_pair_severity_override": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 6.3.8.3"
+      ]
+    },
     "u06/test_report_server_used_severity_set_replaces_caller_queue_without_order_assumptions": {
       "error": true,
       "fatal": true,
@@ -113,11 +120,39 @@
         "1800.2-2020 12.3.5.3.4"
       ]
     },
+    "u14/test_sequence_response_depth_shrink_below_two_replies_reports_error": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 14.2.7.7"
+      ]
+    },
+    "u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 14.2.7.7"
+      ]
+    },
     "u14/test_sequence_response_queue_overflow_reports_error": {
       "error": true,
       "fatal": false,
       "basis": [
         "1800.2-2020 14.2.7.4"
+      ]
+    },
+    "u15/test_default_sequence_rejects_object_wrapper_with_required_error": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 15.3.5"
+      ]
+    },
+    "u15/test_default_sequence_rejects_sequence_item_wrapper_with_required_error": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 15.3.5"
       ]
     },
     "u16/test_packer_unpack_object_rejects_nonnull_into_null": {
@@ -229,6 +264,20 @@
       ]
     },
     "uF/test_root_guard_build_before_start_control_88": {
+      "error": true,
+      "fatal": true,
+      "basis": [
+        "1800.2-2020 F.7.3.6"
+      ]
+    },
+    "uF/test_root_guard_error_in_build_88": {
+      "error": true,
+      "fatal": true,
+      "basis": [
+        "1800.2-2020 F.7.3.6"
+      ]
+    },
+    "uF/test_root_guard_error_in_end_of_elaboration_88": {
       "error": true,
       "fatal": true,
       "basis": [
