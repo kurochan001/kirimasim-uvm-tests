@@ -176,6 +176,22 @@
         "1800.2-2020 18.1.5.5"
       ]
     },
+    "u18/test_mam_policy_contradiction_then_repair_0_90": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 18.12.8.2.2",
+        "1800.2-2020 18.12.5.2"
+      ]
+    },
+    "u18/test_mam_policy_contradiction_then_repair_1_90": {
+      "error": true,
+      "fatal": false,
+      "basis": [
+        "1800.2-2020 18.12.8.2.2",
+        "1800.2-2020 18.12.5.2"
+      ]
+    },
     "u18/test_mam_reconfigure_expand_request_115": {
       "error": true,
       "fatal": false,

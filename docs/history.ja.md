@@ -5021,3 +5021,11 @@ kirimasim 0.7.4で、この7件を同じ3つのビルドでもう一度実行し
 矛盾した割り当てポリシーのテスト2件は宣言しません。18.12.5.2はnullを返すことを求めていて、reportには触れていません。`release_region`にエラーを求める18.12.5.3とは違い、2件が挙げている条項にもreportを求めるものはありません。ただし、宣言済みの3件が、同じ`UVM_ERROR [RegModel] Unable to randomize policy`をすでに許しています。宣言を外すと、kirimasim 0.7.4とUVM 2020.3.2で、3件ともこの行で失敗しました。根拠は、18.12.5.2と18.12.8.2.2（管理する範囲を[広げた](../tests/u18/test_mam_reconfigure_expand_request_115.sv)後、[狭めた](../tests/u18/test_mam_reconfigure_shrink_request_115.sv)後の要求）、18.9.1.1.4と18.12.8.2.2（[virtual registerの配列](../tests/u18/test_vreg_allocate_returns_null_when_its_policy_has_no_free_start.sv)）で、どれもreportを求めていません。[Issue #4](https://github.com/kurochan001/kirimasim-uvm-tests/issues/4)は、2件にも同じ宣言を加える案です。書かれた決まりとこの3件の宣言は食い違っていて、[2026-12-20](#2026-12-20-verilator開発版の調査)の記録のとおり未決のままです。
 
 テスト、期待値、原因の記録、workflowは変えていません。夜間実行は、これまでどおりUVM 2020.3.2だけを使います。`coverage/uvm_reports.json`が変わると、CheckのVerilatorの部分は確認用の1件だけになります（[`ci_select.py`](../tools/ci_select.py)）。新しいファイルで2値の全テストを実行するのは、週1回のRegressionです。
+
+## 2026-12-27 割り当てポリシーのテスト2件の宣言
+
+[前の項目](#2026-12-27-期待どおりのreport-7件の宣言)で挙げた、宣言済みの3件に合わせることを、ユーザーが決めました。矛盾した割り当てポリシーのテスト2件（[0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv)、[1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)）は`UVM_ERROR`を許すようになりました。根拠は、管理する範囲を[広げた](../tests/u18/test_mam_reconfigure_expand_request_115.sv)後、[狭めた](../tests/u18/test_mam_reconfigure_shrink_request_115.sv)後の要求と同じ1800.2-2020 18.12.8.2.2と18.12.5.2です。これで[Issue #4](https://github.com/kurochan001/kirimasim-uvm-tests/issues/4)と、[2026-12-20](#2026-12-20-verilator開発版の調査)に未決とした問いが片づきました。[Ghostのreportの期待](../coverage/ghost_report_exits.json)は、もともと2件それぞれに`UVM_ERROR [RegModel] Unable to randomize policy`が1件出ることを期待していました。
+
+[reportの宣言](testing.ja.md#時間単位とreportの宣言)の、`basis`にはreportを求める条項を挙げるという文言は変えていません。この5件の宣言は、libraryがそのエラーとともにnullを返す、その結果を定める条項を挙げています。
+
+kirimasim 0.7.4では、2件ともUVM 2020.3.2とKirima UVMの二つのモードで一致するようになりました。宣言は行を許すだけなので、その日の実行に当てはめると、UVM 2020.3.2と互換モードは2375件一致・392件失敗、修正モードは2711件一致・56件失敗になるはずです。全件はもう一度は実行していません。Verilatorでは、randomizeに失敗しても`post_randomize`を呼ぶので、2件はもっと前で違いが出ます。原因の記録は変えていません。
