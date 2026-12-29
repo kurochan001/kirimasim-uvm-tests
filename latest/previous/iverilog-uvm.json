@@ -1,9 +1,9 @@
 {
  "name": "iverilog-uvm",
  "version": "Icarus Verilog version 13.0 (devel) (64f97dd2)",
- "time": "2026-12-26T21:52:30Z",
- "suite_commit": "8af47fc776af383b0223c50a863c46a0d72d7f95",
- "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52004247560",
+ "time": "2026-12-27T22:29:43Z",
+ "suite_commit": "d70d4cfe68618c05d96972d7f46de205747e0682",
+ "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52170924475",
  "source_commit": "64f97dd28e5bc3da55753ce54f2b889f83deb35d",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",
@@ -1438,8 +1438,8 @@
   "u18/test_mam_nearby_one_existing_89": "fail",
   "u18/test_mam_nearby_two_existing_89": "fail",
   "u18/test_mam_nearby_uses_adjacent_space_after_reconfiguration": "fail",
-  "u18/test_mam_policy_contradiction_then_repair_0_90": "fail",
-  "u18/test_mam_policy_contradiction_then_repair_1_90": "fail",
+  "u18/test_mam_policy_contradiction_then_repair_0_90": "pass",
+  "u18/test_mam_policy_contradiction_then_repair_1_90": "pass",
   "u18/test_mam_policy_default_repeated_0_90": "pass",
   "u18/test_mam_policy_default_repeated_1_90": "pass",
   "u18/test_mam_policy_default_replaced_0_90": "pass",

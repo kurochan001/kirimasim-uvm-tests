@@ -1,10 +1,10 @@
 {
  "name": "xezim",
- "version": "xezim version 0.11.8 (git b05fda1)",
- "time": "2026-12-27T22:29:43Z",
+ "version": "xezim version 0.11.8 (git 8138069)",
+ "time": "2026-12-29T02:16:04Z",
  "suite_commit": "d70d4cfe68618c05d96972d7f46de205747e0682",
- "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52170924475",
- "source_commit": "b05fda126be587a8908d57883070c5a89145451a",
+ "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595",
+ "source_commit": "8138069b46dd706faea2b157af7fefb6a9737153",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",
   "u01/test_boolean_return_lock_1_98": "pass",

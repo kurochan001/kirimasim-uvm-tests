@@ -6,9 +6,9 @@
 
 固定版ライブラリは、2026-12-14 の実行から UVM 2020.3.2 です。それより前の実行は UVM 2020.3.1 を使いました。固定版と違う版で測った行には、その版を記します。
 
-最新の実行: 2026-12-27 22:29 UTC、スイートのコミット [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682)、テスト2829件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52170924475)。
+最新の実行: 2026-12-29 02:16 UTC、スイートのコミット [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682)、テスト2829件、[ワークフロー実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595)。
 
-![各シミュレータの最新結果](charts/summary.ja.svg?v=20261227T222943)
+![各シミュレータの最新結果](charts/summary.ja.svg?v=20261229T021604)
 
 ## シミュレータごとの最新結果
 
@@ -20,9 +20,9 @@ workflowが緑でも全テストが一致したわけではありません。ま
 
 | シミュレータ | ビルド | 実行 (UTC) | スイート | seed | 一致 | 実行 / 拒否 | Fail 合計 | Accellera UVM 実装 | 規格解釈 | 実装＋解釈（旧集計） | その他の不一致 | 既知の差異 | 未対応（うちDPIが必要） |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.7.5 (commit 632a8c0b9fe9), built with GNU 13.3.0, [`632a8c0b9`](https://github.com/kurochan001/kirimasim/commit/632a8c0b9fe960bc36048a108d19cf69697161c0) | 2026-12-27 22:29 | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 既定 | 2375 (84.0%) | 2276 / 99 | 392 | 325 | 67 | — | 0 | 0 | 62 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (64f97dd2), [`64f97dd28`](https://github.com/dsellerbrock/iverilog-uvm/commit/64f97dd28e5bc3da55753ce54f2b889f83deb35d) | 2026-12-27 22:29 | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 1, 73 | 2253 (79.6%) | 2251 / 2 | 515 | 319 | 63 | — | 133 | 0 | 61 (61) |
-| xezim | xezim version 0.11.8 (git b05fda1), [`b05fda126`](https://github.com/aionhw/xezim/commit/b05fda126be587a8908d57883070c5a89145451a) | 2026-12-27 22:29 | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 1, 73 | 2291 (81.0%) | 2271 / 20 | 477 | 310 | 59 | — | 108 | 0 | 61 (61) |
+| kirimasim | kirimasim 0.7.5 (commit 4e16e4003739), built with GNU 13.3.0, [`4e16e4003`](https://github.com/kurochan001/kirimasim/commit/4e16e4003739935d8d6e7a764b794fcb72671c52) | 2026-12-29 02:16 | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 既定 | 2376 (84.0%) | 2277 / 99 | 392 | 325 | 67 | — | 0 | 0 | 61 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (998f5bd2), [`998f5bd2a`](https://github.com/dsellerbrock/iverilog-uvm/commit/998f5bd2a529a30f86dcb876978cbfa4ba447c63) | 2026-12-29 02:16 | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 1, 73 | 2254 (79.7%) | 2252 / 2 | 514 | 318 | 63 | — | 133 | 0 | 61 (61) |
+| xezim | xezim version 0.11.8 (git 8138069), [`8138069b4`](https://github.com/aionhw/xezim/commit/8138069b46dd706faea2b157af7fefb6a9737153) | 2026-12-29 02:16 | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 1, 73 | 2291 (81.0%) | 2271 / 20 | 477 | 310 | 59 | — | 108 | 0 | 61 (61) |
 | Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-27 13:52 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2351 (83.3%) | 2256 / 95 | 0 | 0 | 0 | — | 0 | 470 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`2c0bff2`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2c0bff25f02b046063ad7de3e5e4014c26d1c67d) | 既定 | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 | Ghost | private build 9907f8ca59de | 2026-12-16 12:59 (local) | [`0ba1ef8`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/0ba1ef88ade3cbd3aecf7318426d4561e7272fac) | 1, 73 | 2432 (86.1%) | 2333 / 99 | 394 | 327 | 65 | — | 2 | 0 | 0 (0) |
@@ -37,9 +37,9 @@ Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、�
 
 Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは夜間実行の runner では動かせません。結果は、実行の時点の固定版ライブラリを使ったローカル実行のもので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と数えます。
 
-![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261227T222943)
+![期待結果に一致するテスト数](charts/overview.ja.svg?v=20261229T021604)
 
-![一致したテストの割合](charts/rate.ja.svg?v=20261227T222943)
+![一致したテストの割合](charts/rate.ja.svg?v=20261229T021604)
 
 ## 最新の実行での変化
 
@@ -47,28 +47,24 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 ### kirimasim
 
-新たに一致（2件）: `u18/test_mam_policy_contradiction_then_repair_0_90`, `u18/test_mam_policy_contradiction_then_repair_1_90`
+新たに一致（1件）: `u17/test_register_global_configured_widths_match_public_type_declarations`
 
 ### iverilog-uvm
 
-新たに一致（2件）: `u18/test_mam_policy_contradiction_then_repair_0_90`, `u18/test_mam_policy_contradiction_then_repair_1_90`
-
-### xezim
-
-新たに一致（4件）: `u18/test_mam_nearby_uses_adjacent_space_after_reconfiguration`, `u18/test_mam_policy_contradiction_then_repair_0_90`, `u18/test_mam_policy_contradiction_then_repair_1_90`, `u18/test_mam_thrifty_reuses_released_space_after_reconfiguration`
+新たに一致（1件）: `uB/test_field_macro_sarray_enum_copies_and_compares_values`
 
 
 ## kirimasimの立ち上げ段階別
 
 各テストには、使うUVMの部分に応じた[立ち上げ段階](https://github.com/kurochan001/kirimasim-uvm-tests/blob/d70d4cfe68618c05d96972d7f46de205747e0682/docs/kirimasim-stages.ja.md)（0：uvm_pkgだけ〜6：register層）があります。各セルは一致数／結果の件数です。
 
-![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261227T222943)
+![kirimasimの立ち上げ段階別の一致テスト数](charts/stages.ja.svg?v=20261229T021604)
 
 ## 章・附属書別
 
 テストのディレクトリは IEEE 1800.2-2020 の章または附属書ごとです（u05 は第5章、uB は附属書B）。各セルは一致数／結果の件数です。
 
-![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261227T222943)
+![章・附属書別の一致テスト数](charts/chapters.ja.svg?v=20261229T021604)
 
 ## 多い理由
 
@@ -113,17 +109,17 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 ## シミュレータごとの推移
 
-![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261227T222943)
+![kirimasim：ステータス別の結果](charts/status-kirimasim.ja.svg?v=20261229T021604)
 
-![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261227T222943)
+![iverilog-uvm：ステータス別の結果](charts/status-iverilog-uvm.ja.svg?v=20261229T021604)
 
-![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261227T222943)
+![xezim：ステータス別の結果](charts/status-xezim.ja.svg?v=20261229T021604)
 
-![Verilator：ステータス別の結果](charts/status-verilator.ja.svg?v=20261227T222943)
+![Verilator：ステータス別の結果](charts/status-verilator.ja.svg?v=20261229T021604)
 
-![lyra (UVM 2020.3.1)：ステータス別の結果](charts/status-lyra.ja.svg?v=20261227T222943)
+![lyra (UVM 2020.3.1)：ステータス別の結果](charts/status-lyra.ja.svg?v=20261229T021604)
 
-![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261227T222943)
+![Ghost：ステータス別の結果](charts/status-ghost.ja.svg?v=20261229T021604)
 
 ## 最近の実行
 
@@ -131,6 +127,7 @@ Ghost は、別名で参加している未公開のシミュレータで、そ�
 
 | 実行 (UTC) | スイート | テスト数 | kirimasim | iverilog-uvm | xezim | Verilator | lyra (UVM 2020.3.1) | Ghost |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-29 02:16](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 2829 | 2376 (+1 −0) `4e16e4003` | 2254 (+1 −0) `998f5bd2a` | 2291 `8138069b4` | — | — | — |
 | [2026-12-27 22:29](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52170924475) | [`d70d4cf`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d70d4cfe68618c05d96972d7f46de205747e0682) | 2829 | 2375 (+2 −0) `632a8c0b9` | 2253 (+2 −0) | 2291 (+4 −0) `b05fda126` | — | — | — |
 | [2026-12-27 13:52](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | — | — | — | 2351 | — | — |
 | [2026-12-26 21:52](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52004247560) | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 2829 | 2373 `3cc747303` | 2251 `64f97dd28` | 2287 (+14 −0) `f9909a849` | — | — | — |
