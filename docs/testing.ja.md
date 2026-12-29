@@ -475,7 +475,8 @@ Accelleraがアーカイブだけで公開している[accellera.org](https://ww
 CIでは[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)が一度だけ取得し、その指紋をキーにActionsのキャッシュに保ちます。
 [`third_party/uvm-2020.3.1.lock`](../third_party/uvm-2020.3.1.lock)は、2026年12月13日までの固定版
 （[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)のタグ`2020.3.1`、コミット`78c06547a2a0`、326ファイル）を名指します。
-`--lock`でそれを取得し、[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)でrunnerをその版で実行して比べることができます。
+`--lock`でその版を取得し、[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)でkirimasim、Icarus Verilog、通常のVerilatorの各runnerを使って比較できます。
+[12月27日のKirima UVMとの比較](history.ja.md#2026-12-27-kirima-uvmの二つのモードでの全件実行)では、ライブラリのビルドごとに別のlockファイルを使いました。[夜間実行](results.ja.md#夜間実行)で使うのはAccelleraの固定版だけです。
 
 ### コンパイル
 
@@ -598,7 +599,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 --json out/veril
 
 `--json` の結果には、実行ファイル、固定版UVMのリビジョンと内容、レポートの宣言とfrontend設定の指紋を記録します。実行前後にこれらを照合し、変更があれば終了コード2を返して、結果JSONの書き込みを見送ります。
 
-`--timeout SECONDS` は、コンパイルからシミュレーション終了までの1テストあたりの実時間の上限です。既定値は300秒で、指定した値は結果の設定欄に `timeout_seconds` として記録します。
+`--timeout SECONDS` は、コンパイルからシミュレーション終了までの1テストあたりの実時間の上限です。kirimasimのrunnerの既定値は300秒です。[夜間実行](results.ja.md#夜間実行)に合わせる場合は `--timeout 900` を指定し、`--seed` を省略します。結果の設定欄には上限を `timeout_seconds` として記録します。
 
 `--seed N` はkirimasimにシードを渡し、結果の設定欄にも記録します。省略時はシミュレータの既定値で実行します。
 
@@ -632,7 +633,9 @@ seedの一覧は複数の値を受け取るため、[1件を実行する例](faq
 
 Verilatorの4つのrunnerは、すべてのモデルを`--timescale 1ns/1ps`でbuildします。このオプションは時間単位と精度が決まっていない設計要素に既定値を与えます。IEEE 1800-2023の3.14.2.3では、モジュールごとに異なる単位・精度を指定できます。同じ設計内で単位・精度が指定された要素と、指定されていない要素が混在するとエラーになります。
 
-`coverage/uvm_reports.json`は、既定のreport serverが`UVM_ERROR `または`UVM_FATAL `の行を出してよいテストを、severityごとの有無だけで宣言します。既定はどちらも不可です。宣言は引用した条項を`basis`に持ち、`tools/uvm_reports.py check`が、その条項がテストの`:lrm:`にあることを検査します。件数とreport IDは宣言しません。
+[`coverage/uvm_reports.json`](../coverage/uvm_reports.json)は、既定のreport serverが出力してよいseverityをテストごとに宣言します。既定では `UVM_ERROR` と `UVM_FATAL` のどちらも許しません。宣言はそのseverityの出力を許すだけで、出力を必須としたり、report IDや件数を照合したりはしません。`python3 tools/uvm_reports.py summary` で集計できます。12月27日の更新後は41件に宣言があり、errorのみ33件、fatalのみ4件、両方4件です。
+
+通常は[期待どおりのreport 7件](history.ja.md#2026-12-27-期待どおりのreport-7件の宣言)のように、reportを求める条項を `basis` に挙げます。[割り当てのテスト5件](history.ja.md#2026-12-27-割り当てポリシーのテスト2件の宣言)では、引用した条項が求めているのは戻り値の `null` です。このときライブラリが併せて出す `UVM_ERROR [RegModel] Unable to randomize policy` は、条項に出力の規定がありませんが、スイートでは許しています。`python3 tools/uvm_reports.py check` は各条項がテストの `:lrm:` にあることを検査します。条項が何を求めているかは別途レビューします。
 
 Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。想定したエラーが終了コードに影響する場合、固定版のプロファイルで[テストごとに報告IDと件数を照合](#固定版でテストごとに実行条件を選ぶ)できます。
 
@@ -843,7 +846,7 @@ UVMの全要求や全シミュレータの成功を示すものではありま�
 Checkはcanaryに加え、タグ付きテストと[`tests/compat/`の2件](accellera-pr1.ja.md#追加分の実行方法)のうち、記録した入力が変わったものを実行します。変更を網羅できない場合は警告を出し、canaryだけを実行します。
 Regressionは手動と毎週、タグ付き2347件と2値でspecのみの474件を重複しない20 shardで、command-line 20件、regex-DPI変種29件と合わせて実行します。
 戻る条件と上限、以前の8 shard版Checkが完了しなかった理由は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
-runner、library lock、多数の入力を変えた後は、Checkに頼らずRegressionを手動実行します。手動のRegressionは`tests/`の下のdirectory（入力`directories`、たとえば`u17 uG`）に絞れます。その場合、通常検査は指定ディレクトリのファイルを使うタグ付きテストを選び、115件ごとに1分割します（上限20分割）。`directories=compat` では対象が0件になるため、[互換性検査と診断例の実行手順](accellera-pr1.ja.md#追加分の実行方法)を使ってください。
+通常のVerilator runner、ライブラリのlockファイル、`coverage/uvm_reports.json` の変更は全件に影響します。これらの変更や多数の入力の変更後は、対象を絞らずにRegressionを実行して2値の全件を確認します。手動のRegressionは`tests/`の下のdirectory（入力`directories`、たとえば`u17 uG`）に絞れます。その場合、通常検査は指定ディレクトリのファイルを使うタグ付きテストを選び、115件ごとに1分割します（上限20分割）。`directories=compat` では対象が0件になるため、[互換性検査と診断例の実行手順](accellera-pr1.ja.md#追加分の実行方法)を使ってください。
 
 ### slangでのelaboration
 

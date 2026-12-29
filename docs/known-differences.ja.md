@@ -156,7 +156,7 @@ enumのsignature／本文とTR_HANDLE／0引数accessorの境界は限定した�
 
 elaboration 100件は抽象class直接生成36件、pure interface／const参照／禁止member／型context／非公開constructor違反63件、11月24日に加えたmodule scopeからのprotectedな`create_item`の呼び出し1件で拒否を期待し、95件が一致します。
 subscriber／visitor／proxy／adapterの未実装と印字virtual builtin dispatcherの直接生成は受理され、runtimeなしでspec-onlyを保持します。
-既知差分474件の内訳は、simulation 466件、compiler受理5件、VerilatorがIEEE 1800-2023と異なる動作によってだけ一致するpackerの容量の2件と、プロセスの実行順によって一致する[2つのプロセスが待つテスト](#1つのリソースを待つ2つのプロセス)1件です。合法な派生controlを必要な拒否の代わりにはしません。
+[2026年12月27日のRegression全件実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570)では、Verilator 5.054は2値でspecのみの474件のうち、不正な設計を受理した5件を含む470件を`known`と記録しました。残りの4件はタグがなくても一致しました。packerの容量の2件はIEEE 1800-2023と異なる動作によって、[2つのプロセスが待つテスト](#1つのリソースを待つ2つのプロセス)はプロセスの実行順によって一致し、[greedy方式の割り当てテスト](../tests/u18/test_mam_greedy_fresh_low_history_89.sv)も一致しました。合法な派生controlを必要な拒否の代わりにはしません。
 
 field-access監査はseed 73結果のないseed 1 runtime差分5件を保持します。
 register write／readのpre hookは保持するRCFD期待に対してFDRCを観測し、別のcrdf post観測が一致しても入力全体をpassにしません。
@@ -503,7 +503,7 @@ event deltaの6入力は最終tag付きで両seedに一致しますが、既知4
 | condition | テストが通常の実行ではlinkしないDPIの実行条件を必要とし、その条件では一致する | 実行条件とそのrunner | 57 |
 | unassigned | まだ診断していない | なし | 0 |
 
-![3本の帯。Verilator 5.054の記録では、2829件はタグ付き2347件、specのみの2値474件、4値8件に分かれる。474件の原因はlibrary 329件、interpretation 67件、simulator 21件、condition 57件。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、原因がsimulatorとconditionのもの、4値7件）、固定版ライブラリのためにどのシミュレータでも期待値に届かないのは397件（原因がlibraryとinterpretationのもの、4値1件）。](images/test-partition.ja.svg)
+![3本の帯。Verilator 5.054の記録では、2829件はタグ付き2347件、specのみの2値474件、4値8件に分かれる。474件の原因はlibrary 329件、interpretation 67件、simulator 21件、condition 57件。シミュレータの結果で見ると、規格の期待値でシミュレータを測れるのは2432件（タグ付き、原因がsimulatorとconditionのもの、4値7件）、残る397件は原因がlibraryまたはinterpretationのもの（4値1件を含む）。](images/test-partition.ja.svg)
 
 最初のbatchでは、build差分140件と不正designの受理5件を分類しました。buildのうち61件はHDLまたはcommand lineのDPIの実行条件を必要とし、そのうち57件はその条件で一致します。残る84入力の原因はlibrary、interpretation、simulatorのいずれかです。2番目のbatchではruntime差分54件を分類しました。u01、u06〜u11、u13、uD、uGのすべてと、uCとuEの3件ずつです。3番目のbatchでは、残るruntime差分264件（u05、u12、u14〜u16、u18、u19、uB、uC、uE、uF）と、DPIの実行条件の下でも違いが残る4件を分類しました。後者の原因はどれもlibraryで、未分類の記録はなくなりました。このbatchで加えたのはlibrary 214件、interpretation 41件、simulator 13件です。通常の検査系のうち2件はcommand lineを読み、1件は正規表現で照合しますが、どれもDPIの実行条件を選んでいません。通常の実行のUVM_NO_DPIの構成では、固定版libraryは引数を返さず、globだけで照合するため、DPIの条件なら測れるlibraryの原因として数えます。[結果の内訳](results.ja.md#結果の解釈)のbuildの分類は、APIの名前がないといった症状でまとめたものなので、件数はここでの原因とは一致しません。libraryが原因のもののうち、固定版libraryのDEVIATIONS.mdに載っているのは3入力です。apply_config_settingsの既定のmodeの2入力（3番目、13.1.5.1）と、nullのmapを渡すget_local_mapの1入力（2番目、18.4.3.6）です。1番目の18.2.3.4は、どの既知入力にも関わりません。
 
@@ -517,9 +517,13 @@ interpretationの記録は、2つの読み方の根拠（`basis`）も持ちま�
 
 記録は、`verilator_match`として再現例の名前を持つこともできます。Verilator 5.054が、再現例の示すIEEE 1800-2023との違いによってだけ期待値に一致するテストのためのもので、その一致はtagの根拠になりません。このようなテストはtagを付けず、Verilatorの記録がpassでも、既知差分と同じように記録を持ちます。種別は規格に従うsimulatorで現れるruntimeで、原因はlibraryかinterpretationに限ります。`reproduce`はこの再現例もbuildし直します。
 
-`python3 tools/known_causes.py check`は、記録とテストが一致することを確かめます。`:oracle:`にverilator@5.054がない2値テストそれぞれにちょうど1件の記録があること、入力の指紋が現在のものであること、libraryの文字列が固定版のファイルにあること、条項が1800.2-2020のものであること、対照がtag付きのテストであることです。commentだけの編集では、codeが変わらないことを先に示す`tools/code_identity.py refresh`で指紋を持ち越します。`--results`を付けると、合算したrunner JSONのknownの記録が`verilator_match`のない記録と一致し、`verilator_match`のある記録のテストがpassであることも確かめます。`reproduce`は再現例をbuildし直し、Verilatorが記録どおりに受理または拒否することを確かめます。Checkは両方を実行します。
+`python3 tools/known_causes.py check`は、記録とテストが一致することを確かめます。`:oracle:`にverilator@5.054がない2値テストそれぞれにちょうど1件の記録があること、入力の指紋が現在のものであること、libraryの文字列が固定版のファイルにあること、条項が1800.2-2020のものであること、対照がtag付きのテストであることです。commentだけの編集では、codeが変わらないことを先に示す`tools/code_identity.py refresh`で指紋を持ち越します。任意の`--results`検査は、2値の記録のうち`verilator_match`のないものが`known`、あるものが`pass`であることを求めます。この項目を持つのはpackerの2件だけです。12月27日の結果にこの検査を適用すると、specのみで一致した残りの2件が不一致と判定されます。`reproduce`は再現例をbuildし直し、Verilatorが記録どおりに受理または拒否することを確かめます。Checkでは`--results`を付けずに`check`を実行し、`reproduce`も実行します。
 
-kirimasimについて、`summary`は、規格の期待値でsimulatorを測れる2432入力と、固定版libraryのためにどのsimulatorでも期待値に届かない397入力（原因がlibraryとinterpretationのもの。`static`の1件を含みます）を分けて数えます。未分類の入力はありません。測れる入力は、tag付きの2347件、原因がsimulatorとconditionのもの、記録のない4値の7件です。`candidates`は、人による照合の候補418件を、interpretation、library、simulatorの順に一覧にします。記録には固定版libraryの出力値を持たせていません。分類は終わりましたが、そうした値を加えると記録の形式が変わるため、先に案を示してユーザーの確認を得ます。
+kirimasimについて、`summary`はシミュレータの動作を測る対象を2,432件と数えます。内訳はタグ付き2,347件、原因がsimulatorの21件、conditionの57件、記録がない4値の7件です。残る397件は原因がlibraryまたはinterpretationのもので、`static`の1件を含みます。未分類のテストはありません。
+
+[2026年12月29日のNightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595)で、この397件をkirimasim 0.7.5の実測結果と照合すると、失敗は392件（library 325件、interpretation 67件）でした。DPIが必要な4件は実行を見送り、[2つのプロセスが待つテスト](#1つのリソースを待つ2つのプロセス)の1件は一致しました。[テスト別の結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/kirimasim.json)
+
+`candidates`は、人による照合の候補418件を、interpretation、library、simulatorの順に一覧にします。記録には固定版libraryの出力値を持たせていません。分類は終わりましたが、そうした値を加えると記録の形式が変わるため、先に案を示してユーザーの確認を得ます。
 
 ## 固定版ライブラリの制約
 

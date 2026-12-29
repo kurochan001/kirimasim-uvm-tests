@@ -4,6 +4,40 @@
 
 ## Current snapshot
 
+### Nightly on December 29, 2026
+
+[This run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) used suite `d70d4cfe` with Accellera UVM 2020.3.2. Each runner executed 2,768 of the 2,829 tests and marked the 61 that require DPI as `unsupported`. kirimasim used its default seed. For iverilog-uvm and Xezim, a match required both seeds 1 and 73. [Recorded results](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/README.md) · [Latest results](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
+
+| Simulator | Matches | Failures | UVM implementation | Spec interpretation | Other |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| kirimasim 0.7.5 `4e16e400` | 2,376 | 392 | 325 | 67 | 0 |
+| iverilog-uvm `998f5bd2` | 2,254 | 514 | 318 | 63 | 133 |
+| Xezim 0.11.8 `8138069b` | 2,291 | 477 | 310 | 59 | 108 |
+
+The last three columns break down failures using the [cause record](known-differences.md#causes-of-the-known-differences). The kirimasim total includes 2,277 runtime matches and 99 expected compiler rejections. See the [counts by bring-up stage](kirimasim-stages.md#current-kirimasim-records-by-stage) for each UVM feature group.
+
+### Full Verilator Regression on December 27, 2026
+
+[Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) measured the 2,821 two-state tests at `8af47fc7` with Verilator 5.054, UVM 2020.3.2 and runtime seeds 1 and 73. The [individual verdicts](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/verilator.json) include 2,256 runtime matches, 95 expected compiler rejections, 470 `known` differences and zero failures.
+
+**All 2,347 tagged tests and four of the 474 spec-only two-state tests matched.** The four were [GREEDY allocation](../tests/u18/test_mam_greedy_fresh_low_history_89.sv), direct unpacking with [8-bit](../tests/uB/test_size_version_packer_minimum_capacity_8_83.sv) and [64-bit](../tests/uB/test_size_version_packer_minimum_capacity_64_83.sv) elements, and [two processes waiting for one resource](known-differences.md#two-processes-waiting-for-one-resource). The seed, an out-of-range write or process order can mask a difference. These matches alone do not change the tags.
+
+[Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) on the same date used `d70d4cfe` with [nine additional report declarations](testing.md#time-unit-and-report-declarations). The shared file changed, so the tagged Verilator selection was limited to the fixed canary. The full Regression above predates that change.
+
+### Comparison with Kirima UVM
+
+The [December 27 local comparison](history.md#2026-12-27-the-suite-with-the-two-modes-of-kirima-uvm) ran all 2,829 tests with each library on kirimasim 0.7.4 for macOS arm64. Each run used the default seed, DPI disabled and a 900-second limit per test. Nightly uses the official Accellera release.
+
+| Library | Matches | Of which expected rejections | Failures | Unsupported |
+| --- | ---: | ---: | ---: | ---: |
+| Accellera UVM 2020.3.2 | 2,373 | 99 | 394 | 62 |
+| Kirima UVM v2020.3.2-1 compatible mode | 2,373 | 99 | 394 | 62 |
+| Kirima UVM v2020.3.2-1 fix mode | 2,702 | 100 | 65 | 62 |
+
+Every verdict and recorded reason in compatible mode agreed with the official release. In fix mode, 329 failures became matches and no matches became failures. The table shows measurements before the report declarations changed. [Subsequent retests](history.md#2026-12-27-declarations-for-the-two-allocation-policy-tests) covered selected cases only. No full rerun in fix mode was recorded.
+
+### Scope and earlier measurements
+
 Runtime matches, compiler rejections and unmeasured inputs describe different execution conditions; [Read a result](reading-guide.md#read-a-result) explains how to read the counts together.
 
 The 2026-11-21 migration moved the fixed release from 5.052 to 5.054 and
@@ -27,7 +61,7 @@ Backend rows revisit inputs already included in the ordinary row under different
 
 A runtime match at seeds 1/73 still counts as one fixture, while a seed requested in configuration may be skipped after a first mismatch; [the seed-count explanation](faq.md#q201-did-all-2778-tests-run-at-two-seeds) explains how to read the execution scope column.
 
-Each row names the UVM release it was measured with; the first two rows and the last row used UVM 2020.3.2, the row of Ghost's bundled archive its own library, and every other row UVM 2020.3.1, the release pinned until December 13, 2026, when [UVM 2020.3.2 became the pinned release](history.md#2026-12-13-the-pinned-uvm-moves-to-202032). The three rows of separate conditions had the same results with 2020.3.2, the same tests matching and differing, in a local run on the Mac on December 13.
+The table below records the library and conditions for each measurement. The [pinned release changed from 2020.3.1 to 2020.3.2](history.md#2026-12-13-the-pinned-uvm-moves-to-202032) on December 13, 2026. Ghost in bundled mode uses its own library.
 
 | Simulator and library | Observation | Execution scope |
 | --- | --- | --- |
@@ -404,8 +438,7 @@ Before combining records, check that:
   associated inputs and library lock as collected by the runner.
 - Simulator version, configuration and `runner_sha256` match between batches,
   and `runner_changed` is false.
-- Every Verilator-tagged case is `pass` and every current two-state untagged
-  case is `known` in this snapshot.
+- Every Verilator-tagged case is `pass`. Count `pass` and `known` separately for untagged two-state cases. The December 27 full Regression recorded four and 470 respectively.
 - Ghost's two seed runs have the same failing test set.
 
 This is compatible recorded evidence over the current inputs; it does not
@@ -498,7 +531,7 @@ inputs, a different runner, executable, profile or library is a separate conditi
 - the reasons shared by two or more tests, most frequent first, excluding the implementation and interpretation differences that the cause record already explains.
 - the counts of every night, as charts and as a table.
 
-The Nightly runners for kirimasim, iverilog-uvm and Xezim and the local Lyra runner skip all 61 tests marked `:uvm_dpi: yes` as `unsupported`. Other runners evaluate these tests under their own conditions. In the December 16 Ghost run (`0ba1ef88`), 56 passed and 5 failed. The December 14 ordinary Verilator Regression (`e68e039a`) recorded all 61 as `known`.
+The Nightly runners for kirimasim, iverilog-uvm and Xezim and the local Lyra runner skip all 61 tests marked `:uvm_dpi: yes` as `unsupported`. Other runners evaluate these tests under their own conditions. In the December 16 Ghost run (`0ba1ef88`), 56 passed and 5 failed. The December 27 ordinary Verilator Regression (`8af47fc7`) recorded all 61 as `known`.
 
 Each category counts failing tests. The cause record reflects AI review of each test. The immediate cause of a failure can vary between runs. In `history.json`, `library_fails` still counts implementation and interpretation differences together. New records also store the interpretation count in `interpretation_fails`. Legacy rows show the combined count when a breakdown is unavailable. A dash means no separate count.
 
@@ -523,7 +556,7 @@ Until December 13, 2026, when UVM 2020.3.2 became the pinned release, Nightly al
 
 The kirimasim job fails when a test that matched in the previous night no longer matches or becomes unsupported ([`tools/results_ratchet.py`](../tools/results_ratchet.py), copied from kirimasim-tests); the results are published all the same. On the first night after the pinned release moves, the job and the report's changed tests compare with the previous night's results of the newly pinned release, kept as `kirimasim@<release>`, so that the change of the release is not counted as a change of kirimasim. A test that does not match does not fail a job by itself, so a green Nightly does not mean that every test matched. A simulator whose job ends without results is left out of that night, and the report keeps its older results with their own dates. `latest/<simulator>.json` on the branch holds the status of every test, and the job log of the workflow run holds every reason.
 
-Nightly results and the local runs in [Current snapshot](#current-snapshot) each describe the commits they name. Only the [Nightly chart](../README.md#nightly-results) in the README updates automatically. The [kirimasim timeline](../README.md#uvm-progress) records the December 3–4 checkpoints.
+Nightly results and the local runs in [Current snapshot](#current-snapshot) each describe the commits they name. Only the [Nightly chart](../README.md#nightly-results) in the README updates automatically. The [kirimasim timeline](../README.md#uvm-progress) shows selected measurements from December 3 through 29.
 
 ## Continuous integration
 

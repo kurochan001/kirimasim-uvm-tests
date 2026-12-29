@@ -142,15 +142,15 @@ Verilator、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerでは、既定の
 
 ### Q9. Checkが緑ならkirimasimでもUVMが成功したということですか
 
-[Check](../.github/workflows/check.yml)はメタデータ・ツール・固定版ライブラリと、入力が変わったVerilatorのoracleを検査し、[Regression](../.github/workflows/regression.yml)は全タグ付きoracleを実行します。
-どちらもkirimasim・Ghostは実行せず、Checkはspecのみの一致も成功条件にはしていません。
-kirimasimの結果は別のローカル実行と[Nightly](results.ja.md#夜間実行)によるものです。Nightlyは一致数を報告しますが、一致を成功条件にはしていません。12月6日の開発版`5fc42115`は全2826件で、実行時一致2171件、期待どおりのコンパイル拒否99件、失敗386件、未対応170件でした。未対応のうち61件は、DPIを要するためrunnerが実行を見送ったものです。[現在の結果](results.ja.md#現在のスナップショット)
+[Check](../.github/workflows/check.yml)はツール、メタデータ、固定版ライブラリ、slangによるelaborationを検査します。Verilatorでは固定の確認用テスト（カナリア）に加え、入力が変わったタグ付きテストと、変更の影響を受ける互換性検査・診断例を選びます。変更範囲をカバーできない場合は警告し、カナリアだけを実行します。[Regression](../.github/workflows/regression.yml)の全件実行は2値の2,821件が対象です。どちらもkirimasimとGhostは実行しません。
+
+[Nightly](results.ja.md#夜間実行)はkirimasimの前回の公開結果と比較し、`pass`が`fail`または`unsupported`に変わるとkirimasimのジョブを失敗にします。前回から続く不一致だけではジョブは失敗しません。[2026年12月29日のNightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595)で、kirimasim 0.7.5は2,829件中2,376件が一致しました。内訳は実行時一致2,277件と期待どおりのコンパイル拒否99件です。残りは失敗392件と、DPIが必要なため実行を見送った61件です。[現在の結果](results.ja.md#現在のスナップショット)
 
 ### Q10. Nightlyや公開の結果ダッシュボードはどこにありますか
 
-2026年12月11日から、[Nightly](../.github/workflows/nightly.yml)が毎晩、最新のkirimasimとiverilog-uvmで、12月12日からは最新のXezimでも全テストを実行し、結果を`results`ブランチに公開します。[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)に履歴・変化・図があり、READMEはその要約図を表示します。条件は[夜間実行のガイド](results.ja.md#夜間実行)で説明しています。
-毎週の[Regression](../.github/workflows/regression.yml)はタグ付きVerilator検査を再実行しますが、そのJSONはjob内に留まり公開しません。バッジはCheck、Nightly、ライセンスへリンクします。
-`out/`のJSONは明示的に共有するまではローカルのもので、テストをpushしても自動では公開しません。
+`results`ブランチの[公開レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)に、図、履歴、シミュレータごとの前回との差分があります。[Nightly](../.github/workflows/nightly.yml)ではkirimasim、iverilog-uvm、XezimでDPIを無効にし、全件を選択します。READMEには要約図を表示します。[実行条件](results.ja.md#夜間実行)
+
+週次または手動で`main`のRegressionを全件実行すると、Verilatorの20分割の結果を成果物`verilator-regression`にまとめます。Nightlyは固定版UVMに対応する最新の成果物を取り込み、元の測定日時とスイートのリビジョンを表示します。新たな取り込みがない場合は前回の行を残します。ローカルの`out/`にあるJSONは自動では公開しません。
 
 ## 実行条件
 
@@ -4398,7 +4398,7 @@ XとZのbitの比較、表示、packのように結果が定められていな�
 
 ### Q437. 4値のprofileが未測定なのはなぜですか？
 
-通常のVerilator runnerが自動選択するのは2値のテストです。明示指定した診断用ビルドでは、多くのtristate構文が拒否され、ビルドできた1件もXを保持できなかったため、4値の8件にはVerilatorの記録がありません。profileを加えた時点では、kirimasim 0.1.3は当時の7件すべてで型 `uvm_object_wrapper` の未対応によりsimulation開始前に停止し、Ghostには記録がありませんでした。その後、Ghostのライブラリ方式（12月4日、両シード）、kirimasim（0.5.0と`5fc42115`）、iverilog-uvm、Lyraは、いずれも8件のうち7件で一致しました。残る空のキューでの警告の1件は、原因の記録で、どのシミュレータでも固定版ライブラリのために期待値に届かないとしています。[現在の結果](results.ja.md#現在のスナップショット)
+通常のVerilator runnerが自動選択するのは2値のテストです。明示指定した診断用ビルドでは、多くのtristate構文が拒否され、ビルドできた1件もXを保持できなかったため、4値の8件にはVerilatorの記録がありません。profileを加えた時点では、kirimasim 0.1.3は当時の7件すべてで型 `uvm_object_wrapper` の未対応によりsimulation開始前に停止し、Ghostには記録がありませんでした。その後、Ghostのライブラリ方式（12月4日、両シード）、kirimasim（0.5.0と`5fc42115`）、iverilog-uvm、Lyraは、いずれも8件のうち7件で一致しました。残る空のキューでの警告の1件は、固定版ライブラリによる差と分類しています。[現在の結果](results.ja.md#現在のスナップショット)
 
 この拡充時点では、新しい義務9件で台帳はAI義務4127件となり、旧要求4118件と分類445件はすべて同一です。全体は2747テスト（simulation 2648／elaboration 99）、直接対応2691テスト、通常一致2282件です。
 specのみはこの7件を含めて465件です。guestは互換1081／未測定1666入力で、測定にはkirimasimのような4値のsimulatorが必要です。部分2062番号、元の目標、人の照合、範囲／分母承認は未完です。
@@ -4465,7 +4465,7 @@ default sequenceのprofileは、別のpackageのsequenceのwrapperを2つのsequ
 ### Q445. 記録に固定版libraryの出力値がないのはなぜですか？
 
 期待値は規格から導き、観測した出力を写しません。正しいsimulatorで固定版libraryが出す値は、libraryのsourceから導く2つ目の期待値となり、この規則を変えるため、ユーザーは原因と根拠だけを記録することを選びました。
-原因がlibraryまたはinterpretationであれば、その入力が固定版libraryではどのsimulatorでも期待値に届かないことはkirimasimにも分かり、`summary`はそれらを別に数えます。こうした値を加えるかどうかは、分類が終わってから決めます。
+`summary`は原因がlibraryまたはinterpretationのテストを分けて数えます。この分類のテストでも、[原因別の内訳](known-differences.ja.md#既知差分の原因)にあるように、実行条件によっては期待値に一致します。
 
 121回目は、テスト、期待値、記録、義務のどれも変えません。全体は2762テスト、AI義務4150件、通常一致2292件、既知463入力のままで、照合の候補は84件、未分類は322件です。
 
@@ -4490,7 +4490,7 @@ classのmemberのeventの2つの形では起動が失われます。同じproces
 
 simulatorがlibraryを動かせるようになるまでに出会うUVMの部分を順に並べたもので、0 uvm_pkgだけ、1 最小のrun_test、2 factory、3 config_db、4 sequence、5 TLM、6 register層です。
 `coverage/kirimasim_stages.json`は、各テストに、テスト自身のsourceでmarkerが一致する最も高い段階を与え、段階ごとにtag付きの代表の短いセットを持ちます。`tools/kirimasim_stages.py short`は、それをkirimasimのrunnerに渡せる形で出力します。
-kirimasimは段階0を通過しています。12月4日には代表31件がソースからの124試行ですべて一致し、12月6日の`5fc42115`の全件測定では実行時観測2171件が一致しました。段階1〜6にはどれも失敗が残っています。段階ごとの件数は[現在の記録](kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)にあります。段階はmilestone M1〜M4とは別のもので、期待値を変えません。規則と、各段階の言語機能とkirimasim-testsの対応は[段階のガイド](kirimasim-stages.ja.md)で説明しています。
+12月4日には代表31件がソースからの124試行ですべて一致しました。[12月29日のNightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595)では、kirimasim 0.7.5は段階0の1件が一致し、段階1〜6にはそれぞれ失敗が残りました。件数は[段階別の記録](kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)にあります。段階はmilestone M1〜M4とは別のもので、期待値を変えません。規則と、各段階の言語機能とkirimasim-testsの対応は[段階のガイド](kirimasim-stages.ja.md)で説明しています。
 
 ### Q449. 段階0のテストが1件だけなのはなぜですか？
 
@@ -4513,9 +4513,11 @@ IEEE 1800-2023の3.14.2.3では、設計要素ごとに異なる時間単位・�
 
 ### Q452. `coverage/uvm_reports.json`は何を宣言し、何を検出しませんか？
 
-`coverage/uvm_reports.json`は、既定のreport serverが`UVM_ERROR `または`UVM_FATAL `の行を出してよいテストを、severityごとの有無だけで宣言します。既定はどちらも不可です。`basis`は、そのreportを求める条項を挙げ、`tools/uvm_reports.py check`が、条項がテストの`:lrm:`にあること、値がbooleanであること、並び順と重複を検査します。件数とreport IDは宣言しません。
-検出は行頭の`UVM_ERROR `／`UVM_FATAL `（集計行の`UVM_ERROR :`を除く）だけを見ます。report serverを差し替えたテストや、catcherが抑止した行は拾いません。宣言のない行が出たtaggedテストは失敗し、specのみのテストは`known`のままです。結果JSONの`configuration`には宣言fileのSHA-256を記録します。
-分類は、条項が求める（宣言を足す）、検査系の誤り（テストを直す）、規格が求めないものをlibraryが出す（既知差分として原因を記録）の3つです。
+[`coverage/uvm_reports.json`](../coverage/uvm_reports.json)は、既定のレポートサーバーが`UVM_ERROR`や`UVM_FATAL`を出力してよいかをテストごとに宣言します。既定ではどちらも許可しません。宣言しても出力は必須にならず、IDや件数も検査しません。
+
+通常、`basis`には出力を求める条項を挙げます。[割り当てのテスト5件](testing.ja.md#時間単位とreportの宣言)で条項が求めるのは戻り値の`null`です。ライブラリが併せて出す`UVM_ERROR [RegModel] Unable to randomize policy`は条項に出力の規定がありませんが、スイートでは許可しています。`python3 tools/uvm_reports.py check`は、引用が`:lrm:`にあること、値が真偽値であること、キーの並び順と重複を検査します。条項の解釈は別途レビューします。
+
+ランナーは行頭を検査し、`UVM_ERROR :`などの集計行を除外します。catcherや独自のレポートサーバーが抑止した行は検出できません。通常のVerilatorランナーで未宣言の重大度の行を検出すると、タグ付きは`fail`、specのみは`known`になります。結果JSONの`configuration`には宣言ファイルのSHA-256を記録します。
 
 ## front endでのelaborationとAPIの使用
 

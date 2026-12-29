@@ -2,7 +2,7 @@
 
 [日本語](uvm-findings.ja.md) · [README](../README.md) · [Findings we have yet to file](#findings-we-have-yet-to-file) · [Open questions](#open-questions) · [Scope and reproduction](#scope-and-reproduction)
 
-As of December 16, 2026, all three issues this project filed with Accellera are open. **Of the three, only the ordering change in #42 first appeared in our 2020.3.2 comparison. We reproduced #43 and #44 on 2020.3.1 as well.** The sections below connect our observations to IEEE 1800.2-2020. Follow the issues for the maintainers' assessment and any fixes.
+As of December 29, 2026, all three issues this project filed with Accellera are open. **Of the three, only the ordering change in #42 first appeared in our 2020.3.2 comparison. We reproduced #43 and #44 on 2020.3.1 as well.** The sections below connect our observations to IEEE 1800.2-2020. Follow the issues for the maintainers' assessment and any fixes.
 
 ## Three reports to Accellera
 
@@ -42,6 +42,8 @@ The expected tail is `5D 5C 5F 5E 59 58 5B 5A`. The table applies to both releas
 `uvm_packer::flush()` reserves the first 64 bits for the cursors. That leaves 32,704 of the default 32,768 bits for data. Recompiling the library and test with `UVM_PACKER_MAX_BYTES=4104` recovered all 4,096 bytes in every configuration tested. This workaround is specific to the tested payload. Whether the minimum in B.6.3 includes internal state depends on how one reads it alongside 16.5.3.2. The [cause records](../coverage/known_causes.json) classify the two direct tests as `interpretation`.
 
 ## Regression tests for the three reports
+
+In the [December 29 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595), kirimasim, iverilog-uvm and Xezim all recorded `fail` for the three tests covering shutdown order (#42), RTL writes (#43) and recovery via a byte array (#44). The [December 27 Verilator Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) recorded `known` for the same three tests. [How the runners label differences](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean)
 
 Run these tests with Verilator 5.054 and the pinned UVM 2020.3.2. All three produce `known` differences. The expected files retain the values derived from the cited clauses.
 

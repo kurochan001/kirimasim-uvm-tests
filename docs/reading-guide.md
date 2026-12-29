@@ -59,7 +59,7 @@ An intentional UVM error message can be part of a successful check, so use the d
 
 For a simulation case, the runner compares the ordered lines beginning with `UT: ` to its `.expected` file, together with the declared exit and diagnostic checks; the complete log is not the expected output. See [what is observed](testing.md#what-is-observed).
 
-`pass` means the declared checks matched; `fail` means a checked condition differed; `known` records a difference for an untagged Verilator case; `unsupported` means the simulator under test (kirimasim, Icarus Verilog or Lyra) reported an unsupported feature, or its runner skipped a fixture requiring DPI. The last two are not passes. See [the status definitions](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean).
+`pass` means the declared checks matched; `fail` means a checked condition differed; `known` records a difference for an untagged Verilator case; `unsupported` means the simulator under test (kirimasim, Icarus Verilog or Lyra) reported an unsupported feature, or its runner skipped a fixture requiring DPI. Xezim uses `unsupported` only for skipped DPI cases. Neither `known` nor `unsupported` counts as a match. See [the status definitions](faq.md#q5-what-do-pass-fail-known-and-unsupported-mean).
 
 The `elaboration` cases here expect the compiler to reject an illegal design and execute no runtime seed, while `simulation` cases run a model. Matches at both seeds do not establish four-state coverage including X/Z; see [the seed and compiler-count explanation](faq.md#q201-did-all-2778-tests-run-at-two-seeds).
 
@@ -72,6 +72,8 @@ A reused result is evidence only for its recorded inputs, runner and library. Se
 When a case differs, inspect its cited rule, expected observation and setup before changing it; [Q18](faq.md#q18-how-should-i-report-or-correct-a-wrong-expectation) describes how to report or correct a suspected expectation error.
 
 ## Open the result JSON
+
+The example reads a local runner file. Its `tests[test_id]` contains a `status` and may include a `reason`. In the [published Nightly summary](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/latest/kirimasim.json), `tests[test_id]` is the status string itself. Follow `run_url` to the workflow logs to investigate a failure.
 
 The `configuration` field records the requested settings, so a `seeds` list alone does not prove every listed seed ran; [Q14](faq.md#q14-do-two-seeds-prove-determinism-or-four-state-correctness) explains why a first mismatch stops later seeds in a Verilator run.
 

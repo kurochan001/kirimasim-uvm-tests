@@ -68,6 +68,23 @@ The stage summary shows how many passing fixtures matched at runtime and how man
 
 ## Current kirimasim records by stage
 
+### December 29, 2026 Nightly with kirimasim 0.7.5
+
+[This run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) used kirimasim `4e16e400`, suite `d70d4cfe` and Accellera UVM 2020.3.2 with the default seed, DPI disabled and a 900-second limit per test. The table groups the [individual results](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/kirimasim.json) by [stage](../coverage/kirimasim_stages.json). Matches include both runtime matches and expected compiler rejections.
+
+| Stage and feature | Tests | Matches | Runtime matches | Expected rejections | Failures | Unsupported |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 · `uvm_pkg` | 1 | 1 | 1 | 0 | 0 | 0 |
+| 1 · `run_test` | 1,038 | 895 | 847 | 48 | 125 | 18 |
+| 2 · factory | 103 | 94 | 91 | 3 | 8 | 1 |
+| 3 · `config_db` | 114 | 96 | 65 | 31 | 15 | 3 |
+| 4 · sequence | 340 | 278 | 274 | 4 | 61 | 1 |
+| 5 · TLM | 252 | 232 | 229 | 3 | 20 | 0 |
+| 6 · Register layer | 981 | 780 | 770 | 10 | 163 | 38 |
+| Total | 2,829 | 2,376 | 2,277 | 99 | 392 | 61 |
+
+On the same suite revision, only the [register width check](../tests/u17/test_register_global_configured_widths_match_public_type_declarations.sv) changed since the [previous run](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/previous/kirimasim.json). It went from unsupported to a match. All 61 remaining unsupported tests were skipped because they require DPI. [Latest results by stage](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#by-kirimasim-bring-up-stage)
+
 ### December 4 development short sets
 
 The kirimasim project measured Release build `82056b45` against this suite at `1b003efc` with pinned UVM 2020.3.1 and DPI disabled. All 31 representative tests matched at both seeds (1 and 73) with both tier settings (`vm` and `native`), for 124/124 runs. [Published short-set record](https://github.com/kurochan001/kirimasim/blob/26236f8bbf9692f1ac38ea1dd5207247dfb69624/docs/measurements/2026-12-04/p5-uvm-short-sets.json)

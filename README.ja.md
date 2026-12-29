@@ -14,6 +14,8 @@ IEEE 1800.2-2020のUniversal Verification Methodology（UVM）を対象にした
 
 本テストスイートは **Accellera UVM 2020.3.2** に対応しています。ローカル実行とCIで使う既定のバージョンは [`third_party/uvm.lock`](third_party/uvm.lock) で 2020.3.2 に固定しています。
 
+[Kirima UVM の互換モード・修正モードとの比較](docs/results.ja.md#kirima-uvm-との比較)では、同じシミュレータでライブラリを切り替えたときの違いを確認できます。
+
 **[Accellera UVM リファレンス実装で発見した問題](docs/uvm-findings.ja.md)** に、Accellera に報告した3件と未報告の候補をまとめました。UVM 2020.3.1 と 2020.3.2 の違い、シミュレータ別の実測値、再現テストを確認できます。
 
 [Accellera uvm-tests PR #1 の27本との比較](docs/accellera-pr1.ja.md)に、既存テストとの対応と、追加した規格テスト2本・互換性検査・診断例・ランナーの単体テストをまとめました。
@@ -40,11 +42,11 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 ## UVM対応の進捗
 
-![kirimasim の UVM 対応。12月4日に代表31件が通過し、12月17日は UVM 2020.3.2 で2,826件中2,277件が一致](docs/images/uvm-bringup-progress.ja.svg)
+![12月4日に代表31件が通過し、12月29日は kirimasim 0.7.5 と UVM 2020.3.2 で2,829件中2,376件が一致](docs/images/uvm-bringup-progress.ja.svg)
 
 2026年12月4日、kirimasim は[段階0のパッケージ読み込み](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv)を含む[代表31件](docs/kirimasim-stages.ja.md#12月4日の開発ビルドと短いセット)を UVM 2020.3.1 で通過しました。シード1・73と `vm`・`native` を組み合わせた124試行です。[12月12日のビルド](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48952383796)では UVM 2020.3.2 でも実行できるようになり、[12月13日に固定版を切り替えました](docs/history.ja.md#2026-12-13-固定版のuvmを202032へ移す)。
 
-[12月17日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49929483020) では **kirimasim 0.6.2 で2,826件中2,277件が一致**しました。失敗379件の内訳は UVM 実装314件、規格解釈65件で、未対応は別に170件です。[段階別の最新結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirimasimの立ち上げ段階別)
+[12月29日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) では、**kirimasim 0.7.5 で2,829件中2,376件（84.0%）が一致**しました。内訳は実行時の一致2,277件と、期待どおりのコンパイル拒否99件です。失敗392件は原因台帳で UVM 実装325件、規格解釈67件に分類されています。未対応61件はすべて DPI が必要なため実行を見送ったテストです。[段階別の内訳](docs/kirimasim-stages.ja.md#kirimasimの現在の記録の段階別の内訳)
 
 ## 目次
 
@@ -122,11 +124,17 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
 runtimeの各モデルは一度ビルドし、seedごとに新しいプロセスで実行します。
 Verilatorのモデルはすべて`--timescale 1ns/1ps`でbuildし、既定のreport serverが`UVM_ERROR`／`UVM_FATAL`を出してよいかは[時間単位とreportの宣言](docs/testing.ja.md#時間単位とreportの宣言)で説明しています。
 
-kirimasimでは`/path/to/kirimasim`をインストール済みの実行ファイルのパスに置き換え、検査対象の選択と結果ファイルの扱いは[runnerのガイド](docs/testing.ja.md#スイートの実行)を参照してください。
+kirimasim では `/path/to/kirimasim` を実行ファイルのパスに置き換えてください。次の例は Nightly と同じ既定シードで、コンパイルを含めて1件あたり900秒を上限にします。`--timeout` を省くと300秒です。[実行オプションと結果ファイル](docs/testing.ja.md#スイートの実行)
 
 ```sh
-python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim -j 8 \
+python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim --timeout 900 -j 8 \
   --json out/kirimasim.json
+```
+
+全件実行では、失敗や未対応が1件でもあると終了コードは `1` になります。DPI 必須の61件も未対応に含まれます。実行後に次のコマンドで段階別の内訳を確認できます。
+
+```sh
+python3 tools/kirimasim_stages.py summary --results out/kirimasim.json
 ```
 
 kirimasimの進み具合を段階ごとに追うときは、代わりに`$(python3 tools/kirimasim_stages.py short --upto 1)`のように短いセットを渡します。各段階の代表は[短いセット](docs/kirimasim-stages.ja.md#短いセット)に一覧しています。
@@ -139,22 +147,23 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 
 ## 現在の実行結果
 
-### 2026年12月17日時点の測定記録
+### 2026年12月29日時点の測定記録
 
-[この日のレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/README.ja.md#シミュレータごとの最新結果)をもとに、各行の対象件数と[判定の内訳](docs/reading-guide.ja.md#結果を読む)を示します。**全行とも、12月17日と18日に規格テストを3件追加する前の測定です。** [12月17日の Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49972967190) では、この日に追加した2件、固定の確認用テスト1件、互換性検査と診断例の計5件が Verilator で一致しました。以後の結果は[夜間実行の図](#夜間実行の結果)で確認できます。
+[この日のレポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/README.ja.md#シミュレータごとの最新結果)から、各シミュレータの直近の記録を抜粋しました。**同じ2,829件を対象としたのは先頭3行です。** 測定日と条件は行ごとに異なります。以後の結果は[夜間実行の図](#夜間実行の結果)で確認できます。
 
 | シミュレータ | 測定日（UTC） | 対象 | 一致 | 実行／拒否 | 失敗 | 既知差分 | 未対応 |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim 0.6.2 `00e538d1` | 12-17 | 2,826 | 2,277 | 2,178 / 99 | 379 | 0 | 170 |
-| iverilog-uvm `b69e6398` | 12-17 | 2,826 | 2,249 | 2,247 / 2 | 516 | 0 | 61 |
-| Xezim 0.11.7 `22973b49` | 12-17 | 2,826 | 2,244 | 2,224 / 20 | 521 | 0 | 61 |
-| Verilator 5.054 | 12-14 | 2,818 | 2,350 | 2,255 / 95 | 0 | 468 | 0 |
+| kirimasim 0.7.5 `4e16e400` | 12-29 | 2,829 | 2,376 | 2,277 / 99 | 392 | 0 | 61 |
+| iverilog-uvm `998f5bd2` | 12-29 | 2,829 | 2,254 | 2,252 / 2 | 514 | 0 | 61 |
+| Xezim 0.11.8 `8138069b` | 12-29 | 2,829 | 2,291 | 2,271 / 20 | 477 | 0 | 61 |
+| Verilator 5.054 | 12-27 | 2,821 | 2,351 | 2,256 / 95 | 0 | 470 | 0 |
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
-- **Nightly と Ghost** はスイート `0ba1ef88`、UVM 2020.3.2 での測定です。Ghost はローカル実行で、シード1・73の両方で一致したものを数えます。失敗394件の内訳は UVM 実装327件、規格解釈65件、その他2件です。 [93件改善した理由](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
-- **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) は、`e68e039a` の2値テストを UVM 2020.3.2 で測定しました。実行時のシードは1・73です。一致2,350件には[当時のタグ付き2,347件](https://github.com/kurochan001/kirimasim-uvm-tests/blob/e68e039a4a84191bf6de0e63322f33d52fcf165b/README.ja.md#スイートの実行)と `spec` のみの3件が含まれます。その後、[リソースプールの検査変更](docs/known-differences.ja.md#リソースプールの仮想メソッド)で1件のタグを外し、タグ付きの新規2件を加え、[2つのプロセスが待つテスト](docs/known-differences.ja.md#1つのリソースを待つ2つのプロセス)のタグも外したため、現在は2,347件です。
-- **Lyra** は `2c0bff25`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)では、公式版は UVM パッケージの処理中に停止しました。表の iverilog-uvm は別のフォークです。
+- **Nightly** はスイート `d70d4cfe`、Accellera UVM 2020.3.2、DPI 無効で実行しました。kirimasim は既定シード、iverilog-uvm と Xezim はシード1・73の両方での一致を数えます。
+- **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) は、[報告の許可条件](docs/testing.ja.md#時間単位とreportの宣言)を9件追加する前の `8af47fc7` で、4値の8件を除く2値テストを実行しました。UVM 2020.3.2、実行時シード1・73で、タグ付き2,347件と `spec` のみの4件が一致しました。[既知差分が470件になる理由](docs/results.ja.md#現在のスナップショット)
+- **Lyra** は `2c0bff25`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)で使用した公式版と、表の iverilog-uvm フォークは別のビルドです。
+- **Ghost** は `0ba1ef88`、UVM 2020.3.2 でのローカル測定です。シード1・73の両方で一致したテストを数えます。[12月16日の再測定](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
 
 `known` と `unsupported` は一致に含めません。未測定のテストは一致にも失敗にも数えません。一致率だけで規格への適合性は判断できません。[過去の測定と別条件での実行結果](docs/results.ja.md#現在のスナップショット)には VPI と DPI を使った検査もあります。同じテストを条件を変えて測っているため、総数には加算しません。
 
@@ -235,8 +244,13 @@ IEEE 1800.2-2020の条項と独立した再現例で期待する動作を説明�
 | [kirimasim](https://github.com/kurochan001/kirimasim) | SystemVerilog シミュレータ本体 |
 | [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests) | シミュレータ向けの IEEE 1800-2023 の適合テスト |
 | [kirimasim-uvm-tests](https://github.com/kurochan001/kirimasim-uvm-tests) | シミュレータ向けの IEEE 1800.2-2020（UVM）の適合テスト（このリポジトリ） |
+| [kirima-uvm](https://github.com/kurochan001/kirima-uvm) | Accellera UVM 2020.3.2 を基にしたライブラリ。このスイートで[互換・修正モードを比較](docs/results.ja.md#kirima-uvm-との比較) |
 | [kirimasim-regress](https://github.com/kurochan001/kirimasim-regress) | 検証計画からの回帰テストと Excel の報告書 |
 | [kirimasim-unr](https://github.com/kurochan001/kirimasim-unr) | kirimasim の実行結果とコードカバレッジから未達の点を調べるツール |
+| [kirimasim-formal](https://github.com/kurochan001/kirimasim-formal) | InFormal をフォークした有界モデル検査器 |
+| [kirimasim-formal-native](https://github.com/kurochan001/kirimasim-formal-native) | slang と Z3 を使った有界モデル検査器 |
+| [kirimasim-formal-tests](https://github.com/kurochan001/kirimasim-formal-tests) | 両検査器の共通テストと kirimasim での反例再生 |
+| [kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode) | 検証環境の作成、実行、結果表示に使う VS Code 拡張 |
 | [kirimasim-bench](https://github.com/kurochan001/kirimasim-bench) | 文書にした方法での SystemVerilog シミュレータの速度比較 |
 | [kirimaspice](https://github.com/kurochan001/kirimaspice) | 姉妹プロジェクトの SPICE 回路シミュレータ |
 | [kirimasim-ams](https://github.com/kurochan001/kirimasim-ams) | kirimaspice とのミックスドシグナル・シミュレーションの VPI ブリッジ |
@@ -245,7 +259,7 @@ IEEE 1800.2-2020の条項と独立した再現例で期待する動作を説明�
 | [kurochan001/slang](https://github.com/kurochan001/slang) | kirimasim がフロントエンドに使う slang のフォーク |
 | [kirima-meta](https://github.com/kurochan001/kirima-meta) | シリーズのリビジョン、ビルド、横断レビューを管理するメタリポジトリ |
 
-kirima-meta の管理対象に入っていないリポジトリも4つあります。[kirimasim-formal](https://github.com/kurochan001/kirimasim-formal) と [kirimasim-formal-native](https://github.com/kurochan001/kirimasim-formal-native) は有界のフォーマル検証ツール、[kirimasim-formal-tests](https://github.com/kurochan001/kirimasim-formal-tests) は両者を比べて反例を kirimasim で再生するテスト、[kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode) は保存済みの検証結果を表示する拡張です。
+管理対象の `kirimasim-uvm-template` は UVM 検証環境のひな型です。`kirimasim-uvm-builder` はブラウザーから、`kirimasim-vscode` はエディターからこのひな型を利用します。[シリーズ全体の構成と各リポジトリへのリンク](https://github.com/kurochan001/kirimasim/blob/main/README.ja.md#関連リポジトリ)
 
 ## ライセンス
 

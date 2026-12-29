@@ -2,7 +2,7 @@
 
 [English](handoff.md) · [README](../README.ja.md) · [要求台帳](requirements.ja.md)
 
-既定RANDモードのシーケンスライブラリで、子のアイテム送信からドライバの完了通知までを検査しました。 [アイテム配送のテスト](history.ja.md#2026-11-28-シーケンスライブラリの子からのアイテム配送) · [実測結果](results.ja.md#現在のスナップショット)
+[2026年12月29日の実測結果](results.ja.md#現在のスナップショット)で、シミュレータごとの測定日とスイートの版を確認できます。[Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) は `d70d4cfe`、[Verilator の全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) は報告の宣言を9件追加する前の `8af47fc7` です。
 
 このページは開発の再開を支える資料なので、最初のテストを動かしたり理解したりしたい場合は[読み方ガイド](reading-guide.ja.md)から始めてください。
 
@@ -10,7 +10,7 @@
 
 以下の基点コミットは記載した作業の出発点を示すため、保存済みの結果を現在のファイルの証拠にする前に未コミットの変更を確認し、互換性のレビューは[入力の更新手順](requirements.ja.md#テストや対応付けの更新)に従います。
 
-11月24日の追加作業は `main` の `5f360944` を基点とします。Verilator 5.054の基準は11月21日の移行時に測定しました。
+11月24日の追加作業は `main` の `5f360944` を基点とします。Verilator 5.054の基準は11月21日の移行時に測定しました。 [11月28日のアイテム配送のテスト](history.ja.md#2026-11-28-シーケンスライブラリの子からのアイテム配送)
 
 IEEE 1800.2-2020のUVM適合を検査し、kirimasimを対象とするプロジェクトです。
 SystemVerilog言語だけのreproducerは、
@@ -102,11 +102,13 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
   --json out/verilator-smoke.json tests/u09/test_common_phases_run_in_order.sv
 ```
 
-[以前のCheck実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/41561342697)は参照用です。
-最新のworkflow結果はREADMEのbadgeで確認してください。後のcommitによって、このrunが置き換わる場合があります。
-local検証だけでCI全体の成功とは扱いません。
-Check はツール、台帳、固定ライブラリ、メタデータ、既知差分、報告の宣言、段階を検査し、slang での elaboration と API 集計を行います。Verilator では固定の確認用テストに加え、入力が変わったタグ付き検査と [`tests/compat/` の2本](accellera-pr1.ja.md#追加分の実行方法)を選びます。全体 Regression は手動と週次で2値の全テストを実行し、コマンドライン検査20件と regex-DPI 変種29件を別に実行します。
-手動の Regression でディレクトリを絞ると、通常検査はタグ付きだけが対象です。Ghost、kirimasim、HDLのrunnerと、Icarus Verilog・Lyraの全件比較はローカルで測定します。手動の[Measure](../.github/workflows/measure.yml)は `tests/*/test_*.sv` に一致するテストを最大30件まで Verilator 5.054 で実行し、手動の[Compare](../.github/workflows/compare.yml)はiverilog-uvm `ab8fcba0`をビルドして段階の代表31件をシード1・73で実行します。どちらも記録を変えません。[Nightly](results.ja.md#夜間実行)は毎晩kirimasim、iverilog-uvm、Xezimで全テストを実行し、結果を自動で公開する唯一のworkflowで、公開先は`results`ブランチです。
+[Check](../.github/workflows/check.yml) はツール、台帳、固定ライブラリ、メタデータ、既知差分、報告の宣言、段階を検査し、slang で全テストの elaboration と API 集計を行います。Verilator では固定の確認用テストに加え、タグ付き検査と [`tests/compat/` の2本](accellera-pr1.ja.md#追加分の実行方法)から入力が変わったものを選びます。
+
+[12月27日の Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) は `d70d4cfe` で3ジョブとも成功しました。[報告の宣言](testing.ja.md#時間単位とreportの宣言)が全件共通の設定なので、[Verilator ジョブ](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157/job/160942710446) がタグ付き2,347件から選んだのは固定の1件だけです。更新した宣言で2値の全件を確認するには、同じ宣言を使った全体 Regression の結果が必要です。
+
+- [Regression](../.github/workflows/regression.yml) は週次と手動で、全体実行時は2値2,821件に加え、コマンドライン検査20件と regex-DPI 変種29件を別に実行します。手動でディレクトリを絞ると、通常検査はタグ付きだけが対象です。
+- [Nightly](results.ja.md#夜間実行) は毎晩 kirimasim、iverilog-uvm、Xezim で全2,829件を選択し、DPI が必要な61件は実行せず未対応とします。自動で結果を `results` ブランチに公開するのは Nightly だけです。Ghost、Lyra、公式 Icarus Verilog、Verilator の HDL バックエンドの測定はローカルで行います。
+- 手動の [Measure](../.github/workflows/measure.yml) は `tests/*/test_*.sv` に一致するテストを最大30件まで Verilator 5.054 で実行します。手動の [Compare](../.github/workflows/compare.yml) は iverilog-uvm `ab8fcba0` で段階の代表31件をシード1・73で実行します。どちらも記録を変えません。
 
 ## 実測記録と直近の差分
 
@@ -118,6 +120,8 @@ Check はツール、台帳、固定ライブラリ、メタデータ、既知�
 
 | シミュレータ／library | 記録した結果 |
 | --- | --- |
+| kirimasim 0.7.5 `4e16e400`／UVM 2020.3.2・[12月29日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) | `d70d4cfe` の2,829件中2,376件一致（実行時2,277件、期待したコンパイル拒否99件）、失敗392件、未対応61件 |
+| Verilator 5.054／UVM 2020.3.2・[12月27日の全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) | `8af47fc7` の2値2,821件中2,351件一致（実行時2,256件、期待したコンパイル拒否95件）、既知差分470件、失敗0件 |
 | Verilator 5.054／UVM 2020.3.2・[12月14日の全体Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | `e68e039a` で2,350件一致、既知差分468件、失敗0件。リソースプールの検査を変更する前の測定。 |
 | Verilator 5.054／UVM 2020.3.2・切り替えの前（WSL2、12月12〜13日） | runtime pass 2254件（seed 1／73）・期待compile拒否95件・known 466件・fail 3件。切り替えで、2件はlibraryの原因、1件はhelperを補って解消。 |
 | Verilator 5.054／UVM 2020.3.1（12月13日までの固定版） | runtime pass 2250件（seed 1／73、うち2件はタグなし）・期待compile拒否95件・known 473件 |
@@ -175,7 +179,7 @@ AI義務は4151件で、旧要求4150件と分類445件はすべて同一です�
 
 全体は2829テスト（simulation 2729／elaboration 100）で、タグ付きは2347件、specのみは482件（うち4値8件）です。12月13日までの固定版UVM 2020.3.1では、タグ付きの通常一致は2343件で、runtime両seed 2248入力とcompiler拒否95件です。タグのないruntime 2入力も一致します。
 既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは、一致するタグなしの2入力と4値の8入力を含めて483件です。
-command-line条件は23検査系（pass 20、known 3）、regex-DPI変種の条件は26件（すべてpass）のままで、どちらも通常の総数へ加算しません。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。
+当時のcommand-line条件は23検査系（pass 20、known 3）、regex-DPI変種は26件（すべてpass）でした。現在のregex-DPI変種は29件です。どちらも通常の総数へ加算しません。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。
 
 主引用がある番号は1329で、candidateは0件1158／目標未満763／2件以上561です。
 部分2062番号、実際に残る条件、元の段階目標、人の照合、範囲／分母承認は未完で、条件の一致で完了にならない理由は[進捗のガイド](reading-guide.ja.md#対応状況と進捗を読む)で説明しています。

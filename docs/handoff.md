@@ -2,7 +2,7 @@
 
 [日本語](handoff.ja.md) · [README](../README.md) · [Requirements](requirements.md)
 
-The latest sequence-library test follows items from default RAND member sequences through driver acknowledgement. [Item delivery test](history.md#2026-11-28-sequence-library-member-item-delivery) · [Current measurements](results.md#current-snapshot)
+The [December 29, 2026 snapshot](results.md#current-snapshot) lists the date and suite revision for each simulator. [Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) used `d70d4cfe`. The [full Verilator Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) used `8af47fc7`, before nine tests gained report declarations.
 
 This page supports resuming development; if you want to run or understand a first test, start with [the reading guide](reading-guide.md).
 
@@ -10,7 +10,7 @@ This page supports resuming development; if you want to run or understand a firs
 
 The base commit below identifies the starting point for the described work, so check uncommitted changes before treating saved results as evidence for the current files; [the input-update procedure](requirements.md#updating-a-test-or-mapping) explains how to review their compatibility.
 
-The November 24 changes start from `5f360944` on `main`. The November 21 release migration established the Verilator 5.054 baseline.
+The November 24 changes start from `5f360944` on `main`. The November 21 release migration established the Verilator 5.054 baseline. [November 28 item delivery test](history.md#2026-11-28-sequence-library-member-item-delivery)
 
 The project tests IEEE 1800.2-2020 UVM conformance, targeting kirimasim.
 SystemVerilog language-only reproducers belong in
@@ -122,12 +122,13 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
   --json out/verilator-smoke.json tests/u09/test_common_phases_run_in_order.sv
 ```
 
-An earlier [Check run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/41561342697)
-is retained as a reference. Use the README badge for the latest workflow
-result; newer commits may supersede that run. Local checks are not proof
-of a successful full CI run. Check validates the tools, metadata, ledger, library, cause records, report declarations and stages. It runs slang elaboration and the API census. Verilator runs the canary and selects tagged checks and the [two files in `tests/compat/`](accellera-pr1.md#running-the-additions) whose inputs changed.
-Full Regression runs every two-state test, twenty command-line checks and twenty-nine regex-DPI variants on demand and weekly.
-A manual directory filter limits ordinary Regression checks to tagged tests. Ghost, kirimasim, the HDL runner and the full Icarus Verilog and Lyra comparisons are measured locally. The manual [Measure](../.github/workflows/measure.yml) workflow runs up to 30 paths matching `tests/*/test_*.sv` with Verilator 5.054, and the manual [Compare](../.github/workflows/compare.yml) workflow builds iverilog-uvm `ab8fcba0` and runs the 31 stage representatives at seeds 1 and 73; neither changes a record. [Nightly](results.md#nightly) runs kirimasim, iverilog-uvm and Xezim on every test each night and is the only automatic publication of results, on the `results` branch.
+[Check](../.github/workflows/check.yml) validates the tools, ledger, pinned library, metadata, cause records, report declarations and stages. It runs slang elaboration on every test and checks the API census. Verilator runs a fixed canary and selects cases with changed inputs from the tagged tests and the [two files in `tests/compat/`](accellera-pr1.md#running-the-additions).
+
+All three jobs of the [December 27 Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) passed at `d70d4cfe`. The [report declarations](testing.md#time-unit-and-report-declarations) affect every test, so the [Verilator job](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157/job/160942710446) selected just the canary out of 2,347 tagged checks. To verify all two-state tests with the revised declarations, look for a full Regression using those declarations.
+
+- [Regression](../.github/workflows/regression.yml) runs weekly and on demand. A full run covers 2,821 two-state tests, with 20 command-line checks and 29 regex-DPI variants in separate jobs. A manual directory filter limits ordinary checks to tagged tests.
+- [Nightly](results.md#nightly) selects all 2,829 tests on kirimasim, iverilog-uvm and Xezim. Each runner skips the 61 tests that need DPI and records them as unsupported. Only Nightly publishes results automatically on the `results` branch. Measurements of Ghost, Lyra, official Icarus Verilog and the Verilator HDL backend run locally.
+- The manual [Measure](../.github/workflows/measure.yml) workflow runs up to 30 paths matching `tests/*/test_*.sv` with Verilator 5.054. The manual [Compare](../.github/workflows/compare.yml) workflow runs the 31 stage representatives on iverilog-uvm `ab8fcba0` at seeds 1 and 73. Neither changes a record.
 
 ## Evidence and latest differences
 
@@ -139,6 +140,8 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 
 | Simulator / library | Recorded result |
 | --- | --- |
+| kirimasim 0.7.5 `4e16e400` / UVM 2020.3.2, [December 29 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) | All 2,829 tests at `d70d4cfe`. 2,376 matches (2,277 runtime and 99 expected compiler rejections), 392 failures and 61 unsupported |
+| Verilator 5.054 / UVM 2020.3.2, [December 27 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) | All 2,821 two-state tests at `8af47fc7`. 2,351 matches (2,256 runtime and 95 expected compiler rejections), 470 known differences and no failures |
 | Verilator 5.054 / UVM 2020.3.2, [December 14 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) | 2,350 matches, 468 known differences and no failures at `e68e039a`, before the resource pool test change |
 | Verilator 5.054 / UVM 2020.3.2, before the switch (WSL2, December 12–13) | 2254 runtime passes at seeds 1/73; 95 expected compile rejections; 466 known; 3 failures, which the switch turned into two library causes and one completed helper. |
 | Verilator 5.054 / UVM 2020.3.1 (pinned until December 13) | 2250 runtime passes at seeds 1/73, two of them untagged; 95 expected compile rejections; 473 known |
@@ -247,9 +250,8 @@ were 2343 tagged matches: 2248 runtime inputs at both seeds and 95 compiler reje
 two untagged runtime inputs also match.
 Known inputs totalled 473: 327 runtime differences, 141 simulation builds
 and five accepted illegal designs without runtime; spec-only cases totalled 483
-with the two untagged matches and the eight four-state inputs. The command-line condition keeps 23 fixtures
-(20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
-is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
+with the two untagged matches and the eight four-state inputs. At the time, the command-line condition covered 23 fixtures
+(20 pass, 3 known) and the regex-DPI condition covered 26 (all pass). There are now 29 regex-DPI variants. Neither condition adds to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
 
 Primary-focused identifiers are 1329; candidates are 1158 zero/763 below
 target/561 at least two. All 2062 partial identifiers, actual remaining

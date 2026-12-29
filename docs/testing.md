@@ -646,9 +646,9 @@ fetches it once and keeps it in the Actions cache under that digest.
 [`third_party/uvm-2020.3.1.lock`](../third_party/uvm-2020.3.1.lock) names the
 release pinned until December 13, 2026 (tag `2020.3.1` of
 [accellera-official/uvm-core](https://github.com/accellera-official/uvm-core),
-commit `78c06547a2a0`, 326 files); `--lock` fetches it, and
-[`tools/run_with_uvm.py`](../tools/run_with_uvm.py) runs a runner with it for
-a comparison.
+commit `78c06547a2a0`, 326 files). Fetch it with `--lock`.
+[`tools/run_with_uvm.py`](../tools/run_with_uvm.py) accepts the kirimasim, Icarus Verilog and ordinary Verilator runners for comparisons.
+The [December 27 comparison with Kirima UVM](history.md#2026-12-27-the-suite-with-the-two-modes-of-kirima-uvm) used a separate lock for each library build. [Nightly](results.md#nightly) uses only the pinned Accellera release.
 
 ### Compiling
 
@@ -813,7 +813,7 @@ A test with `:uvm_dpi: yes` is not run by `run_kirimasim.py`, which passes no DP
 
 With `--json`, kirimasim's result configuration identifies the executable, the locked UVM revision and contents, and the report and frontend records. The runner verifies the configuration before and after execution. A change yields exit code 2 and no new JSON record.
 
-`--timeout SECONDS` sets the wall-clock limit for one test, including compilation and simulation. It defaults to 300 seconds. The result configuration records the chosen value as `timeout_seconds`.
+`--timeout SECONDS` sets the wall-clock limit for one test, including compilation and simulation. The kirimasim runner defaults to 300 seconds. To match [Nightly](results.md#nightly), pass `--timeout 900` and omit `--seed`. The result configuration records the chosen limit as `timeout_seconds`.
 
 `--seed N` passes the seed to kirimasim and records it in the result configuration. Omitting it uses the simulator's default seed.
 
@@ -851,7 +851,9 @@ The seed list accepts several values, so keep an option such as `--build-jobs` b
 
 All four Verilator runners build every model with `--timescale 1ns/1ps`. This supplies the default for design elements that would otherwise lack a time scale. IEEE 1800-2023 §3.14.2.3 allows modules to specify different time units and precisions. An error occurs when some design elements have a specified time unit and precision while others in the same design lack them.
 
-`coverage/uvm_reports.json` declares, per test, only whether the default report server may print a line beginning `UVM_ERROR ` or `UVM_FATAL `. Neither is allowed by default. Each declaration names the clauses that require the report in `basis`; `tools/uvm_reports.py check` requires them to be among the test's `:lrm:` clauses. Counts and report IDs are not declared.
+[`coverage/uvm_reports.json`](../coverage/uvm_reports.json) declares which severities the default report server may print for each test. By default, both `UVM_ERROR` and `UVM_FATAL` are forbidden. A declaration allows a severity without requiring the line or checking its ID or count. Run `python3 tools/uvm_reports.py summary` to count the permissions. After the December 27 updates, 33 tests allow only `UVM_ERROR`, four allow only `UVM_FATAL` and four allow both, for a total of 41 tests.
+
+Normally, `basis` cites the clauses requiring the report, as in the [seven expected reports](history.md#2026-12-27-declarations-for-the-seven-expected-reports). In [five allocation tests](history.md#2026-12-27-declarations-for-the-two-allocation-policy-tests), the clauses specify the null result. The library also prints `UVM_ERROR [RegModel] Unable to randomize policy`. The suite allows this error even though the clauses do not require it. `python3 tools/uvm_reports.py check` verifies that each citation appears in the test's `:lrm:` field. Deciding what the cited text requires takes a separate review.
 
 The four Verilator runners and the kirimasim, Icarus Verilog, Lyra and Xezim runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost checks the fixture’s output, exit and diagnostic conditions. Pinned profiles can also check [per-test report IDs and counts](#per-test-options-for-the-pinned-library) when an expected error affects the exit code.
 
@@ -1078,8 +1080,7 @@ When Check cannot cover a change, it warns and runs the canary alone.
 Regression runs all 2347 tagged checks and the 474 two-state spec-only tests in 20 disjoint shards, the 20
 command-line checks and the 29 regex-DPI variants, manually and weekly. [The CI section](results.md#continuous-integration)
 gives the fallbacks and limits, and why the earlier 8-shard Check never finished.
-After a change to the runner, the library lock or many inputs, dispatch
-Regression rather than relying on Check. A manual Regression can be narrowed to
+Changes to the ordinary Verilator runner, the library lock or `coverage/uvm_reports.json` affect the whole selection. For these changes or a large batch of changed inputs, use a full Regression to check all two-state cases. A manual Regression can be narrowed to
 directories under `tests/` (input `directories`, such as `u17 uG`). The ordinary
 job then selects tagged tests that use a file from those directories, with one
 shard per 115 checks and at most 20 shards. Setting `directories=compat` selects

@@ -147,23 +147,15 @@ response controls and USER arbitration. The child-task termination test from cla
 
 ### Q9. Why does a green Check not mean kirimasim passes UVM?
 
-[Check](../.github/workflows/check.yml) checks metadata, tools, the pinned
-library and the tagged Verilator oracles whose inputs changed;
-[Regression](../.github/workflows/regression.yml) runs every tagged oracle.
-Neither runs kirimasim or Ghost, and Check
-does not require spec-only cases to match. kirimasim results come from separate local runs and from [Nightly](results.md#nightly), which reports matches but does not require them. On December 6, development build `5fc42115` ran all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, 61 of them DPI cases that the runner skips. [Current results](results.md#current-snapshot)
+[Check](../.github/workflows/check.yml) verifies the tools, metadata, pinned library and slang elaboration. It runs a Verilator canary and selects changed tagged checks and affected compatibility and diagnostic cases. If it cannot cover the change, it warns and runs only the canary. A full [Regression](../.github/workflows/regression.yml) runs all 2,821 two-state tests. Neither workflow runs kirimasim or Ghost.
+
+[Nightly](results.md#nightly) compares kirimasim with its previous published run. A change from `pass` to `fail` or `unsupported` fails the kirimasim job. Existing mismatches can remain in a successful run. In the [December 29, 2026 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595), kirimasim 0.7.5 matched 2,376 of 2,829 tests (2,277 runtime matches and 99 expected compiler rejections). Another 392 failed and the runner skipped 61 that require DPI. [Current results](results.md#current-snapshot)
 
 ### Q10. Where is Nightly or the public results dashboard?
 
-Since 2026-12-11, [Nightly](../.github/workflows/nightly.yml) runs every test
-each night with the latest kirimasim and iverilog-uvm, and since 2026-12-12
-also with the latest Xezim, and publishes the results on the `results` branch: [the report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) has the history, the changes and
-the charts, and the README shows its summary chart. [The Nightly guide](results.md#nightly)
-explains the conditions. The weekly [Regression](../.github/workflows/regression.yml)
-reruns the tagged Verilator checks, but its JSON stays inside its jobs and is
-not published. The badges link to Check, Nightly and the license. Runner JSON
-under `out/` stays local unless deliberately shared; pushing tests does not
-publish it.
+The [public report](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme) on the `results` branch includes charts, history and changes since each simulator's previous run. [Nightly](../.github/workflows/nightly.yml) selects the full suite for kirimasim, iverilog-uvm and Xezim with DPI disabled. The README displays the summary chart. [Run conditions](results.md#nightly)
+
+A weekly or manual full Regression on `main` merges the 20 Verilator shards into the `verilator-regression` artifact. Nightly imports the latest eligible artifact for the pinned UVM release, retaining the Regression date and suite revision. Without a new import, the previous row stays visible. Local JSON files under `out/` stay local unless you share them.
 
 ## Execution conditions
 
@@ -5870,7 +5862,7 @@ rather than tested.
 
 ### Q437. Why are the four-state profiles unmeasured?
 
-The ordinary Verilator runner automatically selects only two-state fixtures. In an explicit diagnostic build, Verilator rejected most of the tristate constructs and the one model that built could not hold X, so Verilator has no record for the eight four-state fixtures. When the profiles were added, kirimasim 0.1.3 reported the unsupported `uvm_object_wrapper` type for all seven of that time before simulation, and Ghost had no record for them. Since then, Ghost library mode (December 4, both seeds), kirimasim (0.5.0 and `5fc42115`), iverilog-uvm and Lyra have each matched seven of the eight. The cause record keeps the remaining empty-queue warning from its expectation on any simulator. [Current results](results.md#current-snapshot)
+The ordinary Verilator runner automatically selects only two-state fixtures. In an explicit diagnostic build, Verilator rejected most of the tristate constructs and the one model that built could not hold X, so Verilator has no record for the eight four-state fixtures. When the profiles were added, kirimasim 0.1.3 reported the unsupported `uvm_object_wrapper` type for all seven of that time before simulation, and Ghost had no record for them. Since then, Ghost library mode (December 4, both seeds), kirimasim (0.5.0 and `5fc42115`), iverilog-uvm and Lyra have each matched seven of the eight. The cause record attributes the remaining empty-queue warning to the pinned library. [Current results](results.md#current-snapshot)
 
 At the time of this expansion, nine new duties brought the ledger to 4127 AI duties with all 4118 old objects
 and 445 assessments unchanged. Totals are 2747 tests (2648 simulation/99
@@ -5999,11 +5991,10 @@ the 319 runtime differences follow directory by directory. See
 Expectations are derived from the standard and never copied from observed
 output. A value that the pinned library would produce on a correct simulator
 would be a second expectation derived from library source, which changes that
-rule, so the user chose to record only the cause and its evidence. A library
-or interpretation cause already tells kirimasim that the input cannot reach
-its expectation with the pinned library on any simulator, and `summary` counts
-those inputs apart. Whether to add such values is decided after the
-classification is complete.
+rule, so the user chose to record only the cause and its evidence. The
+`summary` command groups library and interpretation cases separately.
+A test in this group can still match in a particular run, as shown in
+[the cause breakdown](known-differences.md#causes-of-the-known-differences).
 
 The 121st expansion changes no test, expectation, record or duty. Totals stay
 2762 tests, 4150 AI duties, 2292 ordinary matches and 463 known inputs; 84
@@ -6058,11 +6049,11 @@ library: 0 uvm_pkg only, 1 minimal run_test, 2 factory, 3 config_db, 4
 sequence, 5 TLM and 6 register layer. `coverage/kirimasim_stages.json` gives
 every test the highest stage whose markers match its own sources, and a short
 set of tagged representatives for each stage, which `tools/kirimasim_stages.py
-short` prints for the kirimasim runner. kirimasim now passes stage 0: on December 4
-all 31 representatives matched in 124 source trials, and the December 6 full run of
-`5fc42115` had 2171 runtime matches. Every stage from 1 to 6 still has failures;
-[the current records](kirimasim-stages.md#current-kirimasim-records-by-stage) count them by stage. The stages are not the M1 to M4 milestones
-and change no expectation; [the stage guide](kirimasim-stages.md) explains the
+short` prints for the kirimasim runner. On December 4 all 31 representatives
+matched in 124 source trials. In the [December 29 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595),
+kirimasim 0.7.5 matched the single stage 0 test and had failures at each of stages 1–6.
+[The stage records](kirimasim-stages.md#current-kirimasim-records-by-stage) give the counts. Stages are independent of milestones M1–M4 and leave expectations unchanged.
+[The stage guide](kirimasim-stages.md) explains the
 rules and maps the language features of each stage to kirimasim-tests.
 
 ### Q449. Why does stage 0 hold only one test?
@@ -6098,20 +6089,11 @@ IEEE 1800-2023 §3.14.2.3 allows design elements to use different time scales. I
 
 ### Q452. What does `coverage/uvm_reports.json` declare, and what does it not detect?
 
-`coverage/uvm_reports.json` declares, per test, only whether the default report
-server may print a line beginning `UVM_ERROR ` or `UVM_FATAL `. Neither is
-allowed by default. `basis` names the clauses that require the report;
-`tools/uvm_reports.py check` requires each to be among the test's `:lrm:`
-clauses, the values to be booleans, and the keys to be sorted and unique.
-Counts and report IDs are not declared.
-Detection sees only the default server's line prefix (excluding the summary
-line `UVM_ERROR :`). A replaced report server or a catcher that suppresses the
-line is not seen. A tagged test that prints an undeclared severity fails; a
-spec-only test remains `known`. The result JSON records the declarations file's
-SHA-256 in `configuration`.
-The three-way classification is: the clause requires it (add a declaration),
-the fixture is wrong (fix the test), or the library prints what the standard
-does not require (record a known-difference cause).
+[`coverage/uvm_reports.json`](../coverage/uvm_reports.json) allows the default report server to print `UVM_ERROR` or `UVM_FATAL` for specific tests. Both are forbidden by default. A declaration permits a severity without requiring the line or checking its ID or count.
+
+Usually `basis` cites clauses that require the report. In [five allocation tests](testing.md#time-unit-and-report-declarations), the clauses require a `null` result. The suite also allows the library's accompanying `UVM_ERROR [RegModel] Unable to randomize policy` even though the clauses do not require the message. `python3 tools/uvm_reports.py check` verifies citations against `:lrm:`, boolean values and sorted, unique keys. Interpreting a clause takes a separate review.
+
+The runners check line prefixes and ignore summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. In the ordinary Verilator runner an undeclared severity yields `fail` for a tagged test and `known` for a spec-only test. The result JSON records the declaration file's SHA-256 in `configuration`.
 
 ## Front-end elaboration and API use
 

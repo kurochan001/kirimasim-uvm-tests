@@ -182,10 +182,13 @@ independent bugs. See [macro conditions](faq.md#recording-and-scalar-macro-condi
 and one call of the protected `create_item` from module scope, added on November 24.
 95 match. Subscriber/visitor/proxy/adapter omissions and direct construction
 of the printed virtual builtin dispatcher remain accepted and spec-only without
-runtime. The five compiler acceptances, 466 simulation differences, the two packer
-capacity tests that Verilator matches only through its own difference from IEEE 1800-2023 and the
-[test of two waiting processes](#two-processes-waiting-for-one-resource) that it matches through its process order account
-for all 474 known differences. Legal derived controls do not replace a required rejection.
+runtime. In the [December 27, 2026 full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570),
+Verilator 5.054 recorded `known` for 470 of the 474 two-state spec-only tests, including
+five accepted illegal designs. Four matched without a Verilator tag. Two packer
+capacity tests matched through a difference from IEEE 1800-2023, the
+[test of two waiting processes](#two-processes-waiting-for-one-resource) matched with
+Verilator's process order, and the [greedy allocation test](../tests/u18/test_mam_greedy_fresh_low_history_89.sv)
+also matched. Legal derived controls do not replace a required rejection.
 
 Field-access auditing retains 5 new runtime differences at seed 1 without
 seed 73. Register write/read pre hooks observe FDRC instead of the preserved
@@ -647,7 +650,7 @@ A cause explains why a known difference does not reach its expectation; it never
 | condition | The test needs a DPI condition that the ordinary run does not link, and it matches under that condition | The condition and its runner | 57 |
 | unassigned | Not diagnosed yet | None | 0 |
 
-![Three bars. By the Verilator 5.054 record, the 2829 tests are 2347 tagged, 474 spec-only two-state tests and 8 four-state tests. The 474 have the causes library 329, interpretation 67, simulator 21 and condition 57. By what a simulator's result measures, 2432 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The pinned library keeps 397 from their expectation on any simulator: the library and interpretation causes and 1 four-state test.](images/test-partition.svg)
+![Three bars. By the Verilator 5.054 record, the 2829 tests are 2347 tagged, 474 spec-only two-state tests and 8 four-state tests. The 474 have the causes library 329, interpretation 67, simulator 21 and condition 57. By what a simulator's result measures, 2432 tests measure the simulator against the standard: the tagged tests, the simulator and condition causes and 7 four-state tests. The remaining 397 have library or interpretation causes, including one four-state test.](images/test-partition.svg)
 
 The first batch classifies the 140 build differences and the five accepted illegal designs. Sixty-one builds need the HDL or command-line DPI condition, and 57 of them match there; the other 84 inputs have library, interpretation or simulator causes. The second batch classifies 54 runtime differences: all of those in u01, u06 to u11, u13, uD and uG, and three each in uC and uE. The third batch classifies the other 264 runtime differences, in u05, u12, u14 to u16, u18, u19, uB, uC, uE and uF, and the four DPI-condition inputs that still differ under their runner, which all have library causes; no entry is unassigned now. It adds 214 library, 41 interpretation and 13 simulator causes. Two ordinary fixtures read the command line and one matches a regular expression without selecting a DPI condition; in the UVM_NO_DPI configuration of the ordinary run, the pinned library returns no arguments and matches only globs, so they count as library causes that a DPI condition could measure. The build categories in [the result breakdown](results.md#interpretation) group symptoms, such as a missing API name, so their counts differ from these causes. Of the library causes, three are listed in the pinned library's DEVIATIONS.md: the two inputs of the default apply_config_settings mode (issue 3, 13.1.5.1) and the get_local_map input with a null map (issue 2, 18.4.3.6); its first issue, 18.2.3.4, concerns no known input.
 
@@ -661,9 +664,13 @@ A `static` entry carries the same evidence as a two-state entry, and its cause i
 
 An entry may also carry `verilator_match`, the name of a reproducer. It is for a test that Verilator 5.054 matches only through a difference from IEEE 1800-2023, which the reproducer shows, so the match is no evidence for a tag. Such a test stays untagged and has an entry like any known difference, although its Verilator record is a pass. The entry's kind is runtime, the kind a conforming simulator shows, and its cause is library or interpretation. `reproduce` rebuilds that reproducer as well.
 
-`python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. With `--results`, the known records of a combined runner JSON must match the entries without `verilator_match`, and the entries with it must be pass records. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded; Check runs both.
+`python3 tools/known_causes.py check` keeps the record equal to the tests: exactly one entry for each two-state test whose `:oracle:` lacks verilator@5.054, the current input fingerprint, library text that exists in the pinned files, clauses of 1800.2-2020 and controls that are tagged tests. A comment-only edit moves the fingerprint with `tools/code_identity.py refresh`, which first shows that the code is unchanged. The optional `--results` check expects `known` for every two-state entry without `verilator_match` and `pass` for entries with it. Only the two packer tests carry that field. This stricter check would flag the two other spec-only matches from December 27. `reproduce` rebuilds the reproducers and checks that Verilator still accepts or rejects them as recorded. Check runs `check` without `--results` and runs `reproduce`.
 
-For kirimasim, `summary` separates 2432 inputs that measure a simulator against the standard from 397 inputs that the pinned library keeps from their expectation on any simulator (library and interpretation causes, including the one `static` entry); no input is unassigned. The measurable inputs are the 2347 tagged tests, the simulator and condition causes and the seven four-state tests without an entry. `candidates` lists the 418 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete; adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
+For kirimasim, `summary` groups 2,432 tests for measuring simulator behavior (2,347 tagged, 21 simulator, 57 condition and seven four-state tests without an entry). The other 397 have a library or interpretation cause. They include the one `static` entry. All tests are classified.
+
+The [December 29, 2026 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) shows how these classifications relate to actual results. Of those 397 tests, kirimasim 0.7.5 failed 392 (325 library and 67 interpretation), skipped four that require DPI and matched the [test of two waiting processes](#two-processes-waiting-for-one-resource). [Per-test results](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/kirimasim.json)
+
+`candidates` lists the 418 entries for human review, interpretations first, then library and simulator causes. The record holds no output value of the pinned library. The classification is complete. Adding such values would change the record's format, so it needs a proposal and the user's confirmation first.
 
 ## Pinned-library limitations
 

@@ -19,7 +19,7 @@ kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_
 
 ## テストの段階の決め方
 
-記録は[`coverage/kirimasim_stages.json`](../coverage/kirimasim_stages.json)で、[`tools/kirimasim_stages.py`](../tools/kirimasim_stages.py)が検査します。Checkはpushのたびにこの検査を実行します。
+記録は[`coverage/kirimasim_stages.json`](../coverage/kirimasim_stages.json)で、[`tools/kirimasim_stages.py`](../tools/kirimasim_stages.py)が検査します。Check は `main` への push、プルリクエスト、手動実行でこの検査を行います。
 
 段階2〜6は、それぞれのUVMの部分を使っていることを見つける正規表現（marker）を持ちます。toolは、テストと、テストが`tests/`の下から集めるfile（`:files:`と、そこからincludeするfile）を、commentとstring literalを除いてから探します。テストの段階は、markerが一致する最も高い段階で、どれも一致しなければ段階1です。analysis portにも書くdriverのように2つの段階のmarkerを持つテストは、simulatorが両方の部分を必要とするため、高い方の段階になります。
 
@@ -38,7 +38,7 @@ kirimasimのリリース版0.4.0では、2,824入力のうち2,588件で型`uvm_
 
 markerで決められないテストの段階は、英語と日本語の理由を付けたoverrideで決めます。段階0になるのはこの方法だけです。[test_uvm_pkg_import_only_reaches_package_items](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv)はuvm_pkgをimportし、1つのenum値をimportとpackage名の両方から名指しするだけで、UVM objectを作らず、run_testも呼びません。期待値は1.4.5とF.2.2.4から導き、Verilator 5.054のseed 1と73で一致します。
 
-どの段階でもuvm_pkg全体をcompileします。そのため、library内のどこかにsimulatorがcompileできない構文があれば、すべての段階が止まります。現在の記録はこの状態です。段階が表すのは、テストがpackageそのものに加えてelaborateし実行するもの、つまり特殊化するparameter付きclassと、実行するlibraryのcodeです。
+どの段階でもuvm_pkg全体をcompileします。そのため、library内のどこかにsimulatorがcompileできない構文があれば、すべての段階が止まります。リリース版 0.4.0 の測定ではこの制約がありました。段階が表すのは、テストがpackageそのものに加えてelaborateし実行するもの、つまり特殊化するparameter付きclassと、実行するlibraryのcodeです。
 
 ## 短いセット
 
@@ -67,6 +67,23 @@ kirimasimの測定には、ローカルで使える実行ファイルが必要�
 段階別の集計には、通過したテストのうち、実行時に一致した件数と期待どおりコンパイル時に拒否された件数が表示されます。JSONでも各段階の `pass_kinds` に記録します。
 
 ## kirimasimの現在の記録の段階別の内訳
+
+### 2026年12月29日の Nightly（kirimasim 0.7.5）
+
+[この回](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595)では、kirimasim `4e16e400`、スイート `d70d4cfe`、Accellera UVM 2020.3.2 を使いました。既定シード、DPI 無効、1件の上限は900秒です。[テストごとの判定](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/kirimasim.json)を[段階の定義](../coverage/kirimasim_stages.json)で集計しました。一致は実行時の一致と期待どおりのコンパイル拒否の合計です。
+
+| 段階と機能 | 対象 | 一致 | 実行時一致 | 期待どおりの拒否 | 失敗 | 未対応 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 · `uvm_pkg` | 1 | 1 | 1 | 0 | 0 | 0 |
+| 1 · `run_test` | 1,038 | 895 | 847 | 48 | 125 | 18 |
+| 2 · factory | 103 | 94 | 91 | 3 | 8 | 1 |
+| 3 · `config_db` | 114 | 96 | 65 | 31 | 15 | 3 |
+| 4 · sequence | 340 | 278 | 274 | 4 | 61 | 1 |
+| 5 · TLM | 252 | 232 | 229 | 3 | 20 | 0 |
+| 6 · レジスタ層 | 981 | 780 | 770 | 10 | 163 | 38 |
+| 計 | 2,829 | 2,376 | 2,277 | 99 | 392 | 61 |
+
+[前回](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/latest/previous/kirimasim.json)と同じスイートで、判定が変わったのは[レジスタの設定幅と公開型の照合](../tests/u17/test_register_global_configured_widths_match_public_type_declarations.sv)だけです。未対応から一致に変わり、未対応の残り61件はすべて DPI が必要なため実行を見送ったものです。[最新の段階別結果](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirimasimの立ち上げ段階別)
 
 ### 12月4日の開発ビルドと短いセット
 

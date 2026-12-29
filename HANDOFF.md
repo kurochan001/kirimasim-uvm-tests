@@ -4,6 +4,12 @@
 
 2026-12-07：kirimasim シリーズのレビューが残したことは [docs/notes/claude-code-handoff-2026-12-07.ja.md](docs/notes/claude-code-handoff-2026-12-07.ja.md) にあります（English: [docs/notes/claude-code-handoff-2026-12-07.md](docs/notes/claude-code-handoff-2026-12-07.md)）。
 
+## 2026-12-29 夜間実行と比較条件
+
+[12月29日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595) では、スイート `d70d4cfe`、Accellera UVM 2020.3.2、kirimasim 0.7.5 で全2,829件中2,376件が一致し、392件が失敗しました。未対応61件はすべて DPI が必要で実行を見送ったテストです。[実測結果と条件](docs/results.ja.md#現在のスナップショット) · [開発ハンドオフ](docs/handoff.ja.md)
+
+[12月27日の Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) は成功しましたが、報告の宣言が変わったため Verilator のタグ付き検査は固定の1件だけです。同日付の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) は宣言を9件追加する前の `8af47fc7` で実行しています。
+
 ## 2026-12-16 Ghostのライブラリ方式とNightlyの更新
 
 固定版UVM 2020.3.2、スイート `0ba1ef88` の全2,826件をシード1・73で再測定しました。各シードで2,432件通過、394件失敗。前回の「その他」96件のうち、実行条件を直した60件と意図したUVMエラーの報告内容を照合した33件が通過し、1件は現行台帳のAccellera UVM実装に入ります。残る2件はリソースの変更待ちとHDLのforce解除です。[結果と残件](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定) · [測定手順](docs/testing.ja.md#ghost-を2シードで測定する) · ローカルの照合記録 `out/ghost-pinned-20261216-bVkcUn/audit.json`
@@ -13,6 +19,8 @@
 12月13日に、固定版のUVMは2020.3.2になりました（`main`の`e68e039a`）。Nightlyのレポートにある Lyra の行は、12月5日に2020.3.1で測ったもので、`lyra (UVM 2020.3.1)`と表示されています。版の違いだけを見るため、12月5日と同じ実行ファイル（Lyra `3bdf49ae`を`bazel build -c opt //:lyra`でビルドしたもの、`version`は`build 118168e2a235`）で、全2,826入力を2020.3.2で測り直してください。条件は12月5日と同じで、既定のシードで1回、`--timeout 3600`、16並列です。期待値、タグ、原因の記録は変えません。
 
 12月18日の追記：`main`のテストは2,829件になりました。測定は全2,829件で行ってください。版だけの違いを見る比較には、12月5日の後に加わった3件と、`:uvm:`と`:oracle:`以外の入力も変わった30件を除いた2,796件を使います。変わった30件は、`u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte`、`uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle`、`uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state`、`uF/test_pinned_core_extra_hook_control_dispatches_all_twenty_six_standard_methods`と、`uF/test_core_service_concrete_extension_must_implement_*`の26件です。
+
+**12月29日の追記**　測定対象は全2,829件のままです。12月5日（`2c0bff25`）と `d70d4cfe` の比較では、上記の2,796件から[報告の許可条件](docs/testing.ja.md#時間単位とreportの宣言)が変わった9件を除くと、比較候補は2,787件です。ライブラリのlock、`:uvm:`、`:oracle:`、正規表現用のラッパーが参照するUVMの版の違いは除外して照合しました。このうち61件は両版とも Lyra の runner が DPI のため実行を見送るので、実行対象は2,726件です。[`run_lyra.py`](tools/run_lyra.py) のコンパイラ選択と内部エラー判定も変わりました。差をUVMの版に帰属させる前に、runner、C++コンパイラ、実行条件を揃えて確認してください。
 
 WSL2では、次のとおりにしてください。`main`にはcommitもpushもしないでください。PRも作らないでください。
 
@@ -232,9 +240,15 @@ tail -n 10 "$run/full.err"
 
 ## English
 
+**Nightly and comparison conditions (December 29, 2026).** In the [December 29 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595), kirimasim 0.7.5 with Accellera UVM 2020.3.2 matched 2,376 of 2,829 tests at `d70d4cfe`. There were 392 failures. All 61 unsupported cases were skipped because they need DPI. [Measurements and conditions](docs/results.md#current-snapshot) · [Development handoff](docs/handoff.md)
+
+The [December 27 Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) passed. A change to the report declarations limited its tagged Verilator selection to one fixed canary. The [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) dated the same day used `8af47fc7`, before nine tests gained declarations.
+
 **Ghost library-mode retest (December 16).** At seeds 1 and 73, Ghost passed 2,432 of 2,826 tests on suite `0ba1ef88` with UVM 2020.3.2. Of the 96 previous “other” failures, 60 matched with corrected runner options, 33 matched after checking the intended reports and one now counts as an Accellera UVM implementation difference. Resource modification and HDL force release remain open. [Results and follow-up](docs/ghost-dual-handoff.md#december-16-library-mode-retest) · [Run instructions](docs/testing.md#running-ghost-at-two-seeds)
 
 **Request to WSL2: Lyra 3bdf49ae with UVM 2020.3.2 (December 14).** Since December 13 the pinned UVM is 2020.3.2 (`main` at `e68e039a`). The Lyra row of the Nightly report is the December 5 run with 2020.3.1, shown as `lyra (UVM 2020.3.1)`. To see the change of the release alone, the request is to run all 2,826 inputs again with 2020.3.2 and the executable of December 5 (Lyra `3bdf49ae` built with `bazel build -c opt //:lyra`, version `build 118168e2a235`), under the conditions of that run: the default seed once, `--timeout 3600` and 16 tests at a time. The expectations, tags and cause record stay unchanged. Added on December 18: `main` now has 2,829 tests, so the run covers all 2,829. The comparison of the releases alone uses 2,796 of them, without the three tests added since December 5 and the 30 whose inputs changed beyond `:uvm:` and `:oracle:`, which the Japanese section names. The steps are in the Japanese section above: update the checkout and fetch 2020.3.2, check the SHA-256 of the executable, run `tools/run_lyra.py` while watching memory, check the record for memory errors, time-outs and local paths, and push it unchanged on the orphan branch `transfer/uvm-2020.3.2-lyra` with `SHA256SUMS` and `RUN.txt`, without committing to `main`. The Mac imports it and then deletes the branch.
+
+**Lyra comparison update (December 29).** Still select all 2,829 tests. Of the 2,796 cases identified above, nine changed [report permissions](docs/testing.md#time-unit-and-report-declarations) between December 5 (`2c0bff25`) and `d70d4cfe`, leaving 2,787 comparison candidates. This comparison disregards the library lock, `:uvm:`, `:oracle:` and the UVM version referenced by the regex wrapper. The Lyra runner skips the same 61 DPI cases in both releases, leaving 2,726 cases to run. [`run_lyra.py`](tools/run_lyra.py) also changed how it selects the compiler and detects internal errors. Match the runner, C++ compiler and execution settings before attributing a difference to the UVM release.
 
 **Ghost with UVM 2020.3.2 (December 14).** On the Mac, Ghost ran all 2,826 inputs of `e68e039a` in library mode at seeds 1 and 73, with the executable `bab5ba40edd9`, the DPI library and the profiles of December 4. The 5,652 trials took 3 hours 17 minutes, three at a time, with no crash or timeout, and each seed had 2,339 passes and 487 failures. Eight verdicts changed from December 4: the six tests whose pinned-library differences 2020.3.2 removed pass, the order of the pre-abort callbacks, which 2020.3.2 changed, fails, and the revised constant-field fixture passes. The merged record is imported into the `results` branch as a local run, and the report's Ghost row is this run. The evidence is in `out/ghost-main-20261213-uvm202032/` on the Mac. [Results and comparison](docs/ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032)
 

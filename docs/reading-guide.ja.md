@@ -59,7 +59,7 @@ runnerはビルドと実行の環境を供給するため、検査系のbackend�
 
 シミュレーション用のケースでは、実行スクリプト（runner）が`UT: `で始まる行を順序どおり`.expected`ファイルと比較し、指定した終了コードや診断も確認します。ログ全体が期待出力ではありません。[観測する出力](testing.ja.md#何を観測するか)で説明しています。
 
-`pass`は指定した検査の一致、`fail`は検査条件の相違、`known`は固定版での確認タグがないVerilatorケースの差分を記録します。`unsupported`は、測定対象のシミュレータ（kirimasim、Icarus Verilog、Lyra）が未対応機能を報告した場合と、DPIを要求するテストをrunnerが実行せずに記録した場合があります。後ろ2つは成功を表しません。[判定の定義](faq.ja.md#q5-passfailknownunsupportedはどう違いますか)を参照してください。
+`pass`は指定した検査の一致、`fail`は検査条件の相違、`known`は固定版での確認タグがないVerilatorケースの差分を記録します。`unsupported`は、測定対象のシミュレータ（kirimasim、Icarus Verilog、Lyra）が未対応機能を報告した場合と、DPIを要求するテストをrunnerが実行せずに記録した場合があります。Xezim で `unsupported` になるのは DPI 必須のため実行を見送った場合だけです。`known` と `unsupported` は一致に数えません。[判定の定義](faq.ja.md#q5-passfailknownunsupportedはどう違いますか)を参照してください。
 
 このリポジトリの`elaboration`ケースは、不正な設計をコンパイラが拒否することを期待し、実行時のseedは使いません。`simulation`ケースはモデルを実行します。両seedの一致だけでは、X／Zを含む4-stateへの対応を示しません。[seedとコンパイル検査の件数](faq.ja.md#q201-全2778テストを2-seedで実行しましたか)を参照してください。
 
@@ -72,6 +72,8 @@ runnerはビルドと実行の環境を供給するため、検査系のbackend�
 差分が出た場合は、変更前に引用した規則、期待する観測、検査系の準備を確認し、期待値の誤りが疑われる場合の報告と修正は[Q18](faq.ja.md#q18-期待値の誤りはどう報告修正しますか)の手順を使います。
 
 ## 結果JSONを開く
+
+次の例ではローカルの実行結果を読みます。`tests[test_id]` に `status` があり、差分の理由がある場合は `reason` に記録されます。[Nightly の公開用 JSON](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/latest/kirimasim.json) では `tests[test_id]` が判定文字列そのものです。失敗の理由は `run_url` からジョブのログをたどって確認できます。
 
 `configuration`は要求した設定を記録するため、`seeds`の一覧だけでは各seedの実行を示さず、Verilatorで最初の不一致が後続seedの実行を止める理由は[Q14](faq.ja.md#q14-seedを2つ変えれば決定性や4値の動作も証明できますか)で説明しています。
 

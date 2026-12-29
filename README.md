@@ -14,6 +14,8 @@ A simulator conformance test suite for IEEE 1800.2-2020, the Universal Verificat
 
 The suite supports **Accellera UVM 2020.3.2**. Local runs and CI use this release by default, as pinned in [`third_party/uvm.lock`](third_party/uvm.lock).
 
+[Comparison with the two modes of Kirima UVM](docs/results.md#comparison-with-kirima-uvm) shows what changes when the simulator stays the same and the library changes.
+
 See **[Problems found in the Accellera UVM reference implementation](docs/uvm-findings.md)** for the three issues we reported to Accellera, other findings, results by simulator and tests comparing UVM 2020.3.1 with 2020.3.2.
 
 [Comparison with the 27 cases in Accellera uvm-tests PR #1](docs/accellera-pr1.md) maps each case to existing coverage, two new standard tests, compatibility and diagnostic checks, runner tests or exclusions.
@@ -40,11 +42,11 @@ Matches include both expected runtime observations and expected compiler rejecti
 
 ## UVM progress
 
-![kirimasim passed 31 representatives on December 4 and matched 2,277 of 2,826 tests with UVM 2020.3.2 on December 17](docs/images/uvm-bringup-progress.svg)
+![All 31 representatives passed on December 4. On December 29, kirimasim 0.7.5 matched 2,376 of 2,829 tests with UVM 2020.3.2.](docs/images/uvm-bringup-progress.svg)
 
 On December 4, 2026, kirimasim passed the [31 representatives](docs/kirimasim-stages.md#december-4-development-short-sets), including the [stage-0 package import](tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv), with UVM 2020.3.1. The 124 trials combined seeds 1 and 73 with the `vm` and `native` tiers. The [December 12 build](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/48952383796) also ran UVM 2020.3.2, which [became the pinned release on December 13](docs/history.md#2026-12-13-the-pinned-uvm-moves-to-202032).
 
-In the [December 17 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49929483020), **kirimasim 0.6.2 matched 2,277 of 2,826 tests**. The 379 failures comprised 314 UVM implementation differences and 65 spec interpretation differences. Another 170 tests were unsupported. [Latest results by stage](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#by-kirimasim-bring-up-stage)
+In the [December 29 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595), **kirimasim 0.7.5 matched 2,376 of 2,829 tests (84.0%)**. These comprised 2,277 runtime matches and 99 expected compiler rejections. The cause record classifies the 392 failures as 325 UVM implementation differences and 67 spec interpretation differences. All 61 unsupported tests required DPI and were skipped. [Breakdown by stage](docs/kirimasim-stages.md#current-kirimasim-records-by-stage)
 
 ## Contents
 
@@ -125,11 +127,17 @@ A mismatch in a spec-only test is recorded as `known`. A mismatch in a tagged te
 Each runtime model is built once and run in a fresh process for each seed.
 All Verilator models use `--timescale 1ns/1ps`; [Time unit and report declarations](docs/testing.md#time-unit-and-report-declarations) explains the permitted default-server `UVM_ERROR`/`UVM_FATAL` lines and their clause basis.
 
-For kirimasim, replace `/path/to/kirimasim` with the installed executable's path; [the runner guide](docs/testing.md#running-the-suite) explains test selection and result files.
+For kirimasim, replace `/path/to/kirimasim` with the executable path. The example uses the Nightly default seed and 900-second limit per test, including compilation. Omitting `--timeout` gives a 300-second limit. [Runner options and result files](docs/testing.md#running-the-suite)
 
 ```sh
-python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim -j 8 \
+python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim --timeout 900 -j 8 \
   --json out/kirimasim.json
+```
+
+A full run exits with code `1` if any test fails or is unsupported. The 61 skipped DPI tests count as unsupported. After the run, inspect the results by stage.
+
+```sh
+python3 tools/kirimasim_stages.py summary --results out/kirimasim.json
 ```
 
 To follow kirimasim stage by stage, pass a short set instead, such as `$(python3 tools/kirimasim_stages.py short --upto 1)`; [the short sets](docs/kirimasim-stages.md#short-sets) list the representatives of each stage.
@@ -144,22 +152,23 @@ by Git; local results are not published automatically, while
 
 ## Current results
 
-### Measurements as of December 17, 2026
+### Measurements as of December 29, 2026
 
-The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/README.md#latest-results-per-simulator) lists each run's test count and [outcomes](docs/reading-guide.md#read-a-result). **Every row predates the three standard tests added on December 17 and 18.** The [December 17 Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49972967190) matched all five Verilator checks, including the two tests added that day, one fixed canary, the compatibility check and the diagnostic example. See the [Nightly chart](#nightly-results) for subsequent results.
+The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blob/db684148df8074f93ec33329783220bda065092a/README.md#latest-results-per-simulator) gives the latest record for each simulator. **The first three rows cover the same 2,829 tests.** Measurement dates and conditions vary by row. See the [Nightly chart](#nightly-results) for subsequent results.
 
 | Simulator | Date (UTC) | Tests | Matches | Runtime / rejection | Fail | Known | Unsupported |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim 0.6.2 `00e538d1` | 12-17 | 2,826 | 2,277 | 2,178 / 99 | 379 | 0 | 170 |
-| iverilog-uvm `b69e6398` | 12-17 | 2,826 | 2,249 | 2,247 / 2 | 516 | 0 | 61 |
-| Xezim 0.11.7 `22973b49` | 12-17 | 2,826 | 2,244 | 2,224 / 20 | 521 | 0 | 61 |
-| Verilator 5.054 | 12-14 | 2,818 | 2,350 | 2,255 / 95 | 0 | 468 | 0 |
+| kirimasim 0.7.5 `4e16e400` | 12-29 | 2,829 | 2,376 | 2,277 / 99 | 392 | 0 | 61 |
+| iverilog-uvm `998f5bd2` | 12-29 | 2,829 | 2,254 | 2,252 / 2 | 514 | 0 | 61 |
+| Xezim 0.11.8 `8138069b` | 12-29 | 2,829 | 2,291 | 2,271 / 20 | 477 | 0 | 61 |
+| Verilator 5.054 | 12-27 | 2,821 | 2,351 | 2,256 / 95 | 0 | 470 | 0 |
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
 | Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
-- **Nightly and Ghost** used suite `0ba1ef88` and UVM 2020.3.2. Ghost ran locally and required a match at both seeds 1 and 73. Its 394 failures comprised 327 UVM implementation differences, 65 spec interpretation differences and two other failures. [Why 93 more tests matched](docs/ghost-dual-handoff.md#december-16-library-mode-retest)
-- **Verilator** ran the [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/49132818743) on the two-state cases at `e68e039a` with UVM 2020.3.2 and runtime seeds 1 and 73. The 2,350 matches include [all 2,347 tests tagged at the time](https://github.com/kurochan001/kirimasim-uvm-tests/blob/e68e039a4a84191bf6de0e63322f33d52fcf165b/README.md#running-the-suite) and three spec-only tests. The [resource pool test change](docs/known-differences.md#virtual-methods-of-the-resource-pool) removed one tag. Since then two tagged tests were added and the [test of two waiting processes](docs/known-differences.md#two-processes-waiting-for-one-resource) lost its tag, so 2,347 are tagged now.
-- **Lyra** ran locally at `2c0bff25` with UVM 2020.3.1 and its default seed. In the [comparison with official Icarus Verilog](docs/results.md#icarus-verilog-and-lyra-comparison), the official builds stopped while processing the UVM package. The iverilog-uvm row above covers a separate fork.
+- **Nightly** ran suite `d70d4cfe` with Accellera UVM 2020.3.2 and DPI disabled. kirimasim used its default seed. For iverilog-uvm and Xezim, a match required both seeds 1 and 73.
+- **Verilator** ran the [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) at `8af47fc7`, before nine [report declarations](docs/testing.md#time-unit-and-report-declarations) were added. It excluded the eight four-state tests. With UVM 2020.3.2 and runtime seeds 1 and 73, all 2,347 tagged tests and four spec-only tests matched. [Why 470 cases were known differences](docs/results.md#current-snapshot)
+- **Lyra** ran locally at `2c0bff25` with UVM 2020.3.1 and its default seed. The [comparison with official Icarus Verilog](docs/results.md#icarus-verilog-and-lyra-comparison) covers different builds from the iverilog-uvm fork above.
+- **Ghost** ran locally at `0ba1ef88` with UVM 2020.3.2. A match required both seeds 1 and 73. [December 16 retest](docs/ghost-dual-handoff.md#december-16-library-mode-retest)
 
 Matches exclude `known` and `unsupported` results. Unmeasured tests count as neither matches nor failures. A match rate alone cannot establish conformance. [Earlier measurements and alternate conditions](docs/results.md#current-snapshot) include VPI and DPI checks that rerun existing tests under different conditions, so their counts stay outside the suite total.
 
@@ -243,8 +252,13 @@ This repository is part of the kirimasim series. [kirimasim's README](https://gi
 | [kirimasim](https://github.com/kurochan001/kirimasim) | The SystemVerilog simulator |
 | [kirimasim-tests](https://github.com/kurochan001/kirimasim-tests) | Conformance tests of IEEE 1800-2023 for simulators |
 | [kirimasim-uvm-tests](https://github.com/kurochan001/kirimasim-uvm-tests) | Conformance tests of IEEE 1800.2-2020 (UVM) for simulators (this repository) |
+| [kirima-uvm](https://github.com/kurochan001/kirima-uvm) | UVM library based on Accellera 2020.3.2. This suite [compares its compatible and fix modes](docs/results.md#comparison-with-kirima-uvm) |
 | [kirimasim-regress](https://github.com/kurochan001/kirimasim-regress) | Regression testing from a verification plan, with Excel reports |
 | [kirimasim-unr](https://github.com/kurochan001/kirimasim-unr) | Analysis of uncovered points using kirimasim results and code coverage |
+| [kirimasim-formal](https://github.com/kurochan001/kirimasim-formal) | Bounded model checker forked from InFormal |
+| [kirimasim-formal-native](https://github.com/kurochan001/kirimasim-formal-native) | Bounded model checker built with slang and Z3 |
+| [kirimasim-formal-tests](https://github.com/kurochan001/kirimasim-formal-tests) | Shared tests for the two checkers and counterexample replay in kirimasim |
+| [kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode) | VS Code extension for creating verification environments, running checks and viewing results |
 | [kirimasim-bench](https://github.com/kurochan001/kirimasim-bench) | Speed comparisons of SystemVerilog simulators by one written method |
 | [kirimaspice](https://github.com/kurochan001/kirimaspice) | The sister project: a SPICE circuit simulator |
 | [kirimasim-ams](https://github.com/kurochan001/kirimasim-ams) | The VPI bridge for mixed-signal simulation with kirimaspice |
@@ -253,7 +267,7 @@ This repository is part of the kirimasim series. [kirimasim's README](https://gi
 | [kurochan001/slang](https://github.com/kurochan001/slang) | The fork of slang that kirimasim builds its front end from |
 | [kirima-meta](https://github.com/kurochan001/kirima-meta) | The meta repository that manages the revisions, builds and cross-repository reviews of the series |
 
-Four more repositories are outside the revisions that kirima-meta manages. [kirimasim-formal](https://github.com/kurochan001/kirimasim-formal) and [kirimasim-formal-native](https://github.com/kurochan001/kirimasim-formal-native) are bounded formal checkers, [kirimasim-formal-tests](https://github.com/kurochan001/kirimasim-formal-tests) compares the two and replays their counterexamples in kirimasim, and [kirimasim-vscode](https://github.com/kurochan001/kirimasim-vscode) displays saved verification results.
+The managed projects also include `kirimasim-uvm-template`, a UVM environment template used by `kirimasim-uvm-builder` in a browser and `kirimasim-vscode` in the editor. [Series diagram and links to all repositories](https://github.com/kurochan001/kirimasim#related-repositories)
 
 ## License
 
