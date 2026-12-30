@@ -36,6 +36,24 @@ The [December 27 local comparison](history.md#2026-12-27-the-suite-with-the-two-
 
 Every verdict and recorded reason in compatible mode agreed with the official release. In fix mode, 329 failures became matches and no matches became failures. The table shows measurements before the report declarations changed. [Subsequent retests](history.md#2026-12-27-declarations-for-the-two-allocation-policy-tests) covered selected cases only.
 
+#### Paired Nightly results on December 30, 2026
+
+The [comparison from this run](https://github.com/kurochan001/kirimasim-uvm-tests/blob/2078d7a05144aa2e98ac4f6f0ad0d25e1e10fbc4/README.md#kirima-uvm-fix-vs-accellera-uvm) covers 2,829 tests in each pair. The same 61 tests required DPI and were unsupported throughout.
+
+| Simulator | Accellera matches | Kirima fix matches | Only Kirima fix | Only Accellera |
+| --- | ---: | ---: | ---: | ---: |
+| kirimasim `9f103dfb` | 2,376 | 2,712 | 336 | 0 |
+| iverilog-uvm `d199cc16` | 2,254 | 0 | 0 | 2,254 |
+| Xezim `51ef8736` | 2,291 | 2,580 | 299 | 10 |
+
+Of the ten Xezim tests that matched only with Accellera, eight exercise the register TLM adapter, one checks prediction after register relocation and one checks `randc` in the sequence library. The [job log](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163226132356) shows the observed and expected values.
+
+#### Shared compilation error on iverilog-uvm
+
+In the [December 30 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938), [iverilog-uvm `d199cc16`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) with Kirima UVM v2020.3.2-1 in fix mode reported `uvm_vreg.svh:647: syntax error` first for all 2,768 attempted tests on [seed 1](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041270) and [seed 73](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041355). The 61 DPI tests were unsupported. The shared package stopped compilation before the tests could exercise their individual behavior.
+
+In a separate local probe, `3573b130` rejected the assignment `(this.r).owner = 1;` and accepted `this.r.owner = 1;`. Removing the parentheses from the assignment target `(REGION).XvregX` in an isolated copy of `fix_vreg_region.svh` exposed another error at `uvm_reg_adapter.svh:273`. After also changing `(GP).` to `GP.` in `fix_tlm_bus2reg_bytes.svh`, the [package import test](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) matched. The published counts exclude this one-test experiment.
+
 ### Scope and earlier measurements
 
 Runtime matches, compiler rejections and unmeasured inputs describe different execution conditions; [Read a result](reading-guide.md#read-a-result) explains how to read the counts together.

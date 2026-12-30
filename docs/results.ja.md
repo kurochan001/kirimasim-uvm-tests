@@ -36,6 +36,24 @@
 
 互換モードは公式版と全件の判定と記録された理由が同じでした。修正モードでは失敗329件が一致に変わり、一致から失敗に変わったテストはありません。表は報告の許可条件を変更する前の実測値です。[変更後の再実行](history.ja.md#2026-12-27-割り当てポリシーのテスト2件の宣言)は一部のテストが対象です。
 
+#### 2026年12月30日の Nightly での比較
+
+[同じ実行での比較表](https://github.com/kurochan001/kirimasim-uvm-tests/blob/2078d7a05144aa2e98ac4f6f0ad0d25e1e10fbc4/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)では、各組とも2,829件を測定しました。未対応の61件はすべて DPI が必要なテストです。
+
+| シミュレータ | 公式版で一致 | 修正版で一致 | 修正版だけで一致 | 公式版だけで一致 |
+| --- | ---: | ---: | ---: | ---: |
+| kirimasim `9f103dfb` | 2,376 | 2,712 | 336 | 0 |
+| iverilog-uvm `d199cc16` | 2,254 | 0 | 0 | 2,254 |
+| Xezim `51ef8736` | 2,291 | 2,580 | 299 | 10 |
+
+Xezim で公式版だけが一致した10件は、レジスタの TLM アダプタ8件、レジスタを移動した後の予測1件、シーケンスライブラリの `randc` 1件です。[実行ログ](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163226132356)に各テストの観測値と期待値があります。
+
+#### iverilog-uvm の共通コンパイルエラー
+
+[12月30日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938) で [iverilog-uvm `d199cc16`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) と Kirima UVM v2020.3.2-1 修正モードを組み合わせると、[シード1](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041270)と[シード73](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041355)の両方で、実行対象2,768件の最初の診断がすべて `uvm_vreg.svh:647: syntax error` でした。DPI が必要な61件は未対応です。テストごとの挙動を比較する前に共通のパッケージで停止しています。
+
+手元の `3573b130` では、クラスのメンバーへの代入 `(this.r).owner = 1;` は拒否され、`this.r.owner = 1;` は受理されました。切り分け用のコピーで `fix_vreg_region.svh` の代入先 `(REGION).XvregX` から括弧を外すと、次に `uvm_reg_adapter.svh:273` でエラーになりました。`fix_tlm_bus2reg_bytes.svh` 内の `(GP).` を `GP.` にすると、[パッケージの読み込み](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv)は期待値と一致しました。これは1件の切り分けで、変更したコピーの結果は集計に含めていません。
+
 ### 測定範囲と過去の記録
 
 runtime一致、compiler拒否、未測定入力は実行条件が異なるため、件数を併せて読む方法は[結果を読む](reading-guide.ja.md#結果を読む)を参照してください。

@@ -40,6 +40,8 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 **kirimasim、iverilog-uvm、Xezim は、同じビルドでライブラリを替えて全件を測定します。** シミュレータ名だけの行は Accellera UVM 2020.3.2、`+ Kirima fix` の行は [Kirima UVM v2020.3.2-1](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-1) の[修正版](third_party/kirima-uvm-fix.lock)（`KIRIMA_UVM_FIX_ALL`）です。各組でシード、テスト、期待値、制限時間（1件900秒）をそろえます。[同じ実行で片方だけ一致したテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)も確認できます。修正版の Fail は原因を分類せず「その他」に含めます。
 
+[12月30日の比較](docs/results.ja.md#2026年12月30日の-nightly-での比較)では、Xezim は修正版だけで299件、公式版だけで10件が一致しました。**iverilog-uvm の修正版は一致0件です。** 実行対象2,768件はすべて[同じパッケージのコンパイルエラー](docs/results.ja.md#iverilog-uvm-の共通コンパイルエラー)で停止しました。残り61件は DPI 未対応です。
+
 [![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg?v=20261230-pairs)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
 **図は各シミュレータの最新の公開記録を示します。** Verilator は[全体 Regression](.github/workflows/regression.yml) で2値の2,821件をシード1・73で比較します。Lyra は [x86-64 Linux の手動実行](.github/workflows/lyra-comparison.yml)で既定シードを使います。過去のローカル測定には `local` と表示します。実行日、スイートの版、対象件数は行ごとに異なる場合があります。図をクリックすると、[測定条件と推移](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を確認できます。
