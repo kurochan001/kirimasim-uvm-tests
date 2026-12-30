@@ -3,6 +3,7 @@ digest, the tool versions, the runner fingerprint and the metadata checks."""
 
 import hashlib
 import io
+import json
 import subprocess
 import tarfile
 import tempfile
@@ -92,6 +93,23 @@ class LibraryDigest(Sample):
                 info.size = len(text)
                 archive.addfile(info, io.BytesIO(text))
         return data.getvalue()
+
+    def test_kirima_fix_is_enabled_only_in_the_verified_release(self):
+        guard = b"`define KIRIMA_UVM_MODE_SVH\n"
+        data = self.archive({"kirima/src/kirima/mode.svh": guard + b"`endif\n",
+                             "kirima/KIRIMA.json": json.dumps({
+                                 "name": "kirima-uvm", "version": "1", "official": {"content_sha256": "a"},
+                                 "build_content_sha256": "b"}).encode()})
+        lock = dict(mode="fix", macros=["KIRIMA_UVM_FIX_ALL"], tag="v1",
+                    base_content_sha256="a", build_content_sha256="b",
+                    archive_sha256=hashlib.sha256(data).hexdigest())
+        with self.assertRaisesRegex(ValueError, "archive differs"):
+            fetch_uvm.extract_locked(data + b"x", self.root, lock)
+        with self.assertRaisesRegex(ValueError, "manifest differs"):
+            fetch_uvm.extract_locked(data, self.root, dict(lock, tag="v2"))
+        top = fetch_uvm.extract_locked(data, self.root, lock)
+        self.assertEqual((top / "src/kirima/mode.svh").read_bytes(),
+                         guard + b"`define KIRIMA_UVM_FIX_ALL\n`endif\n")
 
     def test_the_one_top_directory_of_the_archive_is_returned(self):
         top = fetch_uvm.extract(self.archive({"uvm-1.0/src/x.sv": b"one\n"}), self.root)

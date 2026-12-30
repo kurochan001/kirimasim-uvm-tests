@@ -10,11 +10,37 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+import check_uvm_pair
 import run_with_uvm
 import suite_results
 import uvm_common
 
 SCRIPT = Path(__file__).resolve().parent / "run_with_uvm.py"
+
+
+class NightlyPair(unittest.TestCase):
+    def record(self, filename, status):
+        lock = json.loads((check_uvm_pair.THIRD_PARTY / filename).read_text(encoding="utf-8"))
+        return {"simulator": "kirimasim", "version": "v1", "runner_sha256": "r", "runner_changed": False,
+                "configuration": {"uvm": lock["version"], "uvm_commit": lock["commit"],
+                                  "uvm_content_sha256": lock["content_sha256"], "binary_sha256": "b"},
+                "tests": {"u01/test": {"inputs_sha256": "t", "status": status}}}
+
+    def test_only_library_and_outcomes_can_differ(self):
+        pinned = self.record("uvm.lock", "fail")
+        fixed = self.record("kirima-uvm-fix.lock", "pass")
+        tests = set(pinned["tests"])
+        check_uvm_pair.check(pinned, fixed, tests)
+        with self.assertRaisesRegex(ValueError, "library"):
+            check_uvm_pair.check(pinned, pinned, tests)
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            check_uvm_pair.check(pinned, fixed, tests | {"u01/extra"})
+        fixed["tests"]["u01/test"]["inputs_sha256"] = "changed"
+        with self.assertRaisesRegex(ValueError, "inputs"):
+            check_uvm_pair.check(pinned, fixed, tests)
+        fixed["configuration"]["binary_sha256"] = "different"
+        with self.assertRaisesRegex(ValueError, "builds"):
+            check_uvm_pair.check(pinned, fixed, tests)
 
 
 class UseLock(unittest.TestCase):

@@ -19,6 +19,8 @@ third_party/uvm/<version>/, which is not committed.
 --lock names another lock of the same form, such as
 third_party/uvm-2020.3.1.lock, the release pinned until December 13, 2026,
 which tools/run_with_uvm.py can run the suite with for a comparison.
+For third_party/kirima-uvm-fix.lock, verify the release archive before
+enabling the fixes, then check the prepared tree just like every cache hit.
 """
 
 import argparse
@@ -64,6 +66,32 @@ def extract(data: bytes, into: Path) -> Path:
     return into / tops.pop()
 
 
+def extract_locked(data: bytes, into: Path, lock: dict) -> Path:
+    """Prepare the exact library used by the runners in a fresh directory."""
+    if "mode" not in lock:
+        return extract(data, into)
+    if lock["mode"] != "fix" or lock.get("macros") != ["KIRIMA_UVM_FIX_ALL"]:
+        raise ValueError("unsupported UVM build mode")
+    if hashlib.sha256(data).hexdigest() != lock["archive_sha256"]:
+        raise ValueError("Kirima UVM archive differs from the lock")
+    top = extract(data, into)
+    meta = json.loads((top / "KIRIMA.json").read_text(encoding="utf-8"))
+    if (meta["name"] != "kirima-uvm" or "v" + meta["version"] != lock["tag"]
+            or meta["official"]["content_sha256"] != lock["base_content_sha256"]
+            or meta["build_content_sha256"] != lock["build_content_sha256"]):
+        raise ValueError("Kirima UVM manifest differs from the lock")
+
+    # Mirror kirima-uvm's prepare_build.py --mode fix. Keep the runner,
+    # test inputs and compiler flags identical to the Accellera run.
+    mode = top / "src/kirima/mode.svh"
+    source = mode.read_bytes()
+    guard = b"`define KIRIMA_UVM_MODE_SVH\n"
+    if source.count(guard) != 1:
+        raise ValueError("unexpected Kirima UVM mode header")
+    mode.write_bytes(source.replace(guard, guard + b"`define KIRIMA_UVM_FIX_ALL\n"))
+    return top
+
+
 def check(target: Path, lock: dict) -> str:
     """Why the copy at target is not the locked release, or "" if it is."""
     if not target.is_dir():
@@ -96,7 +124,10 @@ def main() -> int:
             return 1
         with tempfile.TemporaryDirectory() as tmp:
             try:
-                top = extract(data, Path(tmp))
+                top = extract_locked(data, Path(tmp), lock)
+            except (ValueError, KeyError) as problem:
+                print(f"cannot prepare UVM {lock['version']}: {problem}", file=sys.stderr)
+                return 1
             except (tarfile.TarError, OSError, EOFError) as problem:
                 # A host can answer with a page instead of the archive.
                 print(f"the download is not the archive ({problem}; it begins with "

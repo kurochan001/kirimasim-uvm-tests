@@ -399,6 +399,24 @@ class Update(unittest.TestCase):
         for part in ("library", "interpretation", "combined", "fail"):
             self.assertIn(f'<rect class="c-{part}"', chart)
 
+    def test_kirima_fix_shares_the_build_and_has_its_own_history_and_comparison(self):
+        pinned = self.kirimasim(["pass", "fail", "fail", "unsupported"])
+        fixed = self.kirimasim(["pass", "fail", "pass", "unsupported"])
+        fixed["configuration"] = {"uvm": history.KIRIMA_LOCK["version"]}
+        track = history.KIRIMA_TRACK
+        run = self.add("2026-12-30T10:00:00Z", "https://example.test/runs/4", fixed, pinned,
+                       builds={track: "d" * 40, "kirimasim": "d" * 40})
+        self.assertEqual(list(run["simulators"]), ["kirimasim", track])
+        self.assertEqual(run["simulators"][track]["source_commit"], "d" * 40)
+        self.assertEqual(run["releases"][track]["only_release"], 1)
+        self.assertEqual(run["releases"][track]["only_pinned"], 0)
+        self.assertTrue((self.directory / "latest" / f"{track}.json").is_file())
+        for suffix in ("", ".ja"):
+            report = (self.directory / f"README{suffix}.md").read_text(encoding="utf-8")
+            self.assertIn("KIRIMA_UVM_FIX_ALL", report)
+            chart = ET.parse(self.directory / "charts" / f"summary{suffix}.svg")
+            self.assertIn(history.KIRIMA_NAME, list(chart.getroot().itertext()))
+
     def test_a_second_release_is_compared_in_the_report(self):
         pinned = self.kirimasim(["pass", "fail", "fail", "pass"])
         other = result("kirimasim", "kirimasim", dict(zip(
