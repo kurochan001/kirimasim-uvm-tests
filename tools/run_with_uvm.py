@@ -24,8 +24,8 @@ stay those of the pinned release.
 
 tools/run_verilator.py is accepted too, for the measurement before a move of
 the pinned release: its record names the release in "uvm", and it is not
-evidence for an oracle tag, which names the pinned release. Lyra is measured with
-the pinned release.
+evidence for an oracle tag, which names the pinned release. The Kirima UVM
+comparison also supports Xezim and locally built Lyra.
 """
 
 import argparse
@@ -36,7 +36,8 @@ from pathlib import Path
 import suite_results
 import uvm_common
 
-RUNNERS = ("run_kirimasim.py", "run_iverilog.py", "run_verilator.py")
+RUNNERS = ("run_kirimasim.py", "run_iverilog.py", "run_verilator.py",
+           "run_xezim.py", "run_lyra.py")
 
 
 def use_lock(path: Path) -> dict:

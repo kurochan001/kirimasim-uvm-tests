@@ -13,8 +13,8 @@ name: Nightly
 # 900 seconds per test, iverilog-uvm with seeds 1 and 73 in two jobs and Xezim
 # with the same seeds in one job, each pair merged by tools/merge_seeds.py so
 # that a test matches only when it matches on both.
-# The same kirimasim binary also runs every test with Kirima UVM in fix
-# mode. The history keeps a separate series and compares the two libraries.
+# Each build also runs the same tests and seeds with Kirima UVM in fix
+# mode. Merge seeds within a library before comparing the two libraries.
 # The fixed-release Verilator 5.054 checks stay in Check and Regression, and
 # Lyra is measured locally.
 #
@@ -255,7 +255,7 @@ jobs:
           path: ~/iverilog-uvm
           key: iverilog-uvm-${{ steps.head.outputs.sha }}-ubuntu-24.04
 
-  # One job for each seed. The address space of each process is limited: in
+  # One job per library and seed. The address space of each process is limited: in
   # the December 5 measurement, vvp kept allocating memory in three tests.
   iverilog-uvm:
     needs: iverilog-uvm-build
@@ -265,6 +265,7 @@ jobs:
       fail-fast: false
       matrix:
         seed: [1, 73]
+        library: [uvm, kirima-uvm-fix]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -284,32 +285,22 @@ jobs:
       - name: Fetch the UVM library
         uses: ./.github/actions/fetch-uvm-release
         with:
-          lock: third_party/uvm.lock
+          lock: third_party/${{ matrix.library }}.lock
 
       - name: Run the suite
         timeout-minutes: 285
         env:
+          LIBRARY: ${{ matrix.library }}
           SEED: ${{ matrix.seed }}
         run: |
-          mkdir -p seeds
           ulimit -v 4194304
-          out="seeds/iverilog-uvm-seed-$SEED"
-          status=0
-          python3 tools/run_iverilog.py --variant iverilog-uvm \
-            --iverilog "$HOME/iverilog-uvm/bin/iverilog" --seed "$SEED" --timeout 900 \
-            -j "$(nproc)" --json "$out.json" > "$out.log" || status=$?
-          cat "$out.log"
-          echo "Seed $SEED: $(tail -n 1 "$out.log")" >> "$GITHUB_STEP_SUMMARY"
-          if [ "$status" -gt 1 ] || [ ! -f "$out.json" ]; then
-            rm -f "$out.json"
-            echo "::error::The runner of iverilog-uvm ended with status $status and no valid results."
-            exit 1
-          fi
+          bash .github/scripts/run_uvm_seed.sh iverilog-uvm "$LIBRARY" "$SEED" \
+            tools/run_iverilog.py --variant iverilog-uvm --iverilog "$HOME/iverilog-uvm/bin/iverilog"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: seed-iverilog-uvm-${{ matrix.seed }}
+          name: seed-iverilog-uvm-${{ matrix.library }}-${{ matrix.seed }}
           path: seeds/
           if-no-files-found: warn
 
@@ -317,13 +308,12 @@ jobs:
   # own CI builds it: its .cargo/config.toml names clang, llvm-ar and
   # llvm-ranlib, which come from Ubuntu's archive. Xezim commits no Cargo.lock,
   # so the job uploads the lock file of the night's build with its seed
-  # records, which name the crates that the build used. Both seeds
-  # run in this one job, one after the other (a full run took 11 minutes on
-  # December 11); publish merges them so that a test matches only on both.
+  # records, which name the crates that the build used. Keep both libraries
+  # and both seeds in this job so all four use one binary and Cargo.lock.
   xezim:
     if: ${{ !inputs.kirimasim_only }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -357,22 +347,25 @@ jobs:
         with:
           lock: third_party/uvm.lock
 
-      - name: Run the suite
+      - name: Run both Xezim seeds with Accellera UVM
         timeout-minutes: 90
         run: |
           for seed in 1 73; do
-            out="seeds/xezim-seed-$seed"
-            status=0
-            python3 tools/run_xezim.py --xezim xezim/target/release/xezim \
-              --revision "$(cat results/builds/xezim)" --seed "$seed" --timeout 900 \
-              -j "$(nproc)" --json "$out.json" > "$out.log" || status=$?
-            cat "$out.log"
-            echo "Seed $seed: $(tail -n 1 "$out.log")" >> "$GITHUB_STEP_SUMMARY"
-            if [ "$status" -gt 1 ] || [ ! -f "$out.json" ]; then
-              rm -f "$out.json"
-              echo "::error::The runner of Xezim (seed $seed) ended with status $status and no valid results."
-              exit 1
-            fi
+            bash .github/scripts/run_uvm_seed.sh xezim uvm "$seed" \
+              tools/run_xezim.py --xezim xezim/target/release/xezim --revision "$(cat results/builds/xezim)"
+          done
+
+      - name: Fetch Kirima UVM in fix mode
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/kirima-uvm-fix.lock
+
+      - name: Run both Xezim seeds with Kirima UVM in fix mode
+        timeout-minutes: 90
+        run: |
+          for seed in 1 73; do
+            bash .github/scripts/run_uvm_seed.sh xezim kirima-uvm-fix "$seed" \
+              tools/run_xezim.py --xezim xezim/target/release/xezim --revision "$(cat results/builds/xezim)"
           done
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -421,28 +414,26 @@ jobs:
           path: seeds
           merge-multiple: true
 
-      # A test of iverilog-uvm matches only when it matches on both seeds, so
-      # the night has a result of iverilog-uvm only when both seeds have one.
-      - name: Merge the seeds of iverilog-uvm
+      - name: Merge both seeds for each library and verify the pairs
         if: ${{ !inputs.kirimasim_only }}
         run: |
-          if [ -f seeds/iverilog-uvm-seed-1.json ] && [ -f seeds/iverilog-uvm-seed-73.json ]; then
-            python3 tools/merge_seeds.py --output results/iverilog-uvm.json \
-              seeds/iverilog-uvm-seed-1.json seeds/iverilog-uvm-seed-73.json
-          else
-            echo "::warning::A seed of iverilog-uvm has no results, so it is left out of this night."
-          fi
-
-      # The same for the two seeds of Xezim.
-      - name: Merge the seeds of Xezim
-        if: ${{ !inputs.kirimasim_only }}
-        run: |
-          if [ -f seeds/xezim-seed-1.json ] && [ -f seeds/xezim-seed-73.json ]; then
-            python3 tools/merge_seeds.py --output results/xezim.json \
-              seeds/xezim-seed-1.json seeds/xezim-seed-73.json
-          else
-            echo "::warning::A seed of Xezim has no results, so it is left out of this night."
-          fi
+          mkdir -p results
+          merge_seeds() {
+            local prefix="seeds/$1-$2-seed"
+            python3 tools/merge_seeds.py --output "$3" "$prefix-1.json" "$prefix-73.json"
+          }
+          for sim in iverilog-uvm xezim; do
+            if ! merge_seeds "$sim" uvm "results/$sim.json"; then
+              echo "::warning::Incomplete Accellera seeds for $sim. Omitting both records."
+              continue
+            fi
+            if merge_seeds "$sim" kirima-uvm-fix "$sim-fix.json" &&
+               python3 tools/check_uvm_pair.py "results/$sim.json" "$sim-fix.json"; then
+              mv "$sim-fix.json" "results/$sim-fix.json"
+            else
+              echo "::warning::No verified Kirima UVM pair for $sim. Keeping only Accellera."
+            fi
+          done
 
       - name: Check out the results branch
         run: |
@@ -516,7 +507,10 @@ jobs:
           fix=$(python3 -c 'import json; print(json.load(open("third_party/kirima-uvm-fix.lock"))["version"])')
           add_build "kirimasim@$fix" results/kirima-fix.json "$kirimasim_sha"
           add_build iverilog-uvm results/iverilog-uvm.json "$IVERILOG_UVM_SHA"
-          add_build xezim results/xezim.json "$(cat results/builds/xezim 2>/dev/null || true)"
+          add_build "iverilog-uvm@$fix" results/iverilog-uvm-fix.json "$IVERILOG_UVM_SHA"
+          xezim_sha=$(cat results/builds/xezim 2>/dev/null || true)
+          add_build xezim results/xezim.json "$xezim_sha"
+          add_build "xezim@$fix" results/xezim-fix.json "$xezim_sha"
           python3 tools/results_history.py update --history history \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             "${builds[@]}" "${files[@]}" >> "$GITHUB_STEP_SUMMARY"

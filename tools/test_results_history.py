@@ -403,7 +403,7 @@ class Update(unittest.TestCase):
         pinned = self.kirimasim(["pass", "fail", "fail", "unsupported"])
         fixed = self.kirimasim(["pass", "fail", "pass", "unsupported"])
         fixed["configuration"] = {"uvm": history.KIRIMA_LOCK["version"]}
-        track = history.KIRIMA_TRACK
+        track = "kirimasim" + history.KIRIMA_SUFFIX
         run = self.add("2026-12-30T10:00:00Z", "https://example.test/runs/4", fixed, pinned,
                        builds={track: "d" * 40, "kirimasim": "d" * 40})
         self.assertEqual(list(run["simulators"]), ["kirimasim", track])
@@ -415,7 +415,27 @@ class Update(unittest.TestCase):
             report = (self.directory / f"README{suffix}.md").read_text(encoding="utf-8")
             self.assertIn("KIRIMA_UVM_FIX_ALL", report)
             chart = ET.parse(self.directory / "charts" / f"summary{suffix}.svg")
-            self.assertIn(history.KIRIMA_NAME, list(chart.getroot().itertext()))
+            self.assertIn("kirimasim + Kirima fix", list(chart.getroot().itertext()))
+
+    def test_latest_kirima_comparison_is_per_simulator_across_partial_runs(self):
+        for day, sim in enumerate(("iverilog-uvm", "xezim", "verilator", "lyra", "kirimasim"), 1):
+            a = self.kirimasim(["pass", "fail", "fail", "unsupported"])
+            b = self.kirimasim(["pass", "fail", "pass", "unsupported"])
+            variant = sim == "iverilog-uvm"
+            for record in (a, b):
+                record["simulator"] = "iverilog" if variant else sim
+                record["name"] = sim
+                record["configuration"] = {"variant": sim} if variant else {}
+            b["configuration"]["uvm"] = history.KIRIMA_LOCK["version"]
+            self.add(f"2026-12-{day:02}T17:00:00Z", f"https://example.test/runs/{day}", a, b)
+        for suffix in ("", ".ja"):
+            report = (self.directory / f"README{suffix}.md").read_text(encoding="utf-8")
+            chart = ET.parse(self.directory / "charts" / f"summary{suffix}.svg")
+            names = list(chart.getroot().itertext())
+            for day, sim in enumerate(("iverilog-uvm", "xezim", "verilator", "lyra", "kirimasim"), 1):
+                self.assertIn(f"runs/{day}) | {sim} | 4 | 1 | 1 |", report)
+                self.assertLess(names.index(sim), names.index(sim + history.FIX_LABEL))
+            self.assertEqual(report.count("KIRIMA_UVM_FIX_ALL"), 1)
 
     def test_a_second_release_is_compared_in_the_report(self):
         pinned = self.kirimasim(["pass", "fail", "fail", "pass"])

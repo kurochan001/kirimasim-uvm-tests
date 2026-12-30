@@ -43,6 +43,24 @@ class NightlyPair(unittest.TestCase):
             check_uvm_pair.check(pinned, fixed, tests)
 
 
+    def test_only_matching_builds_and_both_seeds_can_be_compared(self):
+        for sim in ("iverilog", "xezim", "verilator", "lyra"):
+            pinned = self.record("uvm.lock", "fail")
+            fixed = self.record("kirima-uvm-fix.lock", "pass")
+            for run in (pinned, fixed):
+                run["simulator"] = sim
+                config = run["configuration"]
+                if sim == "iverilog":
+                    config["variant"] = "iverilog-uvm"
+                    config["build_sha256"] = config.pop("binary_sha256")
+                if sim != "lyra":
+                    config["seeds"] = [1, 73]
+            check_uvm_pair.check(pinned, fixed, {"u01/test"})
+            fixed["configuration"]["seed"] = 1
+            with self.assertRaisesRegex(ValueError, "seed"):
+                check_uvm_pair.check(pinned, fixed, {"u01/test"})
+
+
 class UseLock(unittest.TestCase):
     def setUp(self):
         saved = (uvm_common.LOCK, uvm_common.version_problem)
@@ -78,7 +96,9 @@ class UseLock(unittest.TestCase):
             self.assertEqual(uvm_common.version_problem(test), "")
 
     def test_only_the_runners_that_take_another_release(self):
-        for runner in ("tools/run_ghost.py", "tools/run_lyra.py"):
+        for runner in ("run_lyra.py", "run_xezim.py"):
+            self.assertIn(runner, run_with_uvm.RUNNERS)
+        for runner in ("tools/run_ghost.py", "tools/run_verilator_hdl.py"):
             r = subprocess.run([sys.executable, str(SCRIPT), "--lock", str(self.lock), runner],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 2)

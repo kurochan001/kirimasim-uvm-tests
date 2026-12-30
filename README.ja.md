@@ -38,9 +38,9 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 [Nightly](.github/workflows/nightly.yml) は毎晩、[kirimasim](https://github.com/kurochan001/kirimasim)、UVM 対応フォークの [iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm)、[Xezim](https://github.com/aionhw/xezim) の各 `main` をビルドし、UVM 2020.3.2・DPI 無効で規格テスト全件を対象にします。kirimasim は既定シードを使い、残る2つはシード1・73の両方で一致したテストを一致と数えます。DPI が必要な61件は実行を見送り、未対応に含めます。
 
-**kirimasim はライブラリを替えて全件を2回測定します。** 図の `kirimasim` は Accellera UVM 2020.3.2、`kirimasim + Kirima fix` は [Kirima UVM v2020.3.2-1](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-1) の[修正版](third_party/kirima-uvm-fix.lock)（`KIRIMA_UVM_FIX_ALL`）です。実行ファイル、テスト、期待値、既定シード、制限時間（1件900秒）は共通です。[同じ実行で片方だけ一致したテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)も確認できます。修正版の Fail は原因を分類せず「その他」に含めます。
+**kirimasim、iverilog-uvm、Xezim は、同じビルドでライブラリを替えて全件を測定します。** シミュレータ名だけの行は Accellera UVM 2020.3.2、`+ Kirima fix` の行は [Kirima UVM v2020.3.2-1](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-1) の[修正版](third_party/kirima-uvm-fix.lock)（`KIRIMA_UVM_FIX_ALL`）です。各組でシード、テスト、期待値、制限時間（1件900秒）をそろえます。[同じ実行で片方だけ一致したテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)も確認できます。修正版の Fail は原因を分類せず「その他」に含めます。
 
-[![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg?v=20261230-kirima)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
+[![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg?v=20261230-pairs)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
 **図は各シミュレータの最新の公開記録を示します。** Verilator は直近の全体 Regression の2値テスト、Lyra はローカル測定です。実行日、スイートの版、対象件数は行ごとに異なる場合があります。図をクリックすると、[測定条件と推移](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を確認できます。
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that the two full Nightly runs of kirimasim differ only in UVM."""
+"""Check that two full runs of a simulator differ only in UVM."""
 
 import argparse
 import json
@@ -18,14 +18,25 @@ def check(pinned: dict, fixed: dict, tests: set[str]) -> None:
         if (config.pop("uvm") != lock["version"] or config.pop("uvm_commit") != lock["commit"]
                 or config.pop("uvm_content_sha256") != lock["content_sha256"]):
             raise ValueError(f"library does not match {filename}")
-        if (run["simulator"] != "kirimasim" or not config.get("binary_sha256")
+        sim = run["simulator"]
+        if sim not in ("kirimasim", "iverilog", "xezim", "lyra", "verilator"):
+            raise ValueError(f"unsupported simulator {sim}")
+        digest = "build_sha256" if sim == "iverilog" else "binary_sha256"
+        if (config.get(digest) in (None, "", "missing")
                 or not run.get("runner_sha256") or run["runner_changed"]):
-            raise ValueError(f"missing or changed kirimasim runner for {filename}")
-        settings.append((run["version"], run["runner_sha256"], config))
+            raise ValueError(f"missing or changed {sim} runner for {filename}")
+        if sim == "iverilog" and config.get("variant") != "iverilog-uvm":
+            raise ValueError("the comparison requires the iverilog-uvm build")
+        if sim in ("iverilog", "xezim", "verilator"):
+            if config.get("seeds") != [1, 73] or "seed" in config:
+                raise ValueError(f"{sim} requires merged seeds 1 and 73")
+        elif "seed" in config or "seeds" in config:
+            raise ValueError(f"{sim} requires the default seed")
+        settings.append((sim, run["version"], run["runner_sha256"], config))
         if not tests or run["tests"].keys() != tests:
             raise ValueError(f"incomplete suite for {filename}")
     if settings[0] != settings[1]:
-        raise ValueError("the kirimasim builds, runners or options differ")
+        raise ValueError("the simulator builds, runners or options differ")
     for test in sorted(tests):
         a, b = pinned["tests"][test], fixed["tests"][test]
         if (a.get("inputs_changed") or b.get("inputs_changed") or not a.get("inputs_sha256")
@@ -38,13 +49,16 @@ def main() -> None:
     ap.add_argument("pinned", type=Path)
     ap.add_argument("fixed", type=Path)
     args = ap.parse_args()
-    tests = {suite_results.test_id(t) for t in suite_results.find_tests()}
     try:
-        check(json.loads(args.pinned.read_text(encoding="utf-8")),
-              json.loads(args.fixed.read_text(encoding="utf-8")), tests)
+        pinned = json.loads(args.pinned.read_text(encoding="utf-8"))
+        paths = suite_results.find_tests()
+        if pinned["simulator"] == "verilator":
+            paths = [t for t in paths if suite_results.header(t).get("fourstate") == "no"]
+        tests = {suite_results.test_id(t) for t in paths}
+        check(pinned, json.loads(args.fixed.read_text(encoding="utf-8")), tests)
     except (OSError, ValueError, KeyError) as problem:
         ap.error(str(problem))
-    print(f"Same kirimasim build, settings and inputs for {len(tests)} tests")
+    print(f"Same {pinned['simulator']} build, settings and inputs for {len(tests)} tests")
 
 
 if __name__ == "__main__":

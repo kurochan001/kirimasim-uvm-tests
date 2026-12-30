@@ -84,8 +84,8 @@ SERVER = os.environ.get("GITHUB_SERVER_URL", "https://github.com")
 STAGE_RECORD = ROOT / "coverage" / "kirimasim_stages.json"
 PINNED_LOCK = ROOT / "third_party" / "uvm.lock"
 KIRIMA_LOCK = json.loads((ROOT / "third_party" / "kirima-uvm-fix.lock").read_text(encoding="utf-8"))
-KIRIMA_TRACK = "kirimasim@" + KIRIMA_LOCK["version"]
-KIRIMA_NAME = "kirimasim + Kirima fix"
+KIRIMA_SUFFIX = "@" + KIRIMA_LOCK["version"]
+FIX_LABEL = " + Kirima fix"
 CAUSE_RECORD = ROOT / "coverage" / "known_causes.json"
 # Keep these labels separate in the report and combined for older readers.
 LIBRARY_CAUSES = ("library", "interpretation")
@@ -100,13 +100,17 @@ NO_DPI = "this runner passes no DPI back end"
 # the dark color scheme. Others follow in the order of their ids.
 SIMULATORS = {
     "kirimasim": ("#1a7f37", "#3fb950"),
-    KIRIMA_TRACK: ("#008477", "#42e2cc"),
+    "kirimasim" + KIRIMA_SUFFIX: ("#008477", "#42e2cc"),
     "kirimasim@2020.3.2": ("#4ac26b", "#7ee787"),
     "iverilog-uvm": ("#0969da", "#4493f8"),
+    "iverilog-uvm" + KIRIMA_SUFFIX: ("#0e7490", "#67e8f9"),
     "iverilog-uvm@2020.3.2": ("#54aeff", "#a5d6ff"),
     "xezim": ("#7d4e00", "#d4a72c"),
+    "xezim" + KIRIMA_SUFFIX: ("#bc4c00", "#ffa657"),
     "verilator": ("#8250df", "#ab7df8"),
+    "verilator" + KIRIMA_SUFFIX: ("#a441a3", "#e4aaff"),
     "lyra": ("#bf3989", "#db61a2"),
+    "lyra" + KIRIMA_SUFFIX: ("#b42318", "#ff8182"),
     "icarus": ("#1b7c83", "#39c5cf"),
 }
 OTHER_COLORS = [("#953800", "#db6d28"), ("#6e7781", "#8c959f")]
@@ -205,16 +209,16 @@ NOTES_JA = {
 
 def note(sim: str, language: str = "en") -> str:
     """The note under the table of latest results for a simulator, or ""."""
-    if sim == KIRIMA_TRACK:
+    if sim.endswith(KIRIMA_SUFFIX):
         tag = KIRIMA_LOCK["tag"]
         link = f"[Kirima UVM {tag}]({KIRIMA_LOCK['repository']}/releases/tag/{tag})"
         return localized(language,
-            f"**{KIRIMA_NAME}** uses {link} with `KIRIMA_UVM_FIX_ALL`. Both rows use the same "
-            "kirimasim binary, inputs and expectations. The Accellera cause record applies only "
-            "to the pinned row. [Compare the two runs](#kirima-uvm-fix-vs-accellera-uvm).",
-            f"**{KIRIMA_NAME}** は {link} の `KIRIMA_UVM_FIX_ALL` を有効にした結果です。"
-            "kirimasim の実行ファイル、入力、期待値は共通です。原因台帳は固定版だけに適用します。"
-            "[両方の結果を比較](#kirima-uvm-修正版と-accellera-uvm-の比較)")
+            f"Rows marked **+ Kirima fix** use {link} with `KIRIMA_UVM_FIX_ALL`. Each pair shares "
+            "the simulator build, seeds, inputs and expectations. Only the Accellera rows use the "
+            "cause record. [Compare the libraries](#kirima-uvm-fix-vs-accellera-uvm).",
+            f"**+ Kirima fix** の行は {link} の `KIRIMA_UVM_FIX_ALL` を有効にした結果です。"
+            "各組でシミュレータのビルド、シード、入力、期待値は共通です。原因台帳は固定版だけに適用します。"
+            "[ライブラリ別の比較](#kirima-uvm-修正版と-accellera-uvm-の比較)")
     if "@" in sim:
         release = sim.split("@", 1)[1]
         return localized(language,
@@ -285,10 +289,9 @@ def shown_name(info: dict) -> dict:
     """info, with the release in its name when it was measured with a UVM
     release other than the pinned one and its name does not say so."""
     uvm = info.get("uvm")
-    if uvm == KIRIMA_LOCK["version"] and info["name"] == "kirimasim":
-        return {**info, "name": KIRIMA_NAME}
-    if info["name"] == KIRIMA_NAME:
-        return info
+    if uvm == KIRIMA_LOCK["version"]:
+        name = info["name"].removesuffix(FIX_LABEL)
+        return {**info, "name": name + FIX_LABEL}
     if uvm and uvm != pinned_uvm() and "(UVM " not in info["name"]:
         return {**info, "name": f"{info['name']} (UVM {uvm})"}
     return info
@@ -667,7 +670,7 @@ def sim_colors(sim: str, all_sims: list[str]) -> tuple[str, str]:
 
 
 def sim_marker(sim: str, all_sims: list[str]) -> str:
-    if sim == KIRIMA_TRACK:
+    if sim.endswith(KIRIMA_SUFFIX):
         return "triangle"
     if base_of(sim) in MARKERS:
         return MARKERS[base_of(sim)]
@@ -1029,11 +1032,11 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
     used = [p for p in PARTS
             if any(parts(info)[p] for _, info in latest.values())] or ["runtime"]
     title = tr("Nightly results of the UVM suite", "UVMスイートの夜間実行結果")
-    others = sorted({sim.split("@", 1)[1] for sim in latest if "@" in sim and sim != KIRIMA_TRACK})
+    others = sorted({sim.split("@", 1)[1] for sim in latest if "@" in sim and not sim.endswith(KIRIMA_SUFFIX)})
     releases = tr(f"pinned UVM {pinned_uvm()}", f"固定版UVM {pinned_uvm()}") + (tr(
         f", UVM {', '.join(others)} where marked", f"（行に版のあるものはUVM {'、'.join(others)}）")
         if others else "")
-    if KIRIMA_TRACK in latest:
+    if any(sim.endswith(KIRIMA_SUFFIX) for sim in latest):
         releases += f" / Kirima UVM {KIRIMA_LOCK['tag']} (fix)"
     subtitle = tr(
         f"Latest run {parse_time(newest['time']):%Y-%m-%d %H:%M} UTC · suite "
@@ -1361,42 +1364,50 @@ def changes_section(run: dict, language: str = "en") -> str:
 
 
 def releases_section(runs: list[dict], language: str = "en") -> str:
-    """The comparison of each other UVM release with the pinned one, from the
-    latest run that has one, or "" when no run has one."""
-    current = lambda r: {s: c for s, c in r.get("releases", {}).items() if not superseded(s)}
-    run = next((r for r in reversed(runs) if current(r)), None)
-    if run is None:
+    """Show the latest paired run per simulator, including less frequent runs."""
+    latest = {}
+    for run in runs:
+        for sim, comparison in run.get("releases", {}).items():
+            if sim in run["simulators"] and base_of(sim) in run["simulators"] and not superseded(sim):
+                latest[sim] = (run, comparison)
+    if not latest:
         return ""
     tr = lambda en, ja: localized(language, en, ja)
     pinned = pinned_uvm()
     out = []
     by_release: dict[str, list[tuple[str, dict]]] = {}
-    for sim, cmp in sorted(current(run).items(), key=lambda kv: sim_order(kv[0])):
-        by_release.setdefault(sim.split("@", 1)[1], []).append((sim, cmp))
+    for sim in sorted(latest, key=sim_order):
+        by_release.setdefault(sim.split("@", 1)[1], []).append((sim, latest[sim][1]))
     for release, rows in sorted(by_release.items()):
-        if release == KIRIMA_LOCK["version"]:
+        kirima = release == KIRIMA_LOCK["version"]
+        if kirima:
             out += [tr("## Kirima UVM fix vs Accellera UVM", "## Kirima UVM 修正版と Accellera UVM の比較"), ""]
             release = f"{KIRIMA_LOCK['tag']} (fix)"
         else:
             out += [tr(f"## UVM {release} compared with the pinned release",
                        f"## UVM {release}と固定版の比較"), ""]
-        out += [tr(f"The same tests, run in the same night ({parse_time(run['time']):%Y-%m-%d}) with "
-                   f"the pinned UVM {pinned} and with UVM {release}. A test matches on a release when "
+        out += [tr(f"Each row uses the most recent run with both Accellera UVM {pinned} and "
+                   f"{'Kirima ' if kirima else ''}UVM {release}. A test matches on a release when "
                    f"its output matches the expectation, which comes from the standard and does not "
                    f"depend on the release. The last column shows how many failures classified as "
                    f"implementation or interpretation differences on the pinned release match with UVM {release}.",
-                   f"同じ夜（{parse_time(run['time']):%Y-%m-%d}）に、同じテストを固定版のUVM {pinned}と"
-                   f"UVM {release}で実行した結果の比較です。期待値は規格から導いたもので、版によりません。"
+                   f"各行は Accellera UVM {pinned} と {'Kirima ' if kirima else ''}UVM {release} で"
+                   "同じテストを測定した最新の組です。期待値は規格から導いたもので、版によりません。"
                    f"最後の列は、固定版で「Accellera UVM 実装」または「規格解釈」に分類した不一致のうち、"
                    f"UVM {release}では一致したテストの数です。"),
                 "",
+                ("| " + tr("Run (UTC)", "実行 (UTC)") + " " if kirima else "") +
                 tr(f"| Simulator | Tests | Match on both | Only on {release} | Only on {pinned} | "
                    f"On neither | Implementation or interpretation differences matching on {release} |",
                    f"| シミュレータ | テスト数 | 両方で一致 | {release}だけで一致 | {pinned}だけで一致 | "
                    f"どちらでも不一致 | 実装・規格解釈の不一致のうち{release}で一致 |"),
-                "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+                ("| --- " if kirima else "") + "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
         for sim, cmp in rows:
-            out.append(f"| {base_of(sim)} | {cmp['tests']} | {cmp['both']} | {cmp['only_release']} | "
+            measured = latest[sim][0]
+            when = f"{parse_time(measured['time']):%Y-%m-%d %H:%M}"
+            if measured.get("run_url"):
+                when = f"[{when}]({measured['run_url']})"
+            out.append((f"| {when} " if kirima else "") + f"| {base_of(sim)} | {cmp['tests']} | {cmp['both']} | {cmp['only_release']} | "
                        f"{cmp['only_pinned']} | {cmp['neither']} | "
                        f"{cmp['library_matched']} / {cmp['library_total']} |")
         out.append("")
