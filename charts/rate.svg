@@ -1,24 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img">
 <title>Share of the tests that match: Matching tests out of the tests run, in percent</title>
-<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-total{stroke:#59636e;fill:#59636e}.c-kirimasim{stroke:#1a7f37;fill:#1a7f37}.c-iverilog-uvm{stroke:#0969da;fill:#0969da}.c-xezim{stroke:#7d4e00;fill:#7d4e00}.c-verilator{stroke:#8250df;fill:#8250df}.c-lyra{stroke:#bf3989;fill:#bf3989}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-total{stroke:#9198a1;fill:#9198a1}.c-kirimasim{stroke:#3fb950;fill:#3fb950}.c-iverilog-uvm{stroke:#4493f8;fill:#4493f8}.c-xezim{stroke:#d4a72c;fill:#d4a72c}.c-verilator{stroke:#ab7df8;fill:#ab7df8}.c-lyra{stroke:#db61a2;fill:#db61a2}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans","Noto Sans CJK JP",Helvetica,Arial,sans-serif;font-size:12px;fill:#1f2328;stroke:none}.bg{fill:#ffffff}.muted{fill:#59636e}.title{font-size:15px;font-weight:600}.strong{font-weight:600}.small{font-size:11px}.grid{stroke:#d1d9e0;stroke-width:1}.axis{stroke:#818b98;stroke-width:1}.track{fill:#eff2f5;stroke:none}.line{fill:none;stroke-width:2}.dashed{stroke-dasharray:5 4}.c-total{stroke:#59636e;fill:#59636e}.c-kirimasim{stroke:#1a7f37;fill:#1a7f37}.c-kirimasim@2020.3.2-kirima-1-fix{stroke:#008477;fill:#008477}.c-iverilog-uvm{stroke:#0969da;fill:#0969da}.c-xezim{stroke:#7d4e00;fill:#7d4e00}.c-verilator{stroke:#8250df;fill:#8250df}.c-lyra{stroke:#bf3989;fill:#bf3989}.line{fill:none}.mk{fill:none;stroke-width:1.6}@media (prefers-color-scheme:dark){text{fill:#f0f6fc}.bg{fill:#0d1117}.muted{fill:#9198a1}.grid{stroke:#3d444d}.axis{stroke:#656c76}.track{fill:#21262d}.c-total{stroke:#9198a1;fill:#9198a1}.c-kirimasim{stroke:#3fb950;fill:#3fb950}.c-kirimasim@2020.3.2-kirima-1-fix{stroke:#42e2cc;fill:#42e2cc}.c-iverilog-uvm{stroke:#4493f8;fill:#4493f8}.c-xezim{stroke:#d4a72c;fill:#d4a72c}.c-verilator{stroke:#ab7df8;fill:#ab7df8}.c-lyra{stroke:#db61a2;fill:#db61a2}.line{fill:none}.mk{fill:none;stroke-width:1.6}}</style>
 <rect class="bg" width="880" height="400" rx="6"/>
 <text x="20.0" y="28.0" class="title" text-anchor="start">Share of the tests that match</text>
 <text x="20.0" y="48.0" class="muted" text-anchor="start">Matching tests out of the tests run, in percent</text>
 <line class="line c-kirimasim" x1="20" x2="38" y1="70" y2="70"/>
 <polygon class="mk c-kirimasim" points="29.0,66.5 32.5,70.0 29.0,73.5 25.5,70.0"/>
-<text x="44.0" y="74.0" text-anchor="start">kirimasim b6266ce0e: 84.0%</text>
-<line class="line c-iverilog-uvm" x1="238" x2="256" y1="70" y2="70"/>
-<circle class="mk c-iverilog-uvm" cx="247.0" cy="70.0" r="7.5"/>
-<text x="262.0" y="74.0" text-anchor="start">iverilog-uvm 998f5bd2a: 79.7%</text>
-<line class="line c-xezim" x1="477" x2="495" y1="70" y2="70"/>
-<polygon class="mk c-xezim" points="486.0,66.5 489.2,72.5 482.8,72.5"/>
-<text x="501.0" y="74.0" text-anchor="start">xezim f0bf68e02: 81.0%</text>
-<line class="line c-verilator" x1="667" x2="685" y1="70" y2="70"/>
-<rect class="mk c-verilator" x="671.5" y="65.5" width="9" height="9"/>
-<text x="691.0" y="74.0" text-anchor="start">Verilator 5.054: 83.3%</text>
-<line class="line c-lyra" x1="20" x2="38" y1="90" y2="90"/>
-<polygon class="mk c-lyra" points="29.0,93.5 32.2,87.5 25.8,87.5"/>
-<text x="44.0" y="94.0" text-anchor="start">lyra (UVM 2020.3.1) 3bdf49ae8: 83.5%</text>
+<text x="44.0" y="74.0" text-anchor="start">kirimasim 2bf1d5f6c: 84.0%</text>
+<line class="line c-kirimasim@2020.3.2-kirima-1-fix" x1="238" x2="256" y1="70" y2="70"/>
+<polygon class="mk c-kirimasim@2020.3.2-kirima-1-fix" points="247.0,66.5 250.2,72.5 243.8,72.5"/>
+<text x="262.0" y="74.0" text-anchor="start">kirimasim + Kirima fix 2bf1d5f6c: 95.9%</text>
+<line class="line c-iverilog-uvm" x1="547" x2="565" y1="70" y2="70"/>
+<circle class="mk c-iverilog-uvm" cx="556.0" cy="70.0" r="7.5"/>
+<text x="571.0" y="74.0" text-anchor="start">iverilog-uvm 998f5bd2a: 79.7%</text>
+<line class="line c-xezim" x1="20" x2="38" y1="90" y2="90"/>
+<polygon class="mk c-xezim" points="29.0,86.5 32.2,92.5 25.8,92.5"/>
+<text x="44.0" y="94.0" text-anchor="start">xezim f0bf68e02: 81.0%</text>
+<line class="line c-verilator" x1="210" x2="228" y1="90" y2="90"/>
+<rect class="mk c-verilator" x="214.5" y="85.5" width="9" height="9"/>
+<text x="234.0" y="94.0" text-anchor="start">Verilator 5.054: 83.3%</text>
+<line class="line c-lyra" x1="400" x2="418" y1="90" y2="90"/>
+<polygon class="mk c-lyra" points="409.0,93.5 412.2,87.5 405.8,87.5"/>
+<text x="424.0" y="94.0" text-anchor="start">lyra (UVM 2020.3.1) 3bdf49ae8: 83.5%</text>
 <line class="grid" x1="64" x2="852" y1="360.0" y2="360.0"/>
 <text x="56.0" y="364.0" class="muted" text-anchor="end">0%</text>
 <line class="grid" x1="64" x2="852" y1="310.4" y2="310.4"/>
@@ -32,91 +35,93 @@
 <line class="grid" x1="64" x2="852" y1="112.0" y2="112.0"/>
 <text x="56.0" y="116.0" class="muted" text-anchor="end">100%</text>
 <line class="axis" x1="64" x2="852" y1="360" y2="360"/>
-<line class="axis" x1="94.1" x2="94.1" y1="360" y2="364"/>
-<text x="94.1" y="378.0" class="muted" text-anchor="middle">12-06</text>
-<line class="axis" x1="318.5" x2="318.5" y1="360" y2="364"/>
-<text x="318.5" y="378.0" class="muted" text-anchor="middle">12-13</text>
-<line class="axis" x1="542.8" x2="542.8" y1="360" y2="364"/>
-<text x="542.8" y="378.0" class="muted" text-anchor="middle">12-20</text>
-<line class="axis" x1="767.2" x2="767.2" y1="360" y2="364"/>
-<text x="767.2" y="378.0" class="muted" text-anchor="middle">12-27</text>
-<polyline class="line c-kirimasim" points="257.5,160.8 268.8,160.8 271.0,160.8 283.8,160.8 313.2,160.8 346.5,160.4"/>
-<polyline class="line c-kirimasim" points="385.5,160.2 412.5,160.2 432.5,160.2 460.3,160.2 491.9,160.2 522.9,185.3"/>
-<polyline class="line c-kirimasim" points="556.3,157.0 591.9,157.0 621.2,157.0 653.2,157.0"/>
-<polyline class="line c-kirimasim" points="718.0,152.0 748.3,152.0"/>
-<polyline class="line c-kirimasim" points="781.2,151.8 818.3,151.7 852.0,151.7"/>
-<polyline class="line c-iverilog-uvm" points="257.5,162.9 268.8,162.9 271.0,162.9 283.8,162.9 313.2,162.9 346.5,162.5"/>
-<polyline class="line c-iverilog-uvm" points="385.5,162.6 412.5,162.6 432.5,162.6 460.3,162.7 491.9,162.7 522.9,162.7"/>
-<polyline class="line c-iverilog-uvm" points="556.3,162.7 591.9,162.7 621.2,162.7 653.2,162.7 685.7,162.7 718.0,162.7 748.3,162.7"/>
-<polyline class="line c-iverilog-uvm" points="781.2,162.5 818.3,162.4 852.0,162.4"/>
-<polyline class="line c-xezim" points="283.8,166.0 313.2,165.4 346.5,164.9"/>
-<polyline class="line c-xezim" points="385.5,163.1 412.5,163.1 432.5,163.1 460.3,163.0 491.9,163.2 522.9,163.2"/>
-<polyline class="line c-xezim" points="556.3,163.2 591.9,163.9 621.2,162.2 653.2,162.3 685.7,162.1 718.0,160.7 748.3,159.5"/>
-<polyline class="line c-xezim" points="781.2,159.2 818.3,159.2 852.0,159.2"/>
-<polygon class="mk c-kirimasim" points="257.5,157.3 261.0,160.8 257.5,164.3 254.0,160.8"/>
-<polygon class="mk c-kirimasim" points="268.8,157.3 272.3,160.8 268.8,164.3 265.3,160.8"/>
-<polygon class="mk c-kirimasim" points="271.0,157.3 274.5,160.8 271.0,164.3 267.5,160.8"/>
-<polygon class="mk c-kirimasim" points="283.8,157.3 287.3,160.8 283.8,164.3 280.3,160.8"/>
-<polygon class="mk c-kirimasim" points="313.2,157.3 316.7,160.8 313.2,164.3 309.7,160.8"/>
-<polygon class="mk c-kirimasim" points="346.5,156.9 350.0,160.4 346.5,163.9 343.0,160.4"/>
-<polygon class="mk c-kirimasim" points="385.5,156.7 389.0,160.2 385.5,163.7 382.0,160.2"/>
-<polygon class="mk c-kirimasim" points="412.5,156.7 416.0,160.2 412.5,163.7 409.0,160.2"/>
-<polygon class="mk c-kirimasim" points="432.5,156.7 436.0,160.2 432.5,163.7 429.0,160.2"/>
-<polygon class="mk c-kirimasim" points="460.3,156.7 463.8,160.2 460.3,163.7 456.8,160.2"/>
-<polygon class="mk c-kirimasim" points="491.9,156.7 495.4,160.2 491.9,163.7 488.4,160.2"/>
-<polygon class="mk c-kirimasim" points="522.9,181.8 526.4,185.3 522.9,188.8 519.4,185.3"/>
-<polygon class="mk c-kirimasim" points="556.3,153.5 559.8,157.0 556.3,160.5 552.8,157.0"/>
-<polygon class="mk c-kirimasim" points="591.9,153.5 595.4,157.0 591.9,160.5 588.4,157.0"/>
-<polygon class="mk c-kirimasim" points="621.2,153.5 624.7,157.0 621.2,160.5 617.7,157.0"/>
-<polygon class="mk c-kirimasim" points="653.2,153.5 656.7,157.0 653.2,160.5 649.7,157.0"/>
-<polygon class="mk c-kirimasim" points="718.0,148.5 721.5,152.0 718.0,155.5 714.5,152.0"/>
-<polygon class="mk c-kirimasim" points="748.3,148.5 751.8,152.0 748.3,155.5 744.8,152.0"/>
-<polygon class="mk c-kirimasim" points="781.2,148.3 784.7,151.8 781.2,155.3 777.7,151.8"/>
-<polygon class="mk c-kirimasim" points="818.3,148.2 821.8,151.7 818.3,155.2 814.8,151.7"/>
+<line class="axis" x1="93.7" x2="93.7" y1="360" y2="364"/>
+<text x="93.7" y="378.0" class="muted" text-anchor="middle">12-06</text>
+<line class="axis" x1="315.4" x2="315.4" y1="360" y2="364"/>
+<text x="315.4" y="378.0" class="muted" text-anchor="middle">12-13</text>
+<line class="axis" x1="537.1" x2="537.1" y1="360" y2="364"/>
+<text x="537.1" y="378.0" class="muted" text-anchor="middle">12-20</text>
+<line class="axis" x1="758.7" x2="758.7" y1="360" y2="364"/>
+<text x="758.7" y="378.0" class="muted" text-anchor="middle">12-27</text>
+<polyline class="line c-kirimasim" points="255.2,160.8 266.3,160.8 268.5,160.8 281.1,160.8 310.2,160.8 343.1,160.4"/>
+<polyline class="line c-kirimasim" points="381.7,160.2 408.3,160.2 428.0,160.2 455.6,160.2 486.8,160.2 517.4,185.3"/>
+<polyline class="line c-kirimasim" points="550.4,157.0 585.6,157.0 614.5,157.0 646.1,157.0"/>
+<polyline class="line c-kirimasim" points="710.2,152.0 740.1,152.0"/>
+<polyline class="line c-kirimasim" points="772.6,151.8 809.2,151.7 842.5,151.7 852.0,151.7"/>
+<polyline class="line c-iverilog-uvm" points="255.2,162.9 266.3,162.9 268.5,162.9 281.1,162.9 310.2,162.9 343.1,162.5"/>
+<polyline class="line c-iverilog-uvm" points="381.7,162.6 408.3,162.6 428.0,162.6 455.6,162.7 486.8,162.7 517.4,162.7"/>
+<polyline class="line c-iverilog-uvm" points="550.4,162.7 585.6,162.7 614.5,162.7 646.1,162.7 678.3,162.7 710.2,162.7 740.1,162.7"/>
+<polyline class="line c-iverilog-uvm" points="772.6,162.5 809.2,162.4 842.5,162.4"/>
+<polyline class="line c-xezim" points="281.1,166.0 310.2,165.4 343.1,164.9"/>
+<polyline class="line c-xezim" points="381.7,163.1 408.3,163.1 428.0,163.1 455.6,163.0 486.8,163.2 517.4,163.2"/>
+<polyline class="line c-xezim" points="550.4,163.2 585.6,163.9 614.5,162.2 646.1,162.3 678.3,162.1 710.2,160.7 740.1,159.5"/>
+<polyline class="line c-xezim" points="772.6,159.2 809.2,159.2 842.5,159.2"/>
+<polygon class="mk c-kirimasim" points="255.2,157.3 258.7,160.8 255.2,164.3 251.7,160.8"/>
+<polygon class="mk c-kirimasim" points="266.3,157.3 269.8,160.8 266.3,164.3 262.8,160.8"/>
+<polygon class="mk c-kirimasim" points="268.5,157.3 272.0,160.8 268.5,164.3 265.0,160.8"/>
+<polygon class="mk c-kirimasim" points="281.1,157.3 284.6,160.8 281.1,164.3 277.6,160.8"/>
+<polygon class="mk c-kirimasim" points="310.2,157.3 313.7,160.8 310.2,164.3 306.7,160.8"/>
+<polygon class="mk c-kirimasim" points="343.1,156.9 346.6,160.4 343.1,163.9 339.6,160.4"/>
+<polygon class="mk c-kirimasim" points="381.7,156.7 385.2,160.2 381.7,163.7 378.2,160.2"/>
+<polygon class="mk c-kirimasim" points="408.3,156.7 411.8,160.2 408.3,163.7 404.8,160.2"/>
+<polygon class="mk c-kirimasim" points="428.0,156.7 431.5,160.2 428.0,163.7 424.5,160.2"/>
+<polygon class="mk c-kirimasim" points="455.6,156.7 459.1,160.2 455.6,163.7 452.1,160.2"/>
+<polygon class="mk c-kirimasim" points="486.8,156.7 490.3,160.2 486.8,163.7 483.3,160.2"/>
+<polygon class="mk c-kirimasim" points="517.4,181.8 520.9,185.3 517.4,188.8 513.9,185.3"/>
+<polygon class="mk c-kirimasim" points="550.4,153.5 553.9,157.0 550.4,160.5 546.9,157.0"/>
+<polygon class="mk c-kirimasim" points="585.6,153.5 589.1,157.0 585.6,160.5 582.1,157.0"/>
+<polygon class="mk c-kirimasim" points="614.5,153.5 618.0,157.0 614.5,160.5 611.0,157.0"/>
+<polygon class="mk c-kirimasim" points="646.1,153.5 649.6,157.0 646.1,160.5 642.6,157.0"/>
+<polygon class="mk c-kirimasim" points="710.2,148.5 713.7,152.0 710.2,155.5 706.7,152.0"/>
+<polygon class="mk c-kirimasim" points="740.1,148.5 743.6,152.0 740.1,155.5 736.6,152.0"/>
+<polygon class="mk c-kirimasim" points="772.6,148.3 776.1,151.8 772.6,155.3 769.1,151.8"/>
+<polygon class="mk c-kirimasim" points="809.2,148.2 812.7,151.7 809.2,155.2 805.7,151.7"/>
+<polygon class="mk c-kirimasim" points="842.5,148.2 846.0,151.7 842.5,155.2 839.0,151.7"/>
 <polygon class="mk c-kirimasim" points="852.0,148.2 855.5,151.7 852.0,155.2 848.5,151.7"/>
-<circle class="mk c-iverilog-uvm" cx="257.5" cy="162.9" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="268.8" cy="162.9" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="271.0" cy="162.9" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="283.8" cy="162.9" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="313.2" cy="162.9" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="346.5" cy="162.5" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="385.5" cy="162.6" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="412.5" cy="162.6" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="432.5" cy="162.6" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="460.3" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="491.9" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="522.9" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="556.3" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="591.9" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="621.2" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="653.2" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="685.7" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="718.0" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="748.3" cy="162.7" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="781.2" cy="162.5" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="818.3" cy="162.4" r="7.5"/>
-<circle class="mk c-iverilog-uvm" cx="852.0" cy="162.4" r="7.5"/>
-<polygon class="mk c-xezim" points="283.8,162.5 287.0,168.5 280.6,168.5"/>
-<polygon class="mk c-xezim" points="313.2,161.9 316.4,167.9 310.0,167.9"/>
-<polygon class="mk c-xezim" points="346.5,161.4 349.7,167.4 343.3,167.4"/>
-<polygon class="mk c-xezim" points="385.5,159.6 388.7,165.6 382.3,165.6"/>
-<polygon class="mk c-xezim" points="412.5,159.6 415.7,165.6 409.3,165.6"/>
-<polygon class="mk c-xezim" points="432.5,159.6 435.7,165.6 429.3,165.6"/>
-<polygon class="mk c-xezim" points="460.3,159.5 463.5,165.5 457.1,165.5"/>
-<polygon class="mk c-xezim" points="491.9,159.7 495.1,165.7 488.7,165.7"/>
-<polygon class="mk c-xezim" points="522.9,159.7 526.1,165.7 519.7,165.7"/>
-<polygon class="mk c-xezim" points="556.3,159.7 559.5,165.7 553.1,165.7"/>
-<polygon class="mk c-xezim" points="591.9,160.4 595.1,166.4 588.7,166.4"/>
-<polygon class="mk c-xezim" points="621.2,158.7 624.4,164.7 618.0,164.7"/>
-<polygon class="mk c-xezim" points="653.2,158.8 656.4,164.8 650.0,164.8"/>
-<polygon class="mk c-xezim" points="685.7,158.6 688.9,164.6 682.5,164.6"/>
-<polygon class="mk c-xezim" points="718.0,157.2 721.2,163.2 714.8,163.2"/>
-<polygon class="mk c-xezim" points="748.3,156.0 751.5,162.0 745.1,162.0"/>
-<polygon class="mk c-xezim" points="781.2,155.7 784.4,161.7 778.0,161.7"/>
-<polygon class="mk c-xezim" points="818.3,155.7 821.5,161.7 815.1,161.7"/>
-<polygon class="mk c-xezim" points="852.0,155.7 855.2,161.7 848.8,161.7"/>
-<rect class="mk c-verilator" x="346.1" y="148.7" width="9" height="9"/>
-<rect class="mk c-verilator" x="538.0" y="148.8" width="9" height="9"/>
-<rect class="mk c-verilator" x="765.2" y="148.8" width="9" height="9"/>
+<polygon class="mk c-kirimasim@2020.3.2-kirima-1-fix" points="852.0,118.8 855.2,124.8 848.8,124.8"/>
+<circle class="mk c-iverilog-uvm" cx="255.2" cy="162.9" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="266.3" cy="162.9" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="268.5" cy="162.9" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="281.1" cy="162.9" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="310.2" cy="162.9" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="343.1" cy="162.5" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="381.7" cy="162.6" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="408.3" cy="162.6" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="428.0" cy="162.6" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="455.6" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="486.8" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="517.4" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="550.4" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="585.6" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="614.5" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="646.1" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="678.3" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="710.2" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="740.1" cy="162.7" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="772.6" cy="162.5" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="809.2" cy="162.4" r="7.5"/>
+<circle class="mk c-iverilog-uvm" cx="842.5" cy="162.4" r="7.5"/>
+<polygon class="mk c-xezim" points="281.1,162.5 284.3,168.5 277.9,168.5"/>
+<polygon class="mk c-xezim" points="310.2,161.9 313.4,167.9 307.0,167.9"/>
+<polygon class="mk c-xezim" points="343.1,161.4 346.3,167.4 339.9,167.4"/>
+<polygon class="mk c-xezim" points="381.7,159.6 384.9,165.6 378.5,165.6"/>
+<polygon class="mk c-xezim" points="408.3,159.6 411.5,165.6 405.1,165.6"/>
+<polygon class="mk c-xezim" points="428.0,159.6 431.2,165.6 424.8,165.6"/>
+<polygon class="mk c-xezim" points="455.6,159.5 458.8,165.5 452.4,165.5"/>
+<polygon class="mk c-xezim" points="486.8,159.7 490.0,165.7 483.6,165.7"/>
+<polygon class="mk c-xezim" points="517.4,159.7 520.6,165.7 514.2,165.7"/>
+<polygon class="mk c-xezim" points="550.4,159.7 553.6,165.7 547.2,165.7"/>
+<polygon class="mk c-xezim" points="585.6,160.4 588.8,166.4 582.4,166.4"/>
+<polygon class="mk c-xezim" points="614.5,158.7 617.7,164.7 611.3,164.7"/>
+<polygon class="mk c-xezim" points="646.1,158.8 649.3,164.8 642.9,164.8"/>
+<polygon class="mk c-xezim" points="678.3,158.6 681.5,164.6 675.1,164.6"/>
+<polygon class="mk c-xezim" points="710.2,157.2 713.4,163.2 707.0,163.2"/>
+<polygon class="mk c-xezim" points="740.1,156.0 743.3,162.0 736.9,162.0"/>
+<polygon class="mk c-xezim" points="772.6,155.7 775.8,161.7 769.4,161.7"/>
+<polygon class="mk c-xezim" points="809.2,155.7 812.4,161.7 806.0,161.7"/>
+<polygon class="mk c-xezim" points="842.5,155.7 845.7,161.7 839.3,161.7"/>
+<rect class="mk c-verilator" x="342.7" y="148.7" width="9" height="9"/>
+<rect class="mk c-verilator" x="532.2" y="148.8" width="9" height="9"/>
+<rect class="mk c-verilator" x="756.7" y="148.8" width="9" height="9"/>
 <polygon class="mk c-lyra" points="64.0,156.5 67.2,150.5 60.8,150.5"/>
 </svg>
