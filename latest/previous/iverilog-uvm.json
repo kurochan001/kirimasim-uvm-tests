@@ -1,10 +1,10 @@
 {
  "name": "iverilog-uvm",
- "version": "Icarus Verilog version 13.0 (devel) (64f97dd2)",
- "time": "2026-12-27T22:29:43Z",
+ "version": "Icarus Verilog version 13.0 (devel) (998f5bd2)",
+ "time": "2026-12-29T02:16:04Z",
  "suite_commit": "d70d4cfe68618c05d96972d7f46de205747e0682",
- "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52170924475",
- "source_commit": "64f97dd28e5bc3da55753ce54f2b889f83deb35d",
+ "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595",
+ "source_commit": "998f5bd2a529a30f86dcb876978cbfa4ba447c63",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",
   "u01/test_boolean_return_lock_1_98": "pass",
@@ -2225,7 +2225,7 @@
   "uB/test_field_macro_queue_int_copies_and_compares_values": "pass",
   "uB/test_field_macro_queue_object_copies_and_compares_values": "pass",
   "uB/test_field_macro_queue_string_copies_and_compares_values": "pass",
-  "uB/test_field_macro_sarray_enum_copies_and_compares_values": "fail",
+  "uB/test_field_macro_sarray_enum_copies_and_compares_values": "pass",
   "uB/test_field_macro_sarray_int_copies_and_compares_values": "pass",
   "uB/test_field_macro_sarray_object_copies_and_compares_values": "pass",
   "uB/test_field_macro_sarray_string_copies_and_compares_values": "pass",

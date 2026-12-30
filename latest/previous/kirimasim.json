@@ -1,10 +1,10 @@
 {
  "name": "kirimasim",
- "version": "kirimasim 0.7.5 (commit 632a8c0b9fe9), built with GNU 13.3.0",
- "time": "2026-12-27T22:29:43Z",
+ "version": "kirimasim 0.7.5 (commit 4e16e4003739), built with GNU 13.3.0",
+ "time": "2026-12-29T02:16:04Z",
  "suite_commit": "d70d4cfe68618c05d96972d7f46de205747e0682",
- "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52170924475",
- "source_commit": "632a8c0b9fe960bc36048a108d19cf69697161c0",
+ "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595",
+ "source_commit": "4e16e4003739935d8d6e7a764b794fcb72671c52",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",
   "u01/test_boolean_return_lock_1_98": "pass",
@@ -1306,7 +1306,7 @@
   "u17/test_hdl_concat_standard_set_slices_replaces_prior_gapped_description_without_aliases": "fail",
   "u17/test_hdl_slice_struct_preserves_whole_register_sentinel_and_gapped_fields": "pass",
   "u17/test_register_element_access_and_hierarchy_symbols_are_typed_without_fixed_encodings": "pass",
-  "u17/test_register_global_configured_widths_match_public_type_declarations": "unsupported",
+  "u17/test_register_global_configured_widths_match_public_type_declarations": "pass",
   "u17/test_register_global_default_widths_match_public_type_declarations": "pass",
   "u17/test_register_prediction_endianness_and_coverage_symbols_preserve_independent_selection": "pass",
   "u17/test_register_status_door_and_check_symbols_are_available_through_their_enum_types": "pass",
