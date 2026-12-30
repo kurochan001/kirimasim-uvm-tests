@@ -42,6 +42,14 @@ class NightlyPair(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "builds"):
             check_uvm_pair.check(pinned, fixed, tests)
 
+    def test_a_missing_lyra_runtime_is_not_a_library_result(self):
+        pinned = self.record("uvm.lock", "fail")
+        fixed = self.record("kirima-uvm-fix.lock", "fail")
+        pinned["simulator"] = fixed["simulator"] = "lyra"
+        pinned["tests"]["u01/test"]["reason"] = "compilation failed: error: cannot locate the Lyra runtime headers"
+        with self.assertRaisesRegex(ValueError, "runtime missing"):
+            check_uvm_pair.check(pinned, fixed, {"u01/test"})
+
     def test_only_matching_builds_and_both_seeds_can_be_compared(self):
         for sim in ("iverilog", "xezim", "verilator", "lyra"):
             pinned = self.record("uvm.lock", "fail")

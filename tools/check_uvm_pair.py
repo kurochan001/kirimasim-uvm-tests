@@ -25,6 +25,11 @@ def check(pinned: dict, fixed: dict, tests: set[str]) -> None:
         if (config.get(digest) in (None, "", "missing")
                 or not run.get("runner_sha256") or run["runner_changed"]):
             raise ValueError(f"missing or changed {sim} runner for {filename}")
+        if sim == "lyra":
+            for entry in run["tests"].values():
+                reason = entry.get("reason", "")
+                if "cannot locate the Lyra runtime" in reason or "cannot access what Lyra ships" in reason:
+                    raise ValueError(f"Lyra runtime missing for {filename}")
         if sim == "iverilog" and config.get("variant") != "iverilog-uvm":
             raise ValueError("the comparison requires the iverilog-uvm build")
         if sim in ("iverilog", "xezim", "verilator"):

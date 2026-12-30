@@ -52,6 +52,10 @@ jobs:
 
       - name: Check the standalone build
         run: |
+          # A copied Bazel manifest points into the original build machine.
+          # Resolve paths against the relocated directory on this runner.
+          rm -f lyra-build/lyra.runfiles/MANIFEST
+          test -s lyra-build/lyra.runfiles/_main/runtime_surface/lyra/runtime/runtime.hpp
           sha256sum lyra-build/lyra
           compiler="$PWD/lyra-build/lyra"
           cd "$RUNNER_TEMP"
@@ -93,6 +97,15 @@ jobs:
       - uses: ./.github/actions/fetch-uvm-release
         with:
           lock: third_party/kirima-uvm-fix.lock
+
+      - name: Exercise the restored runtime before measuring a shard
+        run: |
+          # A copied Bazel manifest points into the original build machine.
+          # Resolve paths against the relocated directory on this runner.
+          rm -f lyra-build/lyra.runfiles/MANIFEST
+          test -s lyra-build/lyra.runfiles/_main/runtime_surface/lyra/runtime/runtime.hpp
+          python3 tools/run_lyra.py --lyra "$PWD/lyra-build/lyra" --cxx clang++-18 \
+            --timeout 3600 tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv
 
       - name: Measure both libraries with the default seed
         env:
