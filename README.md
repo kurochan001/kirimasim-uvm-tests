@@ -1,5 +1,9 @@
 # kirimasim-uvm-tests
 
+We use AI to assist development. People decide specifications and acceptance. [AI policy](AI_POLICY.md)
+
+Do not run, compare, reverse engineer or inspect commercial simulators or other commercial programs for comparison or verification, or ask others to do so. Do not use or post their output or diagnostics, including third-party results, anonymized summaries, attachments or links.
+
 [日本語](README.ja.md) · [Verification handoff](HANDOFF.md#english)
 
 [![Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml)

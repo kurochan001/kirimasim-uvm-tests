@@ -1,27 +1,38 @@
-name: "Issue report / 報告・提案・質問"
-description: "Report a UVM suite problem, suggest an improvement or ask a question. / UVMスイートの不具合・提案・質問。"
+name: "Questions and other reports / 質問・その他の報告"
+description: "Questions outside the four proposal and bug forms. / ほかの 4 種類に該当しない質問・報告。"
 body:
   - type: markdown
     attributes:
       value: |
-        **Do not post commercial simulator outputs or diagnostics. / 商用シミュレータの出力・診断は投稿しないでください。**
+        **商用シミュレータや比較・検証用の商用プログラムの出力・診断は投稿しないでください。**
 
-        This applies to the issue body, comments, attachments, screenshots, waveforms and linked resources,
-        including anonymized excerpts or summaries and reposted third-party results. Do not run a commercial simulator for this report or reuse its results to derive expectations or implementation decisions.
-        Describe expected behavior in your own words using IEEE 1800.2-2020 clause references and an independently written example.
+        本文、コメント、議論、添付、画像、波形、外部リンクには、第三者の結果、匿名化した抜粋や要約も含めないでください。
+        報告のために実行、比較、リバースエンジニアリング、内部調査を行わず、他の人にも依頼しないでください。
+        これらの製品の結果を期待値や実装判断の根拠にしないでください。
+        規格や仕様の節番号と自作の最小例を使い、自分の言葉で説明してください。規格本文や図、他人のコード、非公開情報は転載しないでください。
 
-        本文・コメント・添付ファイル・画像・波形・リンク先を含め、匿名化した抜粋・要約や第三者の結果の転載も持ち込まないでください。
-        この報告のために商用シミュレータを実行せず、その結果を期待値や実装判断へ流用しないでください。
-        IEEE 1800.2-2020の条項番号と自作の再現例を使い、期待する動作を自分の言葉で説明してください。
+        **Exclude output and diagnostics from commercial simulators and other commercial programs used for comparison or verification.**
 
-        [Posting policy (English)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/main/docs/faq.md#commercial-simulator-and-issue-reporting-policy)
-        / [投稿方針（日本語）](https://github.com/kurochan001/kirimasim-uvm-tests/blob/main/docs/faq.ja.md#商用シミュレータとissueの投稿方針)
+        This covers the issue, comments, discussions, attachments, screenshots, waveforms and links, including third-party results, anonymized excerpts and summaries.
+        Do not run, compare, reverse engineer or inspect these products for a report or ask others to do so.
+        Do not derive test expectations or implementation decisions from their results.
+        Cite a clause or specification section and use your own words and minimal example. Omit standards text and figures, others' code and confidential information.
+
+        [投稿方針](https://github.com/kurochan001/kirimasim-uvm-tests/blob/main/AI_POLICY.ja.md#商用シミュレータと商用プログラム) · [Posting policy](https://github.com/kurochan001/kirimasim-uvm-tests/blob/main/AI_POLICY.md#commercial-simulators-and-other-commercial-programs)
+
+        IEEE 1800.2-2020 の節とスイートのコミットを示してください。実行結果は投稿方針が認める Verilator、kirimasim、Icarus Verilog（iverilog-uvm を含む）に限り、Ghost は除きます。
+
+        Give the IEEE 1800.2-2020 clause and suite commit. Use only permitted Verilator, kirimasim or Icarus Verilog results (including iverilog-uvm). Exclude Ghost results.
+
+        脆弱性は公開 Issue に書かず、非公開で保守者に報告してください。 / Report vulnerabilities privately to maintainers.
+
+        [Posting policy (English)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/main/docs/faq.md#commercial-simulator-and-issue-reporting-policy) · [投稿方針（日本語）](https://github.com/kurochan001/kirimasim-uvm-tests/blob/main/docs/faq.ja.md#商用シミュレータとissueの投稿方針)
   - type: checkboxes
     id: posting-policy
     attributes:
-      label: "Before posting / 投稿前の確認"
+      label: "投稿前の確認 / Before posting"
       options:
-        - label: "I have excluded commercial simulator outputs and diagnostics and will keep them out of comments and attachments. / 商用シミュレータの出力・診断を含めず、コメント・添付にも持ち込まないことを確認しました。"
+        - label: "商用製品の出力・診断を含めていません。コメント・添付にも含めません。 / I have excluded commercial output and diagnostics and will keep them out of comments and attachments."
           required: true
   - type: textarea
     id: description
