@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="582"
      viewBox="0 0 862 582" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">夜間実行の流れ</title>
-  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは同じビルドと既定のシードでAccellera公式版とKirima UVM修正版を測定します。公式版で前夜の一致を失うとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyraのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
+  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは同じビルドと既定のシードでAccellera公式版とKirima UVM修正版を測定します。公式版で前夜の一致を失うとジョブが失敗します。iverilog-uvmとXezimは両ライブラリでシード1と73を使います。前者は4つのジョブ、後者は1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyraの手動比較を取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -31,12 +31,12 @@
   <text x="39" y="175" class="body">Kirima UVM 修正版</text>
   <rect x="232" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
   <text x="246" y="112" class="label">iverilog-uvm</text>
-  <text x="246" y="135" class="body">シード1と73を</text>
-  <text x="246" y="155" class="body">別のジョブで</text>
+  <text x="246" y="135" class="body">両版・シード1と73</text>
+  <text x="246" y="155" class="body">4ジョブで実行</text>
   <rect x="439" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
   <text x="453" y="112" class="label">Xezim</text>
-  <text x="453" y="135" class="body">シード1と73を</text>
-  <text x="453" y="155" class="body">1つのジョブで</text>
+  <text x="453" y="135" class="body">両版・シード1と73</text>
+  <text x="453" y="155" class="body">1ジョブで実行</text>
   <rect x="647" y="86" width="190" height="104" rx="9" fill="#f4f6f8" stroke="#8797aa"/>
   <text x="661" y="112" class="label">Regression</text>
   <text x="661" y="135" class="body">mainでの最新の全体</text>
@@ -49,11 +49,11 @@
   <text x="246" y="301" class="body">両方のシードで一致したテストだけを一致と数える</text>
   <rect x="41" y="344" width="780" height="64" rx="9" fill="#e8f5f3" stroke="#8797aa"/>
   <text x="55" y="370" class="label">results_history.py</text>
-  <text x="55" y="393" class="body">結果を履歴に加え、レポートと図を描く。Regressionの記録は1回だけ加える</text>
+  <text x="55" y="393" class="body">同じ条件での比較を履歴に加え、レポートと図を更新</text>
   <rect x="25" y="448" width="230" height="84" rx="9" fill="#f4f6f8" stroke="#8797aa" stroke-dasharray="6 4"/>
-  <text x="39" y="474" class="label">ローカル実行</text>
-  <text x="39" y="497" class="body">Lyraを手で</text>
-  <text x="39" y="517" class="body">取り込み、localと表示</text>
+  <text x="39" y="474" class="label">Lyra の手動比較</text>
+  <text x="39" y="497" class="body">x86-64 Linux</text>
+  <text x="39" y="517" class="body">両版・既定シード</text>
   <rect x="300" y="448" width="290" height="84" rx="9" fill="#fdf3e7" stroke="#8797aa"/>
   <text x="314" y="474" class="label">resultsブランチ</text>
   <text x="314" y="497" class="body">history.json・latest/*.json</text>

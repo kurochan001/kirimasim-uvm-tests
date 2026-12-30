@@ -60,7 +60,7 @@ tools/run_iverilog.py        Icarus Verilogとiverilog-uvmの比較用のラン�
 tools/run_lyra.py            Lyraの比較用のランナー
 tools/run_xezim.py           Xezimの比較用のランナー
 tools/run_with_uvm.py        別の固定リリースのUVMでランナーを実行する
-tools/check_uvm_pair.py      公開前にkirimasimの2回の全件測定を照合する
+tools/check_uvm_pair.py      同じシミュレータによる両ライブラリの測定を照合する
 tools/suite_results.py       判定と結果JSON（kirimasim-testsから写したもの）
 tools/lint_metadata.py       メタデータとテストの形式の検査
 tools/requirements.py        要求台帳の案の検査と棚卸し
@@ -498,6 +498,8 @@ python3 tools/check_uvm_pair.py out/accellera.json out/kirima-fix.json
 
 [`tools/check_uvm_pair.py`](../tools/check_uvm_pair.py) が両方の lock、シミュレータとランナーの指紋、オプション、テスト全件の一覧、各テストの入力の指紋を照合します。判定結果は異なっていても構いません。
 
+この例は kirimasim 用です。`tools/run_with_uvm.py` は `run_iverilog.py`、`run_xezim.py`、`run_verilator.py`、`run_lyra.py` にも対応します。iverilog-uvm と Xezim はライブラリごとにシード1と73の記録を `tools/merge_seeds.py` で結合してから照合します。Verilator は `--all --seeds 1 73` を指定し、Lyra は既定シードを使います。
+
 ### コンパイル
 
 DPIはSystemVerilogから外部コードを呼ぶ仕組みで、DPIを有効にしたテストに必要な実装のリンクは[Q12](faq.ja.md#q12-uvm_dpi-yesだけでdpiを使うビルドが完成しますか)で説明しています。
@@ -694,6 +696,8 @@ runnerはメモリを制限しません。12月5日のiverilog-uvmの測定で�
 手動のworkflowである[Compare](../.github/workflows/compare.yml)は、このrunnerをGitHub Actionsで実行します。フォークをcommit `ab8fcba08ac9` で、フォークのREADMEにあるpackageと手順（`./configure --enable-libveriuser`）でビルドします。続いて代表31件（`tools/kirimasim_stages.py short --upto 6`）を、`ulimit -v 4194304` の下で `--seed 1` と `--seed 73` で実行し、代表ごとに両シードの状態を出力します。31件すべてが両シードで一致しなければjobは失敗します。シミュレータのビルドしたfileは残さず、記録も変えません。CheckとRegressionには含まれません。全件の実行はCIにありません。
 
 ### Lyra
+
+[手動比較](../.github/workflows/lyra-comparison.yml)では x86-64 Linux 上で Lyra `3bdf49ae` を `bazelisk build -c opt` でビルドします。旧 UVM 1.2 の配布物がビルド定義のハッシュと一致しないため、ビルド時に同梱するポート一覧を空にします。両ライブラリの `uvm_pkg.sv` はこのスイートが検証したディレクトリから直接渡します。
 
 Lyraのrunnerも比較のための測定に使います。期待値の再現（oracleのタグ）には使いません。利用者がソースからビルドした実行ファイルを指定し、このリポジトリはソースもバイナリも同梱しません。
 

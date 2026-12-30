@@ -67,7 +67,7 @@ tools/run_iverilog.py        comparison runner for Icarus Verilog and iverilog-u
 tools/run_lyra.py            comparison runner for Lyra
 tools/run_xezim.py           comparison runner for Xezim
 tools/run_with_uvm.py        runs a runner with another locked UVM release
-tools/check_uvm_pair.py      checks the two full kirimasim runs before publication
+tools/check_uvm_pair.py      verifies paired library measurements before publication
 tools/suite_results.py       judgment and result JSON, copied from kirimasim-tests
 tools/lint_metadata.py       checks of the metadata and the form of the tests
 tools/requirements.py        validates and inventories the draft requirement ledger
@@ -670,6 +670,8 @@ python3 tools/check_uvm_pair.py out/accellera.json out/kirima-fix.json
 
 [`tools/check_uvm_pair.py`](../tools/check_uvm_pair.py) checks both locks, the simulator and runner fingerprints, options, the complete test list and each test’s input fingerprint. It accepts different verdicts.
 
+The example uses kirimasim. The same wrapper accepts `run_iverilog.py`, `run_xezim.py`, `run_verilator.py` and `run_lyra.py`. For iverilog-uvm and Xezim, use `tools/merge_seeds.py` to merge seeds 1 and 73 within each library before checking the pair. Verilator uses `--all --seeds 1 73` and Lyra uses its default seed.
+
 ### Compiling
 
 DPI lets SystemVerilog call external code, and [Q12](faq.md#q12-does-uvm_dpi-yes-automatically-enable-a-working-dpi-build) explains which extra implementation must be linked for a DPI-enabled test.
@@ -913,6 +915,8 @@ The runner sets no memory limit. In the December 5 measurement of iverilog-uvm, 
 The manual workflow [Compare](../.github/workflows/compare.yml) runs this runner on GitHub Actions. It builds the fork at commit `ab8fcba08ac9` with the packages and steps of the fork's README (`./configure --enable-libveriuser`). It then runs the 31 representatives (`tools/kirimasim_stages.py short --upto 6`) with `--seed 1` and with `--seed 73`, under `ulimit -v 4194304`, and prints the statuses of each representative on both seeds. The job fails unless all 31 match on both seeds. It keeps no built file of the simulator, changes no record, and is not part of Check or Regression. The full run is not in CI.
 
 ### Lyra
+
+The [manual comparison](../.github/workflows/lyra-comparison.yml) builds Lyra `3bdf49ae` with `bazelisk build -c opt` on x86-64 Linux. The archived UVM 1.2 download no longer matches its pinned digest, so the build uses an empty list of bundled ports. Both runs pass `uvm_pkg.sv` directly from the tree verified against the suite’s lock.
 
 The Lyra runner also measures for comparison. It is not used to reproduce expected outputs (oracle tags). It runs an executable that the user built from source; this repository includes neither Lyra's source nor a binary.
 

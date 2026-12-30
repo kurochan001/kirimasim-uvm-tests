@@ -42,7 +42,7 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 [![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg?v=20261230-pairs)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
-**図は各シミュレータの最新の公開記録を示します。** Verilator は直近の全体 Regression の2値テスト、Lyra はローカル測定です。実行日、スイートの版、対象件数は行ごとに異なる場合があります。図をクリックすると、[測定条件と推移](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を確認できます。
+**図は各シミュレータの最新の公開記録を示します。** Verilator は[全体 Regression](.github/workflows/regression.yml) で2値の2,821件をシード1・73で比較します。Lyra は [x86-64 Linux の手動実行](.github/workflows/lyra-comparison.yml)で既定シードを使います。過去のローカル測定には `local` と表示します。実行日、スイートの版、対象件数は行ごとに異なる場合があります。図をクリックすると、[測定条件と推移](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を確認できます。
 
 「一致」は実行時の期待値との一致と、期待どおりのコンパイル拒否の合計です。「Fail 合計」は測定時点の[原因の記録](docs/known-differences.ja.md#既知差分の原因)に基づき、Accellera UVM 実装、規格解釈、その他に分けます。旧集計は実装と解釈を合算しています。その他には未分類や実行条件に起因する差も含みます。同じ[不具合](docs/uvm-findings.ja.md)で複数のテストが失敗することがあります。[結果の読み方](docs/results.ja.md#夜間実行)
 

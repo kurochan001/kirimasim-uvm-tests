@@ -408,11 +408,11 @@ JSON出力は選択した実行のローカル記録であり、公開されるC
 
 ## 夜間実行
 
-![毎日、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで全テストを実行する。kirimasim では Accellera 公式版と Kirima UVM 修正版を比較し、公式版で前夜の一致を失うとジョブが失敗する。publishジョブは2つのシードを合わせて両方で一致したテストだけを一致とし、Verilatorの最新の全体のRegressionの記録を1回だけ加え、results_history.pyがresultsブランチにレポートを描く。mainのREADMEはその要約の図を表示する。Lyraのローカル実行は手で取り込む。](images/nightly-flow.ja.svg)
+![毎日、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで全テストを実行する。3つとも Accellera 公式版と Kirima UVM 修正版を比較する。kirimasim は公式版で前夜の一致を失うとジョブが失敗する。publishジョブは2つのシードを合わせて両方で一致したテストだけを一致とし、Verilatorの最新の全体のRegressionの記録を1回だけ加え、results_history.pyがresultsブランチにレポートを描く。mainのREADMEはその要約の図を表示する。Lyra の手動比較も取り込む。](images/nightly-flow.ja.svg)
 
-[Nightly](../.github/workflows/nightly.yml)は毎晩16:47 UTC（日本時間1:47）と手動の実行で、`main`に対して動きます。kirimasim-testsのNightlyにならい、kirimasim、UVM対応フォークiverilog-uvm、[Xezim](https://github.com/aionhw/xezim)の最新の`main`を、その実行で決めたcommitでソースからビルドし、全テストを固定版UVM 2020.3.2ライブラリ・DPI無効で実行して、結果を`results`ブランチの履歴に加えます。条件は上のローカルの全件測定と同じで、テストごとの制限時間は900秒、kirimasimは既定のシード、iverilog-uvmはシード1と73の2つのjob、Xezimは同じシードを1つのjobで実行します。2つのシードの結果は[`tools/merge_seeds.py`](../tools/merge_seeds.py)がまとめ、両方で一致したテストだけを一致とします。Xezimは12月12日に加え、Xezim自身のCIと同じ方法でビルドします。runnerと事前に確かめた内容は[テストのガイド](testing.ja.md#xezim)で説明しています。公式のIcarus Verilogは固定版UVMのパッケージで止まり、Lyraはビルドと実行に何時間もかかるため、Nightlyでは実行しません。固定リリースVerilator 5.054の検査はCheckとRegressionで行います。
+[Nightly](../.github/workflows/nightly.yml)は毎晩16:47 UTC（日本時間1:47）と手動の実行で、`main`に対して動きます。kirimasim-testsのNightlyにならい、kirimasim、UVM対応フォークiverilog-uvm、[Xezim](https://github.com/aionhw/xezim)の最新の`main`を、その実行で決めたcommitでソースからビルドし、全テストを固定版UVM 2020.3.2ライブラリ・DPI無効で実行して、結果を`results`ブランチの履歴に加えます。条件は上のローカルの全件測定と同じで、テストごとの制限時間は900秒、kirimasimは既定のシード、iverilog-uvm はライブラリとシード（1、73）の組ごとに1ジョブ、Xezim は両ライブラリ・両シードを1ジョブで実行します。2つのシードの結果は[`tools/merge_seeds.py`](../tools/merge_seeds.py)がまとめ、両方で一致したテストだけを一致とします。Xezimは12月12日に加え、Xezim自身のCIと同じ方法でビルドします。runnerと事前に確かめた内容は[テストのガイド](testing.ja.md#xezim)で説明しています。公式のIcarus Verilogは固定版UVMのパッケージで止まり、Lyraはビルドと実行に何時間もかかるため、Nightlyでは実行しません。固定リリースVerilator 5.054の検査はCheckとRegressionで行います。
 
-kirimasim は同じ実行ファイルで [Kirima UVM v2020.3.2-1 の修正モード](testing.ja.md#kirima-uvm-との比較を再現する)も測定します。手動の `kirimasim_only` を選ぶと、この2回だけを実行します。公式版と修正版でテスト・期待値・実行条件を照合したうえで、[同じ実行での比較](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)を公開します。修正版の履歴は `kirimasim@2020.3.2-kirima-1-fix` として分け、前回比も同じ版で計算します。公式版用の原因台帳は適用せず、修正版の失敗は「その他の不一致」に含めます。
+3つのシミュレータはそれぞれ同じ実行ファイルで [Kirima UVM v2020.3.2-1 の修正モード](testing.ja.md#kirima-uvm-との比較を再現する)も測定します。手動の `kirimasim_only` を選ぶと、kirimasim の2回だけを実行します。公式版と修正版でテスト・期待値・実行条件を照合したうえで、[同じ実行での比較](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)を公開します。修正版の履歴は `<simulator>@2020.3.2-kirima-1-fix` として分けます。比較表にはシミュレータごとに両方の測定がそろった最新の組を、日時と実行へのリンク付きで残します。公式版用の原因台帳は適用せず、修正版の失敗は「その他の不一致」に含めます。
 
 [`tools/results_history.py`](../tools/results_history.py)が履歴を保ち、`results`ブランチに[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）と図を書きます。`main`のREADMEはその要約図`charts/summary.ja.svg`を表示するので、`main`にcommitしなくても最新の夜の結果がREADMEに出ます。レポートには、各シミュレータの最新結果について次の内容があります。
 
@@ -426,11 +426,11 @@ kirimasim は同じ実行ファイルで [Kirima UVM v2020.3.2-1 の修正モー
 - 2件以上のテストに共通する理由（多い順）。実装と規格解釈の不一致は、原因の記録で説明しているため除きます。
 - 毎晩の件数の図と表
 
-Nightlyのkirimasim、iverilog-uvm、XezimとローカルのLyraは、`:uvm_dpi: yes`の61件をすべて`unsupported`として実行を見送ります。ほかのrunnerはそれぞれの実行条件で判定します。12月27日の Verilator の通常の Regression（`8af47fc7`）では61件すべてが`known`でした。
+Nightlyのkirimasim、iverilog-uvm、XezimとLyraは、`:uvm_dpi: yes`の61件をすべて`unsupported`として実行を見送ります。ほかのrunnerはそれぞれの実行条件で判定します。12月27日の Verilator の通常の Regression（`8af47fc7`）では61件すべてが`known`でした。
 
 各区分は失敗したテストの数です。原因の記録は AI による分類で、各実行で同じ原因の失敗が起きたと断定するものではありません。`history.json` の `library_fails` は従来どおり実装と規格解釈の合計で、新たに規格解釈の件数を `interpretation_fails` に記録します。内訳が残っていない行は「旧集計」として合算値を表示します。「—」は個別の集計がないことを示します。
 
-レポートと図では、手動で取り込んだ記録に実行日時と local を表示します。Lyra は x86-64 Linux を必要とし、12月5日にスイート `2c0bff25` と UVM 2020.3.1 で既定シードを使い1回実行しました。ローカル実行の取り込み時は、測定に使ったスイートの版をチェックアウトし、その版のテスト数、段階、原因台帳を使います。
+[Lyra comparison](../.github/workflows/lyra-comparison.yml) は手動実行です。Lyra `3bdf49ae` を一度ビルドし、20分割したテストを同じ実行ファイルで両ライブラリに対して実行します。Nightly が `main` の最新の全件記録 `lyra-comparison` を取り込み、`manual` と表示します。過去のローカル測定には `local` と表示します。Lyra は x86-64 Linux を必要とし、12月5日にスイート `2c0bff25` と UVM 2020.3.1 で既定シードを使い1回実行しました。ローカル実行の取り込み時は、測定に使ったスイートの版をチェックアウトし、その版のテスト数、段階、原因台帳を使います。
 
 ```sh
 git worktree add --detach ../suite-2c0bff25 2c0bff25
@@ -440,6 +440,8 @@ python3 tools/results_history.py update --history ../results --source local \
 ```
 
 新しいローカル実行も、同じ方法で行を置き換えます。
+
+[Regression](../.github/workflows/regression.yml) の全体実行では、両ライブラリとも同じ2値テスト2,821件を20分割し、シード1と73で測定します。Verilator タグの検証には公式版の結果だけを使います。`spec` のみのテストの不一致は両方とも `known` とします。コマンドラインと正規表現の DPI 検査には公式版を使い、4値のテスト8件はどちらの集計からも除きます。
 
 Verilator 5.054の結果には、`main`での[Regression](#継続的インテグレーション)の全体実行を使います。Nightlyが確認するのは、このブランチで保存期限内の最新の成果物`verilator-regression`だけです。履歴に未登録で、固定版のUVMを使った実行なら、Regressionが使ったcommitでテストを数え、測定日と実行へのリンクを残します。
 
