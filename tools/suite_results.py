@@ -44,7 +44,7 @@ STATUSES = ("pass", "fail", "known", "unsupported")
 # The simulators that can have their own expected output. A test may name
 # :expected_stdout_<simulator>: next to :expected_stdout:, which stays the
 # expectation for every simulator without its own field (see README.md).
-SIMULATORS = ("kirimasim", "verilator", "ghost")
+SIMULATORS = ("kirimasim", "verilator")
 EXPECTED = "expected_stdout"
 EXPECTED_FIELDS = (EXPECTED, *(f"{EXPECTED}_{simulator}" for simulator in SIMULATORS))
 

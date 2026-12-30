@@ -54,8 +54,8 @@
   <g id="library">
     <rect class="node neutral" x="700" y="220" width="240" height="96" rx="10"/>
   <text x="820.0" y="248" class="label" text-anchor="middle">UVM library</text>
-  <text x="820.0" y="273" class="body" text-anchor="middle">Pinned or Ghost</text>
-  <text x="820.0" y="295" class="body" text-anchor="middle">bundled</text>
+  <text x="820.0" y="273" class="body" text-anchor="middle">Pinned release</text>
+  <text x="820.0" y="295" class="body" text-anchor="middle">uvm.lock</text>
   </g>
   <g id="execute">
     <rect class="node execution" x="520" y="390" width="300" height="88" rx="10"/>

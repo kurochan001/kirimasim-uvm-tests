@@ -89,7 +89,7 @@ python3 tools/run_verilator.py --all --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator-all.json
 ```
 
-The kirimasim, Ghost, Icarus Verilog, Lyra and Xezim runners select all tests by default. `--all` belongs to the
+The kirimasim, Icarus Verilog, Lyra and Xezim runners select all tests by default. `--all` belongs to the
 Verilator runner; it is not a shared option for the other runners.
 
 ## Understanding a result
@@ -103,11 +103,10 @@ For an illegal-design case, a match means rejection with the required diagnostic
 | Status | Meaning | Recorded by |
 | --- | --- | --- |
 | `pass` | Expected output and required exit/diagnostic conditions match | All runners |
-| `fail` | Output or another condition differs, or building/running failed | kirimasim, Ghost, Icarus Verilog, Lyra, Xezim and the Verilator HDL runner. The ordinary, command-line and regex Verilator runners use it for tagged cases. |
+| `fail` | Output or another condition differs, or building/running failed | kirimasim, Icarus Verilog, Lyra, Xezim and the Verilator HDL runner. The ordinary, command-line and regex Verilator runners use it for tagged cases. |
 | `known` | A case without a tag for this execution condition differs or fails to build or run | Ordinary, command-line and regex Verilator runners |
 | `unsupported` | The first compiler error reports an unsupported feature (kirimasim `unsupported:` with exit 2 and no UT output, Icarus Verilog `sorry:`, Lyra `is not yet supported`), or the fixture requests DPI and the runner skips it | kirimasim, Icarus Verilog (including iverilog-uvm) and Lyra; Xezim only for the fixtures that request DPI |
 
-Ghost records mismatches as `fail`, including bundled-library differences.
 Other compilation failures of kirimasim, Icarus Verilog and Lyra can still be `fail`.
 Xezim skips tests marked `:uvm_dpi: yes` as `unsupported`. A compilation failure in a simulation test is a `fail`.
 For an [illegal design](../tests/u07/test_uvm_link_base_abstract_declaration_rejects_direct_construction.sv) marked `:should_fail_because:`, Xezim must reject it before simulation with an error line matching `:expected_stderr_regex:`. That rejection is a `pass`. Acceptance or a different diagnostic is a `fail`.
@@ -123,8 +122,8 @@ The ordinary Verilator runner's exit status tracks regressions in tagged fixed-r
 mismatch is recorded as `known` in JSON and does not make the command fail.
 An untagged match is recorded as `pass`, but remains outside the terminal's
 tagged-oracle denominator and does not automatically receive an oracle tag.
-kirimasim, Icarus Verilog, Lyra and Xezim exit unsuccessfully for either `fail` or `unsupported` results;
-Ghost does so for `fail` results. Read JSON statuses as well as the command exit code.
+kirimasim, Icarus Verilog, Lyra and Xezim exit unsuccessfully for either `fail` or `unsupported` results.
+Read JSON statuses as well as the command exit code.
 
 ### Q7. Why compare UT lines rather than all UVM messages?
 
@@ -147,7 +146,7 @@ response controls and USER arbitration. The child-task termination test from cla
 
 ### Q9. Why does a green Check not mean kirimasim passes UVM?
 
-[Check](../.github/workflows/check.yml) verifies the tools, metadata, pinned library and slang elaboration. It runs a Verilator canary and selects changed tagged checks and affected compatibility and diagnostic cases. If it cannot cover the change, it warns and runs only the canary. A full [Regression](../.github/workflows/regression.yml) runs all 2,821 two-state tests. Neither workflow runs kirimasim or Ghost.
+[Check](../.github/workflows/check.yml) verifies the tools, metadata, pinned library and slang elaboration. It runs a Verilator canary and selects changed tagged checks and affected compatibility and diagnostic cases. If it cannot cover the change, it warns and runs only the canary. A full [Regression](../.github/workflows/regression.yml) runs all 2,821 two-state tests. Neither workflow runs kirimasim.
 
 [Nightly](results.md#nightly) compares kirimasim with its previous published run. A change from `pass` to `fail` or `unsupported` fails the kirimasim job. Existing mismatches can remain in a successful run. In the [December 29, 2026 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595), kirimasim 0.7.5 matched 2,376 of 2,829 tests (2,277 runtime matches and 99 expected compiler rejections). Another 392 failed and the runner skipped 61 that require DPI. [Current results](results.md#current-snapshot)
 
@@ -161,21 +160,10 @@ A weekly or manual full Regression on `main` merges the 20 Verilator shards into
 
 The runner selects the library and linked backend, so check [the execution setup](testing.md#the-uvm-library) before comparing results from different execution modes.
 
-### Q11. What does the Ghost result cover, and why an alias?
+### Q11. Which simulators can be measured?
 
-Ghost is an unreleased simulator participating under an alias. Its executable
-identity, version, paths, profiles and diagnostics stay private. Public JSON
-uses generic reasons and content fingerprints.
-
-| Mode | UVM supplied by | What the result covers |
-| --- | --- | --- |
-| `pinned` | Runner compiles the locked library; profile disables automatic bundled UVM | Simulator with the locked library |
-| `bundled` | Profile supplies a library tree or declares embedded UVM | Simulator with the supplied library; not evidence for the locked library |
-
-A bundled library is identified by its tree digest or embedded-library
-declaration. A bundled mismatch does not by itself distinguish a simulator
-problem from a library problem.
-See [Ghost setup](testing.md#ghost).
+Use the [supported runners](testing.md#running-the-suite) and follow the [AI policy](../AI_POLICY.md).
+Ghost is excluded from measurement, import and publication.
 
 ### Q12. Does uvm_dpi: yes automatically enable a working DPI build?
 
@@ -215,7 +203,6 @@ Compare test input hashes, runner hashes, configuration, simulator version and
 library identity. JSON records `inputs_sha256`, `runner_sha256`,
 `runner_changed`, `configuration` and `generated_at`; an input changed during
 a run is marked `inputs_changed` instead of receiving a valid input hash.
-Ghost additionally fingerprints its executable, profile and supplied library.
 Changed inputs or conditions require new evidence; unchanged records can be
 combined, while preserving their batch provenance. A combined result is not
 a claim that every test was rebuilt together.
@@ -247,7 +234,7 @@ value. Fixed-release reproduction is a separate record in `:oracle:`.
 
 Identify the test, cited clause, expected observation and execution conditions.
 Separate changes needed in the test from simulator or library discrepancies.
-Preserve privacy for Ghost. After a correction, run metadata and tool checks,
+After a correction, run metadata and tool checks,
 then reproduce any fixed-release oracle with both seeds. See
 [adding or correcting a test](testing.md#adding-or-correcting-a-test).
 
@@ -2267,7 +2254,7 @@ peeks, status failure/retry, null-extension defaults, inert debug arguments
 and two concurrent sequences on distinct memories. Failed-read data and
 default-kind resolution are not prescribed. No HDL/DPI, physical bus or
 memory mirror is claimed. All twenty additions match Verilator; fresh
-kirimasim/Ghost results are unavailable for this increment.
+kirimasim results are unavailable for this increment.
 
 ## After mapping all existing tests
 
@@ -2310,7 +2297,7 @@ All thirty-eight remain `:oracle: spec` under ordinary runs, which do not link t
 backend; strict HDL mismatches are `fail`. General arrays/selects/types,
 broader timed/cross-unit conditions and four-state behavior remain open. These are
 overlapping supplied-backend results; [the HDL FAQ](#hdl-force-and-release-conditions)
-explains their scope, not a vendor-overlay, kirimasim or Ghost claim.
+explains their scope, not a vendor-overlay or kirimasim claim.
 
 ### Q130. What do the port-base and export-index tests establish?
 
@@ -3985,11 +3972,9 @@ and LSB add separate links under their existing duties. The same combined
 expected row can support those columns without becoming three tests or three
 measured passes. See [the requirement-link rules](requirements.md#citations-requirements-and-execution-evidence).
 
-### Q284. Why did the compatible Ghost match count fall from 207 to 206?
+### Q284. Why can a citation change reduce the number of comparable results?
 
-At that earlier citation repair, the changed fingerprint excluded an old row despite an unchanged body/oracle: 1083 compatible records became 1082. At that checkpoint Ghost retained 206 matches/876 failures per seed and kirimasim retained 1073 unsupported/nine failures, without a guest rerun.
-
-The historical snapshot also excluded the later reraise revision and retained 1081 compatible rows: Ghost 206 matches/875 failures and kirimasim 1072 unsupported/nine failures. The 1697 unmeasured inputs are 1693 additions and four revised originals; [the current filter](#q408-does-the-citation-repair-improve-guest-results-or-prove-clause-coverage) and [evidence assembly](results.md#evidence-assembly) distinguish these changes from a guest improvement or rerun.
+The input fingerprint includes test metadata. A changed citation can invalidate a saved result even when the test body and expected output stay the same. Check the [input identity rules](testing.md#readability-edits) before carrying a result forward.
 
 ### Q285. Why capture the field constructor name inside a factory-created subtype?
 
@@ -5388,7 +5373,7 @@ proves independent tests or complete requirements.
 Header edits change the input fingerprint under [the update rules](requirements.md#updating-a-test-or-mapping).
 The revised original's old guest row is filtered from 1082 compatible records,
 leaving 1081; the 1697 unmeasured inputs are 1693 additions and four revised
-originals. Ghost's retained failure count becomes 875 and kirimasim's retained
+originals. The retained kirimasim
 unsupported count becomes 1072 because that stale row was removed. No guest
 was re-executed, improved or newly passed. The old evidence remains archived,
 all 440 ordinary known inputs remain and the goal is still incomplete.
@@ -5862,7 +5847,7 @@ rather than tested.
 
 ### Q437. Why are the four-state profiles unmeasured?
 
-The ordinary Verilator runner automatically selects only two-state fixtures. In an explicit diagnostic build, Verilator rejected most of the tristate constructs and the one model that built could not hold X, so Verilator has no record for the eight four-state fixtures. When the profiles were added, kirimasim 0.1.3 reported the unsupported `uvm_object_wrapper` type for all seven of that time before simulation, and Ghost had no record for them. Since then, Ghost library mode (December 4, both seeds), kirimasim (0.5.0 and `5fc42115`), iverilog-uvm and Lyra have each matched seven of the eight. The cause record attributes the remaining empty-queue warning to the pinned library. [Current results](results.md#current-snapshot)
+The ordinary Verilator runner automatically selects only two-state fixtures. In an explicit diagnostic build, Verilator rejected most of the tristate constructs and the one model that built could not hold X, so Verilator has no record for the eight four-state fixtures. When the profiles were added, kirimasim 0.1.3 reported the unsupported `uvm_object_wrapper` type for all seven of that time before simulation. Since then, kirimasim (0.5.0 and `5fc42115`), iverilog-uvm and Lyra have each matched seven of the eight. The cause record attributes the remaining empty-queue warning to the pinned library. [Current results](results.md#current-snapshot)
 
 At the time of this expansion, nine new duties brought the ledger to 4127 AI duties with all 4118 old objects
 and 445 assessments unchanged. Totals are 2747 tests (2648 simulation/99

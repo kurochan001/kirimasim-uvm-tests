@@ -34,7 +34,7 @@ decomposition and human review remain incomplete.
 
 ## Policies to preserve
 
-Ghost configuration is needed only for its private guest measurements; [the public runner commands](testing.md#running-the-suite) provide a starting point without that configuration.
+See [the runner commands](testing.md#running-the-suite) for setup and execution.
 
 - Read the active workspace instructions first. The user-supplied agent
   guidance for this session references `RTK.md`; resolve it in the current
@@ -49,10 +49,6 @@ Ghost configuration is needed only for its private guest measurements; [the publ
   including third-party or anonymized material. Follow the
   [reporting policy](faq.md#commercial-simulator-and-issue-reporting-policy)
   and [Issue form](../.github/ISSUE_TEMPLATE/report.yml).
-- Ghost is the permitted private guest under its public alias. Keep real
-  identity, version, executable/profile paths, profile contents and raw
-  diagnostics private. Obtain authorized local configuration separately;
-  never place it in tracked documentation.
 - Keep every guide fully English/Japanese. README describes current state;
   increment narratives belong in [history](history.md). Keep
   `spec_check: ai` and AI requirement review until actual human review.
@@ -85,7 +81,7 @@ Canonical files are the versioned inputs maintained in Git, while generated repo
   not maintained entry points. Some append drafts/history and must not be
   rerun blindly. Recreate missing helpers using the tracked tools.
 
-For a first run, [the smoke command](faq.md#q3-how-can-i-run-one-test-first) uses a tracked fixture and the fetched library; the local PDFs support standards review and Ghost settings support guest measurements.
+For a first run, [the smoke command](faq.md#q3-how-can-i-run-one-test-first) uses a tracked fixture and the fetched library; the local PDFs support standards review.
 
 ## Resume and verify
 
@@ -114,7 +110,6 @@ python3 tools/requirements.py backlog --json out/requirements-backlog.json --lan
 The two slang commands need the pinned `pyslang` of [the slang elaboration check](testing.md#slang-elaboration). The checks cover the Python tool tests, metadata for all 2829 tests (2729 simulation, 100 elaboration),
 ledger/index validation, the cause-record, report-declaration and stage checks, the slang elaboration, the API census, library integrity and current input fingerprints.
 A documentation-only change needs the paired-language and link checks described in [documentation maintenance](testing.md#documentation-maintenance), without rebuilding the entire suite.
-Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
 For a simulator smoke check:
 
 ```sh
@@ -127,7 +122,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
 All three jobs of the [December 27 Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) passed at `d70d4cfe`. The [report declarations](testing.md#time-unit-and-report-declarations) affect every test, so the [Verilator job](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157/job/160942710446) selected just the canary out of 2,347 tagged checks. To verify all two-state tests with the revised declarations, look for a full Regression using those declarations.
 
 - [Regression](../.github/workflows/regression.yml) runs weekly and on demand. A full run covers 2,821 two-state tests, with 20 command-line checks and 29 regex-DPI variants in separate jobs. A manual directory filter limits ordinary checks to tagged tests.
-- [Nightly](results.md#nightly) selects all 2,829 tests on kirimasim, iverilog-uvm and Xezim. Each runner skips the 61 tests that need DPI and records them as unsupported. Only Nightly publishes results automatically on the `results` branch. Measurements of Ghost, Lyra, official Icarus Verilog and the Verilator HDL backend run locally.
+- [Nightly](results.md#nightly) selects all 2,829 tests on kirimasim, iverilog-uvm and Xezim. Each runner skips the 61 tests that need DPI and records them as unsupported. Only Nightly publishes results automatically on the `results` branch. Measurements of Lyra, official Icarus Verilog and the Verilator HDL backend run locally.
 - The manual [Measure](../.github/workflows/measure.yml) workflow runs up to 30 paths matching `tests/*/test_*.sv` with Verilator 5.054. The manual [Compare](../.github/workflows/compare.yml) workflow runs the 31 stage representatives on iverilog-uvm `ab8fcba0` at seeds 1 and 73. Neither changes a record.
 
 ## Evidence and latest differences
@@ -149,9 +144,6 @@ A test can appear in both ordinary and backend measurements, so [the measurement
 | Verilator 5.054 / command-line VPI and pinned regex DPI | Separate 23-case condition: 20 pass both seeds; 3 known at seed 1 |
 | Verilator 5.054 / listed ordinary fixtures with regex and command-line DPI | Separate 29-case condition: 29 pass both seeds |
 | kirimasim `5fc42115` (after 0.5.0) / UVM 2020.3.1 | December 6 source run of all 2826 inputs: 2171 runtime matches, 99 expected compiler rejections, 386 failures and 170 unsupported, the counts of the 0.5.0 release commit `f4013f2c` |
-| Ghost / bundled UVM | 1077 unchanged cases: 205 pass and 872 fail at each seed; 1749 inputs unmeasured |
-| Ghost / UVM 2020.3.2 | The [December 16 retest](ghost-dual-handoff.md#december-16-library-mode-retest) covered all 2,826 inputs at `0ba1ef88`. Each seed (1 and 73) had 2,432 passes and 394 failures. Revised runner options and exit checks accounted for 93 more passes than on December 14. |
-| Ghost / UVM 2020.3.1 (pinned until December 13) | December 4 sweep of all 2826 inputs: 2334 pass and 492 fail at each seed |
 | iverilog-uvm `ab8fcba0` / UVM 2020.3.1 | December 5 run of all 2826 inputs on seeds 1 and 73: 2244 runtime matches, 2 expected compiler rejections, 519 failures and 61 unsupported |
 | Icarus Verilog master `df626f7b` and 13.0 / UVM 2020.3.1 | December 5 runs of all 2826 inputs: master has 2826 unsupported and 13.0 has 2765 failures and 61 unsupported; neither reaches the code of a test |
 | Lyra `3bdf49ae` / UVM 2020.3.1 | December 5 run of all 2826 inputs, once with the default seed: 2260 runtime matches, 99 expected compiler rejections, 400 failures and 67 unsupported |
@@ -251,7 +243,7 @@ two untagged runtime inputs also match.
 Known inputs totalled 473: 327 runtime differences, 141 simulation builds
 and five accepted illegal designs without runtime; spec-only cases totalled 483
 with the two untagged matches and the eight four-state inputs. At the time, the command-line condition covered 23 fixtures
-(20 pass, 3 known) and the regex-DPI condition covered 26 (all pass). There are now 29 regex-DPI variants. Neither condition adds to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
+(20 pass, 3 known) and the regex-DPI condition covered 26 (all pass). There are now 29 regex-DPI variants. Neither condition adds to the ordinary totals.
 
 Primary-focused identifiers are 1329; candidates are 1158 zero/763 below
 target/561 at least two. All 2062 partial identifiers, actual remaining
@@ -261,7 +253,7 @@ explains why matching conditions do not supply completion.
 
 Totals are 2829 (2729 simulation/100 elaboration): M1 1210 (1129/81), M2 649
 (641/8), M3 970 (959/11). With UVM 2020.3.1, ordinary pass was 2345 (2250 runtime, two of them untagged/95 rejections),
-with 473 known (327 runtime/141 builds/5 illegal acceptances). Ghost retains 1077 compatible records across the two seeds.
+with 473 known (327 runtime/141 builds/5 illegal acceptances).
 
 The former single Check never finished its whole selection after 2026-10-31:
 its one [run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)
@@ -286,8 +278,6 @@ On the current host, the compatible local records are:
 
 ```text
 out/thin-one-hundred-twenty-fifth-uG-verilator-combined.json
-out/thin-one-hundred-twenty-fifth-uG-ghost-1.json
-out/thin-one-hundred-twenty-fifth-uG-ghost-73.json
 out/thin-one-hundred-twenty-fifth-uG-kirimasim.json
 out/thin-one-hundred-twenty-fourth-inventory.json
 out/thin-one-hundred-twenty-fourth-backlog.json
@@ -384,8 +374,6 @@ inputs separate. Explicitly seeded global bindings and bounded waits do not
 settle absent-key static behavior or full concurrency/lifetime conditions.
 Preserve the legacy field citation correction, parent-only stable duty and
 separate width/LSB links. One combined expected row is one test, not three.
-The changed metadata invalidates one guest record; never restore its old hash
-under the current source or describe the 207-to-206 Ghost filter as a rerun.
 
 Virtual-query follow-up: preserve the overview-versus-class base conflict,
 the narrow constructor/getter width observation and unrelated-map ERROR duty.
@@ -662,8 +650,8 @@ A passing control helps evaluate a different premise but cannot replace a direct
    Initialize procedural locals with explicit lifetime where required.
    Use concrete subclasses for virtual bases. Obtain enum names from a typed
    enum value. Keep each display format a string literal.
-3. Measure final inputs with Verilator 5.054 at seeds 1/73 and the authorized
-   guest configurations. Keep long jobs in managed sessions and persist
+3. Measure final inputs with Verilator 5.054 at seeds 1/73 and on supported
+   simulators. Keep long jobs in managed sessions and persist
    completed batches. Do not edit inputs while they are being measured.
 4. Diagnose fixture errors separately from normative differences. Rerun
    only affected inputs after changes, including metadata/comment changes
@@ -708,6 +696,6 @@ The template below conveys the recorded baseline, so include any unfinished work
 > thin areas across M1–M4 using the supplied IEEE standards. Consider the
 > unassessed normative obligations and review of the memory-walk interpretation,
 > while adding meaningful new behaviors in M1–M3. Preserve standard-derived expectations, the commercial-result
-> exclusion, Ghost privacy, AI review status and complete bilingual docs.
+> exclusion, AI review status and complete bilingual docs.
 > Measure final inputs, retain valid spec-only differences and report the
 > completed changes, validation and remaining limitations.

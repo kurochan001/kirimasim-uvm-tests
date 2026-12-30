@@ -15,7 +15,6 @@ from pathlib import Path
 from unittest import mock
 
 import fetch_uvm
-import run_ghost
 import run_kirimasim
 import run_verilator
 import run_verilator_cmdline as cmdline
@@ -88,8 +87,8 @@ class LibraryLock(unittest.TestCase):
                               (uvm_common.ROOT / "tools" / f"{module.__name__}.py"
                                ).read_text(encoding="utf-8"))
 
-    def test_ghost_kirimasim_and_verilator_share_the_uvm_helpers(self):
-        for module in (run_ghost, run_kirimasim, run_verilator):
+    def test_kirimasim_and_verilator_share_the_uvm_helpers(self):
+        for module in (run_kirimasim, run_verilator):
             with self.subTest(module=module.__name__):
                 self.assertIs(module.uvm_common, uvm_common)
                 self.assertIs(module.suite_results, suite_results)

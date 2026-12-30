@@ -11558,8 +11558,8 @@
         ]
       },
       "note": {
-        "en": "The test requires a changed write to release every process that is blocked in wait_modified. The pinned task waits for the shared modified flag and clears it as soon as one process resumes. IEEE 1800-2023 4.7 leaves the order of ready processes open, so the second process can find the flag cleared when it evaluates its wait again and stays blocked. Verilator 5.054 and kirimasim release both processes; iverilog-uvm, Xezim, Lyra and Ghost do not. In an isolated UVM copy, clearing the flag one #0 later made the test match on Ghost at seeds 1 and 73.",
-        "ja": "テストは、値を変えるwriteがwait_modifiedで待つ全プロセスを解放することを要求する。固定版のタスクは共有フラグmodifiedを待ち、1つのプロセスが再開するとすぐにフラグを消す。IEEE 1800-2023の4.7は実行可能なプロセスの順序を定めないため、2つ目のプロセスがwaitの条件を評価し直す時点でフラグが消えていると、待機が続く。Verilator 5.054とkirimasimでは両方が再開し、iverilog-uvm、Xezim、Lyra、Ghostでは再開しない。隔離したUVMのコピーでフラグを消す時点を#0だけ遅らせると、Ghostのシード1・73で期待値に一致した。"
+        "en": "The test requires a changed write to release every process that is blocked in wait_modified. The pinned task waits for the shared modified flag and clears it as soon as one process resumes. IEEE 1800-2023 4.7 leaves the order of ready processes open, so the second process can find the flag cleared when it evaluates its wait again and stays blocked. Verilator 5.054 and kirimasim release both processes; iverilog-uvm, Xezim and Lyra do not.",
+        "ja": "テストは、値を変えるwriteがwait_modifiedで待つ全プロセスを解放することを要求する。固定版のタスクは共有フラグmodifiedを待ち、1つのプロセスが再開するとすぐにフラグを消す。IEEE 1800-2023の4.7は実行可能なプロセスの順序を定めないため、2つ目のプロセスがwaitの条件を評価し直す時点でフラグが消えていると、待機が続く。Verilator 5.054とkirimasimでは両方が再開し、iverilog-uvm、Xezim、Lyraでは再開しない。"
       },
       "review": {
         "status": "ai",

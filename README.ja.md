@@ -38,9 +38,9 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 [Nightly](.github/workflows/nightly.yml) は毎晩、[kirimasim](https://github.com/kurochan001/kirimasim)、UVM 対応フォークの [iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm)、[Xezim](https://github.com/aionhw/xezim) の各 `main` をビルドし、UVM 2020.3.2・DPI 無効で規格テスト全件を対象にします。kirimasim は既定シードを使い、残る2つはシード1・73の両方で一致したテストを一致と数えます。DPI が必要な61件は実行を見送り、未対応に含めます。
 
-[![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
+[![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg?v=20261230)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
-**図は各シミュレータの最新の公開記録を示します。** Verilator は直近の全体 Regression の2値テスト、Lyra と Ghost はローカル測定です。実行日、スイートの版、対象件数は行ごとに異なる場合があります。図をクリックすると、[測定条件と推移](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を確認できます。
+**図は各シミュレータの最新の公開記録を示します。** Verilator は直近の全体 Regression の2値テスト、Lyra はローカル測定です。実行日、スイートの版、対象件数は行ごとに異なる場合があります。図をクリックすると、[測定条件と推移](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)を確認できます。
 
 「一致」は実行時の期待値との一致と、期待どおりのコンパイル拒否の合計です。「Fail 合計」は測定時点の[原因の記録](docs/known-differences.ja.md#既知差分の原因)に基づき、Accellera UVM 実装、規格解釈、その他に分けます。旧集計は実装と解釈を合算しています。その他には未分類や実行条件に起因する差も含みます。同じ[不具合](docs/uvm-findings.ja.md)で複数のテストが失敗することがあります。[結果の読み方](docs/results.ja.md#夜間実行)
 
@@ -79,7 +79,7 @@ factoryはオブジェクトの生成、phaseは実行段階、TLMはcomponent�
 主引用でM1〜M3に数えるRTL結合テスト14件は、小さな独自のRTL設計でUVMコンポーネントを動かします。5件はレジスタファイルにclocking block、設定データベースの仮想インターフェース、アダプタと予測器付きのレジスタモデル、analysis FIFO経由のscoreboardを接続します。ほかの5件は、activeとpassiveのエージェント、パラメーター付きの仮想インターフェース、独立したクロック、リセットとフェーズジャンプ、組み込みレジスタシーケンスを検査します。 [レジスタファイルの検査](docs/faq.ja.md#q434-rtl結合profileは何を検査しますか) · [テストベンチ構成の検査](docs/faq.ja.md#q455-3回目のレビューのtestbench形のテストは何を検査しますか)
 
 残る4件は、不要な書き込みの抑制、ミラー比較の再有効化、逆順のRTL応答と再試行、フィールド書き込み時にモデル化していないバイトが保持されるかを検査します。 [11月24日の追加テスト](docs/history.ja.md#2026-11-24-状態変更と未完了要求) · [RTLフロントドアのバイトマスク](docs/history.ja.md#2026-12-04-rtlワードへのフロントドア書き込みとバイトマスク)
-4値のテスト8件（`:fourstate: yes`）は、型付きイベント、configuration、resource、TLM FIFO、pool、queue、記録、field macroのcopyでXとZの値を検査します。2値のoracleはXやZを表せないためspecのみで、規格が定めていない経路は[4値の節](docs/testing.ja.md#4値の経路)に一覧しています。Ghost の[12月16日の測定](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/latest/ghost.json)では、UVM 2020.3.2 で7件が両シードで一致し、範囲外のキュー参照1件で固定版 UVM の既知差分を確認しました。
+4値のテスト8件（`:fourstate: yes`）は、型付きイベント、configuration、resource、TLM FIFO、pool、queue、記録、field macroのcopyでXとZの値を検査します。2値のoracleはXやZを表せないためspecのみで、規格が定めていない経路は[4値の節](docs/testing.ja.md#4値の経路)に一覧しています。
 乱数化のテスト5件は、作成後のconstraint_modeとrand_mode、inline制約とその名前の範囲、呼出し順、randcの周期という性質で、macroによる乱数化を判定します。[Q438](docs/faq.ja.md#q438-乱数化の性質profileは何を検査しますか)で説明しています。
 ユーザーpackageのテスト5件は、agent、sequence、environment、extensionのclassを別ファイルからcompileする4 packageに置き、factoryの静的登録、名前による生成、type_id::create、overrideがpackageの境界を越えて働くことを確かめます。[Q442](docs/faq.ja.md#q442-ユーザーpackageのprofileは何を検査しますか)で説明しています。
 段階0のテスト1件は、uvm_pkgをimportして1つのenum値を名指しするだけで、UVM objectを作らず、run_testも呼びません。各テストに0（uvm_pkgだけ）から6（register層）までの段階を与える[kirimasimの立ち上げ段階](docs/kirimasim-stages.ja.md)の最初の段階です。
@@ -145,7 +145,7 @@ kirimasimの進み具合を段階ごとに追うときは、代わりに`$(pytho
 
 比較用に、Icarus Verilog系（UVM対応フォークのiverilog-uvmと公式版）には`tools/run_iverilog.py`、Lyraには`tools/run_lyra.py`、Xezimには`tools/run_xezim.py`があります。ビルドの指定、シード、判定は[Icarus Verilog](docs/testing.ja.md#icarus-verilog)、[Lyra](docs/testing.ja.md#lyra)、[Xezim](docs/testing.ja.md#xezim)で説明しています。
 
-kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を選びます。ライブラリ／DPI設定、Ghostのprofile、テストのmetadata、判定規則、検査は
+kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を選びます。ライブラリ／DPI設定、テストのmetadata、判定規則、検査は
 [テストと開発のガイド](docs/testing.ja.md#スイートの実行)を参照してください。
 `out/`はGitの対象外で、ローカルの結果は自動公開しません。[Nightly](#夜間実行の結果)は自分の実行結果を`results`ブランチに公開します。
 
@@ -162,12 +162,10 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのrunnerは既定で全件を�
 | Xezim 0.11.8 `8138069b` | 12-29 | 2,829 | 2,291 | 2,271 / 20 | 477 | 0 | 61 |
 | Verilator 5.054 | 12-27 | 2,821 | 2,351 | 2,256 / 95 | 0 | 470 | 0 |
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
-| Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
 - **Nightly** はスイート `d70d4cfe`、Accellera UVM 2020.3.2、DPI 無効で実行しました。kirimasim は既定シード、iverilog-uvm と Xezim はシード1・73の両方での一致を数えます。
 - **Verilator** の[全体 Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) は、[報告の許可条件](docs/testing.ja.md#時間単位とreportの宣言)を9件追加する前の `8af47fc7` で、4値の8件を除く2値テストを実行しました。UVM 2020.3.2、実行時シード1・73で、タグ付き2,347件と `spec` のみの4件が一致しました。[既知差分が470件になる理由](docs/results.ja.md#現在のスナップショット)
 - **Lyra** は `2c0bff25`、UVM 2020.3.1、既定シードでのローカル測定です。[公式 Icarus Verilog との比較](docs/results.ja.md#icarus-verilogとlyraの比較測定)で使用した公式版と、表の iverilog-uvm フォークは別のビルドです。
-- **Ghost** は `0ba1ef88`、UVM 2020.3.2 でのローカル測定です。シード1・73の両方で一致したテストを数えます。[12月16日の再測定](docs/ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)
 
 `known` と `unsupported` は一致に含めません。未測定のテストは一致にも失敗にも数えません。一致率だけで規格への適合性は判断できません。[過去の測定と別条件での実行結果](docs/results.ja.md#現在のスナップショット)には VPI と DPI を使った検査もあります。同じテストを条件を変えて測っているため、総数には加算しません。
 

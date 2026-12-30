@@ -288,7 +288,7 @@ defects. The probed equal-key list retains its original oldest-first order.
 The [resource pool dispatch test](#virtual-methods-of-the-resource-pool) changed its derived declarations on December 16. Matching literal names, named/anonymous scope sets and distinct sorting
 are separate fixtures; original overrides do not replace builtin algorithms.
 
-On December 4, kirimasim `d9d77154` and Ghost with pinned UVM reached the base methods in the original fixture. Adding `virtual` to just the two base declarations in an isolated UVM copy made both simulators reach the overrides and match the expected output. The Ghost control passed at seeds 1 and 73. [UVM fixture](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · Control results (local, `out/resource-pool-virtual-dispatch/summary.json`)
+On December 4, kirimasim `d9d77154` with pinned UVM reached the base methods in the original fixture. Adding `virtual` to just the two base declarations in an isolated UVM copy made kirimasim reach the overrides and match the expected output. [UVM fixture](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · Control results (local, `out/resource-pool-virtual-dispatch/summary.json`)
 
 A standalone SystemVerilog example produced `base hidden 11` in kirimasim and `base hidden 21` in Verilator 5.054 at both seeds. Both reported `derived hidden 21` and `base virtual 22`. The first observation isolates the disputed dispatch from the resource lookup algorithms. [Standalone example](repro/2026-12-04/resource_pool_dispatch.sv)
 
@@ -542,8 +542,6 @@ Two bare-event macro inputs retain a seed-1 pre-copy-waiter wake with exit zero 
 
 The collection increment adds no current known difference: thirty-two final inputs match both seeds under their declared profiles. Provisional flat/no-header dynamic/queue records were withdrawn as an overconstrained test oracle and archived; they are not UVM failures. All 418 previous known cases remain unchanged. [The collection explanation](faq.md#collection-macro-values-and-opaque-state) distinguishes this oracle correction from rewriting a valid normative expectation.
 
-
-
 Four TLM namespace inputs retain seed-1 successful casts between same-name parameterized generated classes in different packages, where rejection is expected. Cross-suffix rejection and selected parent/routing/data observations match, but the complete cases remain known. Each exits zero and has no seed-73 record. The independent no-UVM parameterized-class probe reproduces the symptom while plain/different-name controls match; no library-only cause is assigned. [The nominal-type explanation](faq.md#q368-does-correct-routing-pass-the-nominal-type-case) records the qualification.
 
 - [test_tlm_package_get_0_96](../tests/uB/test_tlm_package_get_0_96.sv).
@@ -660,7 +658,7 @@ For the typedef-alias reproducer, the macOS build reports `Expected module param
 
 An interpretation entry also names the basis of its two readings (`basis`). `printed` means that the test reads a declaration, a name or a format specifier as it is printed and another part of the standard indicates that the printed text is a misprint; there are 10 (the return type of `get_schedule`, `get_global` of the two specialized pools, `all_dropped` printed as a function, `is_auto_enabled_recording_enabled`, the map method without a return type, `uvm_report_db`, `NO_MEM_SHARED_ACCESS_TEST` and the two `%u` inputs). `printed-by-library` means that the library follows the printed text and the test the other part; it is the one `get_streams` input. `ambiguity` means that the text itself admits both readings; there are 56. A disagreement between an overview or a description and a declaration counts as `ambiguity`. The basis only separates the readings that depend on a probable misprint; whether the text is a misprint is left to a person. No entry with a library cause follows the printed text of the standard.
 
-A `static` entry carries the same evidence as a two-state entry, and its cause is library or interpretation. There is one now. [The queue test](../tests/u11/test_fourstate_queue_missing_entries_117.sv) expects a warning from `pop_front` and `pop_back` on an empty queue (11.3.2.8, 11.3.2.9), and the pinned methods only return the result of the built-in pop and issue no report. All seven other four-state tests matched their expectations in the November 24 Ghost pinned-library run at seeds 1 and 73.
+A `static` entry carries the same evidence as a two-state entry, and its cause is library or interpretation. There is one now. [The queue test](../tests/u11/test_fourstate_queue_missing_entries_117.sv) expects a warning from `pop_front` and `pop_back` on an empty queue (11.3.2.8, 11.3.2.9), and the pinned methods only return the result of the built-in pop and issue no report.
 
 An entry may also carry `verilator_match`, the name of a reproducer. It is for a test that Verilator 5.054 matches only through a difference from IEEE 1800-2023, which the reproducer shows, so the match is no evidence for a tag. Such a test stays untagged and has an entry like any known difference, although its Verilator record is a pass. The entry's kind is runtime, the kind a conforming simulator shows, and its cause is library or interpretation. `reproduce` rebuilds that reproducer as well.
 
@@ -732,7 +730,7 @@ With an empty mask, the conversion leaves all four lanes disabled. An empty
 payload mask means byte enables are unused, so the four data bytes should
 remain enabled. A two-byte read backed by four stored bytes also retains
 all four mask entries because the loops ignore the declared data length.
-Verilator and Ghost reproduce these differences at seeds 1 and 73.
+Verilator reproduces these differences at seeds 1 and 73.
 [Repeated byte enables](history.md#2026-11-29-repeating-byte-enables-in-bus2reg) · [Empty byte enables](history.md#2026-11-29-empty-byte-enables-in-bus2reg) · [Read transfer length](history.md#2026-11-29-read-transfer-length-and-array-capacity)
 
 Pinned means the library version and content fixed by the lock file, and [the library guide](testing.md#the-uvm-library) explains how to obtain that same implementation when reproducing these limitations.
@@ -813,7 +811,7 @@ normative expectation is retained with `:oracle: spec`.
   verbosity and leaves the peer's configuration and server counts intact.
   The pinned library retains the first handler's severity-and-ID
   `UVM_NO_ACTION`, so the report at the restored threshold is still suppressed
-  at seeds 1 and 73 in Verilator and Ghost. [Action reset test](../tests/u06/test_report_handler_reset_clears_only_target_pair_action.sv)
+  at seeds 1 and 73 in Verilator. [Action reset test](../tests/u06/test_report_handler_reset_clears_only_target_pair_action.sv)
 
 - Concrete subtypes omitting pure subscriber write or visitor visit compile
   successfully. The declarations in 13.9.3.2/F.5.1.2.3 and SystemVerilog 8.21
@@ -1444,10 +1442,10 @@ The [test](../tests/uC/test_resource_modified_waiters_ignore_equal_values_and_al
 | Simulator | Library | Both processes return |
 | --- | --- | --- |
 | Verilator 5.054, kirimasim 0.6.2 | UVM 2020.3.2 | Yes |
-| iverilog-uvm, Xezim, Ghost | UVM 2020.3.2 | No |
+| iverilog-uvm, Xezim | UVM 2020.3.2 | No |
 | Lyra `3bdf49ae` | UVM 2020.3.1 | No |
 
-In an isolated copy of UVM 2020.3.1, clearing the flag one `#0` later made the test match on Ghost at seeds 1 and 73. A [standalone example](repro/2026-12-04/resource_modification_waiters.sv) shows the same effect without UVM. [Control experiment](ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4)
+A [standalone example](repro/2026-12-04/resource_modification_waiters.sv) illustrates the scheduling issue without UVM.
 
 The test had the `verilator@5.054` tag until December 18, 2026. Its match there comes from the order in which Verilator runs the two processes. No difference from IEEE 1800-2023 is shown, so its entry has no `verilator_match`. Like the low-history GREEDY test, it is spec-only although Verilator matches it at seeds 1 and 73. The expected output is unchanged.
 
@@ -1967,12 +1965,6 @@ One shared build blocker can stop many tests before their UVM behavior runs; [Q9
 A bundled library and the pinned library are different execution conditions, so compare records using [Current snapshot](results.md#current-snapshot).
 
 The earlier field-configuration filter reduced 1083 compatible records to 1082. The subsequent reraise primary-citation filter reduced 1082 to 1081; that increment retained those records without another filter or guest run. The 2026-11-23 review and the December 2 FIFO revision then excluded four more, leaving 1077, and [the input-identity explanation](faq.md#q408-does-the-citation-repair-improve-guest-results-or-prove-clause-coverage) and [evidence assembly](results.md#evidence-assembly) distinguish the two stages.
-
-Ghost bundled mode has compatible records for 1077 inputs and 1752 inputs without a current measurement. Its bundled-library results contain 205 matches and 872 failures at each of seeds 1 and 73; the same tests fail at both seeds. The November 24 pinned-mode measurements cover the 16 additions and seven older four-state fixtures, with 22 matches at each seed. [Results and methodology](results.md)
-describes the evidence assembly. Bundled results
-cover the supplied library. Their mismatches do not distinguish a simulator
-problem from a library problem or establish results for the locked library.
-Private identity, profiles and diagnostics are not published.
 
 kirimasim 0.1.3 (commit 21ee5a43), measured on all 2778 inputs on 2026-11-21, reports the type `uvm_object_wrapper` as unsupported
 on 2543 cases, and its runner does not run the 61 cases that need a DPI back end. Seventy-six cases record `fail` earlier because they do not compile with the pinned library; they are the library entries of [the slang record](testing.md#slang-elaboration). Neither result is a pass or evidence

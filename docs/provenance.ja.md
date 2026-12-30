@@ -34,7 +34,7 @@ UVMのテストが言語機能（クラス、パラメータ化クラス、制�
 [kirimasim-testsの19034b575e1b715c356660ac1422b45f25c15ab3](https://github.com/kurochan001/kirimasim-tests/blob/19034b575e1b715c356660ac1422b45f25c15ab3/tools/suite_results.py)
 から取り込み、次を変更しています。
 
-- `SIMULATORS`は`kirimasim`・`verilator`・`ghost`を列挙します。
+- `SIMULATORS`は`kirimasim`・`verilator`を列挙します。
 - `input_files()`は、固定版で各テストと一緒にコンパイルするライブラリを識別する`third_party/uvm.lock`もhash対象にします。
 - `runner_digest()`は、このスイートが使わない`normalize_output.py`の代わりに`tools/uvm_common.py`をhash対象にします。
 - moduleのdocstringに取得元を記載します。
@@ -55,10 +55,10 @@ upstreamのコミットはコードを取り込んだ時点の正確な内容を
   [results_history.py](https://github.com/kurochan001/kirimasim-tests/blob/875355f57f2628651ff519d5206acc60fce98ff9/tools/results_history.py)を改変したものです。
   履歴の形式、各シミュレータの前回の実行との比較、再実行と過去の実行の扱い、SVGの部品はそのままです。
   変更点：テスト数は`suite_stats.py`ではなくこのスイートのcheckoutから数え、章はテストのディレクトリ
-  （`u05`は第5章、`uB`は附属書B）とします。program VPIの範囲、規格適合の表、Ghostの注記は除きます。
+  （`u05`は第5章、`uB`は附属書B）とします。program VPIの範囲、規格適合の表は除きます。
   2つのIcarus Verilogのビルドはvariant（`iverilog-uvm`と`icarus`）で分けて保ちます。
   結果ごとに、期待どおりのコンパイル拒否、DPIが必要なテスト、固定版ライブラリが原因の不一致（`coverage/known_causes.json`による）、kirimasimの立ち上げ段階別の結果、seed、
-  多い理由、`--build`で渡したビルドのソースのcommitも記録します。`--suite`は、以前のsuite commitのローカル実行を、そのcommitのcheckoutで数えます。LyraとGhostのローカル実行の行と、RegressionによるVerilatorの行には注記を付けます。`main`のREADME用の要約図
+  多い理由、`--build`で渡したビルドのソースのcommitも記録します。`--suite`は、以前のsuite commitのローカル実行を、そのcommitのcheckoutで数えます。Lyraのローカル実行の行と、RegressionによるVerilatorの行には注記を付けます。`main`のREADME用の要約図
   （`charts/summary.svg`）と段階別の図を加え、レポートの文はこのスイートの説明にしています。
   回帰テスト（`tools/test_results_history.py`）は独自です。
 - seedごとの記録をまとめる`tools/merge_seeds.py`、shardごとの記録をまとめる`tools/merge_parts.py`、別のlockのUVMリリースでrunnerを動かす`tools/run_with_uvm.py`、およびそれらの回帰テストは、このスイート独自のコードです。

@@ -3,8 +3,7 @@
 - A link to a repository of the owner's account names one of PUBLIC, the
   repositories that anyone can open.
 - A word that ends in "sim" is one of SIMULATOR_WORDS. The suite uses no
-  result of a commercial simulator, and Ghost is named by its alias alone
-  (docs/faq.md, Q11 and the reporting policy).
+  result of a commercial simulator (see AI_POLICY.md).
 
 A new public repository or word is added to its list here in the change that
 first uses it. A failure gives the file and the line and leaves out the word,

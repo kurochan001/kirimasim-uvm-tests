@@ -14,7 +14,7 @@ name: Nightly
 # with the same seeds in one job, each pair merged by tools/merge_seeds.py so
 # that a test matches only when it matches on both.
 # The fixed-release Verilator 5.054 checks stay in Check and Regression, and
-# Lyra and Ghost are measured locally, so they are not run here.
+# Lyra is measured locally.
 #
 # The pinned release comes from accellera.org; every job fetches it through
 # .github/actions/fetch-uvm-release, which keeps it in the Actions cache. Until

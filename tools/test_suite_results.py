@@ -76,15 +76,17 @@ class MetadataFields(SuiteResults):
 class ExpectedOutput(SuiteResults):
     def test_the_simulator_field_wins_and_a_field_of_another_never_substitutes(self):
         test = self.make(fields=":expected_stdout: generic\n"
-                                 ":expected_stdout_ghost: only ghost\n")
+                                 ":expected_stdout_kirimasim: only kirimasim\n")
         self.assertEqual(suite_results.expected_output(test), "generic\n")
         self.assertEqual(suite_results.expected_output(test, "verilator"), "generic\n")
-        self.assertEqual(suite_results.expected_output(test, "ghost"), "only ghost\n")
-        test = self.make(name="test_ghost_only", fields=":expected_stdout_ghost: ghost only\n")
+        self.assertEqual(suite_results.expected_output(test, "kirimasim"), "only kirimasim\n")
+        test = self.make(name="test_kirimasim_only", fields=":expected_stdout_kirimasim: kirimasim only\n")
         self.assertIsNone(suite_results.expected_output(test, "verilator"))
         self.assertIsNone(suite_results.expected_output(test))
         with self.assertRaises(ValueError):
             suite_results.expected_fields("icarus")
+        with self.assertRaises(ValueError):
+            suite_results.expected_fields("ghost")
 
     def test_an_at_named_file_is_read_next_to_the_test(self):
         test = self.make(fields=":expected_stdout: @a.expected\n", files={"a.expected": "UT: ok\n"})

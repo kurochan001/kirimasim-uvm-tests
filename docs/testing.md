@@ -60,7 +60,6 @@ tools/fetch_uvm.py           fetches the library and checks its digest
 tools/uvm_common.py          how a test is compiled with the library, what is observed
 tools/run_kirimasim.py       runner for kirimasim
 tools/run_verilator.py       runner for Verilator
-tools/run_ghost.py           private-profile runner under the public alias Ghost
 tools/run_verilator_hdl.py   Verilator runner for the VPI HDL subset, with tools/uvm_hdl_vpi.cpp
 tools/run_verilator_cmdline.py  Verilator runner for the command-line subset, with tools/cmdline_backend/
 tools/run_verilator_regex.py Verilator runner that reruns listed fixtures with the regex DPI
@@ -523,7 +522,7 @@ The `:fourstate: no` declaration says the fixture does not require X/Z values; [
 
 The `:nondeterministic: no` declaration states that the fixture expects reproducible observations; [the seed limits](faq.md#q14-do-two-seeds-prove-determinism-or-four-state-correctness) explain why matching two seeds does not prove that claim for every execution.
 
-The header's `:uvm:` value states the test's library version, while a bundled run uses the supplied library; [Q11](faq.md#q11-what-does-the-ghost-result-cover-and-why-an-alias) explains how to read the actual library condition from its result.
+The `:uvm:` header specifies the UVM release required by the test.
 
 Negative fixtures use `:type: elaboration` and
 `:should_fail_because:`. Their `:expected_stderr_regex:` identifies the fixture,
@@ -623,7 +622,7 @@ and execution supplies the observation.
 ![Cited clauses determine expectations; execution supplies observations for runner judgment and result recording.](images/test-to-result.svg)
 
 Build and run failures also receive a result. The library identity remains
-part of the execution conditions; a Ghost bundled run uses its supplied UVM.
+part of the execution conditions.
 For status meanings and command exit codes, see the
 [FAQ](faq.md#understanding-a-result).
 
@@ -656,7 +655,7 @@ DPI lets SystemVerilog call external code, and [Q12](faq.md#q12-does-uvm_dpi-yes
 
 - Pinned-library runs add the library's `src` include directory and compile
   `src/uvm_pkg.sv` before the test sources. Verilator uses `-I`; kirimasim
-  and Ghost use `+incdir+`. Ghost's bundled mode supplies its own package.
+  uses `+incdir+`.
 - `UVM_NO_DPI` is defined unless the test sets `:uvm_dpi: yes`. The library's
   DPI code for HDL backdoor access has implementations for three commercial
   simulators only. Without DPI the library reads `+UVM_TESTNAME` itself,
@@ -855,7 +854,7 @@ All four Verilator runners build every model with `--timescale 1ns/1ps`. This su
 
 Normally, `basis` cites the clauses requiring the report, as in the [seven expected reports](history.md#2026-12-27-declarations-for-the-seven-expected-reports). In [five allocation tests](history.md#2026-12-27-declarations-for-the-two-allocation-policy-tests), the clauses specify the null result. The library also prints `UVM_ERROR [RegModel] Unable to randomize policy`. The suite allows this error even though the clauses do not require it. `python3 tools/uvm_reports.py check` verifies that each citation appears in the test's `:lrm:` field. Deciding what the cited text requires takes a separate review.
 
-The four Verilator runners and the kirimasim, Icarus Verilog, Lyra and Xezim runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`. Ghost checks the fixture’s output, exit and diagnostic conditions. Pinned profiles can also check [per-test report IDs and counts](#per-test-options-for-the-pinned-library) when an expected error affects the exit code.
+The four Verilator runners and the kirimasim, Icarus Verilog, Lyra and Xezim runners check the `UVM_ERROR ` and `UVM_FATAL ` prefixes in stdout and skip summary rows such as `UVM_ERROR :`. A catcher or custom server can suppress the line before the runner sees it. A matching prefix with an undeclared severity fails the check. Each runner uses its own result labels and records the declarations digest in `configuration`.
 
 For a runtime mismatch, follow the selected test header's `:expected_stdout:` path and compare its `UT: ` lines using [the result-reading guide](reading-guide.md#read-a-result).
 
@@ -946,96 +945,6 @@ The runner's commands, messages and exit codes were checked on 2026-12-11 agains
 - The whole suite took 11 minutes with four tests at a time.
 
 `--timeout` is the limit for one test, 900 seconds by default. The `--json` record holds the SHA-256 of the executable, the time scale, the time limit, the pinned UVM lock, the report declarations, the seed and, if supplied, the unverified `--revision` value. A change to the executable, the library or the configuration during the run yields exit code 2 and no record.
-
-### Ghost
-
-Ghost is the public alias for an authorized private simulator, and [Q11](faq.md#q11-what-does-the-ghost-result-cover-and-why-an-alias) explains the library modes used by its results.
-
-Use `uvm_mode: pinned` in the private profile for routine Ghost regression runs.
-Check exercises the Ghost runner with a pinned profile and a simulated executable.
-Use bundled profiles for manual reproduction.
-
-![Routine Ghost regression uses the pinned UVM package. For manual reproduction with simulator-supplied UVM, use bundled mode and compare results under the matching UVM source.](images/ghost-modes.svg)
-
-```sh
-python3 tools/run_ghost.py --simulator /path/to/private/simulator \
-  --profile /path/to/private-profile.json -j 2 --json out/ghost.json
-```
-
-The private JSON profile supplies `arguments` (a list of strings),
-`environment` (a mapping of strings) and an explicit `uvm_mode`:
-
-- `pinned`: the runner includes and compiles the locked UVM package before
-  the test sources. The profile must disable any automatic bundled package.
-- `bundled`: the profile and simulator supply UVM; the runner does not compile
-  another package. Such a run compares the same spec expectations but is
-  **not evidence for the pinned library**. No bundled-library version is
-  inferred from the test's `:uvm:` field.
-
-Bundled profiles also provide `uvm_library_dir`, the private directory tree
-containing the library's source and headers. The profile's arguments must
-select that same library. For a library whose code and headers are actually
-embedded in the executable, use `uvm_embedded: true` instead. Exactly one
-identity is required; paths are never copied into results.
-
-Public JSON records `uvm_source`, `uvm_pinned`, the test's library release
-(`test_uvm`) and SHA-256 fingerprints of the executable and profile. Pinned
-and directory-backed bundled runs also record the library's content digest
-and file count. Pinned mode verifies the actual tree against the lock before executing.
-When the profile supplies `--uvmhome` or `-uvmhome`, the runner checks that
-library against the same lock too. Use an absolute path to the locked tree or
-its `src` directory. An identical copy of the tree also works.
-
-For JSON evidence, each library selected by `--lib` or `--library` needs an absolute
-path. A profile may map a library name to that path in `dependency_files`, for example
-`{"dependency_files":{"bridge":"/absolute/path/libbridge.so"}}`. The runner passes
-the mapped path to the simulator. Use the same map to declare other files the
-profile loads, including automatically loaded DPI libraries and file lists.
-`configuration.dependency_sha256` records content hashes. The executable, profile,
-UVM tree and dependencies are checked again before the runner writes the result.
-Simulator identity, paths, profile contents and diagnostics stay private.
-
-#### Per-test options for the pinned library
-
-The following fields are optional in a private pinned profile. Omitting them preserves the original behavior. Bundled profiles reject them.
-
-| Field | Where it applies |
-| --- | --- |
-| `negative_test_flag` | Add a strict diagnostic option only to tests with `:should_fail_because:`. A match requires both rejection and the expected error line. |
-| `cmdline_dash_prefix` | For `:uvm_cmdline_backend: vpi`, prefix each dash argument from `:args:` with this option. Keep the supplied arguments in order and preserve their values. |
-| `hdl_counter_library` | Absolute path of the shared library built from the [VPI counter implementation](../tools/uvm_hdl_vpi.cpp). Replace the single library passed by `--lib` or `--library` only for `:uvm_hdl_backend: vpi` tests importing `uvm_test_hdl_reset_counts`. Other HDL tests retain the original library. Both files are fingerprinted. |
-| `counted_report_exit` and `report_count_pattern` | Use `2` and a regular expression matching the entire final error-count line with one capture for the count when UVM errors affect the simulator exit code. |
-
-The last option lets an exit of 2 match only for tests with `:expected_exit: 0` and an entry in [Ghost's report expectations](../coverage/ghost_report_exits.json). The runner checks the standard-derived `UT:` lines, required diagnostics, severity, report ID, any specified message prefix, individual counts and the final total. UVM summaries do not contribute individual reports. An extra report, a missing total or a crash fails the check.
-
-The sole `count_only` entry covers [two errors with display disabled](../tests/uF/test_enum_state_error_count_continuation_84.sv). The test checks both the error and quit counters. The runner requires no individual error lines and a final total of two. The [report declarations for the other simulators](../coverage/uvm_reports.json) stay unchanged.
-
-#### Running Ghost at two seeds
-
-Set `GHOST_EXE` and `GHOST_PROFILE` to the paths of the executable and private profile. Remove the seed from the profile's `arguments` and use the same profile for both runs. The per-test `--timeout` defaults to 300 seconds.
-
-```sh
-mkdir -p out
-run_dir=$(mktemp -d out/ghost-XXXXXX) || exit 2
-for seed in 1 73; do
-  python3 tools/run_ghost.py --simulator "$GHOST_EXE" --profile "$GHOST_PROFILE" \
-    --seed "$seed" --timeout 600 -j 2 --json "$run_dir/$seed.json" || test "$?" -eq 1 || exit 2
-done
-python3 tools/merge_seeds.py --output "$run_dir/merged.json" "$run_dir/1.json" "$run_dir/73.json"
-```
-
-Runs with differences return 1 and still write a record. A merged match requires both seeds to match. The JSON `configuration` records the seed, timeout and the digest of the report expectations when enabled.
-
-#### Investigating a Ghost failure
-
-![Match run conditions, reproduce the first difference, then record a pinned UVM difference, review the expected behavior, or file a confirmed Ghost defect after checking existing issues.](images/ghost-failure-triage.svg)
-
-1. Save the old and new results separately. Match the UVM source, input fingerprint, seed, and backend before comparing builds. Use the same profile for each corresponding seed. [Evidence assembly](results.md#evidence-assembly)
-2. Append the failing `.sv` path to the [two-seed command](#running-ghost-at-two-seeds) and use the same profile at both seeds. For a simulation, compare the first differing `UT: ` line, exit status and required reports. For a compile rejection, check whether the diagnostic matches `:expected_stderr_regex:`. [What is observed](#what-is-observed)
-3. Look up the test ID and input fingerprint in the cause record. When Ghost and an applicable reference simulator disagree with the same expectation, inspect the pinned implementation or use an isolated control to establish whether UVM causes the difference. For a qualified interpretation, read the cited clauses and check which part of the behavior they require. [Causes of the known differences](known-differences.md#causes-of-the-known-differences)
-4. To report a Ghost defect, reproduce it on the current build, reduce it to a minimal example, and check the existing private Ghost issues. Include the command, expected and observed behavior, and the original test reference. Keep uncertain results with the investigation until the cause is established. [Issue reporting policy and form](provenance.md#issue-reporting-policy-and-form)
-
-The November 30 retest shows how to compare a recent selection with earlier results, including a control that changes only the pinned library. [Library-mode retests from November 30 to December 4](ghost-dual-handoff.md#library-mode-retests-from-november-30-to-december-4)
 
 ## Checks
 
@@ -1151,8 +1060,8 @@ assembly](results.md#evidence-assembly) gives the rule for the guest records.
 When the release that the expectations are recorded with changes, the
 simulator tags of `:oracle:` and `:uvm_cmdline_oracle:` change in many tests at
 once. `--retag` lets the three commands accept that change and nothing else in
-the metadata. No simulator reads these tags, and the kirimasim and Ghost runners
-do not use them, so a guest record stays a record of the same input; a Verilator
+the metadata. No simulator reads these tags, and the kirimasim runner
+does not use them, so a kirimasim record stays a record of the same input; a Verilator
 record follows the tag and is measured again.
 
 ## Rights and sources
@@ -1164,8 +1073,6 @@ The suite's license, the fetched library's license and the cited standards apply
 - The UVM library is Apache-2.0. It is fetched, not committed; if it is ever
   committed, its `LICENSE.txt` and `NOTICE.txt` go with it.
 - The sources of GPL or LGPL simulators (Icarus Verilog, iverilog-uvm, Verilator) are not read.
-- The name, version, profile and paths of the unreleased simulator are not
-  published.
 
 ## Documentation maintenance
 
@@ -1185,7 +1092,7 @@ labels, a `title` and a `desc`. The SVG source is directly editable; keep the
 two versions' nodes, arrows and method names aligned. Give each embedded image
 descriptive Markdown alt text in its language.
 
-Link only to public repositories, and cite a Ghost issue by its number alone.
+Link only to public repositories.
 [`test_public_names.py`](../tools/test_public_names.py) checks the links to the
 owner's repositories and the simulator names. Add a repository to its list
 once it is public.

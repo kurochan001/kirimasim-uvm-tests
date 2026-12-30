@@ -103,7 +103,6 @@ SIMULATORS = {
     "xezim": ("#7d4e00", "#d4a72c"),
     "verilator": ("#8250df", "#ab7df8"),
     "lyra": ("#bf3989", "#db61a2"),
-    "ghost": ("#bc4c00", "#f0883e"),
     "icarus": ("#1b7c83", "#39c5cf"),
 }
 OTHER_COLORS = [("#953800", "#db6d28"), ("#6e7781", "#8c959f")]
@@ -124,7 +123,7 @@ RETIRED: tuple[str, ...] = ()
 # The shape of each simulator's markers in the line charts. They are drawn as
 # outlines, so that markers of equal or close values stay visible together.
 MARKERS = {"kirimasim": "diamond", "iverilog-uvm": "circle", "verilator": "square",
-           "lyra": "triangle-down", "ghost": "triangle", "xezim": "triangle"}
+           "lyra": "triangle-down", "xezim": "triangle"}
 OTHER_MARKERS = ["square", "circle", "triangle", "diamond"]
 STATUSES = ("pass", "fail", "known", "unsupported")
 STATUS_COLORS = {
@@ -183,10 +182,6 @@ NOTES = {
             "4 hours 40 minutes with 16 tests at a time. Its results are those of a local run, "
             "marked local. Lyra has no option for the seed, so each test ran once with its "
             "default seed.",
-    "ghost": "Ghost is an unreleased simulator that takes part under an alias; its executable "
-             "cannot run on the Nightly's runners. Its results are those of a local run with the "
-             "library pinned at the time of the run, marked local; a test matches only when it "
-             "matches on both seeds 1 and 73.",
 }
 NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
@@ -201,10 +196,6 @@ NOTES_JA = {
             "16 件ずつ並行して 4 時間 40 分かかりました。結果はローカル実行のもので、local と"
             "表示します。Lyra にはシードを指定するオプションがないため、各テストを既定のシードで"
             "1 回実行しました。",
-    "ghost": "Ghost は、別名で参加している未公開のシミュレータで、その実行ファイルは"
-             "夜間実行の runner では動かせません。結果は、実行の時点の固定版ライブラリを使った"
-             "ローカル実行のもので、local と表示します。seed 1 と 73 の両方で一致したときだけ、テストを一致と"
-             "数えます。",
 }
 
 
@@ -263,6 +254,9 @@ def has_runner(sim: str) -> bool:
     """Whether the suite has a runner for the simulator, tools/run_<sim>.py,
     or for iverilog-uvm and icarus tools/run_iverilog.py."""
     base = base_of(sim)
+    # Old local checkouts may still have a copy of the discontinued runner.
+    if base.casefold() == "ghost":
+        return False
     return (ROOT / "tools" / f"run_{RUNNERS.get(base, base)}.py").is_file()
 
 
@@ -380,8 +374,18 @@ def load_history(directory: Path) -> list[dict]:
     if not path.is_file():
         return []
     runs = json.loads(path.read_text(encoding="utf-8"))["runs"]
-    return in_time_order([{**r, "simulators": {s: v for s, v in r["simulators"].items()
-                                               if kept(s)}} for r in runs])
+    kept_runs = []
+    for run in runs:
+        simulators = {s: v for s, v in run["simulators"].items() if kept(s)}
+        if not simulators:
+            continue
+        run["simulators"] = simulators
+        if "releases" in run:
+            comparisons = {s: v for s, v in run.pop("releases").items() if s in simulators}
+            if comparisons:
+                run["releases"] = comparisons
+        kept_runs.append(run)
+    return in_time_order(kept_runs)
 
 
 def in_time_order(runs: list[dict]) -> list[dict]:
@@ -610,6 +614,10 @@ def update(directory: Path, results: list[Path], commit: str, run_url: str, time
     if releases:
         run["releases"] = releases
     runs = prune(directory)
+    if not run["simulators"]:
+        # An excluded local import must not replace a run or advance the date.
+        render(directory, runs)
+        return run
     earlier = [r for r in runs if run_url and r.get("run_url") == run_url]
     if earlier:
         print(f"results_history: {run_url} was recorded before; its record is replaced",
@@ -1137,6 +1145,17 @@ def render(directory: Path, runs: list[dict]) -> None:
                                  if has_runner(s) and not superseded(s)}}
             for r in runs]
     if not runs:
+        # A local archive may contain only measurements that were dropped.
+        # Clear only the generated reports in such a results directory.
+        if (directory / "history.json").is_file():
+            for name in ("README.md", "README.ja.md"):
+                path = directory / name
+                if path.is_file() and "charts/summary" in path.read_text(encoding="utf-8"):
+                    path.unlink()
+            for chart in (directory / "charts").glob("*.svg"):
+                if (chart.stem.removesuffix(".ja") in {"summary", "overview", "rate", "stages", "chapters"}
+                        or chart.name.startswith("status-")):
+                    chart.unlink()
         return
     sims = sorted({s for r in runs for s in r["simulators"]}, key=sim_order)
     colors = {"total": ("#59636e", "#9198a1"), **{sim: sim_colors(sim, sims) for sim in sims}}

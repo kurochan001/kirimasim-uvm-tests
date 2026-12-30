@@ -37,8 +37,8 @@ With --retag, the simulator tags of `:oracle:` and `:uvm_cmdline_oracle:`
 (the words of the form verilator@RELEASE) may change, and every other word of
 those fields and every other field must stay. These tags say which simulator a
 test's expectation has been recorded with: no simulator reads them, and the
-runners of kirimasim and Ghost do not use them to form a command or a verdict,
-so a guest record stays a record of the same input. A Verilator record does
+kirimasim runner does not use them to form a command or a verdict,
+so its record stays a record of the same input. A Verilator record does
 not: its verdict follows the tag, and it is measured again.
 
 refresh then updates the input fingerprint of each entry of
@@ -330,8 +330,11 @@ def refresh(base, retag=False):
 
 def carry(base, record_path, output_path, retag=False):
     record = json.loads(record_path.read_text(encoding="utf-8"))
-    if retag and record.get("simulator") not in ("ghost", "kirimasim"):
-        raise IdentityError("--retag can carry only ghost or kirimasim records")
+    simulator = record.get("simulator")
+    if str(simulator).partition("@")[0].casefold() == "ghost":
+        raise IdentityError("cannot carry a discontinued simulator's record")
+    if retag and simulator != "kirimasim":
+        raise IdentityError("--retag can carry only kirimasim records")
     mover = Mover(base, retag)
     n = 0
     for test_id, entry in record["tests"].items():

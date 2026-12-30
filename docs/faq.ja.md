@@ -87,7 +87,7 @@ python3 tools/run_verilator.py --all --seeds 1 73 --build-jobs 2 -j 2 \
   --json out/verilator-all.json
 ```
 
-kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのランナーは既定で全件を選びます。`--all`はVerilatorランナーのoptionで、他のランナーの共通optionではありません。
+kirimasim、Icarus Verilog、Lyra、Xezimのランナーは既定で全件を選びます。`--all`はVerilatorランナーのoptionで、他のランナーの共通optionではありません。
 
 ## 結果の読み方
 
@@ -100,11 +100,10 @@ kirimasim、Ghost、Icarus Verilog、Lyra、Xezimのランナーは既定で全�
 | ステータス | 意味 | 記録するランナー |
 | --- | --- | --- |
 | `pass` | 期待出力と、必須の終了・診断の条件が一致 | すべてのrunner |
-| `fail` | 出力などの条件が合わない、またはビルド・実行に失敗 | kirimasim、Ghost、Icarus Verilog、Lyra、Xezim、VerilatorのHDL runner。Verilatorの通常・command-line・regex runnerではその条件のタグ付きテスト |
+| `fail` | 出力などの条件が合わない、またはビルド・実行に失敗 | kirimasim、Icarus Verilog、Lyra、Xezim、VerilatorのHDL runner。Verilatorの通常・command-line・regex runnerではその条件のタグ付きテスト |
 | `known` | その実行条件のタグがないテストでの不一致、またはビルド・実行失敗 | Verilatorの通常・command-line・regex runner |
 | `unsupported` | 最初のコンパイルエラーが未対応機能を示した（kirimasimは終了コード2・UT出力なしの`unsupported:`、Icarus Verilogは`sorry:`、Lyraは`is not yet supported`）、またはDPI指定のためrunnerが実行を見送った | kirimasim、Icarus Verilog（iverilog-uvmを含む）、Lyra。XezimはDPIを指定したテストだけ |
 
-Ghostの不一致は、同梱ライブラリの差も含めて`fail`として記録します。
 kirimasim、Icarus Verilog、Lyraでも、それ以外のコンパイル失敗は`fail`になる場合があります。
 Xezimは`:uvm_dpi: yes`のテストを`unsupported`としてスキップします。通常のシミュレーションでコンパイルに失敗すると`fail`です。
 `:should_fail_because:`を指定した[不正な設計のテスト](../tests/u07/test_uvm_link_base_abstract_declaration_rejects_direct_construction.sv)では、シミュレーション開始前に拒否され、エラー行が`:expected_stderr_regex:`に一致すれば`pass`です。設計を受理した場合や診断が異なる場合は`fail`です。
@@ -119,7 +118,7 @@ Xezimは`:uvm_dpi: yes`のテストを`unsupported`としてスキップしま�
 通常Verilator runnerの終了コードは、固定版oracleタグ付きのテストの回帰を検出するためのものです。
 タグのないテストの不一致はJSONに`known`として記録し、コマンドを失敗させません。
 タグがなくても一致すればJSONでは`pass`ですが、端末のoracle付きテストの分母には含めず、
-タグも自動では追加しません。kirimasim・Icarus Verilog・Lyra・Xezimは`fail`・`unsupported`、Ghostは`fail`があれば失敗終了します。
+タグも自動では追加しません。kirimasim・Icarus Verilog・Lyra・Xezimは`fail`・`unsupported`があれば失敗終了します。
 終了コードだけでなく、JSONの分類も確認してください。
 
 ### Q7. なぜUVMの全メッセージを比較せずUT行だけを比べるのですか
@@ -142,7 +141,7 @@ Verilator、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerでは、既定の
 
 ### Q9. Checkが緑ならkirimasimでもUVMが成功したということですか
 
-[Check](../.github/workflows/check.yml)はツール、メタデータ、固定版ライブラリ、slangによるelaborationを検査します。Verilatorでは固定の確認用テスト（カナリア）に加え、入力が変わったタグ付きテストと、変更の影響を受ける互換性検査・診断例を選びます。変更範囲をカバーできない場合は警告し、カナリアだけを実行します。[Regression](../.github/workflows/regression.yml)の全件実行は2値の2,821件が対象です。どちらもkirimasimとGhostは実行しません。
+[Check](../.github/workflows/check.yml)はツール、メタデータ、固定版ライブラリ、slangによるelaborationを検査します。Verilatorでは固定の確認用テスト（カナリア）に加え、入力が変わったタグ付きテストと、変更の影響を受ける互換性検査・診断例を選びます。変更範囲をカバーできない場合は警告し、カナリアだけを実行します。[Regression](../.github/workflows/regression.yml)の全件実行は2値の2,821件が対象です。どちらもkirimasimは実行しません。
 
 [Nightly](results.ja.md#夜間実行)はkirimasimの前回の公開結果と比較し、`pass`が`fail`または`unsupported`に変わるとkirimasimのジョブを失敗にします。前回から続く不一致だけではジョブは失敗しません。[2026年12月29日のNightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52419806595)で、kirimasim 0.7.5は2,829件中2,376件が一致しました。内訳は実行時一致2,277件と期待どおりのコンパイル拒否99件です。残りは失敗392件と、DPIが必要なため実行を見送った61件です。[現在の結果](results.ja.md#現在のスナップショット)
 
@@ -156,19 +155,10 @@ Verilator、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerでは、既定の
 
 runnerによってライブラリとlinkするbackendが変わるため、異なる実行modeの結果を比較する前に[実行環境の説明](testing.ja.md#uvmライブラリ)で条件を確認してください。
 
-### Q11. Ghostの結果は何を確認し、なぜ仮名なのですか
+### Q11. 計測対象のシミュレータはどれですか
 
-Ghostは公開前のシミュレータの仮名です。実行ファイルの識別情報・版・パス・profile・診断は非公開にし、
-公開JSONには一般化した理由と内容の指紋を使います。
-
-| モード | UVMの供給元 | 結果が対象にする組み合わせ |
-| --- | --- | --- |
-| `pinned` | ランナーが固定版をコンパイルし、profileで同梱UVMの自動読み込みを無効にする | シミュレータと固定版ライブラリ |
-| `bundled` | profileでライブラリのtreeを供給するか、UVMの組み込みを宣言する | シミュレータと供給されたライブラリ。固定版での実行証拠にはならない |
-
-同梱版の識別にはtreeの指紋または組み込みの宣言を使います。
-同梱版の不一致だけでシミュレータとライブラリのどちらが原因かは決まりません。
-[Ghostの設定](testing.ja.md#ghost)を参照してください。
+[対応ランナー](testing.ja.md#スイートの実行)と [AI 開発方針](../AI_POLICY.ja.md)を確認してください。
+Ghost は計測、結果の取り込み、公開の対象外です。
 
 ### Q12. uvm_dpi: yesだけでDPIを使うビルドが完成しますか
 
@@ -201,7 +191,6 @@ seedごとに新しいプロセスを使います。事前コンパイル済み�
 テスト入力とランナーの指紋、設定、シミュレータの版、ライブラリの識別情報を比較します。
 JSONには`inputs_sha256`・`runner_sha256`・`runner_changed`・`configuration`・`generated_at`を記録します。
 実行中に入力が変わったテストは、有効な入力指紋の代わりに`inputs_changed`を記録します。
-Ghostはさらに実行ファイル・profile・供給されたライブラリの指紋を記録します。
 条件が変われば新しい証拠が必要です。同じ条件の結果は出所を残して合算できますが、
 全件を一緒に再ビルドしたという意味にはなりません。
 
@@ -228,7 +217,7 @@ AIが引用した規格と期待値を照合した記録です。人によるレ
 ### Q18. 期待値の誤りはどう報告・修正しますか
 
 テスト、引用した条項、期待する観測、実行条件を特定します。テストに必要な修正と、シミュレータや
-ライブラリの差分を分けて扱い、Ghostの非公開情報を守ります。修正後はメタデータとツールを検査し、
+ライブラリの差分を分けて扱います。修正後はメタデータとツールを検査し、
 固定版のoracleは両seedで再現します。[テストの追加・修正](testing.ja.md#テストの追加修正)を参照してください。
 
 結果のラベルだけが分かっている場合は、修正案を用意する前に[差分を調べる](reading-guide.ja.md#差分を調べる)の手順でテスト、満たさなかった検査、実行条件を特定できます。
@@ -1832,7 +1821,7 @@ peekの各ケースは、呼出しsequenceをparentとして、正確なmemory�
 user backdoorは16 bit locationをモデル化します。location独立性、非破壊peek、status失敗／retry、null-extension既定値、
 機能に影響しないdebug引数、異なるmemory上の並行2 sequenceも検査します。失敗readのdataと既定kindの解決は
 指定しません。HDL／DPI、物理bus、memory mirrorは主張しません。追加20件はVerilatorと一致し、
-今回の新しいkirimasim／Ghost結果はありません。
+今回の新しいkirimasimの結果はありません。
 
 ## 全既存テストの対応付け後
 
@@ -1860,7 +1849,7 @@ buildは`known`で、`pass`ではありません。既存evidenceへの対応付
 
 正時間force_time 8入力に加え、register whole／split 6入力で公開read、peek、pokeを観測し、37件が両seed一致します。利用できないpathのsequenceはE.7 warning／転送なしの期待を保持しますが、seed 1でERRORとread試行の差分があります。
 通常runnerはbackendをlinkせず全38件が`:oracle: spec`を保持し、厳格なHDL条件の不一致は`fail`です。
-一般array／select／型、広い時間付き／時間単位の条件、4値は未完です。与えたbackendによる重複条件の範囲は[HDLのFAQ](#hdlのforceとreleaseの条件)にあり、vendor overlay、kirimasim、Ghostの結果は主張しません。
+一般array／select／型、広い時間付き／時間単位の条件、4値は未完です。与えたbackendによる重複条件の範囲は[HDLのFAQ](#hdlのforceとreleaseの条件)にあり、vendor overlay、kirimasimの結果は主張しません。
 
 ### Q130. port-baseとexport-indexの検査は、何を示しますか？
 
@@ -3060,11 +3049,9 @@ pool型receiverは印刷した前提を保持してbuildできず、item型の�
 configureの18.10.2.2へ直し、安定した義務はparentへ絞り、幅とLSBは既存の別義務にlinkを加えます。
 同じ結合期待行でそれぞれの列を対応付けても、3テストや実測pass 3件にはなりません。[要求対応の規則](requirements.ja.md#引用要求実行の証拠)を参照してください。
 
-### Q284. 互換なGhost一致数が207から206へ減った理由は何ですか
+### Q284. 引用の変更で比較できる結果が減るのはなぜですか
 
-その以前の引用修正では、本体とoracleが同じでも指紋が変わり、互換1083記録を1082へ絞りました。その時点ではGhostは各seedで一致206／不一致876、kirimasimはunsupported 1073／fail 9を保持し、guestは再実行していません。
-
-当時の集計では後のreraise修正でさらに古い1行を除き、互換1081件の内訳として、Ghostは一致206／不一致875、kirimasimはunsupported 1072／fail 9を保持します。未測定1697入力は追加1693件と修正した元入力4件であり、[今回のfilter](#q408-引用の修正でguestの結果が改善したり条項coverageを証明したりしますか)と[証拠の合算](results.ja.md#記録の合算)で、guest改善や再実行と区別します。
+入力の指紋にはメタデータも含まれます。テスト本体と期待値が同じでも、引用を変更すると以前の記録を使えないことがあります。記録を持ち越す前に[入力の同一性の条件](testing.ja.md#読みやすさの編集)を確認します。
 
 ### Q285. factory生成した派生型内でfield constructorの名前を取得する理由は何ですか
 
@@ -4044,7 +4031,7 @@ descriptionと主引用を保留dropの10.5.1.3.4へ直し、本体と期待2行
 drop_objectionの主引用は0件から13件へ増え、getterは2件から1件になりますが、独立した検査や要求全体を証明しません。
 
 ヘッダー編集は[更新規則](requirements.ja.md#テストや対応付けの更新)で入力指紋を変えます。改訂した元入力の古いguest行を互換1082記録から除外し、1081件を保持します。
-未測定1697入力は追加1693件と修正した元入力4件です。古い1行の除外によって、Ghostの保持failは875件、kirimasimの保持unsupportedは1072件になります。
+未測定1697入力は追加1693件と修正した元入力4件です。古い1行の除外によって、kirimasimの保持unsupportedは1072件になります。
 guestの再実行、改善、新しいpassはなく、元の証拠を保管し、通常の既知440入力も全て保持します。goalは未完です。
 
 ## 物理addressの直接変換
@@ -4398,7 +4385,7 @@ XとZのbitの比較、表示、packのように結果が定められていな�
 
 ### Q437. 4値のprofileが未測定なのはなぜですか？
 
-通常のVerilator runnerが自動選択するのは2値のテストです。明示指定した診断用ビルドでは、多くのtristate構文が拒否され、ビルドできた1件もXを保持できなかったため、4値の8件にはVerilatorの記録がありません。profileを加えた時点では、kirimasim 0.1.3は当時の7件すべてで型 `uvm_object_wrapper` の未対応によりsimulation開始前に停止し、Ghostには記録がありませんでした。その後、Ghostのライブラリ方式（12月4日、両シード）、kirimasim（0.5.0と`5fc42115`）、iverilog-uvm、Lyraは、いずれも8件のうち7件で一致しました。残る空のキューでの警告の1件は、固定版ライブラリによる差と分類しています。[現在の結果](results.ja.md#現在のスナップショット)
+通常のVerilator runnerが自動選択するのは2値のテストです。明示指定した診断用ビルドでは、多くのtristate構文が拒否され、ビルドできた1件もXを保持できなかったため、4値の8件にはVerilatorの記録がありません。profileを加えた時点では、kirimasim 0.1.3は当時の7件すべてで型 `uvm_object_wrapper` の未対応によりsimulation開始前に停止しました。その後、kirimasim（0.5.0と`5fc42115`）、iverilog-uvm、Lyraは、いずれも8件のうち7件で一致しました。残る空のキューでの警告の1件は、固定版ライブラリによる差と分類しています。[現在の結果](results.ja.md#現在のスナップショット)
 
 この拡充時点では、新しい義務9件で台帳はAI義務4127件となり、旧要求4118件と分類445件はすべて同一です。全体は2747テスト（simulation 2648／elaboration 99）、直接対応2691テスト、通常一致2282件です。
 specのみはこの7件を含めて465件です。guestは互換1081／未測定1666入力で、測定にはkirimasimのような4値のsimulatorが必要です。部分2062番号、元の目標、人の照合、範囲／分母承認は未完です。

@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="582"
      viewBox="0 0 862 582" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">夜間実行の流れ</title>
-  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは既定のシードで1回実行し、前夜に一致したテストが一致しなくなるとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyra・Ghostのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
+  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは既定のシードで1回実行し、前夜に一致したテストが一致しなくなるとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyraのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -52,7 +52,7 @@
   <text x="55" y="393" class="body">結果を履歴に加え、レポートと図を描く。Regressionの記録は1回だけ加える</text>
   <rect x="25" y="448" width="230" height="84" rx="9" fill="#f4f6f8" stroke="#8797aa" stroke-dasharray="6 4"/>
   <text x="39" y="474" class="label">ローカル実行</text>
-  <text x="39" y="497" class="body">Lyra・Ghostを手で</text>
+  <text x="39" y="497" class="body">Lyraを手で</text>
   <text x="39" y="517" class="body">取り込み、localと表示</text>
   <rect x="300" y="448" width="290" height="84" rx="9" fill="#fdf3e7" stroke="#8797aa"/>
   <text x="314" y="474" class="label">resultsブランチ</text>

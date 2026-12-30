@@ -35,7 +35,7 @@ Shared result code gives the two suites a common JSON format, and [the result de
 [kirimasim-tests at 19034b575e1b715c356660ac1422b45f25c15ab3](https://github.com/kurochan001/kirimasim-tests/blob/19034b575e1b715c356660ac1422b45f25c15ab3/tools/suite_results.py),
 with these changes:
 
-- `SIMULATORS` lists `kirimasim`, `verilator` and `ghost`.
+- `SIMULATORS` lists `kirimasim` and `verilator`.
 - `input_files()` also hashes `third_party/uvm.lock`, which identifies the
   library compiled with each pinned-library test.
 - `runner_digest()` hashes `tools/uvm_common.py` rather than
@@ -59,15 +59,15 @@ which has the same owner and license.
   the comparison with each simulator's previous run, the handling of reruns and
   earlier runs, and the SVG helpers. The changes: the tests are counted from this
   suite's checkout rather than with `suite_stats.py`, and the chapters are the
-  test directories (`u05` for clause 5, `uB` for annex B); the program-VPI scope,
-  the normative-scope table and the Ghost annotations are left out; the two
+  test directories (`u05` for clause 5, `uB` for annex B); the program-VPI scope
+  and the normative-scope table are left out; the two
   Icarus Verilog builds are kept apart under their variants (`iverilog-uvm` and
   `icarus`); a result also records its expected compiler rejections, its tests
   that need DPI, its differences that the pinned library causes (from
   `coverage/known_causes.json`), its results by kirimasim bring-up stage, its
   seeds, the most frequent reasons and, with `--build`, the source commit of
   the build; `--suite` counts a local run of an earlier suite commit in a
-  checkout of that commit, and notes describe the local rows of Lyra and Ghost and the Regression row of
+  checkout of that commit, and notes describe the local row of Lyra and the Regression row of
   Verilator; a
   summary chart (`charts/summary.svg`) for the README of `main` and a chart by
   stage are added; the report text describes this suite. Its regression tests

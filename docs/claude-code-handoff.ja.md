@@ -23,7 +23,7 @@
 - 通常のpass入力：2312件 = seed 1/73でruntime一致2218 + 期待したcompiler rejection 94。
 - 既知差分：459件 = runtime差分313 + simulation build失敗141 + 不正入力のcompile受理5。最初のseedの失敗から次のseedの結果を推測しません。specのみは4値の7入力を含めて466件です。[原因の記録](../coverage/known_causes.json)は既知差分を、すべて、library 320、interpretation 61、simulator 21、DPIの実行条件57に分類し、未分類はありません。
 - 別の条件：command-line 23検査系（20件がseed 1／73で一致、3件は既知）、regex-DPI変種26件（すべて一致）。
-- kirimasim 0.1.3（simulatorのcommit 21ee5a43）のrunnerで2026-11-23に現行の全2778入力を測定しました。期待どおりのコンパイル拒否98件、`unsupported` 2604件、`fail` 76件です。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。以前の一時的な非公開executable／profileのsnapshotは失われているため、guest測定前に許可されたlocal設定を確保します。
+- kirimasim 0.1.3（simulatorのcommit 21ee5a43）のrunnerで2026-11-23に現行の全2778入力を測定しました。期待どおりのコンパイル拒否98件、`unsupported` 2604件、`fail` 76件です。
 - 候補の配置：primaryテスト0件が1160番号、1件が768番号、2件以上が554番号です。条項の網羅や独立した検査の成功を証明する件数ではありません。
 
 HDL backend、command-line、regex-DPI変種の追加検査には別の実行条件があり、[実行結果](results.ja.md)と[テストガイド](testing.ja.md)を確認してください。範囲を確認せず通常の総数へ加算しません。
@@ -54,7 +54,7 @@ hosted CIは2026-10-31以降、Verilatorの選択を一度も完了していま�
 - 項目7（kirimasimの立ち上げ段階）：ユーザーが案（別の追跡ファイル`coverage/kirimasim_stages.json`とCheckでの検査、既存のrunnerに渡す短いセット、段階0の入力1件、日英の言語機能の表）を承認し、下記の124回目で実装しました。
 - 項目8（読みやすさ）：ユーザーが案（directoryごとに進める。台帳の義務から書くコメント、番号付きのfamilyの変種の説明、helperの1行1文。指紋を持ち越しguestの記録も持ち越すcodeの同一性のtool（G1）。Regressionをdirectoryに絞る入力）を承認しました。125回目は22のdirectoryすべてで公開し、レビューの8項目は終わりました。
 - 2回目のレビュー（2026-11-12、slangでのelaboration）：126回目は、slangで全テストをelaborateした2回目のレビューの指摘を、テストの形式を変えずに直しました。virtual methodのoverrideの引数名（73件）、virtualな`uvm_object`の生成（2件）、linkのaccessorの可視性（1件）、`uvm_macros.svh`のincludeの不足（5件）、拒否のpattern 2件です。影響する81入力は、seed 1／73で状態が変わりません。各指摘の根拠は[履歴](history.ja.md#126回目の拡充slangでのelaborationによる修正2回目の外部レビューa)にあります。
-- 2回目のレビューの残り（2026-11-20にユーザーが案を承認）：127回目は、2回目のレビューの残りのうち、原因の記録の形式だけを変える2点を、ユーザーが2026-11-20に承認した案のとおりに実装します。[原因の記録](../coverage/known_causes.json)はschema 2になり、interpretationの60件は読み方の根拠を持ち（`printed` 10件、`printed-by-library` 1件、`ambiguity` 49件）、固定版libraryでは満たせない4値のqueueのテストは種別`static`の記録を持ちます。kirimasimの目標は測れる2383、固定版libraryのために届かない380で、照合の候補は407件です。4値の7件すべてをlibraryのsourceで診断する中で、[記録のテスト](../tests/u16/test_fourstate_record_field_values_117.sv)の検査系の誤りを直しました。recorderの`do_record_object`を空の本体でoverrideしていたため、16.4.7.7の既定の実装が行うfield macroの記録が動きませんでした。期待値は変えていません。時間単位と、宣言のないUVM_ERROR／UVM_FATALの検出は、runnerを変える1回の変更にまとめ、全件の出力を集める診断から始めます。根拠は[履歴](history.ja.md#127回目の拡充原因の記録のschema-22回目の外部レビューb)にあります。128回目は、この案を実装しました。2657件の2値simulationテストの診断では、tag付き2199件の状態変化と未宣言reportが0件で、49件のreportのうち31件を条項から宣言しました。通常のtag付き記録（runtime 2199件とcompile拒否94件）は再測定し、派生条件の全リストは次のRegressionで確認します。kirimasimの1081記録はrunnerの指紋が変わるため現在の証拠ではなく、Ghostの1081記録は共有fileを変えていないため有効なままです。
+- 2回目のレビューの残り（2026-11-20にユーザーが案を承認）：127回目は、2回目のレビューの残りのうち、原因の記録の形式だけを変える2点を、ユーザーが2026-11-20に承認した案のとおりに実装します。[原因の記録](../coverage/known_causes.json)はschema 2になり、interpretationの60件は読み方の根拠を持ち（`printed` 10件、`printed-by-library` 1件、`ambiguity` 49件）、固定版libraryでは満たせない4値のqueueのテストは種別`static`の記録を持ちます。kirimasimの目標は測れる2383、固定版libraryのために届かない380で、照合の候補は407件です。4値の7件すべてをlibraryのsourceで診断する中で、[記録のテスト](../tests/u16/test_fourstate_record_field_values_117.sv)の検査系の誤りを直しました。recorderの`do_record_object`を空の本体でoverrideしていたため、16.4.7.7の既定の実装が行うfield macroの記録が動きませんでした。期待値は変えていません。時間単位と、宣言のないUVM_ERROR／UVM_FATALの検出は、runnerを変える1回の変更にまとめ、全件の出力を集める診断から始めます。根拠は[履歴](history.ja.md#127回目の拡充原因の記録のschema-22回目の外部レビューb)にあります。128回目は、この案を実装しました。2657件の2値simulationテストの診断では、tag付き2199件の状態変化と未宣言reportが0件で、49件のreportのうち31件を条項から宣言しました。通常のtag付き記録（runtime 2199件とcompile拒否94件）は再測定し、派生条件の全リストは次のRegressionで確認します。kirimasimの1081記録はrunnerの指紋が変わるため現在の証拠として使いません。
 - 3回目のレビュー（2026-11-20、対象は0da235a）：件数を測り直し、一致しました。129回目は、kirimasimのrunnerが`--timescale=1ns/1ps`を渡し、`:expected_exit:`がなければ終了code 0を求め、`:uvm_dpi: yes`の61件をunsupportedと報告するようにし、simulationテストで`:expected_exit:`を必須にしました。`run_verilator.py`、`suite_results.py`、`uvm_common.py`のdocstringに残る古いREADMEへの参照は、ユーザーの選択により、次に指紋を動かす変更まで待ちます。ユーザーは次の順で承認しました。slangでのelaborationをCheckに入れること、APIの集計と未使用の宣言へのテスト、資料の小さな修正、kirimasimのrunnerと段階、UVMの条項に結び付く候補のtestbench形のテスト、その後に人の照合用の一覧、全出力の比較、4値の注記です。測った件数は[履歴](history.ja.md#129回目の拡充kirimasimのrunnerと終了code3回目の外部レビュー項目1)にあります。
 - 3回目のレビューの項目2〜6：130回目はslangでのelaborationの検査をCheckに足し（`tools/slang_elaborate.py`、`coverage/slang_frontend.json`、記録91件）、131回目はAPIの集計を足しました（`tools/api_census.py`、`coverage/api_census.json`。現在は未使用2個、名前だけ29個）。132回目は未使用の宣言へのテスト10件、133回目は資料の小さな修正、134〜137回目はRTLの上のtestbench形のテスト5件です。そのうち1件はlibraryの新しい差分です（固定版のreset sequenceは、唯一のfieldがvolatileであるregisterを読みません）。項目5は一部だけ済んでいます。runnerの変更は入っており、kirimasim-testsにない構文はGit対象外の`out/thin-one-hundred-thirty-fourth/kirimasim-tests-construct-survey.ja.md`に一覧にしました。kirimasimは、139回目に全入力で測りました。slangを使う2つのtoolには固定版の`pyslang`（`tools/slang-requirements.txt`）が要り、localの写しはGit対象外の`out/slang-venv`にあります。テストを足すか変えたら`slang_elaborate.py check`を通し、一覧にある宣言をテストが使い始めるか使わなくなったら`api_census.py update`を実行します。
 
@@ -63,14 +63,13 @@ hosted CIは2026-10-31以降、Verilatorの選択を一度も完了していま�
 - 独立した期待値はユーザー提供IEEE規格から導きます。Git対象外のlocal PDFは`IEEE_Std_1800.2-2020.pdf`と`IEEE_Std_1800-2023_SystemVerilog.pdf`で、新規cloneには含まれず、再配布しません。規格の本文・図・例をテストや資料へコピーしません。
 - 商用シミュレータの結果・出力・診断を、匿名化や第三者経由を含めて利用しません。GPL／LGPLシミュレータの実装sourceを読みません。[出典方針](provenance.ja.md)と[投稿方針](faq.ja.md#商用シミュレータとissueの投稿方針)に従います。
 - 固定したApache UVM sourceは、規格由来のoracleを凍結した後で差分の説明に使えますが、期待値を定義しません。有効なspec-only差分と限定した解釈を保持します。観測出力へ合わせるためだけに期待値を変更せず、tag付け前の改訂は明記して保管します。
-- Ghostの実際の識別情報・版・executable／profileパス・profile内容・生の診断を非公開にします。PDF・取得したlibrary source・log・非公開設定・生成した一時ファイルをGitへ含めません。
+- PDF・取得したlibrary source・log・非公開設定・生成した一時ファイルをGitへ含めません。
 - 完全な日英対を維持します。READMEは現状、[履歴](history.ja.md)は過去の追加を記録します。最近追加した読者向け説明とリンク、過去時点のFAQ、AI照合状態、既存証拠のidentityを保持します。
 - `tools/run_verilator.py`、`tools/suite_results.py`、`tools/uvm_common.py`を安易に変更しません。これらはrunner指紋を構成し、変更すると保存済みの全記録が無効になります。`tools/ci_select.py`とworkflowのファイルは指紋の外にあります。
 
 ## 最新実装と限界
 
 129〜137回目は、上の[外部レビュー](#外部レビュー)と[履歴](history.ja.md#129回目の拡充kirimasimのrunnerと終了code3回目の外部レビュー項目1)で説明しています。限界は次のとおりです。slangの検査は固定した`pyslang`のreleaseを使い、kirimasimが固定するslangのcommitではありません。APIの集計は呼出しを数えるもので、テストが何を確かめるかは見ません。testbench形のテストは、sequenceの途中でのjump、covergroup、concurrent assertion、modportを扱いません。指紋に入る3 fileのdocstringには、古いREADMEへの参照が残っています。
-
 
 読みやすさ（項目8）は、22のdirectoryすべてで終えました。各directoryの入力と、そのfileを集める他のdirectoryの入力は、seed 1／73で測り直してすべての状態が変わらず、指紋は`tools/code_identity.py`で持ち越し、guestの記録も持ち越しました。絞ったRegressionのrunは次のとおりです。括弧の中は、directoryごとに測り直した入力の数です。
 
@@ -176,4 +175,4 @@ gh run list --workflow regression.yml --limit 3
 
 ## 再開時にClaude Codeへ渡す文面
 
-> 現在のworkspaceの指示、README、日英のClaude Codeハンドオフを読んでください。main・作業ツリー・最新のCheckと、最新のRegressionの結果を確認してください。ユーザーが許可した範囲で、継続中のM1〜M4のgoalを続けてください。生成する3キューは0ですが、部分分解2062番号と元のmilestone目標が残り、実際の未対応0件は未実証です。意味のある残る条件をlocal IEEE規格で監査し、既存テストとの重複を避けてください。独立した期待値、限定した既知差分、互換な証拠、runner指紋、商用結果の不使用、Ghostの非公開情報、完全な日英資料を維持してください。完了済みの一時scriptを再実行しないでください。最終入力を測定し、適切な検査を実施して限界を報告し、許可された範囲でmainへ公開してください。レビュー・範囲承認・pass・goal完了を捏造しないでください。
+> 現在のworkspaceの指示、README、日英のClaude Codeハンドオフを読んでください。main・作業ツリー・最新のCheckと、最新のRegressionの結果を確認してください。ユーザーが許可した範囲で、継続中のM1〜M4のgoalを続けてください。生成する3キューは0ですが、部分分解2062番号と元のmilestone目標が残り、実際の未対応0件は未実証です。意味のある残る条件をlocal IEEE規格で監査し、既存テストとの重複を避けてください。独立した期待値、限定した既知差分、互換な証拠、runner指紋、商用結果の不使用、完全な日英資料を維持してください。完了済みの一時scriptを再実行しないでください。最終入力を測定し、適切な検査を実施して限界を報告し、許可された範囲でmainへ公開してください。レビュー・範囲承認・pass・goal完了を捏造しないでください。

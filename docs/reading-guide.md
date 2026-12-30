@@ -136,7 +136,7 @@ The Check badge describes a workflow run; the result tables have their own measu
 
 Derive an expectation from a standard clause before changing a test to address a difference. A changed source, helper or expectation needs a new input identity and compatible measurements; see [the mapping update procedure](requirements.md#updating-a-test-or-mapping).
 
-The local standard PDFs and private Ghost configuration are not supplied by cloning this repository; [the handoff file guide](handoff.md#files-and-local-material) lists those prerequisites before you change an expectation or attempt a guest run.
+The local standard PDFs are outside this repository. [The handoff file guide](handoff.md#files-and-local-material) lists those prerequisites before you change an expectation.
 
 Files under `out/` are generated local material and may be absent in a fresh clone. The versioned ledger and index record the maintained inputs; see [the file and evidence guide](handoff.md#files-and-local-material).
 

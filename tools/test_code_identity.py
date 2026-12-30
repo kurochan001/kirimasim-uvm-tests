@@ -131,15 +131,15 @@ class CodeIdentity(unittest.TestCase):
                 code_identity.check(self.base, retag=True)
             self.git("checkout", "--", ".")
         self.edit("tests/u05/test_a.sv", ":oracle: spec verilator@5.052", ":oracle: spec")
-        record = self.root / "ghost.json"
-        record.write_text(json.dumps({"simulator": "ghost", "tests": {
+        record = self.root / "kirimasim.json"
+        record.write_text(json.dumps({"simulator": "kirimasim", "tests": {
             "u05/test_a": {"inputs_sha256": self.digest}}}))
         self.assertEqual(code_identity.carry(self.base, record, record, retag=True), 1)
         carried = json.loads(record.read_text())
         self.assertEqual(carried["tests"]["u05/test_a"]["carried_from"], self.digest)
         self.assertIn("simulator tags", carried["carried_forward"][0]["rule"])
 
-    def test_retag_requires_a_guest_record_before_carrying_results(self):
+    def test_retag_requires_a_kirimasim_record_before_carrying_results(self):
         self.edit("tests/u05/test_a.sv", "verilator@5.052", "verilator@5.054")
         record = self.root / "results.json"
         for simulator in ("verilator", "verilator_cmdline", "verilator_hdl", "verilator_regex",
@@ -163,7 +163,7 @@ class CodeIdentity(unittest.TestCase):
                 code_identity.check(self.base, retag=True)
             self.git("checkout", "--", ".")
         self.edit("tests/u05/test_a.sv", ":oracle: spec verilator@5.052", ":oracle: spec")
-        record = self.root / "ghost.json"
+        record = self.root / "kirimasim.json"
         record.write_text(json.dumps({"tests": {"u05/test_a": {"inputs_sha256": self.digest}}}))
         with self.assertRaisesRegex(code_identity.IdentityError, "metadata fields differ"):
             code_identity.carry(self.base, record, record)
@@ -269,6 +269,15 @@ class CodeIdentity(unittest.TestCase):
         with self.assertRaises(json.JSONDecodeError):
             code_identity.refresh(self.base)
         self.assertEqual(index.read_bytes(), before)
+
+    def test_discontinued_results_cannot_be_carried_forward(self):
+        record = self.root / "results.json"
+        data = {"simulator": "ghost", "tests": {}}
+        record.write_text(json.dumps(data))
+        for retag in (False, True):
+            with self.assertRaisesRegex(code_identity.IdentityError, "discontinued"):
+                code_identity.carry(self.base, record, record, retag=retag)
+        self.assertEqual(json.loads(record.read_text()), data)
 
     def test_carry_moves_only_records_made_at_the_base(self):
         self.readable()

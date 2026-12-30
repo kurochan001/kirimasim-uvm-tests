@@ -510,8 +510,7 @@ is not necessarily one distinct simulator bug.
 
 **`known` / `unsupported`** — In this Verilator runner, an untagged test fails
 validation, including a build failure / kirimasim, Icarus Verilog or Lyra reports an unsupported feature, or the runner skips a fixture requiring DPI.
-Neither is a pass. Ghost uses `pass`/`fail`; it does not relabel bundled-library
-differences as `known`. [FAQ Q6](faq.md#q6-why-can-verilator-exit-successfully-with-known-results) explains why Verilator may exit successfully with known differences.
+Neither is a pass. [FAQ Q6](faq.md#q6-why-can-verilator-exit-successfully-with-known-results) explains why Verilator may exit successfully with known differences.
 
 **Seed / two-state / four-state** — An input controlling randomized execution
 conditions / values without X and Z / values including X and Z. The fixed

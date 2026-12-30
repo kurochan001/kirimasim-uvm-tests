@@ -32,7 +32,7 @@ M1〜M4の薄い領域を引き続き補強します。M4は進行中で、未�
 
 ## 維持する方針
 
-Ghostの設定が必要なのは非公開guestの測定を行う場合で、その設定を使わずに始めるときは[通常のrunnerのコマンド](testing.ja.md#スイートの実行)を参照してください。
+手順は[通常のランナーのコマンド](testing.ja.md#スイートの実行)にあります。
 
 - 最初に現在のworkspaceの指示を読みます。このsessionでユーザーが指定したagent向けの指示は
   `RTK.md`を参照しているため、現在の環境で解決してから続けます。
@@ -42,8 +42,6 @@ Ghostの設定が必要なのは非公開guestの測定を行う場合で、そ�
 - GPL／LGPLシミュレータの実装sourceは読みません。許可された実行ファイルの実行とテスト出力の確認は可能です。
 - 商用シミュレータの結果・出力・診断は、第三者経由や匿名化を含めて利用しません。
   [投稿方針](faq.ja.md#商用シミュレータとissueの投稿方針)と[Issueフォーム](../.github/ISSUE_TEMPLATE/report.yml)に従います。
-- Ghostは公開aliasで扱う、許可された非公開guestです。実際の識別情報、版、実行ファイル／profileのパス、
-  profile内容、生の診断を公開しません。許可されたlocal設定は別途確保し、版管理する資料には記載しません。
 - 全ガイドを完全な日英両対応にします。READMEは現状、追加作業の経緯は[履歴](history.ja.md)へ記載します。
   実際の人による照合までは、`spec_check: ai`と要求のAI照合状態を維持します。
 - 不一致時は、検査系と引用条項を先に見直します。検査系の誤りは修正し、有効な規範的期待はspec-onlyとして残して
@@ -68,7 +66,7 @@ Ghostの設定が必要なのは非公開guestの測定を行う場合で、そ�
   あれば使える補助で、保守対象の入口ではありません。台帳／履歴へ追記するものがあり、無条件に再実行しません。
   不在なら版管理するtoolから必要な処理を組み立てます。
 
-最初に動かす[スモークのコマンド](faq.ja.md#q3-まず1件だけ動かすにはどうしますか)は版管理した検査系と取得したライブラリを使い、ローカルPDFは規格の照合、Ghost設定はguest測定で使います。
+最初に動かす[スモークのコマンド](faq.ja.md#q3-まず1件だけ動かすにはどうしますか)は版管理した検査系と取得したライブラリを使い、ローカルPDFは規格の照合で使います。
 
 ## 再開と基本確認
 
@@ -95,7 +93,6 @@ python3 tools/requirements.py backlog --json out/requirements-backlog.json --lan
 ```
 
 slangの2つのcommandには、[slangでのelaborationの検査](testing.ja.md#slangでのelaboration)の固定版`pyslang`が要ります。これらのコマンドで、ツールのPython単体テスト、全2829件（simulation 2729件・elaboration 100件）のmetadata、台帳／索引、原因の記録、reportの宣言、段階、slangでのelaboration、APIの集計、library整合性、現在の入力の指紋を確認します。資料だけの変更では、全シミュレーションを再buildせず、[ドキュメントの更新手順](testing.ja.md#ドキュメントの更新)に従って日英の対応とリンクを確認します。
-Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。実行のsmoke確認は次のとおりです。
 
 ```sh
 python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
@@ -107,7 +104,7 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
 [12月27日の Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157) は `d70d4cfe` で3ジョブとも成功しました。[報告の宣言](testing.ja.md#時間単位とreportの宣言)が全件共通の設定なので、[Verilator ジョブ](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52051291157/job/160942710446) がタグ付き2,347件から選んだのは固定の1件だけです。更新した宣言で2値の全件を確認するには、同じ宣言を使った全体 Regression の結果が必要です。
 
 - [Regression](../.github/workflows/regression.yml) は週次と手動で、全体実行時は2値2,821件に加え、コマンドライン検査20件と regex-DPI 変種29件を別に実行します。手動でディレクトリを絞ると、通常検査はタグ付きだけが対象です。
-- [Nightly](results.ja.md#夜間実行) は毎晩 kirimasim、iverilog-uvm、Xezim で全2,829件を選択し、DPI が必要な61件は実行せず未対応とします。自動で結果を `results` ブランチに公開するのは Nightly だけです。Ghost、Lyra、公式 Icarus Verilog、Verilator の HDL バックエンドの測定はローカルで行います。
+- [Nightly](results.ja.md#夜間実行) は毎晩 kirimasim、iverilog-uvm、Xezim で全2,829件を選択し、DPI が必要な61件は実行せず未対応とします。自動で結果を `results` ブランチに公開するのは Nightly だけです。Lyra、公式 Icarus Verilog、Verilator の HDL バックエンドの測定はローカルで行います。
 - 手動の [Measure](../.github/workflows/measure.yml) は `tests/*/test_*.sv` に一致するテストを最大30件まで Verilator 5.054 で実行します。手動の [Compare](../.github/workflows/compare.yml) は iverilog-uvm `ab8fcba0` で段階の代表31件をシード1・73で実行します。どちらも記録を変えません。
 
 ## 実測記録と直近の差分
@@ -129,9 +126,6 @@ python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 1 \
 | Verilator 5.054／command-line VPI・固定regex DPI | 別条件の23件で20件は両seed一致、3件はseed 1の既知差分 |
 | Verilator 5.054／regex DPIとcommand-line DPIで再実行する通常検査系 | 別条件の29件：すべて両seed pass |
 | kirimasim `5fc42115`（0.5.0以降）／UVM 2020.3.1 | 12月6日に全2826入力をソースから測定し、実行時一致2171件、期待したコンパイル拒否99件、失敗386件、未対応170件。リリース版0.5.0のcommit `f4013f2c` と同じ件数 |
-| Ghost／同梱UVM | 未変更1077件で各seed pass 205件・fail 872件。1749入力は未測定 |
-| Ghost／UVM 2020.3.2 | [12月16日の再測定](ghost-dual-handoff.ja.md#12月16日のライブラリ方式の再測定)では、`0ba1ef88` の全2,826入力でシード1・73ともに2,432件通過、394件不一致。実行条件と終了コードの判定を見直し、12月14日から通過が93件増加 |
-| Ghost／UVM 2020.3.1（12月13日までの固定版） | 12月4日に全2826入力を測定し、各シード2334件通過、492件不一致 |
 | iverilog-uvm `ab8fcba0`／UVM 2020.3.1 | 12月5日に全2826入力をシード1・73で測定し、実行時一致2244件、期待したコンパイル拒否2件、失敗519件、未対応61件 |
 | Icarus Verilog master `df626f7b`・13.0／UVM 2020.3.1 | 12月5日に全2826入力を測定し、masterは未対応2826件、13.0は失敗2765件・未対応61件。どちらもテストのコードに達しない |
 | Lyra `3bdf49ae`／UVM 2020.3.1 | 12月5日に全2826入力を既定シードで1回測定し、実行時一致2260件、期待したコンパイル拒否99件、失敗400件、未対応67件 |
@@ -179,14 +173,13 @@ AI義務は4151件で、旧要求4150件と分類445件はすべて同一です�
 
 全体は2829テスト（simulation 2729／elaboration 100）で、タグ付きは2347件、specのみは482件（うち4値8件）です。12月13日までの固定版UVM 2020.3.1では、タグ付きの通常一致は2343件で、runtime両seed 2248入力とcompiler拒否95件です。タグのないruntime 2入力も一致します。
 既知は473入力で、runtime差分327件、simulation build 141件、runtimeのない不正design受理5件です。specのみは、一致するタグなしの2入力と4値の8入力を含めて483件です。
-当時のcommand-line条件は23検査系（pass 20、known 3）、regex-DPI変種は26件（すべてpass）でした。現在のregex-DPI変種は29件です。どちらも通常の総数へ加算しません。Ghostの互換記録と除外した入力は[記録の合算](results.ja.md#記録の合算)に示します。
+当時のcommand-line条件は23検査系（pass 20、known 3）、regex-DPI変種は26件（すべてpass）でした。現在のregex-DPI変種は29件です。どちらも通常の総数へ加算しません。
 
 主引用がある番号は1329で、candidateは0件1158／目標未満763／2件以上561です。
 部分2062番号、実際に残る条件、元の段階目標、人の照合、範囲／分母承認は未完で、条件の一致で完了にならない理由は[進捗のガイド](reading-guide.ja.md#対応状況と進捗を読む)で説明しています。
 
 全2829件（simulation 2729／elaboration 100）、M1 1210（1129／81）、M2 649（641／8）、M3 970（959／11）です。
 UVM 2020.3.1では、通常passは2345（runtime 2250（うち2件はタグなし）／拒否95）、knownは473（runtime 327／build 141／不正受理5）です。
-Ghostは両seedで互換な1077入力の記録を保持しています。
 
 以前の単一Checkは、2026-10-31より後に全選択を完了していません。新しいpushで置き換えられなかった唯一の[実行](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/42121591333)では、8 shardすべてが150分の上限に達しました。
 現在のCheckは入力が変わったタグ付き検査とcanaryを実行し、[Regression](../.github/workflows/regression.yml)は全タグ付き2347検査と2値でspecのみの474件を重複しない20 shardで、command-line 20検査、regex-DPI変種29件と合わせて実行します。上限は[CIの節](results.ja.md#継続的インテグレーション)で説明しています。
@@ -198,8 +191,6 @@ seed 1／73とcompiler拒否の判定規則は未変更です。146回目の移�
 
 ```text
 out/thin-one-hundred-twenty-fifth-uG-verilator-combined.json
-out/thin-one-hundred-twenty-fifth-uG-ghost-1.json
-out/thin-one-hundred-twenty-fifth-uG-ghost-73.json
 out/thin-one-hundred-twenty-fifth-uG-kirimasim.json
 out/thin-one-hundred-twenty-fourth-inventory.json
 out/thin-one-hundred-twenty-fourth-backlog.json
@@ -277,7 +268,6 @@ packageの次作業は、[現在のroot別集計](requirements.ja.md#レビュ�
 
 専用poolの続き：印刷pool返却と本文のitem返却の入力を区別します。明示したglobal束縛と有限の待機では、存在しないkeyの静的動作や全並行／寿命条件は決まりません。
 既存fieldの引用修正、parentだけの安定義務、幅／LSBの別linkを保持し、結合期待行1つを3テストにしません。
-metadata変更でguestの1記録が古くなるため、現在のsourceへ旧hashを付け直したり、Ghostの207から206へのfilterを再実行と説明したりしません。
 
 virtual照会の続き：overviewとclass宣言の基底型の食違い、狭いconstructor／getterの幅の観測、無関係mapのERROR義務を保持します。
 不正addressの戻り値やqueueの順序／追記を推測しません。唯一map／default／階層経路、配列index、regionの失敗／重複／再利用、callback／寿命、転送条件を別々に監査します。
@@ -393,7 +383,7 @@ task-based read境界とcallback値pipelineには選択した検査系ができ�
 2. runner開始前に、名前、整形、metadata、lifetimeを整えます。必要な手続きlocalの初期化ではlifetimeを明示します。
    virtual baseには具体的な派生クラスを使います。enum名は型付きenum値から取得します。
    displayのformatは文字列literalにします。
-3. 最終入力をVerilator 5.054のseed 1／73と、許可されたguest設定で測定します。
+3. 最終入力をVerilator 5.054のseed 1／73と、計測対象のシミュレータで測定します。
    長時間jobは管理されたsessionで動かし、完了batchを保存します。測定中に入力を編集しません。
 4. 検査系の誤りと規範的差分を区別します。fingerprintに影響するmetadata／commentの変更も含め、変更した入力だけを
    再測定します。有効なAPI欠落はspec-onlyに残し、要求された標準APIをlegacy fieldで代用しません。
@@ -429,5 +419,5 @@ python3 tools/requirements.py sync --output out/test-index-proposal.json
 > READMEと日英のハンドオフを読み、作業ツリーと最新Checkを確認して、要求backlogを再生成してください。
 > ユーザーが配置したIEEE規格を使い、M1〜M4の薄い領域の補強を続けてください。
 > 未評価の規範的義務とmemory-walk解釈の照合を優先候補にし、M1〜M3でも意味のある新しい動作を追加してください。
-> 規格に基づく期待値、商用結果の除外、Ghostの非公開性、AI照合状態、完全な日英文書を維持してください。
+> 規格に基づく期待値、商用結果の除外、AI照合状態、完全な日英文書を維持してください。
 > 最終入力を測定し、有効なspec-only差分を残して、完了した変更・検証・残る制約を報告してください。

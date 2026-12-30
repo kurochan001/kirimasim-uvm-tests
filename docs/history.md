@@ -35,7 +35,7 @@ Before reusing a historical measurement for current files, apply [the evidence c
 
 ## Ghost bundled-library measurements
 
-A bundled run uses the simulator-supplied UVM library, and [Q11](faq.md#q11-what-does-the-ghost-result-cover-and-why-an-alias) explains the execution condition behind these historical counts.
+A bundled run used the UVM library supplied with the simulator.
 
 The initial M1 bundled-library runs match 18 of 27 tests with both seeds 1
 and 73; the same nine cases differ. The pinned-library smoke test does not
@@ -7261,7 +7261,7 @@ With the pinned UVM library, Verilator 5.054 and Ghost both reached the connecti
 
 The [revised barrier fixture](../tests/u10/test_barrier_silent_reset_rearms_count_and_releases_a_fresh_group.sv) establishes two pending calls at threshold three. After `reset(0)`, the count is zero, the threshold is still three, and both calls remain blocked at that checkpoint. The test then verifies that the first two new arrivals wait and all three new calls finish at the retained threshold, with the count cleared by automatic reset. IEEE 1800.2-2020 §§10.3.2.2–10.3.2.4 provide the basis for those observations.
 
-For the earlier fixture, Ghost left the two original calls blocked after the new group finished, while Verilator 5.054 released them. Both observations reproduced on seeds 1 and 73. The barrier clauses leave room for interpretation about whether the original calls join that later release. The revised fixture observes their state at the reset checkpoint and observes completion of the new group. Ghost and Verilator 5.054 both match the revised expectations at both seeds with pinned Accellera UVM 2020.3.1. The retained kirimasim 0.2.1 build continues to report the same unsupported construct. [Library-mode comparison baseline](ghost-dual-handoff.md#verification-after-the-fixes)
+For the earlier fixture, Ghost left the two original calls blocked after the new group finished, while Verilator 5.054 released them. Both observations reproduced on seeds 1 and 73. The barrier clauses leave room for interpretation about whether the original calls join that later release. The revised fixture observes their state at the reset checkpoint and observes completion of the new group. Ghost and Verilator 5.054 both match the revised expectations at both seeds with pinned Accellera UVM 2020.3.1. The retained kirimasim 0.2.1 build continues to report the same unsupported construct. Library-mode comparison baseline
 
 ## 2026-11-28 GREEDY allocation history
 
@@ -7616,9 +7616,9 @@ The owner chose to bring the move to 2020.3.2 to `main` before a full Regression
 
 ## 2026-12-14 Ghost over every input with UVM 2020.3.2
 
-With UVM 2020.3.2 pinned, Ghost ran all 2,826 inputs of `e68e039a` in library mode at seeds 1 and 73, with the private executable `bab5ba40edd9`, the DPI library and the seed profiles of its December 4 run. Each seed had 2,339 matches and 487 failures, with no crash or timeout. With the two seeds merged, there are 2,288 runtime matches and 51 expected compiler rejections, and 391 of the failures have a pinned-library cause. Against December 4, the six tests whose pinned-library differences 2020.3.2 removed now match, the order of the pre-abort callbacks, which 2020.3.2 changed, no longer matches, and the revised constant-field fixture matches as in its separate remeasurement. The four-state results are unchanged. [Results and comparison](ghost-dual-handoff.md#december-14-full-sweep-with-uvm-202032)
+With UVM 2020.3.2 pinned, Ghost ran all 2,826 inputs of `e68e039a` in library mode at seeds 1 and 73, with the private executable `bab5ba40edd9`, the DPI library and the seed profiles of its December 4 run. Each seed had 2,339 matches and 487 failures, with no crash or timeout. With the two seeds merged, there are 2,288 runtime matches and 51 expected compiler rejections, and 391 of the failures have a pinned-library cause. Against December 4, the six tests whose pinned-library differences 2020.3.2 removed now match, the order of the pre-abort callbacks, which 2020.3.2 changed, no longer matches, and the revised constant-field fixture matches as in its separate remeasurement. The four-state results are unchanged. Results and comparison
 
-The merged record was imported into the history of the `results` branch as a local run, with the suite commit checked out as a worktree, after the input fingerprints of all 2,826 tests were checked to be those of `e68e039a`. The script of the run follows that of December 4 and did not write the release into the configuration. `test_uvm: 2020.3.2`, which [`run_ghost.py`](../tools/run_ghost.py) writes, was added to the merged record, so that the report names the release once another one is pinned. The Ghost rows of the report and of the README now show this run; the Lyra row stays the December 5 run with 2020.3.1 until it is measured again.
+The merged record was imported into the history of the `results` branch as a local run, with the suite commit checked out as a worktree, after the input fingerprints of all 2,826 tests were checked to be those of `e68e039a`. The script of the run follows that of December 4 and did not write the release into the configuration. `test_uvm: 2020.3.2`, which `run_ghost.py` writes, was added to the merged record, so that the report names the release once another one is pinned. The Ghost rows of the report and of the README now show this run; the Lyra row stays the December 5 run with 2020.3.1 until it is measured again.
 
 ## 2026-12-16 Check the base declarations of the resource pool methods
 
@@ -7634,7 +7634,7 @@ The [comparison with the 27 proposed cases](accellera-pr1.md) found two behavior
 
 The tests behind [issues #42 to #44](uvm-findings.md#regression-tests-for-the-three-reports) now observe the defects more directly. The [RTL field write](../tests/u18/test_rtl_field_frontdoor_write_preserves_unmodeled_byte.sv) samples the byte enables at the clock edge where the DUT accepts the write. The [pre-abort order](../tests/uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state.sv) adds a child component and records what the callback reads. A [new packer test](../tests/uB/test_packer_byte_snapshot_preserves_payload_at_minimum_capacity.sv) restores byte arrays of 4,087 to 4,096 bytes with a second packer; its entry in the cause record is an interpretation, like those of the two direct-unpack tests. The suite has 2,829 tests: 2,348 tagged and 481 spec-only (473 two-state and eight four-state). 2,433 of them measure a simulator against the standard, and the pinned library keeps 396 from their expectation.
 
-In pinned mode, [`run_ghost.py`](../tools/run_ghost.py) can now check the exact reports of a test whose expected errors change Ghost's exit code, listed in [`ghost_report_exits.json`](../coverage/ghost_report_exits.json) for 33 tests, and select options for each test. [Per-test options](testing.md#per-test-options-for-the-pinned-library)
+In pinned mode, `run_ghost.py` can now check the exact reports of a test whose expected errors change Ghost's exit code, listed in `ghost_report_exits.json` for 33 tests, and select options for each test. Per-test options
 
 ## 2026-12-18 Corrections from a review of the repository
 
@@ -7739,8 +7739,12 @@ No test, expected output, cause or workflow changed, and the Nightly still runs 
 
 ## 2026-12-27 Declarations for the two allocation policy tests
 
-The user decided to follow the three existing declarations described in [the previous entry](#2026-12-27-declarations-for-the-seven-expected-reports). The two tests of a contradictory allocation policy ([0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv), [1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)) now allow `UVM_ERROR`, on the same basis as the requests after [expanding](../tests/u18/test_mam_reconfigure_expand_request_115.sv) or [shrinking](../tests/u18/test_mam_reconfigure_shrink_request_115.sv) the managed space: 1800.2-2020 18.12.8.2.2 and 18.12.5.2. This settles [Issue #4](https://github.com/kurochan001/kirimasim-uvm-tests/issues/4) and the question left open on [2026-12-20](#2026-12-20-survey-of-a-verilator-development-build). The [Ghost report expectations](../coverage/ghost_report_exits.json) already expected one `UVM_ERROR [RegModel] Unable to randomize policy` in each.
+The user decided to follow the three existing declarations described in [the previous entry](#2026-12-27-declarations-for-the-seven-expected-reports). The two tests of a contradictory allocation policy ([0](../tests/u18/test_mam_policy_contradiction_then_repair_0_90.sv), [1](../tests/u18/test_mam_policy_contradiction_then_repair_1_90.sv)) now allow `UVM_ERROR`, on the same basis as the requests after [expanding](../tests/u18/test_mam_reconfigure_expand_request_115.sv) or [shrinking](../tests/u18/test_mam_reconfigure_shrink_request_115.sv) the managed space: 1800.2-2020 18.12.8.2.2 and 18.12.5.2. This settles [Issue #4](https://github.com/kurochan001/kirimasim-uvm-tests/issues/4) and the question left open on [2026-12-20](#2026-12-20-survey-of-a-verilator-development-build). The Ghost report expectations already expected one `UVM_ERROR [RegModel] Unable to randomize policy` in each.
 
 The wording of [the report declarations](testing.md#time-unit-and-report-declarations), which says that `basis` names the clauses that require the report, is unchanged. These five declarations name the clauses whose null result the library reports with that error.
 
 With kirimasim 0.7.4 both tests now match with UVM 2020.3.2 and with both modes of Kirima UVM. A declaration only allows a line, so the run of that day would have given 2,375 matches and 392 failures for UVM 2020.3.2 and the compatible mode, and 2,711 and 56 for the fix mode; the whole suite was not run again. With Verilator they still differ earlier, because a failed randomization still calls `post_randomize`, so their cause record is unchanged.
+
+## 2026-12-30 Measurement scope
+
+Removed Ghost from measurement and result imports, retired the dedicated runner and instructions, and removed its entries from the READMEs, reports and charts on `results`. Earlier entries describe past work. All 2,829 tests and their expectations are unchanged.

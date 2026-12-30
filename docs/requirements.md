@@ -324,7 +324,7 @@ Known inputs total 473: 327 runtime differences, 141 simulation builds
 and five accepted illegal designs without runtime; spec-only cases total 483
 with the two untagged matches and the eight four-state inputs. The command-line condition keeps 23 fixtures
 (20 pass, 3 known) and the regex-DPI variant condition 26 (all pass); neither
-is added to the ordinary totals. Current Ghost coverage and the excluded inputs are listed in [Evidence assembly](results.md#evidence-assembly).
+is added to the ordinary totals.
 
 Primary-focused identifiers are 1329; candidates are 1158 zero/763 below
 target/561 at least two. All 2062 partial identifiers, actual remaining

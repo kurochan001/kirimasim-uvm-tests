@@ -53,7 +53,6 @@ tools/fetch_uvm.py           ライブラリを取得し、指紋を確かめる
 tools/uvm_common.py          ライブラリと一緒にコンパイルする方法、観測する行
 tools/run_kirimasim.py       kirimasimのランナー
 tools/run_verilator.py       Verilatorのランナー
-tools/run_ghost.py           非公開プロファイルを使うGhostのランナー
 tools/run_verilator_hdl.py   VPI HDLの部分集合を測るVerilatorのランナー（tools/uvm_hdl_vpi.cppを使う）
 tools/run_verilator_cmdline.py  command-lineの部分集合を測るVerilatorのランナー（tools/cmdline_backend/を使う）
 tools/run_verilator_regex.py 一覧のテストをregex DPIで再実行するVerilatorのランナー
@@ -383,7 +382,7 @@ kirimasim-testsと同じです。共通実装の取得元は[ソースの出典]
 
 `:nondeterministic: no`は再現可能な観測を期待する検査系という宣言で、2つのseedの一致が全実行についての証明にはならない理由は[seedの限界](faq.ja.md#q14-seedを2つ変えれば決定性や4値の動作も証明できますか)で確認できます。
 
-ヘッダーの`:uvm:`はテスト側のライブラリ版の指定であり、同梱モードでは供給されたライブラリを使うため、結果が前提にする実際のライブラリ条件の読み方は[Q11](faq.ja.md#q11-ghostの結果は何を確認しなぜ仮名なのですか)で確認できます。
+ヘッダーの`:uvm:`はテストが指定するライブラリの版です。
 
 不正な設計を検査するケースは`:type: elaboration`と`:should_fail_because:`を使い、`:expected_stderr_regex:`でfixture、class／methodまたはconst参照の診断を識別します。
 期待するruntime出力や終了は持たせません。compile拒否と一致errorの両方が必要で、受理されたdesignはbinaryを実行せず不一致にします。
@@ -456,7 +455,7 @@ builtin-sequence宣言fixtureは実際の省略／明示constructor呼出し、�
 ![引用条項から決めた期待値と実行の観測を、ランナーが照合して結果へ記録する流れ。](images/test-to-result.ja.svg)
 
 ビルド・実行の失敗も結果として記録します。ライブラリの識別情報も実行条件の一部で、
-Ghostの同梱モードでは供給されたUVMを使います。ステータスとコマンドの終了コードは
+ステータスとコマンドの終了コードは
 [FAQ](faq.ja.md#結果の読み方)を参照してください。
 
 ## UVMライブラリ
@@ -483,7 +482,7 @@ CIでは[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)�
 DPIはSystemVerilogから外部コードを呼ぶ仕組みで、DPIを有効にしたテストに必要な実装のリンクは[Q12](faq.ja.md#q12-uvm_dpi-yesだけでdpiを使うビルドが完成しますか)で説明しています。
 
 - 固定版の実行は`src`をinclude先に追加し、テストより先に`src/uvm_pkg.sv`をコンパイルします。
-  Verilatorは`-I`、kirimasim・Ghostは`+incdir+`を使います。Ghostの同梱モードは別途パッケージを供給します。
+  Verilatorは`-I`、kirimasimは`+incdir+`を使います。
 - テストが`:uvm_dpi: yes`としない限り`UVM_NO_DPI`を定義します。ライブラリのHDLバックドア用のDPIは、
   商用シミュレータ3種向けの実装しか持たないためです。DPIなしのライブラリは、`+UVM_TESTNAME`を自分で読み、
   名前の照合を正規表現ではなくglobで行い、コンポーネント名を検査しません。
@@ -637,7 +636,7 @@ Verilatorの4つのrunnerは、すべてのモデルを`--timescale 1ns/1ps`でb
 
 通常は[期待どおりのreport 7件](history.ja.md#2026-12-27-期待どおりのreport-7件の宣言)のように、reportを求める条項を `basis` に挙げます。[割り当てのテスト5件](history.ja.md#2026-12-27-割り当てポリシーのテスト2件の宣言)では、引用した条項が求めているのは戻り値の `null` です。このときライブラリが併せて出す `UVM_ERROR [RegModel] Unable to randomize policy` は、条項に出力の規定がありませんが、スイートでは許しています。`python3 tools/uvm_reports.py check` は各条項がテストの `:lrm:` にあることを検査します。条項が何を求めているかは別途レビューします。
 
-Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。Ghostはテストに指定された出力・終了・診断の条件で判定します。想定したエラーが終了コードに影響する場合、固定版のプロファイルで[テストごとに報告IDと件数を照合](#固定版でテストごとに実行条件を選ぶ)できます。
+Verilatorの4つのrunner、kirimasim、Icarus Verilog、Lyra、Xezimのrunnerは、標準出力の行頭にある `UVM_ERROR ` と `UVM_FATAL ` を検出し、`UVM_ERROR :` などの集計行を除外します。catcherや独自のreport serverが出力を抑止した行は検出できません。検出したseverityが未宣言なら検査は失敗し、各runnerの規則に従って分類します。結果JSONの `configuration` には宣言ファイルのSHA-256を記録します。
 
 runtimeの不一致は、選択したテストのヘッダーにある`:expected_stdout:`のパスを辿り、[結果の読み方](reading-guide.ja.md#結果を読む)に沿って`UT: `行を比較すると調べられます。
 
@@ -728,92 +727,6 @@ runnerのコマンド、メッセージ、終了コードは、2026-12-11に`ubu
 
 `--timeout`は1テストの上限で、既定は900秒です。`--json`の結果には、実行ファイルのSHA-256、時間単位、時間の上限、固定版UVMのlock、reportの宣言、シード、指定した場合は `--revision` の値を記録します。`--revision`はrunnerが検証できないため、渡されたとおりに記録します。実行前後で実行ファイル、ライブラリ、設定が変わった場合は、終了コード2を返して結果を書きません。
 
-### Ghost
-
-Ghostは利用が認められた非公開シミュレータの公開用の仮名であり、結果が前提にするライブラリのモードは[Q11](faq.ja.md#q11-ghostの結果は何を確認しなぜ仮名なのですか)で説明しています。
-
-Ghostの定期回帰には、非公開プロファイルで `uvm_mode: pinned` を指定します。
-Checkは固定版プロファイルと模擬実行ファイルでGhostランナーを検査します。
-同梱プロファイルは手動再現に使えます。
-
-![Ghostの定期回帰は固定版UVMを使うライブラリ方式、手動再現はGhostがUVMを供給する組み込み方式。比較には結果JSONのUVM供給元を使う。](images/ghost-modes.ja.svg)
-
-```sh
-python3 tools/run_ghost.py --simulator /path/to/private/simulator \
-  --profile /path/to/private-profile.json -j 2 --json out/ghost.json
-```
-
-非公開のJSONプロファイルに`arguments`（文字列の配列）、`environment`（文字列の対応表）、
-`uvm_mode`を明示します。
-
-- `pinned`：固定版UVMをテストより先にコンパイルします。同梱UVMの自動読み込みは
-  プロファイル側で無効にします。
-- `bundled`：UVMの供給をプロファイルとシミュレータに任せ、別のパッケージをコンパイルしません。
-  共通の規格期待値と比較しますが、**固定版ライブラリの実行証拠にはしません**。
-  テストの`:uvm:`から同梱ライブラリの版を推測しません。
-
-同梱モードのプロファイルには、ソースとヘッダーを含む非公開ディレクトリ`uvm_library_dir`も
-指定し、実行引数で同じライブラリを選びます。コードもヘッダーも実行ファイル内に組み込まれて
-いる場合だけ、代わりに`uvm_embedded: true`を指定します。この2通りのどちらかが必要です。
-ディレクトリのパスは結果に書きません。
-
-公開JSONには`uvm_source`、`uvm_pinned`、テストが前提にする版（`test_uvm`）、実行ファイルと
-プロファイルのSHA-256を記録します。固定版とディレクトリに置かれた同梱版では、ライブラリの
-内容の指紋とファイル数も記録します。
-固定版モードでは、実行前にライブラリの内容がlockと一致することも確かめます。
-プロファイルで `--uvmhome` または `-uvmhome` を渡す場合は、そのライブラリも
-同じlockと照合します。固定版か内容が一致するコピーのルート、またはその `src` ディレクトリを絶対パスで指定できます。
-
-JSONを記録するときは、`--lib` や `--library` にライブラリの絶対パスを渡します。
-名前で指定する場合は、`{"dependency_files":{"bridge":"/absolute/path/libbridge.so"}}`
-のようにプロファイルでパスを設定すると、ランナーがそのパスを渡します。
-自動ロードされるDPIライブラリやファイルリストなど、プロファイルが参照する他のファイルもここに指定できます。
-`configuration.dependency_sha256` に各ファイルの内容の指紋を記録します。
-結果を書く直前に、実行ファイル、プロファイル、UVM、依存ファイルの内容を再確認します。
-シミュレータの名前・版・パス、プロファイルの内容、診断は非公開です。
-
-#### 固定版でテストごとに実行条件を選ぶ
-
-Ghost の非公開プロファイルには、次の項目を追加できます。省略すると従来の実行条件を使います。組み込み方式では指定できません。
-
-| 項目 | 適用範囲 |
-| --- | --- |
-| `negative_test_flag` | `:should_fail_because:` のある不正入力にだけ追加する厳密な診断用のオプション。拒否と所定のエラー行の両方が必要です。 |
-| `cmdline_dash_prefix` | `:uvm_cmdline_backend: vpi` のテストで、`:args:` のうちハイフンで始まる各引数の直前に置くオプション。テストが観測する引数の値や順序は保ちます。 |
-| `hdl_counter_library` | [計数用の VPI 実装](../tools/uvm_hdl_vpi.cpp) をビルドした共有ライブラリの絶対パス。`:uvm_hdl_backend: vpi` で `uvm_test_hdl_reset_counts` をインポートするテストだけ、`--lib` または `--library` が指す1個のライブラリを置き換えます。通常の HDL 操作には元のライブラリを使い、両方の指紋を記録します。 |
-| `counted_report_exit` と `report_count_pattern` | UVM のエラーを終了コードに反映する実行用の設定。値はそれぞれ `2` と、終了時の集計行全体に一致し、件数を1個のグループで取り出す正規表現です。 |
-
-最後の設定では、`:expected_exit: 0` のテストのうち、[Ghost 用の報告一覧](../coverage/ghost_report_exits.json)にあるものだけが、終了コード2でも一致する可能性があります。規格から導いた `UT:` 行と必須診断に加え、重大度、報告 ID、一覧で指定したメッセージの先頭、各件数、終了時の合計を照合します。UVM の集計行は個別の報告に数えません。余分な報告、集計の欠落、異常終了は失敗です。
-
-唯一の `count_only` は[表示を抑止した2件のエラー](../tests/uF/test_enum_state_error_count_continuation_84.sv)を扱います。テスト自身がエラー数と終了判定用のカウンタを確認し、ランナーは個別のエラー行がなく終了時の合計が2であることを確認します。ほかのシミュレータの[報告の宣言](../coverage/uvm_reports.json)は変更しません。
-
-#### Ghost を2シードで測定する
-
-`GHOST_EXE` と `GHOST_PROFILE` に実行ファイルと非公開プロファイルのパスを設定します。プロファイルの `arguments` からシード指定を外し、両実行で同じファイルを使います。`--timeout` は1テストの秒数で、既定値は300です。
-
-```sh
-mkdir -p out
-run_dir=$(mktemp -d out/ghost-XXXXXX) || exit 2
-for seed in 1 73; do
-  python3 tools/run_ghost.py --simulator "$GHOST_EXE" --profile "$GHOST_PROFILE" \
-    --seed "$seed" --timeout 600 -j 2 --json "$run_dir/$seed.json" || test "$?" -eq 1 || exit 2
-done
-python3 tools/merge_seeds.py --output "$run_dir/merged.json" "$run_dir/1.json" "$run_dir/73.json"
-```
-
-不一致を含む実行は終了コード1で記録を残します。両方で一致したテストだけを一致として合算します。シード、制限時間、適用した報告一覧の指紋は JSON の `configuration` に残ります。
-
-#### Ghostの失敗を調べる
-
-![実行条件をそろえて最初の差分を再現し、固定版UVMの差分の記録、規格解釈のレビュー、確認済みのGhost不具合の起票へ進む流れ。](images/ghost-failure-triage.ja.svg)
-
-1. 新旧の結果は別々に保存します。ビルドを比較する前に、UVMの供給元、入力指紋、シード、バックエンドをそろえます。シードごとに同じプロファイルを使います。 [記録の合算](results.ja.md#記録の合算)
-2. [2シードの測定手順](#ghost-を2シードで測定する)のGhostコマンドに対象の `.sv` のパスを追加し、同じプロファイルで両シードを実行します。シミュレーションでは最初に異なる `UT: ` 行、終了コード、期待したレポートを照合します。コンパイル拒否では診断が `:expected_stderr_regex:` と一致するか確認します。 [何を観測するか](#何を観測するか)
-3. テストIDと入力指紋で原因台帳を引きます。Ghostと参照シミュレータの両方で同じ不一致が出た場合は、固定版の実装やライブラリだけを変えた対照実験で原因を確認します。テストが限定した解釈を採る場合は、引用条項が要求する挙動を確認します。 [既知差分の原因](known-differences.ja.md#既知差分の原因)
-4. Ghostの不具合を報告するには、現行ビルドで再現し、最小例に絞ってからGhostの非公開Issueの既報を調べます。実行コマンド、期待値と実測、元のテストを記載します。原因が確定するまでは、途中の観測を調査記録に残します。 [Issueの投稿方針とフォーム](provenance.ja.md#issueの投稿方針とフォーム)
-
-11月30日の再検証では、直近のテストを以前の結果と比較し、ライブラリだけを変える対照実験も行いました。 [11月30日から12月4日までのライブラリ方式の再検証](ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証)
-
 ## 検査
 
 Pythonの単体テストはrunnerや検証ツールのコードを、SystemVerilogの検査系はUVMの動作を確かめるものであり、Checkでの組み合わせは[CIの範囲](results.ja.md#継続的インテグレーション)で確認できます。
@@ -892,7 +805,7 @@ python3 tools/code_identity.py carry --base BASE --record OLD.json --output NEW.
 `check`は、`tests/`の下で編集したfileが、commentと空白を除いた字句、metadataの項目、compiler directiveの行、字句の間でのmetacomment（`// verilator ...`のようにtoolが読むcomment）の位置、引数付きのmacroの使用箇所の原文、`` `__LINE__ ``を使うfileでは各字句の絶対行番号を保つことを求めます。それ以外のfileと、`tests/`の外にある入力は変えないことを求めます。
 `refresh`は、出発点で現在のものだった`coverage/test_index.json`と`coverage/known_causes.json`の指紋を持ち越し、`carry`は、もう一度は測れないrunnerのJSONで同じことを行い、持ち越した記録に印を付けます。編集した入力のVerilatorの結果は測り直します。guestの記録の規則は[記録の合算](results.ja.md#記録の合算)にあります。
 
-期待値を記録したVerilatorの版を変えると、多くのテストで`:oracle:`と`:uvm_cmdline_oracle:`のsimulatorのtagが一度に変わります。`--retag`を付けると、3つのcommandはこの変更だけを受け入れ、metadataのほかの変更は受け入れません。これらのtagはどのsimulatorも読まず、kirimasimとGhostのrunnerも使わないので、guestの記録は同じ入力の記録のままです。Verilatorの記録はtagに従うので、測り直します。
+期待値を記録したVerilatorの版を変えると、多くのテストで`:oracle:`と`:uvm_cmdline_oracle:`のsimulatorのtagが一度に変わります。`--retag`を付けると、3つのcommandはこの変更だけを受け入れ、metadataのほかの変更は受け入れません。これらのtagはどのsimulatorも読まず、kirimasimのrunnerも使わないので、kirimasimの記録は同じ入力の記録のままです。Verilatorの記録はtagに従うので、測り直します。
 
 ## 権利と出典
 
@@ -919,7 +832,7 @@ SVGは`docs/images/`に`.svg`と`.ja.svg`の対で置き、label、`title`、`de
 SVGのソースを直接編集できるため、両版のnode、矢印、method名を対応させて維持します。
 埋め込む画像には、その言語で内容を説明するMarkdownの代替テキストを付けます。
 
-リンク先は公開リポジトリだけにし、GhostのIssueは番号だけで示します。
+リンク先は公開リポジトリだけにします。
 [`test_public_names.py`](../tools/test_public_names.py)が、所有者のリポジトリへのリンクと
 シミュレータの名前を検査します。リポジトリを公開したら、その一覧に加えてください。
 

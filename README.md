@@ -38,9 +38,9 @@ Each test records the basis for its expectation in `:oracle:`. The `spec` tag re
 
 [Nightly](.github/workflows/nightly.yml) builds the latest `main` of [kirimasim](https://github.com/kurochan001/kirimasim), the UVM fork [iverilog-uvm](https://github.com/dsellerbrock/iverilog-uvm) and [Xezim](https://github.com/aionhw/xezim). It selects every standard test with UVM 2020.3.2 and DPI disabled. kirimasim uses its default seed. The other two require a match at both seeds 1 and 73. All three runners skip the 61 tests that require DPI and count them as unsupported.
 
-[![Latest matches, test counts, failure totals and breakdowns, known differences and unsupported tests for each simulator](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
+[![Latest matches, test counts, failure totals and breakdowns, known differences and unsupported tests for each simulator](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.svg?v=20261230)](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)
 
-**Each row shows that simulator's latest published result.** Verilator uses the two-state tests from the most recent full Regression. Lyra and Ghost use local measurements. Dates, suite revisions and test counts can differ by row. Open the chart for [run conditions and trends](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme).
+**Each row shows that simulator's latest published result.** Verilator uses the two-state tests from the most recent full Regression. Lyra is measured locally. Dates, suite revisions and test counts can differ by row. Open the chart for [run conditions and trends](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme).
 
 Matches include both expected runtime observations and expected compiler rejections. **Fail total** groups failures by their [recorded cause](docs/known-differences.md#causes-of-the-known-differences) at measurement time. The categories are Accellera UVM implementation, spec interpretation and other failures. Older records combine the first two. Other failures include unclassified and runner-dependent differences. A single [reported issue](docs/uvm-findings.md) can affect multiple tests. [Reading the report](docs/results.md#nightly)
 
@@ -81,7 +81,7 @@ Factory controls object creation and phases organize execution, while TLM carrie
 Fourteen RTL integration tests, counted in M1–M3 by their primary clause, run UVM components on small original RTL designs. Five connect a register-file design through clocking blocks, a configuration-database virtual interface, a register model with adapter and predictor, and an analysis-FIFO scoreboard. Five exercise testbench configurations with active and passive agents, parameterized virtual interfaces, independent clocks, reset with a phase jump, and a built-in register sequence on RTL. [Register-file tests](docs/faq.md#q434-what-do-the-rtl-integration-profiles-check) · [Testbench configurations](docs/faq.md#q455-what-do-the-testbench-shaped-tests-of-the-third-review-check)
 
 Four further cases check clean updates, re-enabled mirror checking, reversed RTL responses with a retry, and an unmodeled byte during an individually accessible field write. [November 24 regression tests](docs/history.md#2026-11-24-state-changes-and-outstanding-requests) · [RTL frontdoor byte mask](docs/history.md#2026-12-04-a-frontdoor-byte-mask-on-a-real-rtl-word)
-Eight four-state tests (`:fourstate: yes`) check X and Z values in typed events, configuration, resources, TLM FIFOs, pools, queues, recording and field-macro copies. They are spec-only because the two-state oracle cannot represent X or Z, and [the four-state section](docs/testing.md#four-state-paths) lists the paths that the standard leaves unspecified. In the [December 16 Ghost run](https://github.com/kurochan001/kirimasim-uvm-tests/blob/5a58097a7837917db97dfefd4899d87418aa3cdd/latest/ghost.json) with UVM 2020.3.2, seven matched at both seeds. The out-of-range queue access reproduced its documented library difference.
+Eight four-state tests (`:fourstate: yes`) check X and Z values in typed events, configuration, resources, TLM FIFOs, pools, queues, recording and field-macro copies. They are spec-only because the two-state oracle cannot represent X or Z, and [the four-state section](docs/testing.md#four-state-paths) lists the paths that the standard leaves unspecified.
 Five randomization tests judge macro-driven randomization by properties: constraint_mode and rand_mode after creation, inline constraints and their name scope, call order and randc cycles; [Q438](docs/faq.md#q438-what-do-the-randomization-property-profiles-check) describes them.
 Five user-package tests place an agent, a sequence, an environment and extension classes in four packages compiled from separate files, and check static factory registration, creation by name, type_id::create and overrides across package boundaries; [Q442](docs/faq.md#q442-what-do-the-user-package-profiles-check) describes them.
 One stage-0 test imports uvm_pkg and names one enumeration value without creating a UVM object or calling run_test; it starts [the kirimasim bring-up stages](docs/kirimasim-stages.md), which give every test a stage from 0 (uvm_pkg only) to 6 (register layer).
@@ -148,9 +148,9 @@ To follow kirimasim stage by stage, pass a short set instead, such as `$(python3
 
 For comparison, `tools/run_iverilog.py` runs the Icarus Verilog builds (the UVM fork iverilog-uvm and the official ones), `tools/run_lyra.py` runs Lyra and `tools/run_xezim.py` runs Xezim. [Icarus Verilog](docs/testing.md#icarus-verilog), [Lyra](docs/testing.md#lyra) and [Xezim](docs/testing.md#xezim) describe how a build is named, the seeds and the judgment.
 
-The kirimasim, Ghost, Icarus Verilog, Lyra and Xezim runners select all cases by default. See the
+The kirimasim, Icarus Verilog, Lyra and Xezim runners select all cases by default. See the
 [testing guide](docs/testing.md#running-the-suite) for library/DPI settings,
-Ghost profiles, test metadata, judgment rules and checks. `out/` is ignored
+test metadata, judgment rules and checks. `out/` is ignored
 by Git; local results are not published automatically, while
 [Nightly](#nightly-results) publishes its own runs on the `results` branch.
 
@@ -167,12 +167,10 @@ The [report on that date](https://github.com/kurochan001/kirimasim-uvm-tests/blo
 | Xezim 0.11.8 `8138069b` | 12-29 | 2,829 | 2,291 | 2,271 / 20 | 477 | 0 | 61 |
 | Verilator 5.054 | 12-27 | 2,821 | 2,351 | 2,256 / 95 | 0 | 470 | 0 |
 | Lyra `3bdf49ae` | 12-05 | 2,826 | 2,359 | 2,260 / 99 | 400 | 0 | 67 |
-| Ghost | 12-16 | 2,826 | 2,432 | 2,333 / 99 | 394 | 0 | 0 |
 
 - **Nightly** ran suite `d70d4cfe` with Accellera UVM 2020.3.2 and DPI disabled. kirimasim used its default seed. For iverilog-uvm and Xezim, a match required both seeds 1 and 73.
 - **Verilator** ran the [full Regression](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52007844570) at `8af47fc7`, before nine [report declarations](docs/testing.md#time-unit-and-report-declarations) were added. It excluded the eight four-state tests. With UVM 2020.3.2 and runtime seeds 1 and 73, all 2,347 tagged tests and four spec-only tests matched. [Why 470 cases were known differences](docs/results.md#current-snapshot)
 - **Lyra** ran locally at `2c0bff25` with UVM 2020.3.1 and its default seed. The [comparison with official Icarus Verilog](docs/results.md#icarus-verilog-and-lyra-comparison) covers different builds from the iverilog-uvm fork above.
-- **Ghost** ran locally at `0ba1ef88` with UVM 2020.3.2. A match required both seeds 1 and 73. [December 16 retest](docs/ghost-dual-handoff.md#december-16-library-mode-retest)
 
 Matches exclude `known` and `unsupported` results. Unmeasured tests count as neither matches nor failures. A match rate alone cannot establish conformance. [Earlier measurements and alternate conditions](docs/results.md#current-snapshot) include VPI and DPI checks that rerun existing tests under different conditions, so their counts stay outside the suite total.
 

@@ -227,7 +227,7 @@ memory get_rightsは無関係mapへRWを返しますが必要なwarningを出さ
 runtime 2入力はseed 1で停止し、限定したrecent-set sort順とno-DPIのanchor付きregex alternationが異なります。
 これらは適用条件であり、独立に立証した5不具合ではありません。同順位listは元の古い順を保持します。[リソースプールの仮想メソッド](#リソースプールの仮想メソッド)の検査は、12月16日に派生側の宣言を変更しました。literal名、名前付き／匿名scope集合、異なるprecedenceのsortの一致は別fixtureで、独自overrideはbuiltin algorithmを置換しません。
 
-12月4日の変更前のテストでは、固定版UVMでkirimasim `d9d77154` とGhostはどちらも基底メソッドを呼びました。隔離したUVMのコピーで基底側の2宣言に `virtual` を加えると、両シミュレータで派生側のメソッドが呼ばれ、期待出力に一致しました。Ghostの対照実験はシード1・73とも通過しました。 [UVMのテスト](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · 対照実験（ローカル、`out/resource-pool-virtual-dispatch/summary.json`）
+12月4日の変更前のテストでは、固定版UVMでkirimasim `d9d77154` は基底メソッドを呼びました。隔離したUVMのコピーで基底側の2宣言に `virtual` を加えると、kirimasimで派生側のメソッドが呼ばれ、期待出力に一致しました。 [UVMのテスト](../tests/uC/test_resource_pool_regex_and_scope_methods_dispatch_through_a_base_handle.sv) · 対照実験（ローカル、`out/resource-pool-virtual-dispatch/summary.json`）
 
 UVMを使わないSystemVerilogの最小例では、両シードともkirimasimは `base hidden 11`、Verilator 5.054は `base hidden 21` を出力しました。`derived hidden 21` と `base virtual 22` は両方で一致しました。最初の観測で、リソース検索の処理に依存せず呼び出し先の違いを確認できます。 [最小例](repro/2026-12-04/resource_pool_dispatch.sv)
 
@@ -413,8 +413,6 @@ runtime差分4件はseed 1のexit 0で、seed 73記録はなく、適用条件�
 
 collection追加では現在の既知差分を増やさず、宣言したprofileの最終32入力が両seedに一致します。仮のflat／headerなしdynamic／queue記録は強すぎるテストoracleとして撤回・保存し、UVMの失敗には数えません。以前の既知418件はすべて未変更です。[collectionの説明](faq.ja.md#collection-macroの値とopaque状態)で、有効な規範的期待値の書換えとの違いを説明しています。
 
-
-
 TLM namespace 4入力では、拒否を期待する別packageの同名parameterized生成class間のcastがseed 1で成功します。suffix間の拒否と選択parent／配送／dataの観測は一致しても、入力全体はknownを保持します。各入力はexit 0でseed 73記録はありません。UVMなしの独立parameterized-class probeでも同じ現象を再現し、通常class／異なる名前の対照例は一致するため、libraryだけへ原因を帰属しません。[nominal型の説明](faq.ja.md#q368-配送が正しければnominal型のケースもpassですか)に限定を記録しています。
 
 - [test_tlm_package_get_0_96](../tests/uB/test_tlm_package_get_0_96.sv).
@@ -513,7 +511,7 @@ typedef aliasの再現例は、macOSでは `Expected module parameterization` �
 
 interpretationの記録は、2つの読み方の根拠（`basis`）も持ちます。`printed`は、テストが宣言、名前、書式の指定を印刷されたとおりに読み、規格の別の箇所がその印刷を誤植と示すもので、10件です（`get_schedule`の戻り型、専用poolの`get_global`の2件、functionとして印刷された`all_dropped`、`is_auto_enabled_recording_enabled`、戻り型のないmapのmethod、`uvm_report_db`、`NO_MEM_SHARED_ACCESS_TEST`、`%u`の2件）。`printed-by-library`は、libraryが印刷に従いテストが別の箇所に従うもので、`get_streams`の1件です。`ambiguity`は、文言そのものが二通りに読めるもので、56件です。概要や説明文と宣言の食い違いは`ambiguity`に数えます。この区別は誤植に依存する読み方を分けるだけで、誤植かどうかの判断は人の照合に任せます。原因がlibraryの記録に、規格の印刷に従うものはありません。
 
-`static`の記録は2値の記録と同じ根拠を持ち、原因はlibraryかinterpretationに限ります。現在は1件です。[queueのテスト](../tests/u11/test_fourstate_queue_missing_entries_117.sv)は、空のqueueの`pop_front`と`pop_back`にwarningを期待します（11.3.2.8、11.3.2.9）が、固定版のmethodは組込みのpopの結果を返すだけで、reportを出しません。ほかの4値テスト7件は、11月24日にGhostのライブラリ方式でシード1・73とも期待値に一致しました。
+`static`の記録は2値の記録と同じ根拠を持ち、原因はlibraryかinterpretationに限ります。現在は1件です。[queueのテスト](../tests/u11/test_fourstate_queue_missing_entries_117.sv)は、空のqueueの`pop_front`と`pop_back`にwarningを期待します（11.3.2.8、11.3.2.9）が、固定版のmethodは組込みのpopの結果を返すだけで、reportを出しません。
 
 記録は、`verilator_match`として再現例の名前を持つこともできます。Verilator 5.054が、再現例の示すIEEE 1800-2023との違いによってだけ期待値に一致するテストのためのもので、その一致はtagの根拠になりません。このようなテストはtagを付けず、Verilatorの記録がpassでも、既知差分と同じように記録を持ちます。種別は規格に従うsimulatorで現れるruntimeで、原因はlibraryかinterpretationに限ります。`reproduce`はこの再現例もbuildし直します。
 
@@ -553,7 +551,7 @@ kirimasimについて、`summary`はシミュレータの動作を測る対象�
 
 固定版のレジスタ予測器は、複数ビートにまたがる読み出しで先頭ビートの状態を保持します。最終ビートだけが `UVM_NOT_OK` を返すと、組み立てたデータでミラー値と所望値を更新します。同じアドレスへの正常な再読み出しは完了します。IEEE 1800.2ではビートごとの状態の集約方法が明示されていないため、解釈差分として記録しました。 [広幅レジスタ読み出しの失敗ビート](history.ja.md#2026-12-02-広幅レジスタ読み出しの失敗ビート)
 
-固定版の `bus2reg` は `rw.byte_en` を0で初期化し、マスク配列にある要素だけをコピーします。4バイトのデータに2バイトのパターンを使うと後半が無効になります。4バイトに展開した対照は有効な元データ2件を保持します。空のマスクは、規格上はバイトイネーブルを使わない指定です。固定版は、この場合も変換先の全レーンを無効にします。4バイトの配列を使った転送長2の読み出しでは、配列を転送長で制限せず、4レーンすべてを有効にします。VerilatorとGhostのシード1・73でこれらの差分を再現しました。 [繰り返しバイトイネーブルの検査](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換) · [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量)
+固定版の `bus2reg` は `rw.byte_en` を0で初期化し、マスク配列にある要素だけをコピーします。4バイトのデータに2バイトのパターンを使うと後半が無効になります。4バイトに展開した対照は有効な元データ2件を保持します。空のマスクは、規格上はバイトイネーブルを使わない指定です。固定版は、この場合も変換先の全レーンを無効にします。4バイトの配列を使った転送長2の読み出しでは、配列を転送長で制限せず、4レーンすべてを有効にします。Verilatorのシード1・73でこれらの差分を再現しました。 [繰り返しバイトイネーブルの検査](history.ja.md#2026-11-29-繰り返しバイトイネーブルの読み出し変換) · [空のバイトイネーブル](history.ja.md#2026-11-29-空のバイトイネーブルの読み出し変換) · [読み出しの転送長](history.ja.md#2026-11-29-読み出しの転送長と配列容量)
 
 固定版とはlock fileで版と内容を指定したライブラリで、これらの制約を再現するときに同じ実装を用意する方法は[ライブラリの案内](testing.ja.md#uvmライブラリ)にあります。
 
@@ -609,7 +607,7 @@ M1・M2・M3で、追加の制約と観測を確認しました。
   6.3.8.3は既定設定への復帰を要求します。pairのresetと後続境界配送の期待を保持し、seed 1で停止してseed 73は実行しません。
   設定prefixの一致はfixture全体のpassではありません。[共有閾値のreset](../tests/u06/test_reporting_shared_reset_restores_all_threshold_keys_before_live_filtering.sv)を参照してください。
   以前のseverity-override reset差分は別入力として保持します。
-- 独立した二つのレポートハンドラのうち一方をリセットすると、その詳細度は復元され、もう一方の設定とサーバーの件数は保たれます。固定版UVMは対象ハンドラの重要度とIDの組に設定した `UVM_NO_ACTION` を保持し、復元したしきい値での報告には抑止が残ります。VerilatorとGhostのシード1・73で再現しました。 [アクションのリセット検査](../tests/u06/test_report_handler_reset_clears_only_target_pair_action.sv)
+- 独立した二つのレポートハンドラのうち一方をリセットすると、その詳細度は復元され、もう一方の設定とサーバーの件数は保たれます。固定版UVMは対象ハンドラの重要度とIDの組に設定した `UVM_NO_ACTION` を保持し、復元したしきい値での報告には抑止が残ります。Verilatorのシード1・73で再現しました。 [アクションのリセット検査](../tests/u06/test_report_handler_reset_clears_only_target_pair_action.sv)
 
 - pureなsubscriberのwriteまたはvisitorのvisitを欠く具象subtypeがcompileに成功します。
   13.9.3.2／F.5.1.2.3の宣言とSystemVerilog 8.21は具象生成に実装を要求します。
@@ -1013,10 +1011,10 @@ kirimasimで基底側の `lookup_regex` だけを変更すると 1 / 0、`lookup
 | シミュレータ | ライブラリ | 両方のプロセスが再開 |
 | --- | --- | --- |
 | Verilator 5.054、kirimasim 0.6.2 | UVM 2020.3.2 | する |
-| iverilog-uvm、Xezim、Ghost | UVM 2020.3.2 | しない |
+| iverilog-uvm、Xezim | UVM 2020.3.2 | しない |
 | Lyra `3bdf49ae` | UVM 2020.3.1 | しない |
 
-隔離したUVM 2020.3.1のコピーで、フラグを消す時点を `#0` だけ遅らせると、Ghostのシード1・73で期待値に一致しました。[UVMを使わない例](repro/2026-12-04/resource_modification_waiters.sv)でも同じ現象を確認できます。[対照実験](ghost-dual-handoff.ja.md#11月30日から12月4日までのライブラリ方式の再検証)
+[UVMを使わない例](repro/2026-12-04/resource_modification_waiters.sv)で実行順の影響を確認できます。
 
 2026年12月18日までは `verilator@5.054` のタグが付いていました。Verilatorで一致するのは、2つのプロセスを実行する順序によるものです。IEEE 1800-2023と異なる動作を示したわけではないため、`verilator_match` は付けていません。下位履歴のGREEDYテストと同じく、Verilatorのシード1・73で一致しても `spec` のみとします。期待値は変えていません。
 
@@ -1524,11 +1522,6 @@ command-line条件の2検査系は、固定版libraryが満たさない規格由
 同梱ライブラリと固定ライブラリは異なる実行条件なので、記録の比較には[現在のスナップショット](results.ja.md#現在のスナップショット)を使ってください。
 
 以前のfield-configuration filterは互換1083記録を1082へ絞りました。その後のreraise主引用のfilterで1082件から1081件へ減りました。その時点の同梱方式の集計はその記録を引き継ぎ、その後、11月23日の見直しと12月2日のFIFO修正で4件を除外して1077件になりました。[入力同一性の説明](faq.ja.md#q408-引用の修正でguestの結果が改善したり条項coverageを証明したりしますか)と[証拠の合算](results.ja.md#記録の合算)で両段階を区別します。
-
-Ghost同梱方式の互換記録は1077入力で、1752入力は未測定です。同梱UVMではseed 1・73とも205件一致・872件不一致で、不一致になるテストも同じです。
-11月24日には固定版UVMで新規16件と既存の4値テスト7件を測定し、両シードとも22件が一致しました。記録の合算は[実行結果と測定方法](results.ja.md)で説明します。
-同梱版の結果が対象にするのは供給されたライブラリです。不一致だけでシミュレータとライブラリの原因を分けたり、
-固定版ライブラリの結果を示したりはできません。非公開の識別情報・profile・診断は公開しません。
 
 2026-11-21に全2778入力を測ったkirimasim 0.1.3（commit 21ee5a43）では、2543件が型`uvm_object_wrapper`のunsupportedで、DPIのbackendが要る61件はrunnerが実行しません。
 76件は、固定版libraryではcompileできないため、その前に`fail`になります。これらは[slangの記録](testing.ja.md#slangでのelaboration)のlibraryの記録と一致します。

@@ -24,9 +24,8 @@ stay those of the pinned release.
 
 tools/run_verilator.py is accepted too, for the measurement before a move of
 the pinned release: its record names the release in "uvm", and it is not
-evidence for an oracle tag, which names the pinned release. tools/run_lyra.py
-and tools/run_ghost.py are not accepted: Ghost checks the :uvm: of a test
-against the lock itself, and both are measured with the pinned release.
+evidence for an oracle tag, which names the pinned release. Lyra is measured with
+the pinned release.
 """
 
 import argparse

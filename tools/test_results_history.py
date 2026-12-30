@@ -201,14 +201,14 @@ class Helpers(unittest.TestCase):
             self.assertFalse(history.superseded("kirimasim"))
             other = history.shown_name({"name": "Lyra", "uvm": "2020.3.1"})
             self.assertEqual(other["name"], "Lyra (UVM 2020.3.1)")
-            for info in ({"name": "Lyra", "uvm": "2020.3.2"}, {"name": "Ghost"},
+            for info in ({"name": "Lyra", "uvm": "2020.3.2"}, {"name": "Lyra"},
                          {"name": "kirimasim (UVM 2020.3.1)", "uvm": "2020.3.1"}):
                 self.assertEqual(history.shown_name(info), info)
 
     def test_the_run_since_which_the_release_is_pinned(self):
         runs = [{"time": "2026-12-11T17:00:00Z", "simulators": {
                     "kirimasim": {"uvm": "2020.3.1"}, "kirimasim@2020.3.2": {"uvm": "2020.3.2"}}},
-                {"time": "2026-12-12T17:00:00Z", "simulators": {"ghost": {}}},
+                {"time": "2026-12-12T17:00:00Z", "simulators": {"lyra": {}}},
                 {"time": "2026-12-13T17:00:00Z", "simulators": {"kirimasim": {"uvm": "2020.3.2"}}}]
         with mock.patch.object(history, "pinned_uvm", return_value="2020.3.2"):
             since = history.pinned_since(runs)
@@ -217,11 +217,9 @@ class Helpers(unittest.TestCase):
             self.assertIsNone(history.pinned_since(runs[2:]))
 
     def test_local_simulators_have_notes(self):
-        for sim in ("lyra", "ghost"):
-            self.assertIn("local", history.note(sim))
-            self.assertIn("local", history.note(sim, "ja"))
+        self.assertIn("local", history.note("lyra"))
+        self.assertIn("local", history.note("lyra", "ja"))
         self.assertIn("default seed", history.note("lyra"))
-        self.assertIn("1 and 73", history.note("ghost"))
         self.assertIn("weekly Regression", history.note("verilator"))
         self.assertIn("Regression", history.note("verilator", "ja"))
 
@@ -303,6 +301,44 @@ class Update(unittest.TestCase):
         self.assertEqual(run["simulators"], {})
         self.assertFalse((self.directory / "latest/other.json").exists())
 
+    def test_discontinued_runner_is_not_imported_or_published(self):
+        current = self.add("2026-12-10T17:00:00Z", "", self.kirimasim(["pass"] * 4))
+        # A checkout can still contain an obsolete, untracked runner.
+        with mock.patch.object(Path, "is_file", return_value=True):
+            self.assertFalse(history.has_runner("ghost"))
+            self.assertFalse(history.has_runner("Ghost@2020.3.1"))
+        stale = {"ghost": {}, "ghost@2020.3.1": {}}
+        mixed = {**current, "simulators": {**current["simulators"], **stale},
+                 "releases": {"ghost@2020.3.1": {}}}
+        old = {**current, "simulators": stale}
+        history.save_json(self.directory / "history.json", {"runs": [old, mixed]})
+        for sim in stale:
+            for subdir in ("latest", "latest/previous"):
+                history.save_json(self.directory / subdir / f"{sim}.json", {})
+            for suffix in ("", ".ja"):
+                (self.directory / "charts" / f"status-{sim}{suffix}.svg").touch()
+
+        history.render(self.directory, history.prune(self.directory))
+        self.assertEqual(history.load_history(self.directory), [current])
+        self.add("2026-12-11T17:00:00Z", "", result("ghost", "Ghost", {}))
+        self.assertEqual(history.load_history(self.directory), [current])
+        for path in self.directory.rglob("*"):
+            if path.is_file():
+                self.assertNotIn("ghost", path.name.lower())
+                self.assertNotIn("ghost", path.read_text().lower(), path)
+
+    def test_archive_with_only_discontinued_runs_clears_stale_reports(self):
+        history.save_json(self.directory / "history.json", {"runs": [{"simulators": {"ghost": {}}}]})
+        charts = self.directory / "charts"
+        charts.mkdir()
+        for path in (self.directory / "README.md", self.directory / "README.ja.md",
+                     charts / "summary.svg", charts / "status-ghost.ja.svg"):
+            path.write_text("![Old report](charts/summary.svg)")
+        history.render(self.directory, history.prune(self.directory))
+        self.assertEqual(history.load_history(self.directory), [])
+        self.assertFalse(list(charts.glob("*.svg")))
+        self.assertFalse(list(self.directory.glob("README*.md")))
+
     def test_render_writes_both_languages(self):
         self.add("2026-12-10T17:00:00Z", "https://example.test/runs/1",
                  self.kirimasim(["pass", "fail", "pass", "unsupported"]),
@@ -342,14 +378,14 @@ class Update(unittest.TestCase):
             self.assertIn("1 / 2 (50.0%)", chart)
 
     def test_summary_identifies_a_local_run_even_when_it_is_the_newest(self):
-        run = self.add("2026-12-16T12:59:44Z", "", result("ghost", "Ghost", {"u18/test_c": "fail"}))
+        run = self.add("2026-12-16T12:59:44Z", "", result("lyra", "Lyra", {"u18/test_c": "fail"}))
         run["source"] = "local"
         self.assertIn("recorded 2026-12-16 (local)", history.summary_chart([run]))
         self.assertIn("2026-12-16の記録（ローカル）", history.summary_chart([run], "ja"))
 
     def test_a_carried_forward_run_keeps_its_combined_count(self):
-        old = self.add("2026-12-10T17:00:00Z", "", result("ghost", "Ghost", {"u18/test_c": "fail"}))
-        del old["simulators"]["ghost"]["interpretation_fails"]
+        old = self.add("2026-12-10T17:00:00Z", "", result("lyra", "Lyra", {"u18/test_c": "fail"}))
+        del old["simulators"]["lyra"]["interpretation_fails"]
         with mock.patch.dict(FACTS["library"], {"u05/test_a": "interpretation"}):
             new = self.add("2026-12-11T17:00:00Z", "", self.kirimasim(["fail", "fail", "fail", "pass"]))
         runs = [old, new]
