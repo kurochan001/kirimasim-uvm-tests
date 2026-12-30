@@ -132,6 +132,31 @@ class VerilatorRelease(unittest.TestCase):
             except SystemExit as stop:
                 return stop.code, err.getvalue()
 
+    def test_pair_identity_covers_the_compiler_and_the_actual_uvm_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            driver = root / "verilator"
+            binary = root / "verilator_bin"
+            driver.write_bytes(b"driver")
+            binary.write_bytes(b"build one")
+            library = root / "lib"
+            library.mkdir()
+            file = library / "uvm_pkg.sv"
+            file.write_bytes(b"library")
+            digest, count = run_verilator.fetch_uvm.digest(library)
+            lock = dict(version="2020.3.2", commit="", content_sha256=digest, files=count)
+            with (mock.patch.object(run_verilator.shutil, "which", return_value=str(driver)),
+                  mock.patch.object(uvm_common, "library_dir", return_value=library),
+                  mock.patch.object(uvm_common, "lock", return_value=lock)):
+                first = run_verilator.evidence_configuration("verilator")
+                self.assertEqual(first["uvm_content_sha256"], digest)
+                binary.write_bytes(b"build two")
+                second = run_verilator.evidence_configuration("verilator")
+                self.assertNotEqual(first["binary_sha256"], second["binary_sha256"])
+                file.write_bytes(b"unexpected")
+                with self.assertRaisesRegex(ValueError, "differs from the lock"):
+                    run_verilator.evidence_configuration("verilator")
+
     def test_only_the_tagged_release_measures_without_a_flag(self):
         code, err = self.main("Verilator 5.056 2027-01-01 rev v5.056")
         self.assertEqual(code, 2)

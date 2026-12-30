@@ -52,11 +52,13 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+import fetch_uvm
 import suite_results
 import uvm_common
 
@@ -91,6 +93,25 @@ def declarations_digest() -> str:
     """The evidence link for the declarations, which are not an input."""
     return (hashlib.sha256(DECLARATIONS.read_bytes()).hexdigest()
             if DECLARATIONS.is_file() else "missing")
+
+
+def evidence_configuration(verilator: str) -> dict:
+    """Identify the installed driver, compiler and checked UVM tree for a pair."""
+    driver = shutil.which(verilator)
+    if driver is None:
+        raise ValueError(f"cannot find {verilator}")
+    driver = Path(driver).resolve()
+    compiler = driver.with_name("verilator_bin")
+    digest = hashlib.sha256(driver.read_bytes())
+    if compiler.is_file():
+        digest.update(hashlib.sha256(compiler.read_bytes()).digest())
+    lock = uvm_common.lock()
+    library_sha256, files = fetch_uvm.digest(uvm_common.library_dir())
+    if (library_sha256, files) != (lock["content_sha256"], lock["files"]):
+        raise ValueError("the UVM library differs from the lock")
+    return {"binary_sha256": digest.hexdigest(), "uvm": lock["version"],
+            "uvm_commit": lock["commit"], "uvm_content_sha256": library_sha256,
+            "uvm_reports": declarations_digest()}
 
 
 def undeclared_report(test: Path, output: str, declarations: dict) -> str:
@@ -202,7 +223,11 @@ def main() -> int:
 
     tests = args.tests or selected(suite_results.find_tests(), args.all)
     declarations = load_declarations()
-    declarations_sha = declarations_digest()
+    if args.json:
+        try:
+            configuration = evidence_configuration(args.verilator)
+        except (OSError, ValueError) as problem:
+            ap.error(str(problem))
     failed = known = 0
     inputs = suite_results.fingerprints(tests) if args.json else None
     runner_hash = suite_results.runner_digest("verilator") if args.json else None
@@ -227,13 +252,17 @@ def main() -> int:
     print(f"{len(tests) - known - failed}/{len(tests) - known} tests match"
           + (f"; {known} other tests not counted" if known else ""))
     if args.json:
+        try:
+            if evidence_configuration(args.verilator) != configuration:
+                ap.error("the Verilator build, UVM library or declarations changed")
+        except (OSError, ValueError) as problem:
+            ap.error(str(problem))
         suite_results.write(args.json, "verilator", "Verilator",
                             version, statuses,
                             inputs=inputs, runner_sha256=runner_hash,
                             configuration={**({"seeds": args.seeds} if args.seeds
                                               else {"seed": args.seed}),
-                                           "uvm": uvm_common.lock()["version"],
-                                           "uvm_reports": declarations_sha})
+                                           **configuration})
     return 1 if failed else 0
 
 

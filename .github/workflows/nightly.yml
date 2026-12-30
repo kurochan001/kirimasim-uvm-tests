@@ -16,7 +16,7 @@ name: Nightly
 # Each build also runs the same tests and seeds with Kirima UVM in fix
 # mode. Merge seeds within a library before comparing the two libraries.
 # The fixed-release Verilator 5.054 checks stay in Check and Regression, and
-# Lyra is measured locally.
+# Lyra is measured separately on x86-64 Linux by manual dispatch.
 #
 # The pinned release comes from accellera.org; every job fetches it through
 # .github/actions/fetch-uvm-release, which keeps it in the Actions cache. Until
@@ -443,49 +443,20 @@ jobs:
             git worktree add -q --orphan -b results history
           fi
 
-      # The weekly Regression runs Verilator 5.054 on every two-state test and
-      # keeps the merged record of a full run on main as the artifact
-      # verilator-regression (.github/workflows/regression.yml). The newest one
-      # that the history does not hold yet is added at its own time, before
-      # the night, and counted in a checkout of the commit that Regression ran.
-      # A record made with another UVM release than the pinned one, such as a
-      # run before the pinned release moved, is left out: it would be kept
-      # under verilator@<release> and stay in the report beside the results of
-      # the pinned release.
-      # A failure here leaves Verilator out and does not stop the night.
+      # Keep the previous measurement if an artifact is missing or unusable.
       - name: Add the latest full Regression of Verilator
         if: ${{ !inputs.kirimasim_only }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          found=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=verilator-regression&per_page=30" \
-            --jq '[.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main")][0]
-                  | select(. != null) | "\(.workflow_run.id) \(.workflow_run.head_sha)"')
-          if [ -z "$found" ]; then
-            echo "No record of a full Regression is kept."
-            exit 0
-          fi
-          read -r run sha <<< "$found"
-          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run"
-          if [ -f history/history.json ] && grep -qF "\"$url\"" history/history.json; then
-            echo "The history already holds Regression run $run."
-            exit 0
-          fi
-          gh run download "$run" -n verilator-regression -D regression
-          uvm=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("configuration", {}).get("uvm", ""))' \
-            regression/verilator-regression.json)
-          pinned=$(python3 -c 'import json; print(json.load(open("third_party/uvm.lock"))["version"])')
-          if [ "$uvm" != "$pinned" ]; then
-            echo "Regression run $run used UVM ${uvm:-(not recorded)}, not the pinned $pinned; it is left out."
-            exit 0
-          fi
-          git fetch -q --depth 1 origin "$sha"
-          git worktree add -q --detach regression-suite "$sha"
-          time=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["generated_at"])' \
-            regression/verilator-regression.json)
-          python3 tools/results_history.py update --history history --suite regression-suite \
-            --run-url "$url" --time "$time" regression/verilator-regression.json >> "$GITHUB_STEP_SUMMARY"
+        run: bash .github/scripts/import_uvm_pair.sh verilator
+
+      - name: Add the latest complete Lyra comparison
+        if: ${{ !inputs.kirimasim_only }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/import_uvm_pair.sh lyra
 
       - name: Update the history
         env:

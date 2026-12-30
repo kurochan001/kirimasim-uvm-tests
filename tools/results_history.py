@@ -4,7 +4,7 @@
 Usage:
     python3 tools/results_history.py update --history DIR [--suite-commit SHA]
                                             [--run-url URL] [--time ISO]
-                                            [--source nightly|local] [--suite CHECKOUT]
+                                            [--source nightly|local|manual] [--suite CHECKOUT]
                                             [--build SIMULATOR=COMMIT ...] RESULT.json ...
     python3 tools/results_history.py render --history DIR
 
@@ -186,10 +186,8 @@ NOTES = {
                  "If Nightly imports no new result, the previous row keeps its original date and "
                  "suite commit. A spec-only test that differs is a known difference. The eight "
                  "four-state tests are excluded.",
-    "lyra": "The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took "
-            "4 hours 40 minutes with 16 tests at a time. Its results are those of a local run, "
-            "marked local. Lyra has no option for the seed, so each test ran once with its "
-            "default seed.",
+    "lyra": "Lyra runs separately on x86-64 Linux. Each library uses the default seed once per "
+            "test. The table distinguishes manual comparisons from earlier local measurements.",
 }
 NOTES_JA = {
     "iverilog-uvm": "iverilog-uvm は、Icarus Verilog に UVM 対応を加えた別のフォークです。"
@@ -200,10 +198,8 @@ NOTES_JA = {
                  "表には履歴に取り込んだ最新の全体実行を表示します。新たな取り込みがない日は、"
                  "前回の行が元の測定日とスイートのコミットで残ります。"
                  "一致しない spec のみのテストは既知の差異とし、4 値のテスト 8 件は実行しません。",
-    "lyra": "Lyra は夜間実行では動かせません。x86-64 の Linux が必要で、全テストの実行には "
-            "16 件ずつ並行して 4 時間 40 分かかりました。結果はローカル実行のもので、local と"
-            "表示します。Lyra にはシードを指定するオプションがないため、各テストを既定のシードで"
-            "1 回実行しました。",
+    "lyra": "Lyra は x86-64 Linux で別に測定します。各ライブラリで既定シードを使って各テストを"
+            "1回実行します。手動の比較は manual、過去のローカル実行は local と表示します。",
 }
 
 
@@ -671,7 +667,7 @@ def sim_colors(sim: str, all_sims: list[str]) -> tuple[str, str]:
 
 def sim_marker(sim: str, all_sims: list[str]) -> str:
     if sim.endswith(KIRIMA_SUFFIX):
-        return "triangle"
+        return "diamond" if base_of(sim) == "xezim" else "triangle"
     if base_of(sim) in MARKERS:
         return MARKERS[base_of(sim)]
     others = [s for s in all_sims if s not in MARKERS]
@@ -1072,11 +1068,12 @@ def summary_chart(runs: list[dict], language: str = "en") -> str:
             else:
                 detail += tr(" · ", "・") + seeds
         body.append(text(name_x, y + 30, detail, "muted small"))
-        local = run.get("source") == "local"
-        if local or run is not newest:
+        source = run.get("source")
+        if source or run is not newest:
+            source_ja = "ローカル" if source == "local" else source
             body.append(text(name_x, y + 45, tr(
-                f"recorded {parse_time(run['time']):%Y-%m-%d}" + (" (local)" if local else ""),
-                f"{parse_time(run['time']):%Y-%m-%d}の記録" + ("（ローカル）" if local else "")),
+                f"recorded {parse_time(run['time']):%Y-%m-%d}" + (f" ({source})" if source else ""),
+                f"{parse_time(run['time']):%Y-%m-%d}の記録" + (f"（{source_ja}）" if source else "")),
                 "muted small"))
         body.append(f'<rect class="track" x="{bar_x}" y="{y + 22}" '
                     f'width="{bar_right - bar_x}" height="14" rx="3"/>')
@@ -1636,8 +1633,8 @@ def report(runs: list[dict], sims: list[str], language: str = "en") -> str:
             cells.append(f"{matched(info)}{delta}{shown}")
         link = (f"[{parse_time(r['time']):%Y-%m-%d %H:%M}]({r['run_url']})" if r.get("run_url")
                 else f"{parse_time(r['time']):%Y-%m-%d %H:%M}")
-        if r.get("source") == "local":
-            link += " (local)"
+        if r.get("source"):
+            link += f" ({r['source']})"
         rows.append(f"| {link} | {commit_link(r['suite_commit'])} | {r['tests']} | "
                     + " | ".join(cells) + " |")
     lines += list(reversed(rows))[:RECENT_RUNS]
@@ -1694,7 +1691,7 @@ def main() -> int:
     up.add_argument("--time", default=None, type=iso_time,
                     help="time of the run, ISO 8601, in UTC unless it has an offset "
                          "(default: now)")
-    up.add_argument("--source", choices=("nightly", "local"), default="nightly",
+    up.add_argument("--source", choices=("nightly", "local", "manual"), default="nightly",
                     help="origin of this run (default: nightly)")
     up.add_argument("--build", action="append", type=build_argument, default=[],
                     metavar="SIMULATOR=COMMIT", help="source commit of a built simulator")

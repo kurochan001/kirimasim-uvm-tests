@@ -17,8 +17,10 @@ name: Regression
 #
 # A full run also runs the two-state spec-only tests (tools/ci_select.py --all),
 # which the runner reports as known when they differ, without failing the run.
-# Each shard keeps its record, and the last job merges the 20 records
-# (tools/merge_parts.py) into the artifact verilator-regression, which the
+# Full runs measure the same shards with Kirima UVM in fix mode for
+# comparison. Only Accellera UVM is evidence for the tags. The last job
+# merges the 20 records per library (tools/merge_parts.py) and includes a
+# verified pair in the artifact verilator-regression, which the
 # Nightly workflow adds to the history on the results branch, so that the
 # Nightly report shows Verilator 5.054 with the date of its latest full run.
 #
@@ -120,7 +122,8 @@ jobs:
           python3 tools/run_verilator_regex.py --seeds 1 73 --build-jobs 2 -j 2 "${tests[@]}"
 
   verilator_shards:
-    name: verilator (${{ matrix.shard }})
+    name: verilator (${{ matrix.library }}, ${{ matrix.shard }})
+    continue-on-error: ${{ matrix.library == 'kirima-uvm-fix' }}
     needs: plan
     if: ${{ needs.plan.outputs.count != '0' }}
     runs-on: ubuntu-24.04
@@ -131,11 +134,18 @@ jobs:
       # repositories, so the shards run four at a time.
       max-parallel: 4
       matrix:
+        library: ${{ fromJSON(needs.plan.outputs.full == 'true' && '["uvm","kirima-uvm-fix"]' || '["uvm"]') }}
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: ./.github/actions/setup-verilator
+
+      - name: Fetch Kirima UVM for the comparison
+        if: matrix.library == 'kirima-uvm-fix'
+        uses: ./.github/actions/fetch-uvm-release
+        with:
+          lock: third_party/kirima-uvm-fix.lock
 
       - name: Select this shard
         env:
@@ -151,18 +161,27 @@ jobs:
 
       # An untagged test that differs is reported as known and does not fail the job.
       - name: Verilator checks (runtime seeds 1 and 73)
+        env:
+          LIBRARY: ${{ matrix.library }}
         run: |
           mapfile -t cases < out/verilator-shard.paths
           test "${#cases[@]}" -gt 0
-          python3 tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
-            --json out/verilator-shard.json "${cases[@]}"
+          runner=()
+          if [ "$LIBRARY" != uvm ]; then
+            runner=(tools/run_with_uvm.py --lock "third_party/$LIBRARY.lock")
+          fi
+          status=0
+          python3 "${runner[@]}" tools/run_verilator.py --seeds 1 73 --build-jobs 2 -j 2 \
+            --json out/verilator-shard.json "${cases[@]}" || status=$?
+          test -s out/verilator-shard.json
+          if [ "$LIBRARY" = uvm ] || [ "$status" -gt 1 ]; then exit "$status"; fi
 
       # Kept also when a tagged check failed: the record holds its reason.
       - name: Keep the record of a shard of a full run
         if: ${{ !cancelled() && needs.plan.outputs.full == 'true' && hashFiles('out/verilator-shard.json') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: verilator-shard-${{ matrix.shard }}
+          name: verilator-shard-${{ matrix.library }}-${{ matrix.shard }}
           path: out/verilator-shard.json
           retention-days: 7
           if-no-files-found: error
@@ -209,12 +228,19 @@ jobs:
           CHECKS: ${{ needs.plan.outputs.checks }}
         run: |
           python3 tools/merge_parts.py --expect "$CHECKS" --output out/verilator-regression.json \
-            shards/*/verilator-shard.json | tee -a "$GITHUB_STEP_SUMMARY"
+            shards/verilator-shard-uvm-*/verilator-shard.json | tee -a "$GITHUB_STEP_SUMMARY"
+          if python3 tools/merge_parts.py --expect "$CHECKS" --output comparison.json \
+               shards/verilator-shard-kirima-uvm-fix-*/verilator-shard.json &&
+             python3 tools/check_uvm_pair.py out/verilator-regression.json comparison.json; then
+            mv comparison.json out/verilator-regression-fix.json
+          else
+            echo "::warning::No complete Kirima UVM comparison. Retaining the Accellera record."
+          fi
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && needs.plan.outputs.full == 'true' && hashFiles('out/verilator-regression.json') != '' }}
         with:
           name: verilator-regression
-          path: out/verilator-regression.json
+          path: out/verilator-regression*.json
           retention-days: 90
           if-no-files-found: error

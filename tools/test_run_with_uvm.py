@@ -42,7 +42,6 @@ class NightlyPair(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "builds"):
             check_uvm_pair.check(pinned, fixed, tests)
 
-
     def test_only_matching_builds_and_both_seeds_can_be_compared(self):
         for sim in ("iverilog", "xezim", "verilator", "lyra"):
             pinned = self.record("uvm.lock", "fail")

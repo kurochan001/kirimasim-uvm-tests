@@ -48,13 +48,15 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("pinned", type=Path)
     ap.add_argument("fixed", type=Path)
+    ap.add_argument("--suite", type=Path, default=suite_results.ROOT,
+                    help="directory of the suite that produced the records")
     args = ap.parse_args()
     try:
         pinned = json.loads(args.pinned.read_text(encoding="utf-8"))
-        paths = suite_results.find_tests()
+        paths = suite_results.find_tests(args.suite)
         if pinned["simulator"] == "verilator":
             paths = [t for t in paths if suite_results.header(t).get("fourstate") == "no"]
-        tests = {suite_results.test_id(t) for t in paths}
+        tests = {t.relative_to(args.suite / "tests").with_suffix("").as_posix() for t in paths}
         check(pinned, json.loads(args.fixed.read_text(encoding="utf-8")), tests)
     except (OSError, ValueError, KeyError) as problem:
         ap.error(str(problem))
