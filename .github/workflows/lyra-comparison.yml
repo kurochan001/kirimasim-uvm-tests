@@ -25,7 +25,7 @@ jobs:
         id: cache
         with:
           path: lyra-build
-          key: lyra-opt-ubuntu-24.04-${{ env.LYRA_REVISION }}-1
+          key: lyra-opt-ubuntu-24.04-${{ env.LYRA_REVISION }}-external-uvm
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.cache.outputs.cache-hit != 'true'
@@ -41,6 +41,11 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$LYRA_REVISION"
           test "$(cat .bazelversion)" = 8.4.0
+          # Only build the simulator and runtime. The port store bundles
+          # unrelated UVM versions (one archive no longer matches its pin).
+          # The runner always supplies uvm_pkg.sv from the suite's own lock.
+          test "$(grep -Fxc '    ports = PORTS,' BUILD.bazel)" = 1
+          sed -i 's/^    ports = PORTS,$/    ports = [],/' BUILD.bazel
           bazelisk build -c opt --jobs=4 //:lyra
           mkdir ../lyra-build
           cp -RL bazel-bin/lyra bazel-bin/lyra.runfiles bazel-bin/lyra.repo_mapping ../lyra-build/
@@ -60,7 +65,7 @@ jobs:
         if: steps.cache.outputs.cache-hit != 'true'
         with:
           path: lyra-build
-          key: lyra-opt-ubuntu-24.04-${{ env.LYRA_REVISION }}-1
+          key: lyra-opt-ubuntu-24.04-${{ env.LYRA_REVISION }}-external-uvm
 
   measure:
     needs: build
@@ -79,7 +84,7 @@ jobs:
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: lyra-build
-          key: lyra-opt-ubuntu-24.04-${{ env.LYRA_REVISION }}-1
+          key: lyra-opt-ubuntu-24.04-${{ env.LYRA_REVISION }}-external-uvm
           fail-on-cache-miss: true
 
       - uses: ./.github/actions/fetch-uvm-release
