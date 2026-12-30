@@ -67,6 +67,7 @@ tools/run_iverilog.py        comparison runner for Icarus Verilog and iverilog-u
 tools/run_lyra.py            comparison runner for Lyra
 tools/run_xezim.py           comparison runner for Xezim
 tools/run_with_uvm.py        runs a runner with another locked UVM release
+tools/check_uvm_pair.py      checks the two full kirimasim runs before publication
 tools/suite_results.py       judgment and result JSON, copied from kirimasim-tests
 tools/lint_metadata.py       checks of the metadata and the form of the tests
 tools/requirements.py        validates and inventories the draft requirement ledger
@@ -647,7 +648,27 @@ release pinned until December 13, 2026 (tag `2020.3.1` of
 [accellera-official/uvm-core](https://github.com/accellera-official/uvm-core),
 commit `78c06547a2a0`, 326 files). Fetch it with `--lock`.
 [`tools/run_with_uvm.py`](../tools/run_with_uvm.py) accepts the kirimasim, Icarus Verilog and ordinary Verilator runners for comparisons.
-The [December 27 comparison with Kirima UVM](history.md#2026-12-27-the-suite-with-the-two-modes-of-kirima-uvm) used a separate lock for each library build. [Nightly](results.md#nightly) uses only the pinned Accellera release.
+The [December 27 comparison with Kirima UVM](history.md#2026-12-27-the-suite-with-the-two-modes-of-kirima-uvm) used a separate lock for each library build.
+
+### Reproduce the Kirima UVM comparison
+
+[Nightly](results.md#nightly) uses [the fix-mode lock](../third_party/kirima-uvm-fix.lock) for the second kirimasim run. The fetcher verifies the archive and `KIRIMA.json`, enables `KIRIMA_UVM_FIX_ALL` in `src/kirima/mode.svh` and checks all 333 files against the prepared tree digest. It repeats the tree check on cache hits. The Accellera installation stays in its own directory.
+
+Use the same executable in both commands. Run each command in order. A runner can return 1 after writing a complete record when a test differs or is unsupported. Stop on a higher exit code or a missing record.
+
+```sh
+mkdir -p out
+python3 tools/fetch_uvm.py
+python3 tools/fetch_uvm.py --lock third_party/kirima-uvm-fix.lock
+python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim \
+  --timeout 900 -j 4 --json out/accellera.json
+python3 tools/run_with_uvm.py --lock third_party/kirima-uvm-fix.lock \
+  tools/run_kirimasim.py --kirimasim /path/to/kirimasim \
+  --timeout 900 -j 4 --json out/kirima-fix.json
+python3 tools/check_uvm_pair.py out/accellera.json out/kirima-fix.json
+```
+
+[`tools/check_uvm_pair.py`](../tools/check_uvm_pair.py) checks both locks, the simulator and runner fingerprints, options, the complete test list and each test’s input fingerprint. It accepts different verdicts.
 
 ### Compiling
 

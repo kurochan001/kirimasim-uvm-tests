@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="582"
      viewBox="0 0 862 582" role="img" aria-labelledby="title desc" xml:lang="ja">
   <title id="title">夜間実行の流れ</title>
-  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは既定のシードで1回実行し、前夜に一致したテストが一致しなくなるとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyraのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
+  <desc id="desc">毎日16:47 UTCまたは手動で、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで、mainの全テストを固定版UVM 2020.3.2で実行します。kirimasimは同じビルドと既定のシードでAccellera公式版とKirima UVM修正版を測定します。公式版で前夜の一致を失うとジョブが失敗します。iverilog-uvmはシード1と73を別のジョブで、Xezimは1つのジョブで実行します。publishジョブはmerge_seeds.pyで両方のシードで一致したテストだけを一致とし、results_history.pyで結果を履歴に加えてレポートと図を描きます。mainでの最新の全体のRegressionの記録（Verilator 5.054）は1回だけ加えます。Lyraのローカル実行は手で取り込みます。resultsブランチにはhistory.json、latest、charts、READMEがあり、mainのREADMEはcharts/summary.svgを表示します。</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -26,9 +26,9 @@
   <text x="661" y="72" class="column">別のワークフロー</text>
   <rect x="25" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
   <text x="39" y="112" class="label">kirimasim</text>
-  <text x="39" y="135" class="body">既定のシード</text>
-  <text x="39" y="155" class="body">前夜の一致を失うと</text>
-  <text x="39" y="175" class="body">ジョブが失敗</text>
+  <text x="39" y="135" class="body">既定シードで2回</text>
+  <text x="39" y="155" class="body">Accellera 公式版と</text>
+  <text x="39" y="175" class="body">Kirima UVM 修正版</text>
   <rect x="232" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
   <text x="246" y="112" class="label">iverilog-uvm</text>
   <text x="246" y="135" class="body">シード1と73を</text>
@@ -70,5 +70,5 @@
   <path class="edge dashed" d="M 140 448 V 412"/>
   <path class="edge" d="M 445 408 V 444"/>
   <path class="edge" d="M 590 490 H 633"/>
-  <text x="25" y="562" class="foot">各シミュレータは最新のmainからビルドし、全テストを固定版UVM 2020.3.2で、DPIなし、1件900秒までで実行します。</text>
+  <text x="25" y="562" class="foot">各 main で全件測定（DPI なし、1件900秒）。Accellera 版で前夜の一致を失うと kirimasim のジョブが失敗します。</text>
 </svg>

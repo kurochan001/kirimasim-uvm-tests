@@ -3,7 +3,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="862" height="582"
      viewBox="0 0 862 582" role="img" aria-labelledby="title desc" xml:lang="en">
   <title id="title">The Nightly workflow</title>
-  <desc id="desc">Daily at 16:47 UTC or on manual dispatch, every test of main runs with the pinned UVM 2020.3.2 on kirimasim, iverilog-uvm and Xezim, each built from its latest main. kirimasim runs once with its default seed, and its job fails when a test that matched the previous night no longer does; iverilog-uvm runs seeds 1 and 73 in two jobs, Xezim in one. The publish job merges the seeds with merge_seeds.py, so that a test matches only when it matches on both, and results_history.py adds the results to the history and draws the report. The record of the newest full Regression on main (Verilator 5.054) is added once. Local runs of Lyra are imported by hand. The results branch holds history.json, latest, charts and the README; the README of main shows charts/summary.svg.</desc>
+  <desc id="desc">Daily at 16:47 UTC or on manual dispatch, every test of main runs with the pinned UVM 2020.3.2 on kirimasim, iverilog-uvm and Xezim, each built from its latest main. kirimasim uses the same binary and default seed with Accellera UVM and Kirima UVM in fix mode. Its job fails on lost Accellera matches. iverilog-uvm runs seeds 1 and 73 in two jobs, Xezim in one. The publish job merges the seeds with merge_seeds.py, so that a test matches only when it matches on both, and results_history.py adds the results to the history and draws the report. The record of the newest full Regression on main (Verilator 5.054) is added once. Local runs of Lyra are imported by hand. The results branch holds history.json, latest, charts and the README; the README of main shows charts/summary.svg.</desc>
   <style>
     text { font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; fill: #18293c; }
     .heading { font-size: 24px; font-weight: 700; }
@@ -26,9 +26,9 @@
   <text x="661" y="72" class="column">Another workflow</text>
   <rect x="25" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
   <text x="39" y="112" class="label">kirimasim</text>
-  <text x="39" y="135" class="body">default seed; the job</text>
-  <text x="39" y="155" class="body">fails if a match of</text>
-  <text x="39" y="175" class="body">last night is lost</text>
+  <text x="39" y="135" class="body">default seed, two runs</text>
+  <text x="39" y="155" class="body">Accellera UVM and</text>
+  <text x="39" y="175" class="body">Kirima UVM (fix)</text>
   <rect x="232" y="86" width="190" height="104" rx="9" fill="#eaf2ff" stroke="#8797aa"/>
   <text x="246" y="112" class="label">iverilog-uvm</text>
   <text x="246" y="135" class="body">seeds 1 and 73</text>
@@ -70,5 +70,5 @@
   <path class="edge dashed" d="M 140 448 V 412"/>
   <path class="edge" d="M 445 408 V 444"/>
   <path class="edge" d="M 590 490 H 633"/>
-  <text x="25" y="562" class="foot">Each simulator is built from its latest main; every test runs with the pinned UVM 2020.3.2, no DPI, 900 s per test.</text>
+  <text x="25" y="562" class="foot">Latest main builds, no DPI, 900 s per test. Losing a previous match on Accellera UVM fails the kirimasim job.</text>
 </svg>

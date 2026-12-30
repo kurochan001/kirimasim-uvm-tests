@@ -26,7 +26,7 @@
 
 ### Kirima UVM との比較
 
-[12月27日のローカル測定](history.ja.md#2026-12-27-kirima-uvmの二つのモードでの全件実行)では、macOS arm64 の kirimasim 0.7.4 で全2,829件をライブラリごとに測定しました。いずれも既定シード、DPI 無効、1件あたり900秒です。Nightly で使うライブラリは Accellera 公式版です。
+[12月27日のローカル測定](history.ja.md#2026-12-27-kirima-uvmの二つのモードでの全件実行)では、macOS arm64 の kirimasim 0.7.4 で全2,829件をライブラリごとに測定しました。いずれも既定シード、DPI 無効、1件あたり900秒です。
 
 | ライブラリ | 一致 | うち期待どおりの拒否 | 失敗 | 未対応 |
 | --- | ---: | ---: | ---: | ---: |
@@ -34,7 +34,7 @@
 | Kirima UVM v2020.3.2-1 互換モード | 2,373 | 99 | 394 | 62 |
 | Kirima UVM v2020.3.2-1 修正モード | 2,702 | 100 | 65 | 62 |
 
-互換モードは公式版と全件の判定と記録された理由が同じでした。修正モードでは失敗329件が一致に変わり、一致から失敗に変わったテストはありません。表は報告の許可条件を変更する前の実測値です。[変更後の再実行](history.ja.md#2026-12-27-割り当てポリシーのテスト2件の宣言)は対象を絞っており、修正モードでの全件再測定は行っていません。
+互換モードは公式版と全件の判定と記録された理由が同じでした。修正モードでは失敗329件が一致に変わり、一致から失敗に変わったテストはありません。表は報告の許可条件を変更する前の実測値です。[変更後の再実行](history.ja.md#2026-12-27-割り当てポリシーのテスト2件の宣言)は一部のテストが対象です。
 
 ### 測定範囲と過去の記録
 
@@ -408,9 +408,11 @@ JSON出力は選択した実行のローカル記録であり、公開されるC
 
 ## 夜間実行
 
-![毎日、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで全テストを実行する。kirimasimのジョブは前夜の一致を失うと失敗する。publishジョブは2つのシードを合わせて両方で一致したテストだけを一致とし、Verilatorの最新の全体のRegressionの記録を1回だけ加え、results_history.pyがresultsブランチにレポートを描く。mainのREADMEはその要約の図を表示する。Lyraのローカル実行は手で取り込む。](images/nightly-flow.ja.svg)
+![毎日、最新のmainからビルドしたkirimasim、iverilog-uvm、Xezimで全テストを実行する。kirimasim では Accellera 公式版と Kirima UVM 修正版を比較し、公式版で前夜の一致を失うとジョブが失敗する。publishジョブは2つのシードを合わせて両方で一致したテストだけを一致とし、Verilatorの最新の全体のRegressionの記録を1回だけ加え、results_history.pyがresultsブランチにレポートを描く。mainのREADMEはその要約の図を表示する。Lyraのローカル実行は手で取り込む。](images/nightly-flow.ja.svg)
 
 [Nightly](../.github/workflows/nightly.yml)は毎晩16:47 UTC（日本時間1:47）と手動の実行で、`main`に対して動きます。kirimasim-testsのNightlyにならい、kirimasim、UVM対応フォークiverilog-uvm、[Xezim](https://github.com/aionhw/xezim)の最新の`main`を、その実行で決めたcommitでソースからビルドし、全テストを固定版UVM 2020.3.2ライブラリ・DPI無効で実行して、結果を`results`ブランチの履歴に加えます。条件は上のローカルの全件測定と同じで、テストごとの制限時間は900秒、kirimasimは既定のシード、iverilog-uvmはシード1と73の2つのjob、Xezimは同じシードを1つのjobで実行します。2つのシードの結果は[`tools/merge_seeds.py`](../tools/merge_seeds.py)がまとめ、両方で一致したテストだけを一致とします。Xezimは12月12日に加え、Xezim自身のCIと同じ方法でビルドします。runnerと事前に確かめた内容は[テストのガイド](testing.ja.md#xezim)で説明しています。公式のIcarus Verilogは固定版UVMのパッケージで止まり、Lyraはビルドと実行に何時間もかかるため、Nightlyでは実行しません。固定リリースVerilator 5.054の検査はCheckとRegressionで行います。
+
+kirimasim は同じ実行ファイルで [Kirima UVM v2020.3.2-1 の修正モード](testing.ja.md#kirima-uvm-との比較を再現する)も測定します。手動の `kirimasim_only` を選ぶと、この2回だけを実行します。公式版と修正版でテスト・期待値・実行条件を照合したうえで、[同じ実行での比較](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)を公開します。修正版の履歴は `kirimasim@2020.3.2-kirima-1-fix` として分け、前回比も同じ版で計算します。公式版用の原因台帳は適用せず、修正版の失敗は「その他の不一致」に含めます。
 
 [`tools/results_history.py`](../tools/results_history.py)が履歴を保ち、`results`ブランチに[レポート](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)（[English](https://github.com/kurochan001/kirimasim-uvm-tests/tree/results#readme)）と図を書きます。`main`のREADMEはその要約図`charts/summary.ja.svg`を表示するので、`main`にcommitしなくても最新の夜の結果がREADMEに出ます。レポートには、各シミュレータの最新結果について次の内容があります。
 
@@ -447,7 +449,7 @@ Verilator 5.054の結果には、`main`での[Regression](#継続的インテグ
 
 2026年12月13日にUVM 2020.3.2が固定版になるまで、Nightlyは、kirimasimとiverilog-uvmで全テストを、固定版の2020.3.1に加えて2020.3.2でも実行していました。[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)がrunnerに別の版を使わせ、runnerとその指紋は変えません。履歴はそれらの実行を`kirimasim@2020.3.2`と`iverilog-uvm@2020.3.2`として保ちますが、レポートはもう表示しません。また、固定版と違う版で測った行には、測り直すまでのLyraの行のように、その版を記します。固定版は、accellera.orgから一度だけ取得し、その後はダイジェストをキーにActionsのキャッシュに保ちます（[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)）。12月12日のNightlyが実行したビルド`33170598`より前のkirimasimはUVM 2020.3.2をコンパイルできず、2020.3.2でのkirimasimの全テストが未対応でした。2020.3.2の`uvm_reg_bus_op`はメンバーに既定値を持ち、`uvm_reg_map`がそのキューを持つためで、これは[kirimasim#203](https://github.com/kurochan001/kirimasim/issues/203)で依頼した機能です。そのビルドで実行した12月12日のNightlyでは、kirimasimは2020.3.2で2274件のテストに一致しました。
 
-kirimasimのjobは、前の夜に一致したテストが一致しなくなったり未対応になったりすると失敗します（[`tools/results_ratchet.py`](../tools/results_ratchet.py)、kirimasim-testsからの複製）。その場合も結果は公開します。固定版が変わった最初の夜は、jobとレポートの変わったテストの節は、前の夜に`kirimasim@<版>`として残した新しい固定版の結果と比べます。版の変化をkirimasimの変化と数えないためです。一致しないテストがあるだけではjobは失敗しないため、Nightlyが緑でも全テストが一致したとは限りません。結果を出さずに終わったシミュレータはその夜の記録から外れ、レポートは以前の結果をその日付のまま残します。全テストのステータスはブランチの`latest/<simulator>.json`に、全理由はワークフロー実行のジョブログにあります。
+kirimasim のジョブは、Accellera 固定版で前夜に一致したテストが不一致または未対応に変わると失敗します（[`tools/results_ratchet.py`](../tools/results_ratchet.py)、kirimasim-testsからの複製）。その場合も結果は公開します。固定版が変わった最初の夜は、jobとレポートの変わったテストの節は、前の夜に`kirimasim@<版>`として残した新しい固定版の結果と比べます。版の変化をkirimasimの変化と数えないためです。一致しないテストがあるだけではjobは失敗しないため、Nightlyが緑でも全テストが一致したとは限りません。結果を出さずに終わったシミュレータはその夜の記録から外れ、レポートは以前の結果をその日付のまま残します。全テストのステータスはブランチの`latest/<simulator>.json`に、全理由はワークフロー実行のジョブログにあります。
 
 夜間実行の結果は、[現在のスナップショット](#現在のスナップショット)のローカル測定と同じく、記録に書かれたcommitについての証拠です。READMEでは[夜間実行の結果](../README.ja.md#夜間実行の結果)の図だけを自動更新します。[kirimasimの進捗図](../README.ja.md#uvm対応の進捗)は12月3日から29日までの主な測定結果を示します。
 

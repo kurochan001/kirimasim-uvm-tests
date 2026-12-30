@@ -60,6 +60,7 @@ tools/run_iverilog.py        Icarus Verilogとiverilog-uvmの比較用のラン�
 tools/run_lyra.py            Lyraの比較用のランナー
 tools/run_xezim.py           Xezimの比較用のランナー
 tools/run_with_uvm.py        別の固定リリースのUVMでランナーを実行する
+tools/check_uvm_pair.py      公開前にkirimasimの2回の全件測定を照合する
 tools/suite_results.py       判定と結果JSON（kirimasim-testsから写したもの）
 tools/lint_metadata.py       メタデータとテストの形式の検査
 tools/requirements.py        要求台帳の案の検査と棚卸し
@@ -475,7 +476,27 @@ CIでは[`fetch-uvm-release`](../.github/actions/fetch-uvm-release/action.yml)�
 [`third_party/uvm-2020.3.1.lock`](../third_party/uvm-2020.3.1.lock)は、2026年12月13日までの固定版
 （[accellera-official/uvm-core](https://github.com/accellera-official/uvm-core)のタグ`2020.3.1`、コミット`78c06547a2a0`、326ファイル）を名指します。
 `--lock`でその版を取得し、[`tools/run_with_uvm.py`](../tools/run_with_uvm.py)でkirimasim、Icarus Verilog、通常のVerilatorの各runnerを使って比較できます。
-[12月27日のKirima UVMとの比較](history.ja.md#2026-12-27-kirima-uvmの二つのモードでの全件実行)では、ライブラリのビルドごとに別のlockファイルを使いました。[夜間実行](results.ja.md#夜間実行)で使うのはAccelleraの固定版だけです。
+[12月27日のKirima UVMとの比較](history.ja.md#2026-12-27-kirima-uvmの二つのモードでの全件実行)では、ライブラリのビルドごとに別のlockファイルを使いました。
+
+### Kirima UVM との比較を再現する
+
+[夜間実行](results.ja.md#夜間実行)の kirimasim の2回目には[修正モードの lock](../third_party/kirima-uvm-fix.lock)を使います。取得時にアーカイブと `KIRIMA.json` を検証し、`src/kirima/mode.svh` で `KIRIMA_UVM_FIX_ALL` を有効にしてから、全333ファイルの指紋を照合します。キャッシュを使うときもファイルの指紋を検証します。Accellera 公式版は別のディレクトリに置いたままです。
+
+両方に同じ実行ファイルを指定し、上から順に実行します。不一致や未対応がある場合、ランナーは記録を書き出した後に終了コード1を返します。終了コードが2以上の場合や記録がない場合は、そこで止めます。
+
+```sh
+mkdir -p out
+python3 tools/fetch_uvm.py
+python3 tools/fetch_uvm.py --lock third_party/kirima-uvm-fix.lock
+python3 tools/run_kirimasim.py --kirimasim /path/to/kirimasim \
+  --timeout 900 -j 4 --json out/accellera.json
+python3 tools/run_with_uvm.py --lock third_party/kirima-uvm-fix.lock \
+  tools/run_kirimasim.py --kirimasim /path/to/kirimasim \
+  --timeout 900 -j 4 --json out/kirima-fix.json
+python3 tools/check_uvm_pair.py out/accellera.json out/kirima-fix.json
+```
+
+[`tools/check_uvm_pair.py`](../tools/check_uvm_pair.py) が両方の lock、シミュレータとランナーの指紋、オプション、テスト全件の一覧、各テストの入力の指紋を照合します。判定結果は異なっていても構いません。
 
 ### コンパイル
 
