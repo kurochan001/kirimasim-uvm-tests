@@ -46,13 +46,13 @@
 | iverilog-uvm `d199cc16` | 2,254 | 0 | 0 | 2,254 |
 | Xezim `51ef8736` | 2,291 | 2,580 | 299 | 10 |
 
-Xezim で公式版だけが一致した10件は、レジスタの TLM アダプタ8件、レジスタを移動した後の予測1件、シーケンスライブラリの `randc` 1件です。[実行ログ](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163226132356)に各テストの観測値と期待値があります。
+Xezim で公式版だけが一致した10件は、レジスタの TLM アダプタ8件、レジスタを移動した後の予測1件、シーケンスライブラリの `randc` 1件です。[実行ログ](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163226132356)に各テストの観測値と期待値があります。10件の再実行手順と調査状況は [kirima-uvm #3](https://github.com/kurochan001/kirima-uvm/issues/3) にまとめています。
 
 #### iverilog-uvm の共通コンパイルエラー
 
 [12月30日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938) で [iverilog-uvm `d199cc16`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) と Kirima UVM v2020.3.2-1 修正モードを組み合わせると、[シード1](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041270)と[シード73](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041355)の両方で、実行対象2,768件の最初の診断がすべて `uvm_vreg.svh:647: syntax error` でした。DPI が必要な61件は未対応です。テストごとの挙動を比較する前に共通のパッケージで停止しています。
 
-手元の `3573b130` では、クラスのメンバーへの代入 `(this.r).owner = 1;` は拒否され、`this.r.owner = 1;` は受理されました。切り分け用のコピーで `fix_vreg_region.svh` の代入先 `(REGION).XvregX` から括弧を外すと、次に `uvm_reg_adapter.svh:273` でエラーになりました。`fix_tlm_bus2reg_bytes.svh` 内の `(GP).` を `GP.` にすると、[パッケージの読み込み](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv)は期待値と一致しました。これは1件の切り分けで、変更したコピーの結果は集計に含めていません。
+手元の `3573b130` では、クラスのメンバーへの代入 `(this.r).owner = 1;` は拒否され、`this.r.owner = 1;` は受理されました。切り分け用のコピーで `fix_vreg_region.svh` の代入先 `(REGION).XvregX` から括弧を外すと、次に `uvm_reg_adapter.svh:273` でエラーになりました。`fix_tlm_bus2reg_bytes.svh` 内の `(GP).` を `GP.` にすると、[パッケージの読み込み](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv)は期待値と一致しました。これは1件の切り分けで、変更したコピーの結果は集計に含めていません。最小再現例と調査状況は [kirima-uvm #2](https://github.com/kurochan001/kirima-uvm/issues/2) にまとめています。
 
 ### 測定範囲と過去の記録
 

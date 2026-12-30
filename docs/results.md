@@ -46,13 +46,13 @@ The [comparison from this run](https://github.com/kurochan001/kirimasim-uvm-test
 | iverilog-uvm `d199cc16` | 2,254 | 0 | 0 | 2,254 |
 | Xezim `51ef8736` | 2,291 | 2,580 | 299 | 10 |
 
-Of the ten Xezim tests that matched only with Accellera, eight exercise the register TLM adapter, one checks prediction after register relocation and one checks `randc` in the sequence library. The [job log](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163226132356) shows the observed and expected values.
+Of the ten Xezim tests that matched only with Accellera, eight exercise the register TLM adapter, one checks prediction after register relocation and one checks `randc` in the sequence library. The [job log](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163226132356) shows the observed and expected values. See [kirima-uvm #3](https://github.com/kurochan001/kirima-uvm/issues/3) for reproduction steps and investigation of the ten differences.
 
 #### Shared compilation error on iverilog-uvm
 
 In the [December 30 Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938), [iverilog-uvm `d199cc16`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) with Kirima UVM v2020.3.2-1 in fix mode reported `uvm_vreg.svh:647: syntax error` first for all 2,768 attempted tests on [seed 1](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041270) and [seed 73](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938/job/163230041355). The 61 DPI tests were unsupported. The shared package stopped compilation before the tests could exercise their individual behavior.
 
-In a separate local probe, `3573b130` rejected the assignment `(this.r).owner = 1;` and accepted `this.r.owner = 1;`. Removing the parentheses from the assignment target `(REGION).XvregX` in an isolated copy of `fix_vreg_region.svh` exposed another error at `uvm_reg_adapter.svh:273`. After also changing `(GP).` to `GP.` in `fix_tlm_bus2reg_bytes.svh`, the [package import test](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) matched. The published counts exclude this one-test experiment.
+In a separate local probe, `3573b130` rejected the assignment `(this.r).owner = 1;` and accepted `this.r.owner = 1;`. Removing the parentheses from the assignment target `(REGION).XvregX` in an isolated copy of `fix_vreg_region.svh` exposed another error at `uvm_reg_adapter.svh:273`. After also changing `(GP).` to `GP.` in `fix_tlm_bus2reg_bytes.svh`, the [package import test](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) matched. The published counts exclude this one-test experiment. See [kirima-uvm #2](https://github.com/kurochan001/kirima-uvm/issues/2) for minimal reproducer and investigation.
 
 ### Scope and earlier measurements
 
