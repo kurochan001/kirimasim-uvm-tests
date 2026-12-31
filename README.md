@@ -6,26 +6,26 @@ The [Nightly workflow](https://github.com/kurochan001/kirimasim-uvm-tests/action
 
 The pinned library has been UVM 2020.3.2 since the run of 2026-12-14; earlier runs used UVM 2020.3.1, and a row measured with another release names it.
 
-Latest run: 2026-12-30 12:40 UTC, suite commit [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938).
+Latest run: 2026-12-31 00:04 UTC, suite commit [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413), 2829 tests, [workflow run](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52853362310).
 
-![Latest results of each simulator](charts/summary.svg?v=20261230T124006)
+![Latest results of each simulator](charts/summary.svg?v=20261231T000446)
 
 ## Latest results per simulator
 
 Each row uses that simulator's most recent recorded run. Dates, suite commits and test counts can differ; older results keep their own dates.
 
-A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts tests that use features the simulator reports as unsupported and tests skipped because the runner provides no DPI backend. The number in parentheses counts only those skipped tests.
+A green workflow does not mean every test matched, and a match is a check of the standard-derived expectation, not proof of conformance. Read [how to read a result](https://github.com/kurochan001/kirimasim-uvm-tests/blob/a1cd91d58c28a294c1d915afba10342993de9413/docs/reading-guide.md#read-a-result) and [what each status means](https://github.com/kurochan001/kirimasim-uvm-tests/blob/a1cd91d58c28a294c1d915afba10342993de9413/docs/faq.md#q5-what-do-pass-fail-known-and-unsupported-mean) before comparing totals. Runtime matches ran the design and printed the expected lines; rejections are tests of illegal designs that the compiler refused with the expected diagnostic. Unsupported counts tests that use features the simulator reports as unsupported and tests skipped because the runner provides no DPI backend. The number in parentheses counts only those skipped tests.
 
-**Fail total** includes all three categories. Each row uses the suite's [cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b/docs/known-differences.md#causes-of-the-known-differences) at the time of the run. Accellera UVM implementation (`library`) and spec interpretation (`interpretation`) count failing tests with those labels. Other failures include unclassified tests and may depend on the runner. These counts alone cannot establish a simulator bug. Legacy rows show the combined count where available. A dash means no separate count.
+**Fail total** includes all three categories. Each row uses the suite's [cause record](https://github.com/kurochan001/kirimasim-uvm-tests/blob/a1cd91d58c28a294c1d915afba10342993de9413/docs/known-differences.md#causes-of-the-known-differences) at the time of the run. Accellera UVM implementation (`library`) and spec interpretation (`interpretation`) count failing tests with those labels. Other failures include unclassified tests and may depend on the runner. These counts alone cannot establish a simulator bug. Legacy rows show the combined count where available. A dash means no separate count.
 
 | Simulator | Build | Run (UTC) | Suite | Seeds | Match | Runtime / rejection | Fail total | Accellera UVM implementation | Spec interpretation | UVM + spec (legacy) | Other failures | Known differences | Unsupported (needs DPI) |
 | --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| kirimasim | kirimasim 0.7.5 (commit 9f103dfb2474), built with GNU 13.3.0, [`9f103dfb2`](https://github.com/kurochan001/kirimasim/commit/9f103dfb2474aad98b07857497e9e504cc5e090e) | 2026-12-30 12:40 | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | default | 2376 (84.0%) | 2277 / 99 | 392 | 325 | 67 | — | 0 | 0 | 61 (61) |
-| kirimasim + Kirima fix | kirimasim 0.7.5 (commit 9f103dfb2474), built with GNU 13.3.0, [`9f103dfb2`](https://github.com/kurochan001/kirimasim/commit/9f103dfb2474aad98b07857497e9e504cc5e090e) | 2026-12-30 12:40 | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | default | 2712 (95.9%) | 2612 / 100 | 56 | — | — | — | 56 | 0 | 61 (61) |
-| iverilog-uvm | Icarus Verilog version 13.0 (devel) (d199cc16), [`d199cc160`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) | 2026-12-30 12:40 | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | 1, 73 | 2254 (79.7%) | 2252 / 2 | 514 | 318 | 63 | — | 133 | 0 | 61 (61) |
-| iverilog-uvm + Kirima fix | Icarus Verilog version 13.0 (devel) (d199cc16), [`d199cc160`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) | 2026-12-30 12:40 | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | 1, 73 | 0 (0.0%) | 0 / 0 | 2768 | — | — | — | 2768 | 0 | 61 (61) |
-| xezim | xezim version 0.11.8 (git 51ef873), [`51ef87363`](https://github.com/aionhw/xezim/commit/51ef873639f48e480b566b12ded9fe82929fce18) | 2026-12-30 12:40 | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | 1, 73 | 2291 (81.0%) | 2271 / 20 | 477 | 310 | 59 | — | 108 | 0 | 61 (61) |
-| xezim + Kirima fix | xezim version 0.11.8 (git 51ef873), [`51ef87363`](https://github.com/aionhw/xezim/commit/51ef873639f48e480b566b12ded9fe82929fce18) | 2026-12-30 12:40 | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | 1, 73 | 2580 (91.2%) | 2560 / 20 | 188 | — | — | — | 188 | 0 | 61 (61) |
+| kirimasim | kirimasim 0.7.5 (commit 6a1240968549), built with GNU 13.3.0, [`6a1240968`](https://github.com/kurochan001/kirimasim/commit/6a12409685497b487ea7efe04d340241c56ac1d7) | 2026-12-31 00:04 | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | default | 2376 (84.0%) | 2277 / 99 | 392 | 325 | 67 | — | 0 | 0 | 61 (61) |
+| kirimasim + Kirima fix | kirimasim 0.7.5 (commit 6a1240968549), built with GNU 13.3.0, [`6a1240968`](https://github.com/kurochan001/kirimasim/commit/6a12409685497b487ea7efe04d340241c56ac1d7) | 2026-12-31 00:04 | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | default | 2712 (95.9%) | 2612 / 100 | 56 | — | — | — | 56 | 0 | 61 (61) |
+| iverilog-uvm | Icarus Verilog version 13.0 (devel) (d199cc16), [`d199cc160`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) | 2026-12-31 00:04 | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | 1, 73 | 2254 (79.7%) | 2252 / 2 | 514 | 318 | 63 | — | 133 | 0 | 61 (61) |
+| iverilog-uvm + Kirima fix | Icarus Verilog version 13.0 (devel) (d199cc16), [`d199cc160`](https://github.com/dsellerbrock/iverilog-uvm/commit/d199cc160b88755c3e49dcd7c99f38ce29fe9cbd) | 2026-12-31 00:04 | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | 1, 73 | 0 (0.0%) | 0 / 0 | 2768 | — | — | — | 2768 | 0 | 61 (61) |
+| xezim | xezim version 0.11.8 (git d272f36), [`d272f3605`](https://github.com/aionhw/xezim/commit/d272f3605ac7796db70dad43d118af7da7be9fa0) | 2026-12-31 00:04 | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | 1, 73 | 2296 (81.2%) | 2276 / 20 | 472 | 310 | 59 | — | 103 | 0 | 61 (61) |
+| xezim + Kirima fix | xezim version 0.11.8 (git d272f36), [`d272f3605`](https://github.com/aionhw/xezim/commit/d272f3605ac7796db70dad43d118af7da7be9fa0) | 2026-12-31 00:04 | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | 1, 73 | 2589 (91.5%) | 2569 / 20 | 179 | — | — | — | 179 | 0 | 61 (61) |
 | Verilator | Verilator 5.054 2026-11-01 rev v5.054 | 2026-12-27 13:52 | [`8af47fc`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/8af47fc776af383b0223c50a863c46a0d72d7f95) | 1, 73 | 2351 (83.3%) | 2256 / 95 | 0 | 0 | 0 | — | 0 | 470 | 0 (0) |
 | lyra (UVM 2020.3.1) | build 118168e2a235, [`3bdf49ae8`](https://github.com/hankhsu1996/lyra/commit/3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d) | 2026-12-05 13:27 (local) | [`2c0bff2`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2c0bff25f02b046063ad7de3e5e4014c26d1c67d) | default | 2359 (83.5%) | 2260 / 99 | 400 | — | — | 388 | 12 | 0 | 67 (61) |
 
@@ -37,17 +37,23 @@ A test of Xezim matches only when it matches on both seeds 1 and 73.
 
 Tests that matched Verilator 5.054 carry its oracle tag, so its matches serve as a baseline. The weekly Regression and manual full runs test two-state cases with seeds 1 and 73. The row shows the latest full run imported into the history. If Nightly imports no new result, the previous row keeps its original date and suite commit. A spec-only test that differs is a known difference. The eight four-state tests are excluded.
 
-The Nightly cannot run Lyra: it needs x86-64 Linux, and a run of every test took 4 hours 40 minutes with 16 tests at a time. Its results are those of a local run, marked local. Lyra has no option for the seed, so each test ran once with its default seed.
+Lyra runs separately on x86-64 Linux. Each library uses the default seed once per test. The table distinguishes manual comparisons from earlier local measurements.
 
-![Tests that match their expected results](charts/overview.svg?v=20261230T124006)
+![Tests that match their expected results](charts/overview.svg?v=20261231T000446)
 
-![Share of the tests that match](charts/rate.svg?v=20261230T124006)
+![Share of the tests that match](charts/rate.svg?v=20261231T000446)
 
 ## Changes in the latest run
 
 Tests that match now but did not in the previous run of the same simulator, and tests that matched then but do not now. Tests added to the suite are counted in the table of recent runs.
 
-No test changed its result since the previous run.
+### xezim
+
+Newly match (5): `u10/test_callbacks_declared_default_and_explicit_parameters_preserve_object_base_identity`, `u12/test_request_response_channel_defaults_preserve_component_constructor_identity`, `u12/test_transport_channel_defaults_and_request_only_response_preserve_base_identity`, `u13/test_driver_variants_preserve_constructor_defaults_and_exact_typed_public_endpoints`, `u15/test_pull_and_push_sequencer_omitted_response_types_match_the_request_type`
+
+### xezim + Kirima fix
+
+Newly match (9): `u10/test_callbacks_declared_default_and_explicit_parameters_preserve_object_base_identity`, `u12/test_request_response_channel_defaults_preserve_component_constructor_identity`, `u12/test_transport_channel_defaults_and_request_only_response_preserve_base_identity`, `u13/test_driver_variants_preserve_constructor_defaults_and_exact_typed_public_endpoints`, `u15/test_pull_and_push_sequencer_omitted_response_types_match_the_request_type`, `uB/test_sequence_library_macro_membership_combines_with_local_addition_only_on_one_instance`, `uB/test_sequence_library_macro_registers_one_sequence_with_two_library_types`, `uB/test_sequence_library_macro_subtype_inherits_base_static_membership`, `uB/test_sequence_library_macros_populate_two_constructed_instances`
 
 ## Kirima UVM fix vs Accellera UVM
 
@@ -55,30 +61,30 @@ Each row uses the most recent run with both Accellera UVM 2020.3.2 and Kirima UV
 
 | Run (UTC) | Simulator | Tests | Match on both | Only on v2020.3.2-1 (fix) | Only on 2020.3.2 | On neither | Implementation or interpretation differences matching on v2020.3.2-1 (fix) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-30 12:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938) | kirimasim | 2829 | 2376 | 336 | 0 | 117 | 336 / 392 |
-| [2026-12-30 12:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938) | iverilog-uvm | 2829 | 0 | 0 | 2254 | 575 | 0 / 381 |
-| [2026-12-30 12:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938) | xezim | 2829 | 2281 | 299 | 10 | 239 | 299 / 369 |
+| [2026-12-31 00:04](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52853362310) | kirimasim | 2829 | 2376 | 336 | 0 | 117 | 336 / 392 |
+| [2026-12-31 00:04](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52853362310) | iverilog-uvm | 2829 | 0 | 0 | 2254 | 575 | 0 / 381 |
+| [2026-12-31 00:04](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52853362310) | xezim | 2829 | 2286 | 303 | 10 | 230 | 303 / 369 |
 
 kirimasim, only on v2020.3.2-1 (fix) (336): `u01/test_case_sensitive_field_0_101`, `u01/test_case_sensitive_field_1_101`, `u01/test_case_sensitive_sequence_0_101`, `u01/test_case_sensitive_sequence_1_101`, `u01/test_inherited_api_component_0_99`, `u01/test_inherited_api_component_1_99`, `u05/test_canonical_time_decrements_follow_declared_units_and_defaults`, `u05/test_canonical_time_names_follow_declared_units_and_defaults`, `u05/test_field_op_accessors_report_errors_after_flush`, `u05/test_field_op_accessors_report_errors_before_set`, `u05/test_field_op_rejects_combined_pack_unpack_flags`, `u05/test_field_operation_hook_enabled_after_flush_before_next_set`, `u05/test_field_operation_hook_enabled_before_first_set`, `u05/test_object_active_policy_get_uses_the_standard_public_interface`, `u05/test_object_active_policy_lifo_uses_the_standard_public_interface`, `u05/test_object_active_policy_pop_uses_the_standard_public_interface`, `u05/test_object_active_policy_push_null_uses_the_standard_public_interface`, `u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy`, `u05/test_port_base_preserves_names_parents_and_each_interface_role`, `u05/test_port_relationship_checks_default_off_and_explicit_zero_allow_remote_providers`, `u05/test_transaction_disable_recording_reports_error_after_accept_before_end`, `u05/test_transaction_disable_recording_reports_error_after_begin_before_end`, `u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution`, `u05/test_transaction_enable_recording_reports_error_after_accept_before_end`, `u05/test_transaction_enable_recording_reports_error_after_begin_before_end`, `u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle`, `u05/test_transaction_is_inactive_before_first_begin`, `u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end`, `u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter`, `u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin` and 306 more
 
 iverilog-uvm, only on 2020.3.2 (2254): `u01/test_boolean_return_lock_0_98`, `u01/test_boolean_return_lock_1_98`, `u01/test_boolean_return_memory_0_98`, `u01/test_boolean_return_memory_1_98`, `u01/test_boolean_return_register_0_98`, `u01/test_boolean_return_register_1_98`, `u01/test_boolean_return_virtual_0_98`, `u01/test_boolean_return_virtual_1_98`, `u01/test_case_sensitive_component_0_101`, `u01/test_case_sensitive_component_1_101`, `u01/test_case_sensitive_memory_0_101`, `u01/test_case_sensitive_memory_1_101`, `u01/test_case_sensitive_pool_0_101`, `u01/test_case_sensitive_pool_1_101`, `u01/test_case_sensitive_register_0_101`, `u01/test_case_sensitive_register_1_101`, `u01/test_inherited_api_callback_0_99`, `u01/test_inherited_api_callback_1_99`, `u01/test_inherited_api_item_0_99`, `u01/test_inherited_api_item_1_99`, `u01/test_inherited_api_memory_0_99`, `u01/test_inherited_api_memory_1_99`, `u01/test_inherited_api_register_0_99`, `u01/test_inherited_api_register_1_99`, `u01/test_inherited_api_transaction_0_99`, `u01/test_inherited_api_transaction_1_99`, `u01/test_random_stability_enum_1_97`, `u01/test_random_stability_object_0_97`, `u01/test_random_stability_object_1_97`, `u01/test_random_stability_split_0_97` and 2224 more
 
-xezim, only on v2020.3.2-1 (fix) (299): `u01/test_case_sensitive_field_0_101`, `u01/test_case_sensitive_field_1_101`, `u01/test_case_sensitive_sequence_0_101`, `u01/test_case_sensitive_sequence_1_101`, `u01/test_inherited_api_component_0_99`, `u01/test_inherited_api_component_1_99`, `u05/test_canonical_time_decrements_follow_declared_units_and_defaults`, `u05/test_canonical_time_names_follow_declared_units_and_defaults`, `u05/test_field_op_accessors_report_errors_after_flush`, `u05/test_field_op_accessors_report_errors_before_set`, `u05/test_field_op_rejects_combined_pack_unpack_flags`, `u05/test_field_operation_hook_enabled_after_flush_before_next_set`, `u05/test_field_operation_hook_enabled_before_first_set`, `u05/test_object_active_policy_get_uses_the_standard_public_interface`, `u05/test_object_active_policy_lifo_uses_the_standard_public_interface`, `u05/test_object_active_policy_pop_uses_the_standard_public_interface`, `u05/test_object_active_policy_push_null_uses_the_standard_public_interface`, `u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy`, `u05/test_port_base_preserves_names_parents_and_each_interface_role`, `u05/test_transaction_disable_recording_reports_error_after_accept_before_end`, `u05/test_transaction_disable_recording_reports_error_after_begin_before_end`, `u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution`, `u05/test_transaction_enable_recording_reports_error_after_accept_before_end`, `u05/test_transaction_enable_recording_reports_error_after_begin_before_end`, `u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle`, `u05/test_transaction_is_inactive_before_first_begin`, `u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end`, `u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter`, `u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin`, `u06/test_report_catcher_message_handle_mutations_are_live_in_tail_and_caller` and 269 more
+xezim, only on v2020.3.2-1 (fix) (303): `u01/test_case_sensitive_field_0_101`, `u01/test_case_sensitive_field_1_101`, `u01/test_case_sensitive_sequence_0_101`, `u01/test_case_sensitive_sequence_1_101`, `u01/test_inherited_api_component_0_99`, `u01/test_inherited_api_component_1_99`, `u05/test_canonical_time_decrements_follow_declared_units_and_defaults`, `u05/test_canonical_time_names_follow_declared_units_and_defaults`, `u05/test_field_op_accessors_report_errors_after_flush`, `u05/test_field_op_accessors_report_errors_before_set`, `u05/test_field_op_rejects_combined_pack_unpack_flags`, `u05/test_field_operation_hook_enabled_after_flush_before_next_set`, `u05/test_field_operation_hook_enabled_before_first_set`, `u05/test_object_active_policy_get_uses_the_standard_public_interface`, `u05/test_object_active_policy_lifo_uses_the_standard_public_interface`, `u05/test_object_active_policy_pop_uses_the_standard_public_interface`, `u05/test_object_active_policy_push_null_uses_the_standard_public_interface`, `u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy`, `u05/test_port_base_preserves_names_parents_and_each_interface_role`, `u05/test_transaction_disable_recording_reports_error_after_accept_before_end`, `u05/test_transaction_disable_recording_reports_error_after_begin_before_end`, `u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution`, `u05/test_transaction_enable_recording_reports_error_after_accept_before_end`, `u05/test_transaction_enable_recording_reports_error_after_begin_before_end`, `u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle`, `u05/test_transaction_is_inactive_before_first_begin`, `u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end`, `u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter`, `u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin`, `u06/test_report_catcher_message_handle_mutations_are_live_in_tail_and_caller` and 273 more
 
 xezim, only on 2020.3.2 (10): `u14/test_sequence_library_randc_field_preserves_cycles_for_subset`, `u19/test_predictor_resolves_each_bus_observation_after_locked_register_relocation`, `u19/test_reg_tlm_adapter_alternating_lanes_roundtrip_preserves_valid_operation_fields`, `u19/test_reg_tlm_adapter_base_view_dispatches_consistent_payload_conversion`, `u19/test_reg_tlm_adapter_bus2reg_preserves_enabled_data_pairs`, `u19/test_reg_tlm_adapter_frontdoor_reads_use_fresh_payloads_and_operation_context`, `u19/test_reg_tlm_adapter_nonuniform_full_word_roundtrip_preserves_valid_operation_fields`, `u19/test_reg_tlm_adapter_partial_final_byte_roundtrip_preserves_valid_operation_fields`, `u19/test_reg_tlm_adapter_reused_operation_preserve_conversion_contracts`, `u19/test_reg_tlm_adapter_write_response_updates_generic_operation_fields`
 
 
 ## By kirimasim bring-up stage
 
-Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
+Every test has the [bring-up stage](https://github.com/kurochan001/kirimasim-uvm-tests/blob/a1cd91d58c28a294c1d915afba10342993de9413/docs/kirimasim-stages.md) of the parts of UVM it uses, from 0 (uvm_pkg only) to 6 (register layer). Cells show matching tests / recorded results.
 
-![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261230T124006)
+![Matching tests by kirimasim bring-up stage](charts/stages.svg?v=20261231T000446)
 
 ## By clause and annex
 
 Each test directory holds the tests of one clause or annex of IEEE 1800.2-2020: u05 for clause 5, uB for annex B. Cells show matching tests / recorded results.
 
-![Matching tests by clause and annex](charts/chapters.svg?v=20261230T124006)
+![Matching tests by clause and annex](charts/chapters.svg?v=20261231T000446)
 
 ## Most frequent reasons
 
@@ -129,11 +135,11 @@ The reasons that two or more tests share in each simulator's latest result, most
 | `output differs: line 1 is 'UT: paths79 cartesian 0', expected 'UT: paths79 cartesian 1'` | 4 |
 | `elaboration failed: Simulation error: duplicate declaration of 'ADDRESS' in the same scope` | 3 |
 | `exit code 1, expected 0` | 3 |
-| `output differs: line 1 is 'UT: counts 0 0 membership 0 0', expected 'UT: counts 1 1 membership 1 1'` | 2 |
 | `output differs: line 1 is 'UT: heartbeat92 disabled_selected 0', expected 'UT: heartbeat92 disabled_selected 1'` | 2 |
 | `output differs: line 1 is 'UT: paths79 default_rtl 0 parent_kind 1 peer 1', expected 'UT: paths79 default_rtl 1 parent_kind 1 peer 1'` | 2 |
 | `output differs: line 1 is 'UT: paths79 duplicate_snapshots 0 peer 1', expected 'UT: paths79 duplicate_snapshots 1 peer 1'` | 2 |
 | `output differs: line 2 is 'UT: helper_override 1 correct 0', expected 'UT: helper_override 1 correct 1'` | 2 |
+| `output differs: line 2 is 'UT: responses alpha beta  reusable 1 empty 0', expected 'UT: responses alpha beta beta reusable 1 empty 1'` | 2 |
 
 ### lyra (UVM 2020.3.1)
 
@@ -149,21 +155,21 @@ The reasons that two or more tests share in each simulator's latest result, most
 
 ## Each simulator over time
 
-![kirimasim: results by status](charts/status-kirimasim.svg?v=20261230T124006)
+![kirimasim: results by status](charts/status-kirimasim.svg?v=20261231T000446)
 
-![kirimasim + Kirima fix: results by status](charts/status-kirimasim@2020.3.2-kirima-1-fix.svg?v=20261230T124006)
+![kirimasim + Kirima fix: results by status](charts/status-kirimasim@2020.3.2-kirima-1-fix.svg?v=20261231T000446)
 
-![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261230T124006)
+![iverilog-uvm: results by status](charts/status-iverilog-uvm.svg?v=20261231T000446)
 
-![iverilog-uvm + Kirima fix: results by status](charts/status-iverilog-uvm@2020.3.2-kirima-1-fix.svg?v=20261230T124006)
+![iverilog-uvm + Kirima fix: results by status](charts/status-iverilog-uvm@2020.3.2-kirima-1-fix.svg?v=20261231T000446)
 
-![xezim: results by status](charts/status-xezim.svg?v=20261230T124006)
+![xezim: results by status](charts/status-xezim.svg?v=20261231T000446)
 
-![xezim + Kirima fix: results by status](charts/status-xezim@2020.3.2-kirima-1-fix.svg?v=20261230T124006)
+![xezim + Kirima fix: results by status](charts/status-xezim@2020.3.2-kirima-1-fix.svg?v=20261231T000446)
 
-![Verilator: results by status](charts/status-verilator.svg?v=20261230T124006)
+![Verilator: results by status](charts/status-verilator.svg?v=20261231T000446)
 
-![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261230T124006)
+![lyra (UVM 2020.3.1): results by status](charts/status-lyra.svg?v=20261231T000446)
 
 ## Recent runs
 
@@ -171,6 +177,7 @@ Matching tests of each simulator, with the change since its previous run. The bu
 
 | Run (UTC) | Suite | Tests | kirimasim | kirimasim + Kirima fix | iverilog-uvm | iverilog-uvm + Kirima fix | xezim | xezim + Kirima fix | Verilator | lyra (UVM 2020.3.1) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-31 00:04](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52853362310) | [`a1cd91d`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/a1cd91d58c28a294c1d915afba10342993de9413) | 2829 | 2376 `6a1240968` | 2712 `6a1240968` | 2254 | 0 | 2296 (+5 −0) `d272f3605` | 2589 (+9 −0) `d272f3605` | — | — |
 | [2026-12-30 12:40](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52738679938) | [`2bcfdeb`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/2bcfdebf84a8f8a8ab89328f9851b5f6dfb84c6b) | 2829 | 2376 `9f103dfb2` | 2712 `9f103dfb2` | 2254 `d199cc160` | 0 `d199cc160` | 2291 `51ef87363` | 2580 `51ef87363` | — | — |
 | [2026-12-30 10:41](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52723630335) | [`3f38e0b`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/3f38e0bcbb5792ffc1c276894abac33d7e8b8d02) | 2829 | 2376 `2bf1d5f6c` | 2712 `2bf1d5f6c` | — | — | — | — | — | — |
 | [2026-12-30 03:30](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52627112277) | [`d0658e6`](https://github.com/kurochan001/kirimasim-uvm-tests/commit/d0658e663c7a9997c33f264c0ce0c84c7df4a4b8) | 2829 | 2376 `b6266ce0e` | — | 2254 | — | 2291 `f0bf68e02` | — | — | — |
