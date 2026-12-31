@@ -1,6 +1,6 @@
 # FAQ
 
-[日本語](faq.ja.md) · [README](../README.md) · [Glossary](glossary.md)
+[README](../README.md) · [Glossary](glossary.md) · [日本語](faq.ja.md)
 
 If you do not yet know which question applies, [the reading guide](reading-guide.md) connects the first run, result labels and progress counts.
 
