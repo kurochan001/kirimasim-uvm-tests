@@ -23,20 +23,23 @@
 <line class="grid" x1="64" x2="856" y1="92.0" y2="92.0"/>
 <text x="56.0" y="96.0" class="muted" text-anchor="end">3000</text>
 <line class="axis" x1="64" x2="856" y1="300" y2="300"/>
-<line class="axis" x1="108.1" x2="108.1" y1="300" y2="304"/>
-<text x="108.1" y="318.0" class="muted" text-anchor="middle">12-06</text>
-<line class="axis" x1="317.2" x2="317.2" y1="300" y2="304"/>
-<text x="317.2" y="318.0" class="muted" text-anchor="middle">12-13</text>
-<line class="axis" x1="526.3" x2="526.3" y1="300" y2="304"/>
-<text x="526.3" y="318.0" class="muted" text-anchor="middle">12-20</text>
-<line class="axis" x1="735.4" x2="735.4" y1="300" y2="304"/>
-<text x="735.4" y="318.0" class="muted" text-anchor="middle">12-27</text>
-<rect class="c-pass" x="822.3" y="112.0" width="2.0" height="188.0"/>
-<rect class="c-fail" x="822.3" y="108.1" width="2.0" height="3.9"/>
-<rect class="c-unsupported" x="822.3" y="103.9" width="2.0" height="4.2"/>
-<rect class="c-pass" x="824.8" y="112.0" width="2.0" height="188.0"/>
-<rect class="c-fail" x="824.8" y="108.1" width="2.0" height="3.9"/>
-<rect class="c-unsupported" x="824.8" y="103.9" width="2.0" height="4.2"/>
+<line class="axis" x1="107.0" x2="107.0" y1="300" y2="304"/>
+<text x="107.0" y="318.0" class="muted" text-anchor="middle">12-06</text>
+<line class="axis" x1="308.3" x2="308.3" y1="300" y2="304"/>
+<text x="308.3" y="318.0" class="muted" text-anchor="middle">12-13</text>
+<line class="axis" x1="509.6" x2="509.6" y1="300" y2="304"/>
+<text x="509.6" y="318.0" class="muted" text-anchor="middle">12-20</text>
+<line class="axis" x1="710.8" x2="710.8" y1="300" y2="304"/>
+<text x="710.8" y="318.0" class="muted" text-anchor="middle">12-27</text>
+<rect class="c-pass" x="794.5" y="112.0" width="2.0" height="188.0"/>
+<rect class="c-fail" x="794.5" y="108.1" width="2.0" height="3.9"/>
+<rect class="c-unsupported" x="794.5" y="103.9" width="2.0" height="4.2"/>
+<rect class="c-pass" x="796.9" y="112.0" width="2.0" height="188.0"/>
+<rect class="c-fail" x="796.9" y="108.1" width="2.0" height="3.9"/>
+<rect class="c-unsupported" x="796.9" y="103.9" width="2.0" height="4.2"/>
+<rect class="c-pass" x="810.6" y="112.0" width="2.0" height="188.0"/>
+<rect class="c-fail" x="810.6" y="108.1" width="2.0" height="3.9"/>
+<rect class="c-unsupported" x="810.6" y="103.9" width="2.0" height="4.2"/>
 <rect class="c-pass" x="839.0" y="112.0" width="2.0" height="188.0"/>
 <rect class="c-fail" x="839.0" y="108.1" width="2.0" height="3.9"/>
 <rect class="c-unsupported" x="839.0" y="103.9" width="2.0" height="4.2"/>

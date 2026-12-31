@@ -21,18 +21,20 @@
 <line class="grid" x1="64" x2="856" y1="92.0" y2="92.0"/>
 <text x="56.0" y="96.0" class="muted" text-anchor="end">3000</text>
 <line class="axis" x1="64" x2="856" y1="300" y2="300"/>
-<line class="axis" x1="108.1" x2="108.1" y1="300" y2="304"/>
-<text x="108.1" y="318.0" class="muted" text-anchor="middle">12-06</text>
-<line class="axis" x1="317.2" x2="317.2" y1="300" y2="304"/>
-<text x="317.2" y="318.0" class="muted" text-anchor="middle">12-13</text>
-<line class="axis" x1="526.3" x2="526.3" y1="300" y2="304"/>
-<text x="526.3" y="318.0" class="muted" text-anchor="middle">12-20</text>
-<line class="axis" x1="735.4" x2="735.4" y1="300" y2="304"/>
-<text x="735.4" y="318.0" class="muted" text-anchor="middle">12-27</text>
-<rect class="c-pass" x="346.1" y="137.1" width="2.0" height="162.9"/>
-<rect class="c-known" x="346.1" y="104.6" width="2.0" height="32.4"/>
-<rect class="c-pass" x="524.9" y="137.0" width="2.0" height="163.0"/>
-<rect class="c-known" x="524.9" y="104.4" width="2.0" height="32.6"/>
-<rect class="c-pass" x="736.7" y="137.0" width="2.0" height="163.0"/>
-<rect class="c-known" x="736.7" y="104.4" width="2.0" height="32.6"/>
+<line class="axis" x1="107.0" x2="107.0" y1="300" y2="304"/>
+<text x="107.0" y="318.0" class="muted" text-anchor="middle">12-06</text>
+<line class="axis" x1="308.3" x2="308.3" y1="300" y2="304"/>
+<text x="308.3" y="318.0" class="muted" text-anchor="middle">12-13</text>
+<line class="axis" x1="509.6" x2="509.6" y1="300" y2="304"/>
+<text x="509.6" y="318.0" class="muted" text-anchor="middle">12-20</text>
+<line class="axis" x1="710.8" x2="710.8" y1="300" y2="304"/>
+<text x="710.8" y="318.0" class="muted" text-anchor="middle">12-27</text>
+<rect class="c-pass" x="336.1" y="137.1" width="2.0" height="162.9"/>
+<rect class="c-known" x="336.1" y="104.6" width="2.0" height="32.4"/>
+<rect class="c-pass" x="508.2" y="137.0" width="2.0" height="163.0"/>
+<rect class="c-known" x="508.2" y="104.4" width="2.0" height="32.6"/>
+<rect class="c-pass" x="712.1" y="137.0" width="2.0" height="163.0"/>
+<rect class="c-known" x="712.1" y="104.4" width="2.0" height="32.6"/>
+<rect class="c-pass" x="830.0" y="137.0" width="2.0" height="163.0"/>
+<rect class="c-known" x="830.0" y="104.4" width="2.0" height="32.6"/>
 </svg>

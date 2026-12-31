@@ -18436,6 +18436,2358 @@
      ]
     }
    }
+  },
+  {
+   "time": "2026-12-31T03:05:25.801123+00:00",
+   "suite_commit": "857cbdec50f2084643b059c23b6097ab7274f50f",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52752825865",
+   "tests": 2829,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 74,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 246,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 215,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1038,
+    "2": 103,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "lyra": {
+     "name": "lyra",
+     "version": "build 118168e2a235",
+     "uvm": "2020.3.2",
+     "counts": {
+      "pass": 2367,
+      "fail": 395,
+      "known": 0,
+      "unsupported": 67
+     },
+     "rejections": 99,
+     "unsupported_dpi": 61,
+     "library_fails": 389,
+     "interpretation_fails": 65,
+     "chapters": {
+      "u01": [
+       33,
+       39
+      ],
+      "u05": [
+       77,
+       100
+      ],
+      "u06": [
+       68,
+       74
+      ],
+      "u07": [
+       32,
+       35
+      ],
+      "u08": [
+       63,
+       72
+      ],
+      "u09": [
+       60,
+       64
+      ],
+      "u10": [
+       135,
+       145
+      ],
+      "u11": [
+       19,
+       22
+      ],
+      "u12": [
+       192,
+       208
+      ],
+      "u13": [
+       52,
+       59
+      ],
+      "u14": [
+       126,
+       155
+      ],
+      "u15": [
+       116,
+       131
+      ],
+      "u16": [
+       158,
+       189
+      ],
+      "u17": [
+       6,
+       11
+      ],
+      "u18": [
+       532,
+       667
+      ],
+      "u19": [
+       134,
+       179
+      ],
+      "uB": [
+       214,
+       246
+      ],
+      "uC": [
+       65,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       181,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       891,
+       1038
+      ],
+      "2": [
+       94,
+       103
+      ],
+      "3": [
+       95,
+       114
+      ],
+      "4": [
+       278,
+       340
+      ],
+      "5": [
+       228,
+       252
+      ],
+      "6": [
+       780,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "compilation failed: tests/u16/helpers93_table/table_fixture93.svh:31:23: error: cannot mix strings and integers in a concatenation (use a cast if this is desire",
+        2
+       ]
+      ],
+      "unsupported": [
+       [
+        "the '%u' conversion is not yet supported",
+        4
+       ],
+       [
+        "a '$sscanf' output argument other than an integral variable, a string variable or an unpacked array of bytes is not yet supported",
+        2
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 8,
+      "failing": 2,
+      "passing_tests": [
+       "u01/test_case_sensitive_register_0_101",
+       "u01/test_case_sensitive_register_1_101",
+       "u18/test_block_name_lookup_uses_simple_descendant_names_and_excludes_external_roots",
+       "u18/test_block_register_name_lookup_prefers_local_scope_and_finds_descendants",
+       "u18/test_mam_policy_contradiction_then_repair_0_90",
+       "u18/test_mam_policy_contradiction_then_repair_1_90",
+       "uF/test_run_test_callbacks_bracket_real_phasing_and_observe_core_lifecycle_states",
+       "uF/test_run_test_callbacks_without_deletion_observe_each_registered_hook_and_core_states"
+      ],
+      "failing_tests": [
+       [
+        "u05/test_field_op_rejects_combined_pack_unpack_flags",
+        "fail",
+        "output differs: line 1 is 'UT: combined_flags_report_error 0', expected 'UT: combined_flags_report_error 1'"
+       ],
+       [
+        "uF/test_run_test_pre_abort_callbacks_follow_component_cleanup_and_precede_final_aborted_state",
+        "fail",
+        "output differs: line 1 is 'UT: abort_callbacks component 1 callback 1 states 1 order...', expected 'UT: abort_callbacks component 1 callback 1 states 1 order...'"
+       ]
+      ],
+      "added": 3,
+      "added_passing": 2,
+      "removed": 0
+     },
+     "source_commit": "3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d"
+    },
+    "lyra@2020.3.2-kirima-1-fix": {
+     "name": "lyra + Kirima fix",
+     "version": "build 118168e2a235",
+     "uvm": "2020.3.2-kirima-1-fix",
+     "counts": {
+      "pass": 2702,
+      "fail": 60,
+      "known": 0,
+      "unsupported": 67
+     },
+     "rejections": 100,
+     "unsupported_dpi": 61,
+     "library_fails": 0,
+     "chapters": {
+      "u01": [
+       39,
+       39
+      ],
+      "u05": [
+       99,
+       100
+      ],
+      "u06": [
+       74,
+       74
+      ],
+      "u07": [
+       34,
+       35
+      ],
+      "u08": [
+       72,
+       72
+      ],
+      "u09": [
+       62,
+       64
+      ],
+      "u10": [
+       143,
+       145
+      ],
+      "u11": [
+       22,
+       22
+      ],
+      "u12": [
+       200,
+       208
+      ],
+      "u13": [
+       56,
+       59
+      ],
+      "u14": [
+       155,
+       155
+      ],
+      "u15": [
+       130,
+       131
+      ],
+      "u16": [
+       186,
+       189
+      ],
+      "u17": [
+       11,
+       11
+      ],
+      "u18": [
+       643,
+       667
+      ],
+      "u19": [
+       158,
+       179
+      ],
+      "uB": [
+       227,
+       246
+      ],
+      "uC": [
+       73,
+       78
+      ],
+      "uD": [
+       26,
+       28
+      ],
+      "uE": [
+       85,
+       89
+      ],
+      "uF": [
+       205,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       985,
+       1038
+      ],
+      "2": [
+       100,
+       103
+      ],
+      "3": [
+       106,
+       114
+      ],
+      "4": [
+       338,
+       340
+      ],
+      "5": [
+       240,
+       252
+      ],
+      "6": [
+       932,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'",
+        4
+       ],
+       [
+        "compilation failed: tests/u16/helpers93_table/table_fixture93.svh:31:23: error: cannot mix strings and integers in a concatenation (use a cast if this is desire",
+        2
+       ],
+       [
+        "output differs: line 1 is 'UT: heartbeat92 disabled_selected 0', expected 'UT: heartbeat92 disabled_selected 1'",
+        2
+       ],
+       [
+        "output differs: line 2 is 'UT: helper_override 1 correct 0', expected 'UT: helper_override 1 correct 1'",
+        2
+       ],
+       [
+        "output differs: line 3 is missing, expected 'UT: fifo_external after_observation 1 one_transfer 1'",
+        2
+       ],
+       [
+        "output differs: line 4 is 'UT: vcb86 present 1 pre_order 0 post_order 1', expected 'UT: vcb86 present 1 pre_order 1 post_order 1'",
+        2
+       ]
+      ],
+      "unsupported": [
+       [
+        "the '%u' conversion is not yet supported",
+        4
+       ],
+       [
+        "a '$sscanf' output argument other than an integral variable, a string variable or an unpacked array of bytes is not yet supported",
+        2
+       ]
+      ]
+     },
+     "changes": null,
+     "source_commit": "3bdf49ae8016fcde37e60d0a0a3c96fa76b5fe2d"
+    }
+   },
+   "source": "manual",
+   "releases": {
+    "lyra@2020.3.2-kirima-1-fix": {
+     "tests": 2829,
+     "both": 2367,
+     "only_release": 335,
+     "only_pinned": 0,
+     "neither": 127,
+     "library_total": 389,
+     "library_matched": 335,
+     "only_release_tests": [
+      "u01/test_case_sensitive_field_0_101",
+      "u01/test_case_sensitive_field_1_101",
+      "u01/test_case_sensitive_sequence_0_101",
+      "u01/test_case_sensitive_sequence_1_101",
+      "u01/test_inherited_api_component_0_99",
+      "u01/test_inherited_api_component_1_99",
+      "u05/test_canonical_time_decrements_follow_declared_units_and_defaults",
+      "u05/test_canonical_time_names_follow_declared_units_and_defaults",
+      "u05/test_field_op_accessors_report_errors_after_flush",
+      "u05/test_field_op_accessors_report_errors_before_set",
+      "u05/test_field_op_rejects_combined_pack_unpack_flags",
+      "u05/test_field_operation_hook_enabled_after_flush_before_next_set",
+      "u05/test_field_operation_hook_enabled_before_first_set",
+      "u05/test_object_active_policy_get_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_lifo_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_pop_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_push_null_uses_the_standard_public_interface",
+      "u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy",
+      "u05/test_port_base_preserves_names_parents_and_each_interface_role",
+      "u05/test_port_relationship_checks_default_off_and_explicit_zero_allow_remote_providers",
+      "u05/test_transaction_disable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_disable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution",
+      "u05/test_transaction_enable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_enable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle",
+      "u05/test_transaction_is_inactive_before_first_begin",
+      "u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end",
+      "u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter",
+      "u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin",
+      "u06/test_report_catcher_message_handle_mutations_are_live_in_tail_and_caller",
+      "u06/test_report_handler_reset_clears_only_target_pair_action",
+      "u06/test_report_handler_reset_clears_pair_severity_override",
+      "u06/test_reporting_shared_reset_restores_all_threshold_keys_before_live_filtering",
+      "u07/test_recording_database_stream_enumeration_is_local_and_excludes_failed_opens",
+      "u07/test_recording_uninitialized_stream_queries_each_report_a_warning",
+      "u08/test_abstract_component_registry_without_override_reports_error_and_returns_null",
+      "u08/test_builtin_abstract_objects_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_abstract_parameterized_components_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_abstract_parameterized_objects_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_report_server_type_id_uses_its_own_named_abstract_registry",
+      "u08/test_factory_no_override_component_queries_agree_with_ordinary_creation",
+      "u08/test_factory_no_override_object_queries_agree_with_ordinary_creation",
+      "u08/test_factory_unknown_component_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u08/test_factory_unknown_object_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u09/test_domain_listing_contains_required_builtin_domains_and_retains_new_named_instances",
+      "u09/test_phase_implementation_lookup_stays_within_each_local_schedule",
+      "u10/test_callback_static_next_exhausted_growth_local_103",
+      "u10/test_callback_static_next_exhausted_growth_typewide_103",
+      "u10/test_event_default_reset_preserves_mixed_waiters_for_a_fresh_trigger",
+      "u10/test_event_disabled_callback_is_skipped_and_can_be_reenabled_for_later_triggers",
+      "u10/test_event_pool_initial_membership_contains_begin_accept_and_end_without_lazy_get",
+      "u10/test_heartbeat_default_start_reuses_its_event_while_running_and_after_stop",
+      "u10/test_objection_objectors_list_removes_dropped_source",
+      "u10/test_objection_skipped_propagation_delivers_default_and_registered_hooks_with_context",
+      "u11/test_fourstate_queue_missing_entries_117",
+      "u11/test_queue_empty_pop_back_warns_returns_default_and_allows_refill",
+      "u11/test_queue_empty_pop_front_warns_returns_default_and_allows_refill",
+      "u12/test_blocking_export_default_index_switches_the_selected_implementation_after_elaboration",
+      "u12/test_payload_unpack_observed_data_112",
+      "u12/test_payload_unpack_observed_empty_112",
+      "u12/test_tlm2_nested_passthrough_initiators_route_both_directions",
+      "u12/test_tlm2_time_default_constructor_uses_canonical_type_name",
+      "u12/test_tlm2_time_standard_default_resolution_api_constructs_delay",
+      "u12/test_tlm_fifo_blocking_peek_publishes_each_observation_without_consuming",
+      "u12/test_tlm_fifo_nonblocking_peek_publishes_each_success_without_consuming",
+      "u13/test_component_free_recording_stream_invalidates_only_its_cached_pair",
+      "u13/test_component_phase_callback_threads_survive_their_runtime_phase_end",
+      "u13/test_component_strict_config_application_matches_scope_and_passes_exact_resource",
+      "u13/test_component_strict_config_disabled_user_hook_skips_set_local_for_one_application",
+      "u14/test_sequence_finish_item_invokes_sequence_completion_wait_override",
+      "u14/test_sequence_finish_item_invokes_sequence_send_request_override",
+      "u14/test_sequence_finish_item_keeps_each_transaction_id_in_two_completion_waits",
+      "u14/test_sequence_finish_item_missing_sequencer_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_null_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_passes_explicit_transaction_id_to_completion_wait",
+      "u14/test_sequence_finish_item_sequence_input_reports_error_before_mid_do",
+      "u14/test_sequence_item_reporting_filters_each_severity_before_virtual_processing",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_bound",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_unbound",
+      "u14/test_sequence_library_default_rand_runs_body_members_without_sequencer",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_singleton",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_three_indices",
+      "u14/test_sequence_library_remove_static_type_updates_all_existing_instances",
+      "u14/test_sequence_library_remove_unregistered_type_reports_warning",
+      "u14/test_sequence_library_standard_count_bounds_constrain_randomized_count",
+      "u14/test_sequence_library_standard_count_bounds_default_to_ten",
+      "u14/test_sequence_library_standard_execution_counter_excludes_active_child",
+      "u14/test_sequence_library_standard_execution_counter_starts_at_zero",
+      "u14/test_sequence_library_standard_selection_mode_defaults_to_rand",
+      "u14/test_sequence_library_standard_selection_mode_updates_are_per_instance",
+      "u14/test_sequence_parent_reassignment_updates_calculated_depth_root_and_path",
+      "u14/test_sequence_response_control_updates_are_per_instance",
+      "u14/test_sequence_response_controls_have_documented_defaults",
+      "u14/test_sequence_response_depth_shrink_below_two_replies_reports_error",
+      "u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error",
+      "u14/test_sequence_start_item_null_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_sequence_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_without_any_sequencer_reports_error_and_returns",
+      "u15/test_default_sequence_rejects_object_wrapper_with_required_error"
+     ],
+     "only_pinned_tests": []
+    }
+   }
+  },
+  {
+   "time": "2026-12-31T16:17:49.990149+00:00",
+   "suite_commit": "e5451ef473791c5dfa7a38ee934cad70ab0dfea0",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/52739868815",
+   "tests": 2829,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 74,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 246,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 215,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1038,
+    "2": 103,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "verilator": {
+     "name": "Verilator",
+     "version": "Verilator 5.054 2026-11-01 rev v5.054",
+     "uvm": "2020.3.2",
+     "counts": {
+      "pass": 2351,
+      "fail": 0,
+      "known": 470,
+      "unsupported": 0
+     },
+     "rejections": 95,
+     "unsupported_dpi": 0,
+     "library_fails": 0,
+     "interpretation_fails": 0,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       33,
+       39
+      ],
+      "u05": [
+       77,
+       100
+      ],
+      "u06": [
+       68,
+       74
+      ],
+      "u07": [
+       32,
+       35
+      ],
+      "u08": [
+       62,
+       72
+      ],
+      "u09": [
+       60,
+       64
+      ],
+      "u10": [
+       132,
+       144
+      ],
+      "u11": [
+       18,
+       20
+      ],
+      "u12": [
+       191,
+       207
+      ],
+      "u13": [
+       51,
+       59
+      ],
+      "u14": [
+       126,
+       155
+      ],
+      "u15": [
+       116,
+       131
+      ],
+      "u16": [
+       159,
+       188
+      ],
+      "u17": [
+       6,
+       11
+      ],
+      "u18": [
+       531,
+       667
+      ],
+      "u19": [
+       134,
+       179
+      ],
+      "uB": [
+       213,
+       245
+      ],
+      "uC": [
+       64,
+       76
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       174,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       880,
+       1033
+      ],
+      "2": [
+       94,
+       103
+      ],
+      "3": [
+       94,
+       112
+      ],
+      "4": [
+       277,
+       340
+      ],
+      "5": [
+       226,
+       251
+      ],
+      "6": [
+       779,
+       981
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     }
+    },
+    "verilator@2020.3.2-kirima-1-fix": {
+     "name": "Verilator + Kirima fix",
+     "version": "Verilator 5.054 2026-11-01 rev v5.054",
+     "uvm": "2020.3.2-kirima-1-fix",
+     "counts": {
+      "pass": 2678,
+      "fail": 0,
+      "known": 143,
+      "unsupported": 0
+     },
+     "rejections": 96,
+     "unsupported_dpi": 0,
+     "library_fails": 0,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       39,
+       39
+      ],
+      "u05": [
+       99,
+       100
+      ],
+      "u06": [
+       74,
+       74
+      ],
+      "u07": [
+       34,
+       35
+      ],
+      "u08": [
+       70,
+       72
+      ],
+      "u09": [
+       62,
+       64
+      ],
+      "u10": [
+       141,
+       144
+      ],
+      "u11": [
+       20,
+       20
+      ],
+      "u12": [
+       199,
+       207
+      ],
+      "u13": [
+       55,
+       59
+      ],
+      "u14": [
+       155,
+       155
+      ],
+      "u15": [
+       130,
+       131
+      ],
+      "u16": [
+       181,
+       188
+      ],
+      "u17": [
+       11,
+       11
+      ],
+      "u18": [
+       641,
+       667
+      ],
+      "u19": [
+       158,
+       179
+      ],
+      "uB": [
+       224,
+       245
+      ],
+      "uC": [
+       72,
+       76
+      ],
+      "uD": [
+       26,
+       28
+      ],
+      "uE": [
+       85,
+       89
+      ],
+      "uF": [
+       200,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       968,
+       1033
+      ],
+      "2": [
+       100,
+       103
+      ],
+      "3": [
+       105,
+       112
+      ],
+      "4": [
+       336,
+       340
+      ],
+      "5": [
+       238,
+       251
+      ],
+      "6": [
+       930,
+       981
+      ]
+     },
+     "changes": null
+    }
+   },
+   "releases": {
+    "verilator@2020.3.2-kirima-1-fix": {
+     "tests": 2821,
+     "both": 2351,
+     "only_release": 327,
+     "only_pinned": 0,
+     "neither": 143,
+     "library_total": 0,
+     "library_matched": 0,
+     "only_release_tests": [
+      "u01/test_case_sensitive_field_0_101",
+      "u01/test_case_sensitive_field_1_101",
+      "u01/test_case_sensitive_sequence_0_101",
+      "u01/test_case_sensitive_sequence_1_101",
+      "u01/test_inherited_api_component_0_99",
+      "u01/test_inherited_api_component_1_99",
+      "u05/test_canonical_time_decrements_follow_declared_units_and_defaults",
+      "u05/test_canonical_time_names_follow_declared_units_and_defaults",
+      "u05/test_field_op_accessors_report_errors_after_flush",
+      "u05/test_field_op_accessors_report_errors_before_set",
+      "u05/test_field_op_rejects_combined_pack_unpack_flags",
+      "u05/test_field_operation_hook_enabled_after_flush_before_next_set",
+      "u05/test_field_operation_hook_enabled_before_first_set",
+      "u05/test_object_active_policy_get_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_lifo_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_pop_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_push_null_uses_the_standard_public_interface",
+      "u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy",
+      "u05/test_port_base_preserves_names_parents_and_each_interface_role",
+      "u05/test_port_relationship_checks_default_off_and_explicit_zero_allow_remote_providers",
+      "u05/test_transaction_disable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_disable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution",
+      "u05/test_transaction_enable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_enable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle",
+      "u05/test_transaction_is_inactive_before_first_begin",
+      "u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end",
+      "u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter",
+      "u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin",
+      "u06/test_report_catcher_message_handle_mutations_are_live_in_tail_and_caller",
+      "u06/test_report_handler_reset_clears_only_target_pair_action",
+      "u06/test_report_handler_reset_clears_pair_severity_override",
+      "u06/test_reporting_shared_reset_restores_all_threshold_keys_before_live_filtering",
+      "u07/test_recording_database_stream_enumeration_is_local_and_excludes_failed_opens",
+      "u07/test_recording_uninitialized_stream_queries_each_report_a_warning",
+      "u08/test_abstract_component_registry_without_override_reports_error_and_returns_null",
+      "u08/test_builtin_abstract_objects_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_abstract_parameterized_components_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_report_server_type_id_uses_its_own_named_abstract_registry",
+      "u08/test_factory_no_override_component_queries_agree_with_ordinary_creation",
+      "u08/test_factory_no_override_object_queries_agree_with_ordinary_creation",
+      "u08/test_factory_unknown_component_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u08/test_factory_unknown_object_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u09/test_domain_listing_contains_required_builtin_domains_and_retains_new_named_instances",
+      "u09/test_phase_implementation_lookup_stays_within_each_local_schedule",
+      "u10/test_callback_static_next_exhausted_growth_local_103",
+      "u10/test_callback_static_next_exhausted_growth_typewide_103",
+      "u10/test_event_default_reset_preserves_mixed_waiters_for_a_fresh_trigger",
+      "u10/test_event_disabled_callback_is_skipped_and_can_be_reenabled_for_later_triggers",
+      "u10/test_event_pool_initial_membership_contains_begin_accept_and_end_without_lazy_get",
+      "u10/test_event_reset_with_wakeup_releases_both_wait_styles_without_callback_dispatch",
+      "u10/test_heartbeat_default_start_reuses_its_event_while_running_and_after_stop",
+      "u10/test_objection_objectors_list_removes_dropped_source",
+      "u10/test_objection_skipped_propagation_delivers_default_and_registered_hooks_with_context",
+      "u11/test_queue_empty_pop_back_warns_returns_default_and_allows_refill",
+      "u11/test_queue_empty_pop_front_warns_returns_default_and_allows_refill",
+      "u12/test_blocking_export_default_index_switches_the_selected_implementation_after_elaboration",
+      "u12/test_payload_unpack_observed_data_112",
+      "u12/test_payload_unpack_observed_empty_112",
+      "u12/test_tlm2_nested_passthrough_initiators_route_both_directions",
+      "u12/test_tlm2_time_default_constructor_uses_canonical_type_name",
+      "u12/test_tlm2_time_standard_default_resolution_api_constructs_delay",
+      "u12/test_tlm_fifo_blocking_peek_publishes_each_observation_without_consuming",
+      "u12/test_tlm_fifo_nonblocking_peek_publishes_each_success_without_consuming",
+      "u13/test_component_free_recording_stream_invalidates_only_its_cached_pair",
+      "u13/test_component_phase_callback_threads_survive_their_runtime_phase_end",
+      "u13/test_component_strict_config_application_matches_scope_and_passes_exact_resource",
+      "u13/test_component_strict_config_disabled_user_hook_skips_set_local_for_one_application",
+      "u14/test_sequence_finish_item_invokes_sequence_completion_wait_override",
+      "u14/test_sequence_finish_item_invokes_sequence_send_request_override",
+      "u14/test_sequence_finish_item_keeps_each_transaction_id_in_two_completion_waits",
+      "u14/test_sequence_finish_item_missing_sequencer_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_null_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_passes_explicit_transaction_id_to_completion_wait",
+      "u14/test_sequence_finish_item_sequence_input_reports_error_before_mid_do",
+      "u14/test_sequence_item_reporting_filters_each_severity_before_virtual_processing",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_bound",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_unbound",
+      "u14/test_sequence_library_default_rand_runs_body_members_without_sequencer",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_singleton",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_three_indices",
+      "u14/test_sequence_library_remove_static_type_updates_all_existing_instances",
+      "u14/test_sequence_library_remove_unregistered_type_reports_warning",
+      "u14/test_sequence_library_standard_count_bounds_constrain_randomized_count",
+      "u14/test_sequence_library_standard_count_bounds_default_to_ten",
+      "u14/test_sequence_library_standard_execution_counter_excludes_active_child",
+      "u14/test_sequence_library_standard_execution_counter_starts_at_zero",
+      "u14/test_sequence_library_standard_selection_mode_defaults_to_rand",
+      "u14/test_sequence_library_standard_selection_mode_updates_are_per_instance",
+      "u14/test_sequence_parent_reassignment_updates_calculated_depth_root_and_path",
+      "u14/test_sequence_response_control_updates_are_per_instance",
+      "u14/test_sequence_response_controls_have_documented_defaults",
+      "u14/test_sequence_response_depth_shrink_below_two_replies_reports_error",
+      "u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error",
+      "u14/test_sequence_start_item_null_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_sequence_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_without_any_sequencer_reports_error_and_returns",
+      "u15/test_default_sequence_rejects_object_wrapper_with_required_error",
+      "u15/test_default_sequence_rejects_sequence_item_wrapper_with_required_error"
+     ],
+     "only_pinned_tests": []
+    }
+   }
+  },
+  {
+   "time": "2026-12-31T23:48:06Z",
+   "suite_commit": "cc07bf641d064b895ce38ce71a12e47d77465e2b",
+   "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/53046942322",
+   "tests": 2829,
+   "chapters": {
+    "u01": 39,
+    "u05": 100,
+    "u06": 74,
+    "u07": 35,
+    "u08": 72,
+    "u09": 64,
+    "u10": 145,
+    "u11": 22,
+    "u12": 208,
+    "u13": 59,
+    "u14": 155,
+    "u15": 131,
+    "u16": 189,
+    "u17": 11,
+    "u18": 667,
+    "u19": 179,
+    "uB": 246,
+    "uC": 78,
+    "uD": 28,
+    "uE": 89,
+    "uF": 215,
+    "uG": 23
+   },
+   "stages": {
+    "0": 1,
+    "1": 1038,
+    "2": 103,
+    "3": 114,
+    "4": 340,
+    "5": 252,
+    "6": 981
+   },
+   "simulators": {
+    "kirimasim": {
+     "name": "kirimasim",
+     "version": "kirimasim 0.7.5 (commit 60bc82113a60), built with GNU 13.3.0",
+     "uvm": "2020.3.2",
+     "counts": {
+      "pass": 2376,
+      "fail": 392,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 99,
+     "unsupported_dpi": 61,
+     "library_fails": 392,
+     "interpretation_fails": 67,
+     "chapters": {
+      "u01": [
+       33,
+       39
+      ],
+      "u05": [
+       77,
+       100
+      ],
+      "u06": [
+       68,
+       74
+      ],
+      "u07": [
+       32,
+       35
+      ],
+      "u08": [
+       63,
+       72
+      ],
+      "u09": [
+       60,
+       64
+      ],
+      "u10": [
+       135,
+       145
+      ],
+      "u11": [
+       19,
+       22
+      ],
+      "u12": [
+       192,
+       208
+      ],
+      "u13": [
+       52,
+       59
+      ],
+      "u14": [
+       126,
+       155
+      ],
+      "u15": [
+       116,
+       131
+      ],
+      "u16": [
+       160,
+       189
+      ],
+      "u17": [
+       6,
+       11
+      ],
+      "u18": [
+       532,
+       667
+      ],
+      "u19": [
+       134,
+       179
+      ],
+      "uB": [
+       218,
+       246
+      ],
+      "uC": [
+       66,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       183,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       895,
+       1038
+      ],
+      "2": [
+       94,
+       103
+      ],
+      "3": [
+       96,
+       114
+      ],
+      "4": [
+       278,
+       340
+      ],
+      "5": [
+       232,
+       252
+      ],
+      "6": [
+       780,
+       981
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     },
+     "source_commit": "60bc82113a605b32dc1a83643419ded4c89c52a6"
+    },
+    "kirimasim@2020.3.2-kirima-1-fix": {
+     "name": "kirimasim + Kirima fix",
+     "version": "kirimasim 0.7.5 (commit 60bc82113a60), built with GNU 13.3.0",
+     "uvm": "2020.3.2-kirima-1-fix",
+     "counts": {
+      "pass": 2712,
+      "fail": 56,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 100,
+     "unsupported_dpi": 61,
+     "library_fails": 0,
+     "chapters": {
+      "u01": [
+       39,
+       39
+      ],
+      "u05": [
+       99,
+       100
+      ],
+      "u06": [
+       74,
+       74
+      ],
+      "u07": [
+       34,
+       35
+      ],
+      "u08": [
+       72,
+       72
+      ],
+      "u09": [
+       62,
+       64
+      ],
+      "u10": [
+       143,
+       145
+      ],
+      "u11": [
+       22,
+       22
+      ],
+      "u12": [
+       200,
+       208
+      ],
+      "u13": [
+       56,
+       59
+      ],
+      "u14": [
+       155,
+       155
+      ],
+      "u15": [
+       130,
+       131
+      ],
+      "u16": [
+       188,
+       189
+      ],
+      "u17": [
+       11,
+       11
+      ],
+      "u18": [
+       643,
+       667
+      ],
+      "u19": [
+       158,
+       179
+      ],
+      "uB": [
+       231,
+       246
+      ],
+      "uC": [
+       74,
+       78
+      ],
+      "uD": [
+       26,
+       28
+      ],
+      "uE": [
+       85,
+       89
+      ],
+      "uF": [
+       208,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       990,
+       1038
+      ],
+      "2": [
+       100,
+       103
+      ],
+      "3": [
+       107,
+       114
+      ],
+      "4": [
+       338,
+       340
+      ],
+      "5": [
+       244,
+       252
+      ],
+      "6": [
+       932,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "output differs (exit 2): error: too many arguments provided to function-like macro",
+        6
+       ],
+       [
+        "output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: heartbeat92 disabled_selected 0', expected 'UT: heartbeat92 disabled_selected 1'",
+        2
+       ],
+       [
+        "output differs: line 2 is 'UT: helper_override 1 correct 0', expected 'UT: helper_override 1 correct 1'",
+        2
+       ],
+       [
+        "output differs: line 3 is missing, expected 'UT: fifo_external after_observation 1 one_transfer 1'",
+        2
+       ],
+       [
+        "output differs: line 4 is 'UT: vcb86 present 1 pre_order 0 post_order 1', expected 'UT: vcb86 present 1 pre_order 1 post_order 1'",
+        2
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     },
+     "source_commit": "60bc82113a605b32dc1a83643419ded4c89c52a6"
+    },
+    "iverilog-uvm": {
+     "name": "iverilog-uvm",
+     "version": "Icarus Verilog version 13.0 (devel) (d199cc16)",
+     "uvm": "2020.3.2",
+     "counts": {
+      "pass": 2254,
+      "fail": 514,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 2,
+     "unsupported_dpi": 61,
+     "library_fails": 381,
+     "interpretation_fails": 63,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       32,
+       39
+      ],
+      "u05": [
+       72,
+       100
+      ],
+      "u06": [
+       64,
+       74
+      ],
+      "u07": [
+       21,
+       35
+      ],
+      "u08": [
+       62,
+       72
+      ],
+      "u09": [
+       57,
+       64
+      ],
+      "u10": [
+       123,
+       145
+      ],
+      "u11": [
+       18,
+       22
+      ],
+      "u12": [
+       188,
+       208
+      ],
+      "u13": [
+       45,
+       59
+      ],
+      "u14": [
+       124,
+       155
+      ],
+      "u15": [
+       114,
+       131
+      ],
+      "u16": [
+       151,
+       189
+      ],
+      "u17": [
+       6,
+       11
+      ],
+      "u18": [
+       532,
+       667
+      ],
+      "u19": [
+       129,
+       179
+      ],
+      "uB": [
+       210,
+       246
+      ],
+      "uC": [
+       56,
+       78
+      ],
+      "uD": [
+       24,
+       28
+      ],
+      "uE": [
+       75,
+       89
+      ],
+      "uF": [
+       149,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       830,
+       1038
+      ],
+      "2": [
+       89,
+       103
+      ],
+      "3": [
+       61,
+       114
+      ],
+      "4": [
+       274,
+       340
+      ],
+      "5": [
+       225,
+       252
+      ],
+      "6": [
+       774,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "output differs (exit 1): line 4 is 'UT: round 1 already child 0 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 0 same_time 1 desired 1 n",
+        4
+       ],
+       [
+        "compilation failed: tests/uB/helpers94_event/event_fixture94.svh:40: error: Class packet94 has no property active.",
+        2
+       ],
+       [
+        "output differs (exit 1): line 4 is 'UT: round 1 already child 1 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 1 same_time 1 desired 1 n",
+        2
+       ],
+       [
+        "output differs: line 6 is 'UT: round 1 released survivor 0 victims 1 waiters 0 peer 1', expected 'UT: round 1 released survivor 1 victims 1 waiters 0 peer 1'",
+        2
+       ],
+       [
+        "the design was accepted, but it is illegal",
+        2
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     },
+     "source_commit": "d199cc160b88755c3e49dcd7c99f38ce29fe9cbd"
+    },
+    "iverilog-uvm@2020.3.2-kirima-1-fix": {
+     "name": "iverilog-uvm + Kirima fix",
+     "version": "Icarus Verilog version 13.0 (devel) (d199cc16)",
+     "uvm": "2020.3.2-kirima-1-fix",
+     "counts": {
+      "pass": 0,
+      "fail": 2768,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 0,
+     "unsupported_dpi": 61,
+     "library_fails": 0,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       0,
+       39
+      ],
+      "u05": [
+       0,
+       100
+      ],
+      "u06": [
+       0,
+       74
+      ],
+      "u07": [
+       0,
+       35
+      ],
+      "u08": [
+       0,
+       72
+      ],
+      "u09": [
+       0,
+       64
+      ],
+      "u10": [
+       0,
+       145
+      ],
+      "u11": [
+       0,
+       22
+      ],
+      "u12": [
+       0,
+       208
+      ],
+      "u13": [
+       0,
+       59
+      ],
+      "u14": [
+       0,
+       155
+      ],
+      "u15": [
+       0,
+       131
+      ],
+      "u16": [
+       0,
+       189
+      ],
+      "u17": [
+       0,
+       11
+      ],
+      "u18": [
+       0,
+       667
+      ],
+      "u19": [
+       0,
+       179
+      ],
+      "uB": [
+       0,
+       246
+      ],
+      "uC": [
+       0,
+       78
+      ],
+      "uD": [
+       0,
+       28
+      ],
+      "uE": [
+       0,
+       89
+      ],
+      "uF": [
+       0,
+       215
+      ],
+      "uG": [
+       0,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       0,
+       1
+      ],
+      "1": [
+       0,
+       1038
+      ],
+      "2": [
+       0,
+       103
+      ],
+      "3": [
+       0,
+       114
+      ],
+      "4": [
+       0,
+       340
+      ],
+      "5": [
+       0,
+       252
+      ],
+      "6": [
+       0,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "compilation failed: third_party/uvm/2020.3.2-kirima-1-fix/src/reg/uvm_vreg.svh:647: syntax error",
+        2668
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     },
+     "source_commit": "d199cc160b88755c3e49dcd7c99f38ce29fe9cbd"
+    },
+    "xezim": {
+     "name": "xezim",
+     "version": "xezim version 0.12.0 (git aeb82d3)",
+     "uvm": "2020.3.2",
+     "counts": {
+      "pass": 2296,
+      "fail": 472,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 20,
+     "unsupported_dpi": 61,
+     "library_fails": 369,
+     "interpretation_fails": 59,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       31,
+       39
+      ],
+      "u05": [
+       72,
+       100
+      ],
+      "u06": [
+       65,
+       74
+      ],
+      "u07": [
+       25,
+       35
+      ],
+      "u08": [
+       59,
+       72
+      ],
+      "u09": [
+       53,
+       64
+      ],
+      "u10": [
+       135,
+       145
+      ],
+      "u11": [
+       18,
+       22
+      ],
+      "u12": [
+       188,
+       208
+      ],
+      "u13": [
+       50,
+       59
+      ],
+      "u14": [
+       127,
+       155
+      ],
+      "u15": [
+       117,
+       131
+      ],
+      "u16": [
+       151,
+       189
+      ],
+      "u17": [
+       7,
+       11
+      ],
+      "u18": [
+       532,
+       667
+      ],
+      "u19": [
+       133,
+       179
+      ],
+      "uB": [
+       218,
+       246
+      ],
+      "uC": [
+       60,
+       78
+      ],
+      "uD": [
+       24,
+       28
+      ],
+      "uE": [
+       77,
+       89
+      ],
+      "uF": [
+       152,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       854,
+       1038
+      ],
+      "2": [
+       91,
+       103
+      ],
+      "3": [
+       64,
+       114
+      ],
+      "4": [
+       281,
+       340
+      ],
+      "5": [
+       225,
+       252
+      ],
+      "6": [
+       780,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "the design was accepted, but it is illegal",
+        5
+       ],
+       [
+        "output differs: line 1 is 'UT: paths79 cartesian 0', expected 'UT: paths79 cartesian 1'",
+        2
+       ],
+       [
+        "output differs: line 2 is 'UT: responses alpha beta  reusable 1 empty 0', expected 'UT: responses alpha beta beta reusable 1 empty 1'",
+        2
+       ],
+       [
+        "output differs: line 4 is 'UT: round 1 already child 1 same_time 1 desired 1 nba_pen...', expected 'UT: round 1 already child 1 same_time 1 desired 1 nba_pen...",
+        2
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     },
+     "source_commit": "aeb82d387db102c84e773d4bbd67c9bff5adea1a"
+    },
+    "xezim@2020.3.2-kirima-1-fix": {
+     "name": "xezim + Kirima fix",
+     "version": "xezim version 0.12.0 (git aeb82d3)",
+     "uvm": "2020.3.2-kirima-1-fix",
+     "counts": {
+      "pass": 2589,
+      "fail": 179,
+      "known": 0,
+      "unsupported": 61
+     },
+     "rejections": 20,
+     "unsupported_dpi": 61,
+     "library_fails": 0,
+     "seeds": [
+      1,
+      73
+     ],
+     "chapters": {
+      "u01": [
+       37,
+       39
+      ],
+      "u05": [
+       93,
+       100
+      ],
+      "u06": [
+       71,
+       74
+      ],
+      "u07": [
+       26,
+       35
+      ],
+      "u08": [
+       66,
+       72
+      ],
+      "u09": [
+       55,
+       64
+      ],
+      "u10": [
+       143,
+       145
+      ],
+      "u11": [
+       20,
+       22
+      ],
+      "u12": [
+       196,
+       208
+      ],
+      "u13": [
+       54,
+       59
+      ],
+      "u14": [
+       153,
+       155
+      ],
+      "u15": [
+       130,
+       131
+      ],
+      "u16": [
+       179,
+       189
+      ],
+      "u17": [
+       11,
+       11
+      ],
+      "u18": [
+       629,
+       667
+      ],
+      "u19": [
+       141,
+       179
+      ],
+      "uB": [
+       230,
+       246
+      ],
+      "uC": [
+       68,
+       78
+      ],
+      "uD": [
+       25,
+       28
+      ],
+      "uE": [
+       84,
+       89
+      ],
+      "uF": [
+       176,
+       215
+      ],
+      "uG": [
+       2,
+       23
+      ]
+     },
+     "stages": {
+      "0": [
+       1,
+       1
+      ],
+      "1": [
+       947,
+       1038
+      ],
+      "2": [
+       96,
+       103
+      ],
+      "3": [
+       75,
+       114
+      ],
+      "4": [
+       334,
+       340
+      ],
+      "5": [
+       236,
+       252
+      ],
+      "6": [
+       900,
+       981
+      ]
+     },
+     "reasons": {
+      "fail": [
+       [
+        "the design was accepted, but it is illegal",
+        5
+       ],
+       [
+        "output differs: line 1 is 'UT: failed 1 preserved 0 used 0', expected 'UT: failed 1 preserved 1 used 0'",
+        4
+       ],
+       [
+        "output differs: line 1 is 'UT: paths79 cartesian 0', expected 'UT: paths79 cartesian 1'",
+        4
+       ],
+       [
+        "elaboration failed: Simulation error: duplicate declaration of 'ADDRESS' in the same scope",
+        3
+       ],
+       [
+        "exit code 1, expected 0",
+        3
+       ],
+       [
+        "output differs: line 1 is 'UT: heartbeat92 disabled_selected 0', expected 'UT: heartbeat92 disabled_selected 1'",
+        2
+       ],
+       [
+        "output differs: line 1 is 'UT: paths79 default_rtl 0 parent_kind 1 peer 1', expected 'UT: paths79 default_rtl 1 parent_kind 1 peer 1'",
+        2
+       ],
+       [
+        "output differs: line 1 is 'UT: paths79 duplicate_snapshots 0 peer 1', expected 'UT: paths79 duplicate_snapshots 1 peer 1'",
+        2
+       ],
+       [
+        "output differs: line 2 is 'UT: helper_override 1 correct 0', expected 'UT: helper_override 1 correct 1'",
+        2
+       ],
+       [
+        "output differs: line 2 is 'UT: responses alpha beta  reusable 1 empty 0', expected 'UT: responses alpha beta beta reusable 1 empty 1'",
+        2
+       ]
+      ]
+     },
+     "changes": {
+      "passing": 0,
+      "failing": 0,
+      "passing_tests": [],
+      "failing_tests": [],
+      "added": 0,
+      "added_passing": 0,
+      "removed": 0
+     },
+     "source_commit": "aeb82d387db102c84e773d4bbd67c9bff5adea1a"
+    }
+   },
+   "releases": {
+    "iverilog-uvm@2020.3.2-kirima-1-fix": {
+     "tests": 2829,
+     "both": 0,
+     "only_release": 0,
+     "only_pinned": 2254,
+     "neither": 575,
+     "library_total": 381,
+     "library_matched": 0,
+     "only_release_tests": [],
+     "only_pinned_tests": [
+      "u01/test_boolean_return_lock_0_98",
+      "u01/test_boolean_return_lock_1_98",
+      "u01/test_boolean_return_memory_0_98",
+      "u01/test_boolean_return_memory_1_98",
+      "u01/test_boolean_return_register_0_98",
+      "u01/test_boolean_return_register_1_98",
+      "u01/test_boolean_return_virtual_0_98",
+      "u01/test_boolean_return_virtual_1_98",
+      "u01/test_case_sensitive_component_0_101",
+      "u01/test_case_sensitive_component_1_101",
+      "u01/test_case_sensitive_memory_0_101",
+      "u01/test_case_sensitive_memory_1_101",
+      "u01/test_case_sensitive_pool_0_101",
+      "u01/test_case_sensitive_pool_1_101",
+      "u01/test_case_sensitive_register_0_101",
+      "u01/test_case_sensitive_register_1_101",
+      "u01/test_inherited_api_callback_0_99",
+      "u01/test_inherited_api_callback_1_99",
+      "u01/test_inherited_api_item_0_99",
+      "u01/test_inherited_api_item_1_99",
+      "u01/test_inherited_api_memory_0_99",
+      "u01/test_inherited_api_memory_1_99",
+      "u01/test_inherited_api_register_0_99",
+      "u01/test_inherited_api_register_1_99",
+      "u01/test_inherited_api_transaction_0_99",
+      "u01/test_inherited_api_transaction_1_99",
+      "u01/test_random_stability_enum_1_97",
+      "u01/test_random_stability_object_0_97",
+      "u01/test_random_stability_object_1_97",
+      "u01/test_random_stability_split_0_97",
+      "u01/test_random_stability_split_1_97",
+      "u01/test_uvm_pkg_import_only_reaches_package_items",
+      "u05/test_canonical_time_explicit_decrement_seconds_preserve_units_and_peer",
+      "u05/test_canonical_time_scaled_follow_declared_units_and_defaults",
+      "u05/test_clone_copies_into_a_new_object",
+      "u05/test_clone_results_are_independent",
+      "u05/test_convert2string_dispatches_through_base_handle",
+      "u05/test_default_convert2string_is_empty_with_field_macros",
+      "u05/test_disabled_reseed_keeps_object_rng_state",
+      "u05/test_disabled_reseed_keeps_state_after_rename",
+      "u05/test_factory_object_context_does_not_add_hierarchy_to_instance_names",
+      "u05/test_field_op_flush_reenables_user_hook",
+      "u05/test_field_op_names_identify_copy_compare_and_set_operations",
+      "u05/test_field_op_names_identify_display_and_stream_operations",
+      "u05/test_field_op_rejects_combined_copy_compare_flags",
+      "u05/test_field_op_repeated_set_rejects_different_operation",
+      "u05/test_field_op_repeated_set_rejects_same_operation",
+      "u05/test_field_op_set_and_flush_change_copy_to_compare",
+      "u05/test_field_op_set_preserves_null_rhs",
+      "u05/test_field_op_suppresses_only_selected_copy_hook",
+      "u05/test_field_operation_constructor_names_and_object_ancestry_are_independent",
+      "u05/test_object_compare_flushes_previous_result",
+      "u05/test_object_compare_honors_hook_return",
+      "u05/test_object_compare_user_hook_uses_policy_comparison_and_virtual_dispatch",
+      "u05/test_object_constructor_omission_and_explicit_names_retain_void_ancestry",
+      "u05/test_object_copy_selects_default_or_explicit_policy",
+      "u05/test_object_copy_uses_explicit_policy_each_time",
+      "u05/test_object_create_allocates_independent_default_data",
+      "u05/test_object_create_uses_dynamic_type_without_factory_override",
+      "u05/test_object_default_type_lookup_tracks_the_current_registered_type_name",
+      "u05/test_object_do_print_virtual_hook_uses_each_supplied_policy_without_stale_state",
+      "u05/test_object_do_record_virtual_hook_uses_current_recorder_policy_fields",
+      "u05/test_object_id_survives_rename_and_clone",
+      "u05/test_object_ids_distinguish_live_objects",
+      "u05/test_object_inherited_do_pack_reports_error_for_a_null_policy",
+      "u05/test_object_inherited_do_unpack_reports_error_for_a_null_policy",
+      "u05/test_object_names_are_independent",
+      "u05/test_object_pack_bits_round_trip",
+      "u05/test_object_pack_bytes_round_trip",
+      "u05/test_object_pack_ints_reuses_policy_without_appending",
+      "u05/test_object_pack_longints_selects_default_policy",
+      "u05/test_object_print_field_operation_controls_the_user_hook_and_current_policy",
+      "u05/test_object_record_ignores_null_policies_and_delegates_the_same_object_to_a_supplied_recorder",
+      "u05/test_object_rename_updates_identity",
+      "u05/test_object_set_local_virtual_extension_selects_named_resource_properties",
+      "u05/test_object_static_and_dynamic_type_proxies_survive_factory_override_and_rename",
+      "u05/test_object_static_and_dynamic_wrappers_agree",
+      "u05/test_object_wrapper_follows_dynamic_type",
+      "u05/test_port_base_default_and_explicit_bounds_report_unbounded_only_for_minus_one",
+      "u05/test_port_binding_resolution_checks_lower_and_upper_cardinality_bounds",
+      "u05/test_port_binding_resolution_returns_distinct_implementation_handles_after_elaboration",
+      "u05/test_port_connection_queries_include_the_connected_and_served_handles",
+      "u05/test_port_invalid_export_and_implementation_directions_are_rejected",
+      "u05/test_port_relationship_enabled_resource_reports_an_invalid_remote_provider",
+      "u05/test_transaction_constructor_omission_names_and_initiator_defaults",
+      "u05/test_transaction_disable_and_enable_null_are_equivalent_before_an_active_interval",
+      "u05/test_transaction_enable_recording_replaces_the_previous_stream_before_begin",
+      "u05/test_transaction_event_pool_retrieval_preserves_added_event_identity_and_notification",
+      "u05/test_transaction_explicit_times_and_hooks",
+      "u05/test_transaction_initiator_and_identifier_are_independent",
+      "u05/test_transaction_lifecycle_triggers_named_events",
+      "u05/test_transaction_parent_profile_0_0_100",
+      "u05/test_transaction_parent_profile_0_1_100",
+      "u05/test_transaction_parent_profile_1_0_100",
+      "u05/test_transaction_parent_profile_1_1_100",
+      "u05/test_transaction_parent_profile_2_0_100",
+      "u05/test_transaction_parent_profile_2_1_100",
+      "u05/test_transaction_parent_profile_3_0_100",
+      "u05/test_transaction_parent_profile_3_1_100",
+      "u05/test_transaction_reuse_updates_times_and_active_state"
+     ]
+    },
+    "kirimasim@2020.3.2-kirima-1-fix": {
+     "tests": 2829,
+     "both": 2376,
+     "only_release": 336,
+     "only_pinned": 0,
+     "neither": 117,
+     "library_total": 392,
+     "library_matched": 336,
+     "only_release_tests": [
+      "u01/test_case_sensitive_field_0_101",
+      "u01/test_case_sensitive_field_1_101",
+      "u01/test_case_sensitive_sequence_0_101",
+      "u01/test_case_sensitive_sequence_1_101",
+      "u01/test_inherited_api_component_0_99",
+      "u01/test_inherited_api_component_1_99",
+      "u05/test_canonical_time_decrements_follow_declared_units_and_defaults",
+      "u05/test_canonical_time_names_follow_declared_units_and_defaults",
+      "u05/test_field_op_accessors_report_errors_after_flush",
+      "u05/test_field_op_accessors_report_errors_before_set",
+      "u05/test_field_op_rejects_combined_pack_unpack_flags",
+      "u05/test_field_operation_hook_enabled_after_flush_before_next_set",
+      "u05/test_field_operation_hook_enabled_before_first_set",
+      "u05/test_object_active_policy_get_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_lifo_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_pop_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_push_null_uses_the_standard_public_interface",
+      "u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy",
+      "u05/test_port_base_preserves_names_parents_and_each_interface_role",
+      "u05/test_port_relationship_checks_default_off_and_explicit_zero_allow_remote_providers",
+      "u05/test_transaction_disable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_disable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution",
+      "u05/test_transaction_enable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_enable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle",
+      "u05/test_transaction_is_inactive_before_first_begin",
+      "u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end",
+      "u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter",
+      "u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin",
+      "u06/test_report_catcher_message_handle_mutations_are_live_in_tail_and_caller",
+      "u06/test_report_handler_reset_clears_only_target_pair_action",
+      "u06/test_report_handler_reset_clears_pair_severity_override",
+      "u06/test_reporting_shared_reset_restores_all_threshold_keys_before_live_filtering",
+      "u07/test_recording_database_stream_enumeration_is_local_and_excludes_failed_opens",
+      "u07/test_recording_uninitialized_stream_queries_each_report_a_warning",
+      "u08/test_abstract_component_registry_without_override_reports_error_and_returns_null",
+      "u08/test_builtin_abstract_objects_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_abstract_parameterized_components_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_abstract_parameterized_objects_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_report_server_type_id_uses_its_own_named_abstract_registry",
+      "u08/test_factory_no_override_component_queries_agree_with_ordinary_creation",
+      "u08/test_factory_no_override_object_queries_agree_with_ordinary_creation",
+      "u08/test_factory_unknown_component_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u08/test_factory_unknown_object_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u09/test_domain_listing_contains_required_builtin_domains_and_retains_new_named_instances",
+      "u09/test_phase_implementation_lookup_stays_within_each_local_schedule",
+      "u10/test_callback_static_next_exhausted_growth_local_103",
+      "u10/test_callback_static_next_exhausted_growth_typewide_103",
+      "u10/test_event_default_reset_preserves_mixed_waiters_for_a_fresh_trigger",
+      "u10/test_event_disabled_callback_is_skipped_and_can_be_reenabled_for_later_triggers",
+      "u10/test_event_pool_initial_membership_contains_begin_accept_and_end_without_lazy_get",
+      "u10/test_heartbeat_default_start_reuses_its_event_while_running_and_after_stop",
+      "u10/test_objection_objectors_list_removes_dropped_source",
+      "u10/test_objection_skipped_propagation_delivers_default_and_registered_hooks_with_context",
+      "u11/test_fourstate_queue_missing_entries_117",
+      "u11/test_queue_empty_pop_back_warns_returns_default_and_allows_refill",
+      "u11/test_queue_empty_pop_front_warns_returns_default_and_allows_refill",
+      "u12/test_blocking_export_default_index_switches_the_selected_implementation_after_elaboration",
+      "u12/test_payload_unpack_observed_data_112",
+      "u12/test_payload_unpack_observed_empty_112",
+      "u12/test_tlm2_nested_passthrough_initiators_route_both_directions",
+      "u12/test_tlm2_time_default_constructor_uses_canonical_type_name",
+      "u12/test_tlm2_time_standard_default_resolution_api_constructs_delay",
+      "u12/test_tlm_fifo_blocking_peek_publishes_each_observation_without_consuming",
+      "u12/test_tlm_fifo_nonblocking_peek_publishes_each_success_without_consuming",
+      "u13/test_component_free_recording_stream_invalidates_only_its_cached_pair",
+      "u13/test_component_phase_callback_threads_survive_their_runtime_phase_end",
+      "u13/test_component_strict_config_application_matches_scope_and_passes_exact_resource",
+      "u13/test_component_strict_config_disabled_user_hook_skips_set_local_for_one_application",
+      "u14/test_sequence_finish_item_invokes_sequence_completion_wait_override",
+      "u14/test_sequence_finish_item_invokes_sequence_send_request_override",
+      "u14/test_sequence_finish_item_keeps_each_transaction_id_in_two_completion_waits",
+      "u14/test_sequence_finish_item_missing_sequencer_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_null_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_passes_explicit_transaction_id_to_completion_wait",
+      "u14/test_sequence_finish_item_sequence_input_reports_error_before_mid_do",
+      "u14/test_sequence_item_reporting_filters_each_severity_before_virtual_processing",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_bound",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_unbound",
+      "u14/test_sequence_library_default_rand_runs_body_members_without_sequencer",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_singleton",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_three_indices",
+      "u14/test_sequence_library_remove_static_type_updates_all_existing_instances",
+      "u14/test_sequence_library_remove_unregistered_type_reports_warning",
+      "u14/test_sequence_library_standard_count_bounds_constrain_randomized_count",
+      "u14/test_sequence_library_standard_count_bounds_default_to_ten",
+      "u14/test_sequence_library_standard_execution_counter_excludes_active_child",
+      "u14/test_sequence_library_standard_execution_counter_starts_at_zero",
+      "u14/test_sequence_library_standard_selection_mode_defaults_to_rand",
+      "u14/test_sequence_library_standard_selection_mode_updates_are_per_instance",
+      "u14/test_sequence_parent_reassignment_updates_calculated_depth_root_and_path",
+      "u14/test_sequence_response_control_updates_are_per_instance",
+      "u14/test_sequence_response_controls_have_documented_defaults",
+      "u14/test_sequence_response_depth_shrink_below_two_replies_reports_error",
+      "u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error",
+      "u14/test_sequence_start_item_null_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_sequence_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_without_any_sequencer_reports_error_and_returns",
+      "u15/test_default_sequence_rejects_object_wrapper_with_required_error"
+     ],
+     "only_pinned_tests": []
+    },
+    "xezim@2020.3.2-kirima-1-fix": {
+     "tests": 2829,
+     "both": 2286,
+     "only_release": 303,
+     "only_pinned": 10,
+     "neither": 230,
+     "library_total": 369,
+     "library_matched": 303,
+     "only_release_tests": [
+      "u01/test_case_sensitive_field_0_101",
+      "u01/test_case_sensitive_field_1_101",
+      "u01/test_case_sensitive_sequence_0_101",
+      "u01/test_case_sensitive_sequence_1_101",
+      "u01/test_inherited_api_component_0_99",
+      "u01/test_inherited_api_component_1_99",
+      "u05/test_canonical_time_decrements_follow_declared_units_and_defaults",
+      "u05/test_canonical_time_names_follow_declared_units_and_defaults",
+      "u05/test_field_op_accessors_report_errors_after_flush",
+      "u05/test_field_op_accessors_report_errors_before_set",
+      "u05/test_field_op_rejects_combined_pack_unpack_flags",
+      "u05/test_field_operation_hook_enabled_after_flush_before_next_set",
+      "u05/test_field_operation_hook_enabled_before_first_set",
+      "u05/test_object_active_policy_get_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_lifo_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_pop_uses_the_standard_public_interface",
+      "u05/test_object_active_policy_push_null_uses_the_standard_public_interface",
+      "u05/test_port_base_declared_default_and_explicit_interface_types_preserve_hierarchy",
+      "u05/test_port_base_preserves_names_parents_and_each_interface_role",
+      "u05/test_transaction_disable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_disable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_disabled_recording_returns_zero_before_during_and_after_execution",
+      "u05/test_transaction_enable_recording_reports_error_after_accept_before_end",
+      "u05/test_transaction_enable_recording_reports_error_after_begin_before_end",
+      "u05/test_transaction_explicit_deep_recording_links_the_selected_recorder_handle",
+      "u05/test_transaction_is_inactive_before_first_begin",
+      "u05/test_transaction_recording_handle_matches_the_open_recorder_and_clears_after_end",
+      "u06/test_preformed_report_reuse_rebinds_origin_and_actions_for_each_reporter",
+      "u06/test_report_catcher_exposes_the_supplied_preformed_message_and_current_origin",
+      "u06/test_report_catcher_message_handle_mutations_are_live_in_tail_and_caller",
+      "u06/test_report_handler_reset_clears_only_target_pair_action",
+      "u06/test_report_handler_reset_clears_pair_severity_override",
+      "u06/test_reporting_shared_reset_restores_all_threshold_keys_before_live_filtering",
+      "u07/test_recording_uninitialized_stream_queries_each_report_a_warning",
+      "u08/test_builtin_abstract_parameterized_components_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_abstract_parameterized_objects_type_id_uses_the_required_registry_specialization",
+      "u08/test_builtin_report_server_type_id_uses_its_own_named_abstract_registry",
+      "u08/test_factory_no_override_component_queries_agree_with_ordinary_creation",
+      "u08/test_factory_no_override_object_queries_agree_with_ordinary_creation",
+      "u08/test_factory_unknown_component_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u08/test_factory_unknown_object_name_reports_an_error_and_returns_null_with_a_registered_control",
+      "u09/test_domain_listing_contains_required_builtin_domains_and_retains_new_named_instances",
+      "u09/test_phase_implementation_lookup_stays_within_each_local_schedule",
+      "u10/test_callback_static_next_exhausted_growth_local_103",
+      "u10/test_callback_static_next_exhausted_growth_typewide_103",
+      "u10/test_event_default_reset_preserves_mixed_waiters_for_a_fresh_trigger",
+      "u10/test_event_disabled_callback_is_skipped_and_can_be_reenabled_for_later_triggers",
+      "u10/test_event_pool_initial_membership_contains_begin_accept_and_end_without_lazy_get",
+      "u10/test_heartbeat_default_start_reuses_its_event_while_running_and_after_stop",
+      "u10/test_objection_objectors_list_removes_dropped_source",
+      "u10/test_objection_skipped_propagation_delivers_default_and_registered_hooks_with_context",
+      "u11/test_queue_empty_pop_back_warns_returns_default_and_allows_refill",
+      "u11/test_queue_empty_pop_front_warns_returns_default_and_allows_refill",
+      "u12/test_blocking_export_default_index_switches_the_selected_implementation_after_elaboration",
+      "u12/test_payload_unpack_observed_data_112",
+      "u12/test_payload_unpack_observed_empty_112",
+      "u12/test_tlm2_nested_passthrough_initiators_route_both_directions",
+      "u12/test_tlm2_time_default_constructor_uses_canonical_type_name",
+      "u12/test_tlm2_time_standard_default_resolution_api_constructs_delay",
+      "u12/test_tlm_fifo_blocking_peek_publishes_each_observation_without_consuming",
+      "u12/test_tlm_fifo_nonblocking_peek_publishes_each_success_without_consuming",
+      "u13/test_component_free_recording_stream_invalidates_only_its_cached_pair",
+      "u13/test_component_phase_callback_threads_survive_their_runtime_phase_end",
+      "u13/test_component_strict_config_application_matches_scope_and_passes_exact_resource",
+      "u13/test_component_strict_config_disabled_user_hook_skips_set_local_for_one_application",
+      "u14/test_sequence_finish_item_invokes_sequence_completion_wait_override",
+      "u14/test_sequence_finish_item_invokes_sequence_send_request_override",
+      "u14/test_sequence_finish_item_keeps_each_transaction_id_in_two_completion_waits",
+      "u14/test_sequence_finish_item_missing_sequencer_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_null_input_reports_error_before_mid_do",
+      "u14/test_sequence_finish_item_passes_explicit_transaction_id_to_completion_wait",
+      "u14/test_sequence_finish_item_sequence_input_reports_error_before_mid_do",
+      "u14/test_sequence_item_reporting_filters_each_severity_before_virtual_processing",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_bound",
+      "u14/test_sequence_kill_executes_required_post_hooks_when_unbound",
+      "u14/test_sequence_library_default_rand_runs_body_members_without_sequencer",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_singleton",
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_three_indices",
+      "u14/test_sequence_library_remove_static_type_updates_all_existing_instances",
+      "u14/test_sequence_library_remove_unregistered_type_reports_warning",
+      "u14/test_sequence_library_standard_count_bounds_constrain_randomized_count",
+      "u14/test_sequence_library_standard_count_bounds_default_to_ten",
+      "u14/test_sequence_library_standard_execution_counter_excludes_active_child",
+      "u14/test_sequence_library_standard_selection_mode_updates_are_per_instance",
+      "u14/test_sequence_parent_reassignment_updates_calculated_depth_root_and_path",
+      "u14/test_sequence_response_control_updates_are_per_instance",
+      "u14/test_sequence_response_controls_have_documented_defaults",
+      "u14/test_sequence_response_depth_shrink_below_two_replies_reports_error",
+      "u14/test_sequence_response_depth_shrink_to_zero_with_one_reply_reports_error",
+      "u14/test_sequence_start_item_null_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_sequence_argument_reports_error_and_returns",
+      "u14/test_sequence_start_item_without_any_sequencer_reports_error_and_returns",
+      "u15/test_default_sequence_rejects_object_wrapper_with_required_error",
+      "u15/test_default_sequence_rejects_sequence_item_wrapper_with_required_error",
+      "u15/test_push_sequencer_common_request_history_keeps_newest_handles",
+      "u15/test_push_sequencer_common_response_history_counts_analysis_replies",
+      "u15/test_push_sequencer_delivers_each_request_once_in_sequence_order",
+      "u15/test_sequencer_base_printed_recording_query_reports_default_disable_and_peer_state",
+      "u15/test_sequencer_fifo_lock_does_not_overtake_earlier_pending_item",
+      "u15/test_sequencer_lock_waits_until_previously_granted_item_completes"
+     ],
+     "only_pinned_tests": [
+      "u14/test_sequence_library_randc_field_preserves_cycles_for_subset",
+      "u19/test_predictor_resolves_each_bus_observation_after_locked_register_relocation",
+      "u19/test_reg_tlm_adapter_alternating_lanes_roundtrip_preserves_valid_operation_fields",
+      "u19/test_reg_tlm_adapter_base_view_dispatches_consistent_payload_conversion",
+      "u19/test_reg_tlm_adapter_bus2reg_preserves_enabled_data_pairs",
+      "u19/test_reg_tlm_adapter_frontdoor_reads_use_fresh_payloads_and_operation_context",
+      "u19/test_reg_tlm_adapter_nonuniform_full_word_roundtrip_preserves_valid_operation_fields",
+      "u19/test_reg_tlm_adapter_partial_final_byte_roundtrip_preserves_valid_operation_fields",
+      "u19/test_reg_tlm_adapter_reused_operation_preserve_conversion_contracts",
+      "u19/test_reg_tlm_adapter_write_response_updates_generic_operation_fields"
+     ]
+    }
+   }
   }
  ]
 }
