@@ -113,7 +113,7 @@ git worktree remove "$tmp"
 
 ### WSL2での手順
 
-1. Ubuntu 24.04（x86-64）に、Python 3.10以降、git、Icarus Verilogのビルドに使うautoconf、gperf、flex、bison、g++、makeを入れます。フォークが使うZ3などは、そのREADMEに従います。Lyraには、bazelisk、libstdc++ 13.2以降の `clang++` または `c++`、16 GB以上のメモリが必要です。
+1. Ubuntu 24.04（x86-64）に、Python 3.12以降、git、Icarus Verilogのビルドに使うautoconf、gperf、flex、bison、g++、makeを入れます。フォークが使うZ3などは、そのREADMEに従います。Lyraには、bazelisk、libstdc++ 13.2以降の `clang++` または `c++`、16 GB以上のメモリが必要です。
 2. スイートを取得して `python3 tools/fetch_uvm.py` を実行し、3つのIcarus系を `out/` の下でソースからビルドします。13.0はタグ `v13_0` を使います。各ビルドのコミット、configureの引数、`iverilog -V` を記録します。GPL・LGPLの実装ソースは読まず、READMEと文書だけを参照します。
 3. `tools/run_iverilog.py` で、段階0、代表31件、全件の順に測ります。iverilog-uvmはシード1・73、公式版は既定のシードです。全件は `-j 4 --timeout 900` を目安にします。
 4. Lyraを `bazel build //:lyra` でビルドし、`tools/run_lyra.py` を段階0の1件で確かめます。このランナーは、Lyraの文書とcommand-lineのソース（Apache-2.0 WITH LLVM-exception）から書いたもので、実物では動かしていません。`lyra build` の `--cxx`、`--cache-dir`、`-o`、`--timescale`、`--single-unit`、`-I`、`-D`、`--top`、`--version` と、終了コード（設計の拒否が1、コンパイラ自身の失敗が2）を確認します。違う点があればランナーと単体テストを直してから測り、[testingガイド](docs/testing.ja.md#icarus-verilog)にLyraの節を加えます。Lyraにはシードを指定するoptionの記載がありません。

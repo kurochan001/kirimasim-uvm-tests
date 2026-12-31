@@ -120,7 +120,7 @@ M4で主引用の棚卸しと明示的な要求の対応付けを始めました
 
 まず通常runnerで1件を動かして環境を確認し、前提条件とseed指定は[初回実行の案内](docs/reading-guide.ja.md#最初の実行の前に)、別backendが必要な場合は[実行条件の選び方](docs/reading-guide.ja.md#実行条件を選ぶ)を参照してください。
 
-Python 3.10以降が必要です。固定版のoracleにはVerilator 5.054、C++ツールチェーン、make、制約付きの乱数化でVerilatorのモデルが呼び出すz3 solverを使います。
+Python 3.12以降が必要です。固定版のoracleにはVerilator 5.054、C++ツールチェーン、make、制約付きの乱数化でVerilatorのモデルが呼び出すz3 solverを使います。
 リポジトリのrootから実行します。
 
 ```sh

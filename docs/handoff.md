@@ -89,7 +89,7 @@ A nonempty working-tree status may include unfinished input changes, so review [
 
 The validation commands below check tools and maintained inputs; [the checks guide](testing.md#checks) distinguishes those checks from running simulator models.
 
-Use Python 3.10 or later. Verilator measurements require exactly 5.054,
+Use Python 3.12 or later. Verilator measurements require exactly 5.054,
 a C++ toolchain, make and the z3 solver on the path. Run from the repository root:
 
 ```sh

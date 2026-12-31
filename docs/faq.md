@@ -50,7 +50,7 @@ in kirimasim-tests; a UVM mismatch may involve the simulator, library or test.
 
 The Verilator smoke run needs a separately installed simulator and C++ build environment as well as the fetched UVM library; [Before the first run](reading-guide.md#before-the-first-run) connects these prerequisites to the smoke command.
 
-Use Python 3.10 or later and a simulator able to run UVM. The fixed oracle is
+Use Python 3.12 or later and a simulator able to run UVM. The fixed oracle is
 Verilator 5.054, whose model builds also require a C++ toolchain and make;
 models that randomize with constraints call the z3 solver on the path while they run.
 The [setup action](../.github/actions/setup-verilator/action.yml) used by Check and Regression contains its Ubuntu setup.

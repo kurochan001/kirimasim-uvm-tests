@@ -137,6 +137,8 @@ def problems(test: Path, version: str) -> list[str]:
 
 
 def main() -> int:
+    if sys.version_info < (3, 12):
+        raise SystemExit("Python 3.12 or later is required")
     version = json.loads((ROOT / "third_party" / "uvm.lock").read_text())["version"]
     tests = [Path(a).resolve() for a in sys.argv[1:]] or suite_results.find_tests()
     bad = 0

@@ -125,7 +125,7 @@ normative decomposition and denominator approval remain open. See the
 
 Start with one ordinary-runner test to check your setup; [the first-run notes](docs/reading-guide.md#before-the-first-run) explain prerequisites and seeds, and [choosing a runner](docs/reading-guide.md#choose-an-execution-condition) explains when a separate backend is needed.
 
-Use Python 3.10 or later. The fixed-release oracle requires Verilator 5.054, a C++ toolchain, make and the z3 solver, which Verilator models call for constrained randomization. Run from the repository root:
+Use Python 3.12 or later. The fixed-release oracle requires Verilator 5.054, a C++ toolchain, make and the z3 solver, which Verilator models call for constrained randomization. Run from the repository root:
 
 ```sh
 python3 tools/fetch_uvm.py

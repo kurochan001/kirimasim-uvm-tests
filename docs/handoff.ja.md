@@ -74,7 +74,7 @@ M1〜M4の薄い領域を引き続き補強します。M4は進行中で、未�
 
 以下の検証コマンドはツールと保守する入力を確認するもので、シミュレータのモデルを実行する検査との違いは[検査のガイド](testing.ja.md#検査)で確認できます。
 
-Python 3.10以降を使います。Verilator実測は5.054固定で、C++ toolchain、make、path上のz3 solverが必要です。
+Python 3.12以降を使います。Verilator実測は5.054固定で、C++ toolchain、make、path上のz3 solverが必要です。
 repository rootで実行します。
 
 ```sh

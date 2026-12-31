@@ -49,7 +49,7 @@ UVMの不一致にはシミュレータ・ライブラリ・テストそれぞ�
 
 Verilatorのスモーク実行では、UVM取得に加えてシミュレータとC++ビルド環境のインストールが必要であり、準備から実行までの流れは[最初の実行の前に](reading-guide.ja.md#最初の実行の前に)で確認できます。
 
-Python 3.10以降と、UVMを実行できるシミュレータが必要です。固定版のoracleはVerilator 5.054です。
+Python 3.12以降と、UVMを実行できるシミュレータが必要です。固定版のoracleはVerilator 5.054です。
 モデルのビルドにはC++ツールチェーンとmakeも必要で、制約付きの乱数化を行うモデルは実行中にpath上のz3 solverを呼び出します。
 Ubuntuでの準備はCheckとRegressionが使う[準備用action](../.github/actions/setup-verilator/action.yml)にあります。
 

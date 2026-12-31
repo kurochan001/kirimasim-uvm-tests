@@ -841,7 +841,7 @@ With `--json`, kirimasim's result configuration identifies the executable, the l
 
 For a simulation, `:expected_stderr_regex:` checks stdout followed by stderr. Factory inventory tests use this to recognize reports emitted on either stream.
 
-The runners need Python 3.10 or later. The results JSON has the form of
+The runners need Python 3.12 or later. The results JSON has the form of
 kirimasim-tests (`tools/suite_results.py`), so its history and report tools
 can read it. `run_verilator.py` builds each test, including the whole UVM
 package. `-j` controls concurrent tests; `--build-jobs` controls C++ build jobs

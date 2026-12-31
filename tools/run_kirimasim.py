@@ -190,6 +190,8 @@ def run(test: Path, kirimasim: str, declarations: dict | None = None,
 
 
 def main() -> int:
+    if sys.version_info < (3, 12):
+        raise SystemExit("Python 3.12 or later is required")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--kirimasim", default="kirimasim", help="kirimasim executable")
     ap.add_argument("-j", "--jobs", type=int, default=1, help="number of tests run at once")
