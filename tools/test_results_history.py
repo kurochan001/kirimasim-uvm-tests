@@ -437,6 +437,53 @@ class Update(unittest.TestCase):
                 self.assertLess(names.index(sim), names.index(sim + history.FIX_LABEL))
             self.assertEqual(report.count("KIRIMA_UVM_FIX_ALL"), 1)
 
+    def test_an_earlier_kirima_release_stays_on_the_track_until_the_locked_one_runs(self):
+        found = history.KIRIMA_RELEASE.fullmatch(history.KIRIMA_LOCK["version"])
+        earlier = f"{found['uvm']}-kirima-{int(found['number']) - 1}-fix"
+        tag = history.kirima_tag(earlier)
+
+        def pair(sim, release):
+            a = self.kirimasim(["pass", "fail", "fail", "unsupported"])
+            b = self.kirimasim(["pass", "fail", "pass", "unsupported"])
+            for record in (a, b):
+                record["simulator"] = record["name"] = sim
+            b["configuration"] = {"uvm": release}
+            return a, b
+
+        def shown():
+            report = (self.directory / "README.md").read_text(encoding="utf-8")
+            chart = ET.parse(self.directory / "charts" / "summary.svg")
+            return report, list(chart.getroot().itertext())
+
+        self.add("2026-12-31T17:00:00Z", "https://example.test/runs/1",
+                 *pair("kirimasim", earlier), *pair("verilator", earlier))
+        report, names = shown()
+        self.assertIn(f"kirimasim + Kirima fix ({tag})", names)
+        self.assertNotIn(f"(UVM {earlier})", report)
+        self.assertIn(f"| kirimasim ({tag}) | 4 | 1 | 1 |", report)
+
+        run = self.add("2027-01-02T17:00:00Z", "https://example.test/runs/2",
+                       *pair("kirimasim", history.KIRIMA_LOCK["version"]))
+        self.assertIn("kirimasim" + history.KIRIMA_SUFFIX, run["simulators"])
+        runs = json.loads((self.directory / "history.json").read_text(encoding="utf-8"))["runs"]
+        self.assertIn(f"kirimasim@{earlier}", runs[0]["simulators"])
+        charts = self.directory / "charts"
+        for suffix in ("", ".ja"):
+            report = (self.directory / f"README{suffix}.md").read_text(encoding="utf-8")
+            chart = ET.parse(charts / f"summary{suffix}.svg")
+            names = list(chart.getroot().itertext())
+            self.assertIn("kirimasim + Kirima fix", names)
+            self.assertNotIn(f"kirimasim + Kirima fix ({tag})", names)
+            self.assertIn(f"verilator + Kirima fix ({tag})", names)
+            self.assertIn("runs/2) | kirimasim | 4 | 1 | 1 |", report)
+            self.assertIn(f"runs/1) | verilator ({tag}) | 4 | 1 | 1 |", report)
+            self.assertIn(f"/releases/tag/{tag})", report)
+            self.assertNotIn(f"UVM {earlier}", report)
+            self.assertEqual(report.count("KIRIMA_UVM_FIX_ALL"), 1)
+            self.assertTrue((charts / f"status-kirimasim{history.KIRIMA_SUFFIX}{suffix}.svg").is_file())
+            self.assertTrue((charts / f"status-verilator{history.KIRIMA_SUFFIX}{suffix}.svg").is_file())
+            self.assertFalse((charts / f"status-kirimasim@{earlier}{suffix}.svg").exists())
+
     def test_a_second_release_is_compared_in_the_report(self):
         pinned = self.kirimasim(["pass", "fail", "fail", "pass"])
         other = result("kirimasim", "kirimasim", dict(zip(
