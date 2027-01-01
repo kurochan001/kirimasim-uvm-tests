@@ -24,7 +24,7 @@ To avoid license violations, keep development independent and make verification 
 
 This prohibition also covers third-party results, anonymized excerpts and summaries. Sharing this material through file attachments or external links is also prohibited.
 
-Base implementation and verification on published standards and specifications, minimal examples you create to reproduce the behavior, analytical solutions, independent reference models and open-source tools approved by the project.
+Base implementation and verification on published standards and specifications, minimal examples you create to reproduce the behavior, analytical solutions, independent reference models and [open-source tools approved by the project](docs/OPEN_SOURCE_TOOLS.md).
 
 ## Project overview
 
@@ -221,6 +221,8 @@ To rerun the two files in `tests/compat/`, use the [local commands](docs/accelle
 Check's Verilator [selection](tools/ci_select.py) falls back to the canary alone if the base is unknown, a shared input changes or more than 30 checks are affected. The slang job includes spec-only tests and documents [91 exceptions](coverage/slang_frontend.json). The [API census](docs/requirements.md#api-census) reports one unused declaration and 29 used by name only.
 
 ## Documentation
+
+[Open-source tools and approved uses](docs/OPEN_SOURCE_TOOLS.md)
 
 Every guide has complete English and Japanese versions. Each page links to
 its counterpart; commands and API identifiers retain their original spelling.

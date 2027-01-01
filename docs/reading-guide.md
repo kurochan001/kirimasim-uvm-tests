@@ -2,6 +2,8 @@
 
 [日本語](reading-guide.ja.md) · [README](../README.md)
 
+[Open-source tools and approved uses](OPEN_SOURCE_TOOLS.md)
+
 Start here if UVM, the result labels or the progress counts are unfamiliar; choose the section matching what you want to do.
 
 - [What this repository tests](#what-this-repository-tests)

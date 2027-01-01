@@ -2,6 +2,8 @@
 
 [English](reading-guide.md) · [README](../README.ja.md)
 
+[オープンソースツールと認められた用途](OPEN_SOURCE_TOOLS.ja.md)
+
 UVM、結果のラベル、進捗の数字に不慣れな場合は、知りたいことに合う節から読んでください。
 
 - [このリポジトリが検査すること](#このリポジトリが検査すること)

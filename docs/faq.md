@@ -2,6 +2,8 @@
 
 [README](../README.md) · [Glossary](glossary.md) · [日本語](faq.ja.md)
 
+Before using a result as evidence, check the conditions in [open-source tools and approved uses](OPEN_SOURCE_TOOLS.md).
+
 If you do not yet know which question applies, [the reading guide](reading-guide.md) connects the first run, result labels and progress counts.
 
 This guide describes the current runners. Counts and measurement scope are

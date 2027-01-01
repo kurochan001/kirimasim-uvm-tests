@@ -2,6 +2,8 @@
 
 [English](faq.md) · [README](../README.ja.md) · [用語集](glossary.ja.md)
 
+ツールを使う前に、[オープンソースツールと認められた用途](OPEN_SOURCE_TOOLS.ja.md)で、期待値の根拠にできる範囲や利用条件を確認してください。
+
 どの質問が当てはまるか分からない場合は、[読み方ガイド](reading-guide.ja.md)で最初の実行、結果ラベル、進捗の件数を結び付けて読めます。
 
 現在のランナーの動作を説明します。件数と測定範囲は[README](../README.ja.md#現在の実行結果)、
