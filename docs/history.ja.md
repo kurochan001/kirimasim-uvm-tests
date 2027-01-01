@@ -5033,3 +5033,16 @@ kirimasim 0.7.4では、2件ともUVM 2020.3.2とKirima UVMの二つのモード
 ## 2026-12-30 計測対象の変更
 
 Ghost を計測と結果の取り込みの対象から外し、専用ランナーと再計測手順を削除しました。README と `results` の集計・グラフからも除外しました。以前の記述は当時の作業記録です。テスト2,829件と期待値は変えていません。
+
+## 2027-01-01 修正モードの lock を Kirima UVM v2020.3.2-2 へ
+
+[Kirima UVM v2020.3.2-2](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-2) には、[12月31日の Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/53046942322) で v2020.3.2-1 の修正モードに見つかった2つの問題の[修正](https://github.com/kurochan001/kirima-uvm/commit/7fbe950cee3cd540babb88d8bf55af1569995469)が入っています。iverilog-uvm では実行対象の2,768件がすべて共通のパッケージのコンパイルエラーで停止し（[kirima-uvm #2](https://github.com/kurochan001/kirima-uvm/issues/2)）、Xezim では10件が Accellera UVM だけで一致しました（[kirima-uvm #3](https://github.com/kurochan001/kirima-uvm/issues/3)）。[テスト側の Issue #5](https://github.com/kurochan001/kirimasim-uvm-tests/issues/5) のため、[修正モードの lock](../third_party/kirima-uvm-fix.lock) を v2020.3.2-2 に変えました。
+
+lock を変える前に、次のことを確かめました。
+
+- 配布物の SHA-256 は、`.sha256` ファイルと配布ページの値に一致しました。タグ `ea64f61` と固定版の UVM 2020.3.2 から、Kirima UVM の `prepare_build.py` と `make_release.py` で作り直した配布物は、バイト単位で同じでした。タグから作った修正モードの指紋は、Kirima UVM が検証したビルドの指紋と同じです（[N5 の記録](https://github.com/kurochan001/kirima-uvm/blob/7fbe950cee3cd540babb88d8bf55af1569995469/checks/n5.ja.md)）。
+- [`fetch_uvm.py`](../tools/fetch_uvm.py) で配布版を取得し、新しい lock と照合しました。
+- macOS arm64 の iverilog-uvm `d199cc16` で、[パッケージ読み込みのテスト](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv)は v2020.3.2-2 でシード1・73とも一致しました。v2020.3.2-1 では Nightly と同じ `uvm_vreg.svh:647: syntax error` で失敗しました。
+- Xezim 0.11.8（`51ef8736`）で、[対象の10件](https://github.com/kurochan001/kirima-uvm/blob/v2020.3.2-2/checks/n5-xezim.txt)はシード1・73とも、Accellera UVM 2020.3.2 と v2020.3.2-2 で一致し、v2020.3.2-1 では1件も一致しませんでした。Nightly は Xezim 0.12.0 を使いますが、ここでは実行していません。
+
+これらは、Nightly とは別のマシンで個別のテストを実行した結果です。このスイートで、v2020.3.2-2 による全件の実行はまだしていません。`results` の履歴は配布版ごとに別の ID で残します。[`results_history.py`](../tools/results_history.py) は修正版をシミュレータごとに1行で示し、v2020.3.2-2 でまだ実行していない行には v2020.3.2-1 と記します。Verilator と Lyra は、次に実行するまで v2020.3.2-1 の行のままです。テスト、期待値、宣言、原因の記録は変えていません。

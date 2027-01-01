@@ -1,16 +1,16 @@
 {
- "version": "2020.3.2-kirima-1-fix",
+ "version": "2020.3.2-kirima-2-fix",
  "standard": "IEEE 1800.2-2020",
  "repository": "https://github.com/kurochan001/kirima-uvm",
- "tag": "v2020.3.2-1",
- "commit": "7260efe885abf9a58dcc9ae7b0da41b5ad2b9734",
- "archive": "https://github.com/kurochan001/kirima-uvm/releases/download/v2020.3.2-1/kirima-uvm-2020.3.2-1.tar.gz",
- "archive_sha256": "d8c8df2e1c3fbccd068a51a4dc91a1617608fa222bb4e9a7791bb3e0ee67f32f",
+ "tag": "v2020.3.2-2",
+ "commit": "ea64f614826a57aedfca7a62e0f690b1ccb32e29",
+ "archive": "https://github.com/kurochan001/kirima-uvm/releases/download/v2020.3.2-2/kirima-uvm-2020.3.2-2.tar.gz",
+ "archive_sha256": "87ed4b38165db9c1b880662ee63fad307a70fcd35f8dbba487e02db30b713f1c",
  "license": "Apache-2.0 (Accellera files); Apache-2.0 WITH LLVM-exception (Kirima UVM files)",
- "content_sha256": "db7c0ea9b74cdd4f8d360bace2640882a274cb8f1bfdcaa326f80843b5af7656",
+ "content_sha256": "71c2c5e22b8a655bcdcd8f1ff2336e812f8aeead54870e117431279bcdf45f04",
  "files": 333,
  "base_content_sha256": "ffba52873952b4a6ecff5518d6cc1b84168d9f5b1ad3838c180dbc80ac1fc8ec",
- "build_content_sha256": "4717d2bfdc1866ca972d17199d051d7c84d9a1c0d45297b105f7968264006367",
+ "build_content_sha256": "dfe0c1d464dddedce13edfba71dd1711e9bc1febb54b384b4811bb080ff9973a",
  "mode": "fix",
  "macros": [
   "KIRIMA_UVM_FIX_ALL"

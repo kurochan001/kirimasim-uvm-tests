@@ -7748,3 +7748,16 @@ With kirimasim 0.7.4 both tests now match with UVM 2020.3.2 and with both modes 
 ## 2026-12-30 Measurement scope
 
 Removed Ghost from measurement and result imports, retired the dedicated runner and instructions, and removed its entries from the READMEs, reports and charts on `results`. Earlier entries describe past work. All 2,829 tests and their expectations are unchanged.
+
+## 2027-01-01 Kirima UVM v2020.3.2-2 in the fix-mode lock
+
+[Kirima UVM v2020.3.2-2](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-2) includes [the fix](https://github.com/kurochan001/kirima-uvm/commit/7fbe950cee3cd540babb88d8bf55af1569995469) for the two problems that the [Nightly of December 31](https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/53046942322) showed with v2020.3.2-1 in fix mode. On iverilog-uvm, all 2,768 attempted tests stopped at the same package compilation error ([kirima-uvm #2](https://github.com/kurochan001/kirima-uvm/issues/2)). On Xezim, ten tests matched only with Accellera UVM ([kirima-uvm #3](https://github.com/kurochan001/kirima-uvm/issues/3)). [The fix-mode lock](../third_party/kirima-uvm-fix.lock) now names v2020.3.2-2 for [suite issue #5](https://github.com/kurochan001/kirimasim-uvm-tests/issues/5).
+
+Checked before the lock changed:
+
+- The SHA-256 of the archive matches its `.sha256` file and the digest on the release page. Built again from the tag `ea64f61` and the pinned UVM 2020.3.2 with Kirima UVM's `prepare_build.py` and `make_release.py`, the archive is the same byte for byte. The fix mode built from the tag has the digest of the build that Kirima UVM verified ([N5 record](https://github.com/kurochan001/kirima-uvm/blob/7fbe950cee3cd540babb88d8bf55af1569995469/checks/n5.md)).
+- [`fetch_uvm.py`](../tools/fetch_uvm.py) fetched the release and checked it against the new lock.
+- On macOS arm64 with iverilog-uvm `d199cc16`, [the package import test](../tests/u01/test_uvm_pkg_import_only_reaches_package_items.sv) matched with v2020.3.2-2 at seeds 1 and 73. With v2020.3.2-1 it failed at `uvm_vreg.svh:647: syntax error`, as in the Nightly.
+- With Xezim 0.11.8 (`51ef8736`), [the ten tests](https://github.com/kurochan001/kirima-uvm/blob/v2020.3.2-2/checks/n5-xezim.txt) matched at seeds 1 and 73 with Accellera UVM 2020.3.2 and with v2020.3.2-2. None matched with v2020.3.2-1. The Nightly uses Xezim 0.12.0, which was not run here.
+
+These runs covered single tests on a different machine from the Nightly. This suite has not yet run every test with v2020.3.2-2. The history on `results` keeps each release under its own id. [`results_history.py`](../tools/results_history.py) shows one Kirima row per simulator, and a row that has not run with v2020.3.2-2 names v2020.3.2-1. Verilator and Lyra keep their v2020.3.2-1 rows until they run again. No test, expectation, declaration or cause changed.
