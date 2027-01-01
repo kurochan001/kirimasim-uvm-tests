@@ -58,7 +58,9 @@ UVMに不慣れな場合は、以下の件数を読む前に[読み方ガイド]
 
 **kirimasim、iverilog-uvm、Xezim は、同じビルドでライブラリを替えて全件を測定します。** シミュレータ名だけの行は Accellera UVM 2020.3.2、`+ Kirima fix` の行は [Kirima UVM v2020.3.2-1](https://github.com/kurochan001/kirima-uvm/releases/tag/v2020.3.2-1) の[修正版](third_party/kirima-uvm-fix.lock)（`KIRIMA_UVM_FIX_ALL`）です。各組でシード、テスト、期待値、制限時間（1件900秒）をそろえます。[同じ実行で片方だけ一致したテスト](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md#kirima-uvm-修正版と-accellera-uvm-の比較)も確認できます。修正版の Fail は原因を分類せず「その他」に含めます。
 
-[12月30日の比較](docs/results.ja.md#2026年12月30日の-nightly-での比較)では、Xezim は修正版だけで299件、公式版だけで10件が一致しました。**iverilog-uvm の修正版は一致0件です。** 実行対象2,768件はすべて[同じパッケージのコンパイルエラー](docs/results.ja.md#iverilog-uvm-の共通コンパイルエラー)で停止しました。残り61件は DPI 未対応です。
+[12月30日の比較](docs/results.ja.md#2026年12月30日の-nightly-での比較)では、Xezim は修正版だけで299件、公式版だけで10件が一致しました。iverilog-uvm と Kirima UVM v2020.3.2-1 の修正モードでは、実行対象2,768件がすべて[共通のパッケージのコンパイルエラー](docs/results.ja.md#iverilog-uvm-の共通コンパイルエラー)で停止しました。残り61件は DPI が必要です。
+
+[1月1日の開発版の検証](https://github.com/kurochan001/kirima-uvm/blob/7fbe950cee3cd540babb88d8bf55af1569995469/checks/n5.ja.md)では、macOS 上でこのエラーが解消し、Xezim の10件も一致しました。下図は配布版の結果です。[次の配布版での確認手順](HANDOFF-claude.md)と[進捗状況](https://github.com/kurochan001/kirimasim-uvm-tests/issues/5)を参照してください。
 
 [![各シミュレータの最新の一致数と対象件数、Fail 合計とその内訳、既知の差異、未対応の件数](https://raw.githubusercontent.com/kurochan001/kirimasim-uvm-tests/results/charts/summary.ja.svg?v=20261230-pairs)](https://github.com/kurochan001/kirimasim-uvm-tests/blob/results/README.ja.md)
 
