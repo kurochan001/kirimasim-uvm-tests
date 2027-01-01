@@ -1,10 +1,10 @@
 {
  "name": "kirimasim",
- "version": "kirimasim 0.7.5 (commit 60bc82113a60), built with GNU 13.3.0",
- "time": "2026-12-31T23:48:06Z",
- "suite_commit": "cc07bf641d064b895ce38ce71a12e47d77465e2b",
- "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/53046942322",
- "source_commit": "60bc82113a605b32dc1a83643419ded4c89c52a6",
+ "version": "kirimasim 0.7.6 (commit cd0e5b533eec), built with GNU 13.3.0",
+ "time": "2027-01-01T23:55:27Z",
+ "suite_commit": "801e229d38be1baf1316bdf72c49604f139ee6c3",
+ "run_url": "https://github.com/kurochan001/kirimasim-uvm-tests/actions/runs/53209349541",
+ "source_commit": "cd0e5b533eec2fd082a2f1d857e7b1ff392b3110",
  "tests": {
   "u01/test_boolean_return_lock_0_98": "pass",
   "u01/test_boolean_return_lock_1_98": "pass",
