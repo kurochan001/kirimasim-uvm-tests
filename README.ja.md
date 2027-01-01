@@ -2,6 +2,14 @@
 
 本プロジェクトの開発に AI を利用しています。人が仕様と変更の採否を判断します。[AI 開発方針](AI_POLICY.ja.md)
 
+[English](README.md)
+
+[検証の引き継ぎ](HANDOFF.md) · [資料の読み方](docs/reading-guide.ja.md) · [FAQ](docs/faq.ja.md)
+
+[![Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml)
+[![Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml)
+[![License: Apache-2.0 WITH LLVM-exception](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-blue)](LICENSE)
+
 ### 商用シミュレータおよびその他の商用EDAツールの取り扱い
 
 商用製品のライセンス契約では、リバースエンジニアリング、競合製品の開発を目的とした利用、比較・評価結果の公開などが制限されている場合があります。
@@ -18,11 +26,7 @@
 
 実装や検証の根拠には、公開された規格・仕様、自作の最小再現例、解析解、独立した参照モデル、プロジェクトが認めたオープンソースツールを使用してください。
 
-[English](README.md) · [検証の引き継ぎ](HANDOFF.md)
-
-[![Check](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/check.yml)
-[![Nightly](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml/badge.svg)](https://github.com/kurochan001/kirimasim-uvm-tests/actions/workflows/nightly.yml)
-[![License: Apache-2.0 WITH LLVM-exception](https://img.shields.io/badge/license-Apache--2.0%20WITH%20LLVM--exception-blue)](LICENSE)
+## プロジェクトの概要
 
 バッジはワークフローの実行状態を示します。[Check の検査範囲](#ciの検査範囲)と[シミュレータ別の一致数](#夜間実行の結果)をそれぞれ確認できます。
 
